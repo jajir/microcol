@@ -1,3 +1,16 @@
+## Pevné okraje úvodního menu — 30. listopadu 2026
+
+1. Hráč po otevření aplikace dál nachází náhled vlevo a hlavní akce vpravo.
+   Horní obloha a spodní zem mají stejnou pevnou výšku; větší okno přidává
+   prostor vodě, nikoli prázdným okrajům. Nadpis je bez ozdobných vlnek,
+   jeho spodní hrana je zarovnaná se sluncem. Krátký odraz zůstává dekorací
+   mimo ovládání. Přesné rozměry vlastní [grafika](graphics.md#compact-menu-2026-11-30).
+2. Nastavení a načítání přizpůsobují obsah výšce vody; nadpis a návrat
+   zůstávají viditelné, posouvá se jen obsah. Akce, předpoklady pokračování,
+   zrušení a návraty se nemění. Jde o uživatelem schválenou úpravu,
+   nikoli novou hráčskou studii. Ověření vede
+   [funkční evidence](functional-tests.md#compact-menu-2026-11-30).
+
 <a id="main-menu-simplification-2026-11-26"></a>
 
 ## Zjednodušení hlavního menu — 26. listopadu 2026

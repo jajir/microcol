@@ -1,3 +1,85 @@
+<a id="compact-menu-2026-11-30"></a>
+
+## Krátký odraz a pružná výška menu — 2026-11-30
+
+1. UC-001/002/114/115/119: stejně vysoké pevné pásy oblohy a země, proměnlivé
+   moře, pevně velké slunce a krátký odraz. Nadpis nemá ozdobné vlnky a jeho
+   viditelná spodní hrana odpovídá spodnímu obrysu slunce. Nastavení a načítání
+   využívají celou výšku vody. Zdrojový základ: `dd54a99eafbf76c7ae90ff3a1168e231bd9bd627`.
+2. TC83/01 nově měří barvy a skutečné pixely nadpisu, slunce a odrazu při
+   rozměrech okna 1000 × 800, 1600 × 1000 a 1000 × 700. Zachovává kontroly
+   ovládání a obou jazyků. Cílené okolí: TC21/13, TC192/07–08 a
+   `PageVerificationContractTest`. Produkční SVG a exporty vlastní
+   [grafická dokumentace](graphics.md#compact-menu-2026-11-30).
+3. Model/JUnit `20261130T185757Z-a6794451af6d` (PID `4155`, limit 600 s)
+   dokončil za 157,092 s **4 937 testů / 396 XML**, 0 selhání, 0 chyb,
+   0 vynechaných; report `target/verification/run-exqrm2ro/`.
+4. První cílený běh `20261130T190108Z-3beef04cb3b0` (PID `4452`, limit
+   1 200 s) dokončil za 158,426 s 7 testů: 0 selhání, 1 chyba,
+   0 vynechaných. Nová kontrola palety pořizovala samostatný snímek uzlu
+   pozadí a skončila chybou JavaFX `QuantumImage`. Oprava používá existující
+   `snapshotScene`, který při snímkování drží skutečné rozměry okna.
+   Herní implementace se tím nemění. Neúspěšný report zůstává v
+   `target/docker-ui/run-Pg7aoP/`; TC21/13, TC192/07–08 a všechny tři
+   kontroly `PageVerificationContractTest` v něm prošly.
+5. Snímky `warehouse-qa/demo-narrow.png` (1000 × 800) a `demo-wide.png`
+   (1600 × 900) z prvního cíleného běhu byly vizuálně zkontrolovány:
+   ploché barvy, černé 2px tahy, stejné pevné okraje, krátký odraz a nadpis
+   bez ozdob jsou zobrazené správně. Tato vizuální kontrola sama nenahrazuje
+   dokončení opraveného scénáře a povinného smoke.
+6. Druhý cílený běh `20261130T190514Z-2b248a630ae2` (PID `4625`, limit
+   1 200 s) skončil za 153,882 s další chybou nové pixelové kontroly.
+   Oblast pod celou šířkou slunce zasahovala do tlačítka Editor map a za
+   konec odrazu označila jeho okraj na řádku 442. Samostatný rozbor snímku
+   pomocí Java ImageIO potvrdil skutečný konec odrazu na řádku 223.
+   Kontrola nyní měří pouze sloupec odrazu; očekávaná délka a herní kontroly
+   zůstávají. Report `target/docker-ui/run-FAYCIi/` je zachovaný.
+7. Opravený cílený běh `20261130T190849Z-cda1e81d9d3f` (PID `4848`,
+   limit 1 200 s) prošel za 161,067 s: **7 testů / 4 XML**, 0 selhání,
+   0 chyb, 0 vynechaných. Výběr: TC83/01, TC21/13, TC192/07–08 a všechny
+   tři kontroly `PageVerificationContractTest`. Report
+   `target/docker-ui/run-WKQYtA/`. Snímek `warehouse-qa/R-0308-menu-czech-small.png`
+   potvrdil celé menu v češtině při 1000 × 700; snímek
+   `warehouse-qa/r0377-settings-menu-narrow-en.png` potvrdil viditelný
+   nadpis, posuvný obsah a návrat uvnitř vodního pásu. Obě opravy měnily
+   pouze UI test; produkční zdroje odpovídají úspěšnému modelovému běhu.
+8. Při závěrečné kontrole byla zachována původní ochrana vykreslování
+   proti dočasnému plátnu většímu než 10 000 px. Předchozí výsledky výše
+   proto nejsou konečnou přejímkou; nad konečným zdrojem bylo znovu provedeno
+   pořadí model/JUnit → cílené UI → smoke/support. Java soubory prošly
+   sdíleným Eclipse formatterem; oba exporty `menu-background --check`
+   jsou shodné se SVG zdroji. Smoke před touto revizí
+   `20261130T191151Z-5207a182603e` (PID `5764`) prošel za 290,974 s
+   z limitu 420 s: **23 testů / 13 XML**, 0 selhání, 0 chyb, 0 vynechaných;
+   report `target/verification/run-bu5vaux5/`. Zůstává historickou evidencí,
+   nenahrazuje smoke nad konečným zdrojem. Konečné výsledky následují níže.
+9. Konečný model/JUnit běh `20261130T191330Z-1e0a4f6f9ee3` (PID `5995`,
+   limit 600 s) prošel za 161,520 s: **4 937 testů / 396 XML**, 0 selhání,
+   0 chyb, 0 vynechaných. Čekání na společný Docker zámek 191,301 s je
+   evidováno odděleně od provádění. Report `target/verification/run-9o4_mta5/`.
+   Všechny změněné implementační, testové a grafické soubory odpovídají
+   uloženému zdrojovému snapshotu tohoto běhu.
+10. Konečný cílený běh `20261130T191937Z-15070b8280ba` (PID `6675`,
+    limit 1 200 s) prošel za 162,386 s: **7 testů / 4 XML**, 0 selhání,
+    0 chyb, 0 vynechaných. Stejný výběr TC83/01, TC21/13, TC192/07–08
+    a `PageVerificationContractTest`; report `target/docker-ui/run-IDqfFC/`.
+    Snímek `warehouse-qa/R-0308-menu-czech-small.png` byl znovu vizuálně
+    zkontrolován nad konečným zdrojem.
+11. Konečný smoke/support `20261130T192240Z-f372fe8e4c4e` (PID `6815`)
+    prošel za 284,457 s z přejímkového limitu 420 s: **23 testů / 13 XML**,
+    0 selhání, 0 chyb, 0 vynechaných. Report
+    `target/verification/run-0ysznzlu/`; pevný výběr podle `scripts/ui-tests/smoke.json`.
+    Před commitem byla ověřena bajtová shoda všech změněných implementačních,
+    testových, SVG a PNG souborů v indexu s konečným modelovým a smoke
+    snapshotem. Jde o lokální přejímku; plná regrese, vzdálené CI a vydání
+    nové distribuce nebyly součástí tohoto úkolu.
+12. Dokumentační přejímka: **14 kontrol konzistence**, 0 nevysvětlených
+    výskytů starého názvu a striktní MkDocs prošly. Finální opakování
+    včetně tohoto záznamu je v `target/menu-layout-2026-11-30/docs-tests-final.log`,
+    `name-audit-final.log` a `mkdocs-final.log`. Formátování Java, vektorové
+    zdroje, opakovatelný export a skutečné snímky byly zkontrolovány;
+    historické neúspěšné běhy výše zůstávají neúspěšné.
+
 ## Mappa mercatoria — 2026-11-30
 
 1. UC-029/030: obchodní plánovač používá přesný nadpis **Mappa mercatoria**

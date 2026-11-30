@@ -56,11 +56,9 @@ public final class MenuHolderPanel implements JavaFxComponent, ScreenLifeCycle {
         centeredPages.setMainPanel(titledPage);
 
         seaTitle.getStyleClass().add(TitledPage.MAIN_TITLE_STYLE_CLASS);
-        seaTitle.translateYProperty()
-                .bind(seaTitle.heightProperty().divide(-2)
-                        .add(GameMenuBackground.SEA_SHIFT
-                                - GameMenuBackground.SEA_HEIGHT / 2d
-                                - SEA_GAP));
+        seaTitle.translateYProperty().bind(seaTitle.heightProperty().divide(-2)
+                .subtract(centeredPage.getContent().heightProperty().divide(2))
+                .add(GameMenuBackground.EDGE_HEIGHT - SEA_GAP));
         seaScroll.getStyleClass().addAll("screen-scroll", "sea-scroll");
         seaScroll.setFitToWidth(true);
         seaScroll.setFitToHeight(true);
@@ -68,10 +66,11 @@ public final class MenuHolderPanel implements JavaFxComponent, ScreenLifeCycle {
         VBox.setVgrow(seaScroll, Priority.ALWAYS);
         seaActions.setAlignment(Pos.CENTER_LEFT);
         seaPanel.getStyleClass().add("sea-panel");
-        seaPanel.setMinHeight(GameMenuBackground.SEA_HEIGHT);
-        seaPanel.setPrefHeight(GameMenuBackground.SEA_HEIGHT);
-        seaPanel.setMaxHeight(GameMenuBackground.SEA_HEIGHT);
-        seaPanel.setTranslateY(GameMenuBackground.SEA_SHIFT);
+        seaPanel.prefHeightProperty()
+                .bind(Bindings.max(0, centeredPage.getContent().heightProperty()
+                        .subtract(2 * GameMenuBackground.EDGE_HEIGHT)));
+        seaPanel.setMinHeight(Region.USE_PREF_SIZE);
+        seaPanel.setMaxHeight(Region.USE_PREF_SIZE);
         seaPanel.setMinWidth(0);
         seaPage.getStyleClass().add("sea-page");
     }
@@ -83,6 +82,11 @@ public final class MenuHolderPanel implements JavaFxComponent, ScreenLifeCycle {
 
     public void stackTitleAboveContent() {
         titledPage.stackTitleAboveContent();
+    }
+
+    public void alignTitleWithSun() {
+        titledPage.alignTitleBottom(centeredPage.getContent(),
+                GameMenuBackground.SUN_BOTTOM);
     }
 
     public void setTitle(final String menuTitle) {

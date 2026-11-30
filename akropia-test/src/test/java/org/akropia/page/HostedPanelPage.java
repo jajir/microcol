@@ -141,12 +141,10 @@ public final class HostedPanelPage extends AbstractScreen {
                     .lookup(".sea-page .main-title");
             assertEquals(title, heading.getText());
             final Bounds sea = panel.localToScene(panel.getBoundsInLocal());
-            final double seaTop = scene.getHeight() / 2
-                    + GameMenuBackground.SEA_SHIFT
-                    - GameMenuBackground.SEA_HEIGHT / 2d;
-            assertEquals(seaTop, sea.getMinY(), 1.5, "Panel starts at the sea");
-            assertEquals(seaTop + GameMenuBackground.SEA_HEIGHT, sea.getMaxY(),
-                    1.5, "Panel ends at the sea");
+            final double seaTop = GameMenuBackground.EDGE_HEIGHT;
+            assertEquals(seaTop, sea.getMinY(), 1.5, "Panel starts at sea");
+            assertEquals(scene.getHeight() - seaTop, sea.getMaxY(), 1.5,
+                    "Panel ends at sea");
             assertTrue(sea.getMinX() >= 0 && sea.getMaxX() <= scene.getWidth(),
                     "Panel fits the window width");
             final Bounds head = heading

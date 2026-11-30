@@ -14,6 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.Node;
+import javafx.scene.image.WritableImage;
 import javafx.scene.layout.VBox;
 
 import org.akropia.gui.screen.menu.ButtonsPanelView;
@@ -43,20 +44,16 @@ public class WelcomePage extends AbstractMenuScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
-    /**
-     * The center image, repeated edges and canvas fills use identical pigments.
-     */
+    /** The fixed bands and flexible sea use uninterrupted flat pigments. */
     public void verifyMenuPalette() {
         getRobot().interact(() -> {
-            final javafx.scene.image.WritableImage frame = snapshotScene(
+            final WritableImage frame = snapshotScene(
                     getContext().getPrimaryStage().getScene());
-            final int cx = (int) frame.getWidth() / 2;
-            final int cy = (int) frame.getHeight() / 2;
-            // Sample the sea below the right-hand buttons.
-            final int[] rows = { cy - 300, cy + 200, cy + 300 };
+            final int[] rows = { 6, (int) frame.getHeight() - 104,
+                    (int) frame.getHeight() - 6 };
             final int[] colors = { 0xFFF9EC, 0x649B97, 0xC5C18A };
             for (int i = 0; i < rows.length; i++) {
-                for (int x : new int[] { cx + 300, cx + 389, cx + 393,
+                for (int x : new int[] { 10, 300, 389, 393,
                         (int) frame.getWidth() - 10 }) {
                     assertEquals(colors[i],
                             frame.getPixelReader().getArgb(x, rows[i])
@@ -65,6 +62,64 @@ public class WelcomePage extends AbstractMenuScreen {
                 }
             }
         });
+    }
+
+    /** Check visible ink, not the title label's padded layout rectangle. */
+    public void verifyCompactScenery(final int edgeHeight, final int sunBottom,
+            final int reflectionBottom) {
+        getRobot().interact(() -> {
+            final WritableImage frame = snapshotScene(
+                    getContext().getPrimaryStage().getScene());
+            final int height = (int) frame.getHeight();
+            final int width = (int) frame.getWidth();
+            final int right = (width + Math.min(1440, width)) / 2 - 16;
+            final Label title = getNodeFinder()
+                    .lookup(".welcome-screen .main-title").queryAs(Label.class);
+            assertNull(title.getGraphic(), "The title has no decorative waves");
+            final Node letters = title.lookup(".text");
+            final Bounds text = letters
+                    .localToScene(letters.getBoundsInLocal());
+            assertEquals(sunBottom,
+                    lastInkRow(frame, (int) text.getMinX(),
+                            (int) Math.ceil(text.getMaxX()), 0, edgeHeight - 4),
+                    1, "The letters end at the sun's bottom contour");
+            assertEquals(sunBottom,
+                    lastInkRow(frame, right - 90, right + 1, 0, edgeHeight - 4),
+                    1, "The sun stays at its fixed height");
+            // The wider sun column can also contain the Map editor button.
+            assertEquals(reflectionBottom,
+                    lastInkRow(frame, right - 60, right - 24, edgeHeight + 4,
+                            height - edgeHeight - 4),
+                    1, "The short reflection does not stretch with the water");
+            final int[] rows = { edgeHeight - 4, edgeHeight + 4,
+                    height - edgeHeight - 4, height - edgeHeight + 4 };
+            final int[] colors = { 0xFFF9EC, 0x649B97, 0x649B97, 0xC5C18A };
+            for (int i = 0; i < rows.length; i++) {
+                assertEquals(colors[i],
+                        frame.getPixelReader().getArgb(10, rows[i]) & 0xFFFFFF,
+                        "Equal fixed sky and ground bands");
+            }
+            final Node preview = getNodeFinder().lookup("#menu-demo-frame")
+                    .query();
+            final Bounds bounds = preview
+                    .localToScene(preview.getBoundsInLocal());
+            assertTrue(bounds.getMinY() >= edgeHeight);
+            assertTrue(bounds.getMaxY() <= height - edgeHeight);
+        });
+    }
+
+    private static int lastInkRow(final WritableImage frame, final int left,
+            final int right, final int top, final int bottom) {
+        for (int y = bottom - 1; y >= top; y--) {
+            for (int x = left; x < right; x++) {
+                final int rgb = frame.getPixelReader().getArgb(x, y);
+                if (((rgb >> 16) & 255) < 90 && ((rgb >> 8) & 255) < 90
+                        && (rgb & 255) < 90) {
+                    return y;
+                }
+            }
+        }
+        return -1;
     }
 
     public void setMenuColumnWidth(final double width) {
@@ -159,10 +214,8 @@ public class WelcomePage extends AbstractMenuScreen {
             assertTrue(
                     titleBounds.getMaxY() < first
                             .localToScene(first.getBoundsInLocal()).getMinY(),
-                    "Title and waves precede the buttons");
-            assertEquals(ContentDisplay.BOTTOM, title.getContentDisplay());
-            assertTrue(((ImageView) title.getGraphic()).getImage().getUrl()
-                    .endsWith("menu-title-waves.png"));
+                    "Title precedes the buttons");
+            assertNull(title.getGraphic());
         });
     }
 

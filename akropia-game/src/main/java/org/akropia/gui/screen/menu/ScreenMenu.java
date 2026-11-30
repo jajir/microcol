@@ -62,6 +62,7 @@ public final class ScreenMenu extends AbstractScreenMenu implements GameScreen {
         content.prefWidthProperty().bind(javafx.beans.binding.Bindings.min(1408,
                 menuHolderPanel.getContent().widthProperty().subtract(32)));
         menuHolderPanel.setMenuPanel(() -> content);
+        menuHolderPanel.alignTitleWithSun();
     }
 
     @Override

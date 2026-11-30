@@ -1,3 +1,28 @@
+<a id="compact-menu-2026-11-30"></a>
+
+## Úvodní menu s krátkým odrazem — 30. listopadu 2026
+
+1. Schválená varianta 1 odděluje pevnou oblohu a zem (obě 100 logických px)
+   od proměnlivě vysokého moře. Slunce i krátký odraz si při změně okna
+   zachovávají rozměry. Pod názvem Akropia nejsou ozdobné vlnky; skutečná
+   spodní hrana písmen včetně dolního dotahu písmene p leží na úrovni
+   spodního obrysu slunce, 86 px od horního okraje herní plochy.
+2. Editovatelné zdroje jsou [menu-sun.svg](../akropia-game/src/graphics/menu-sun.svg)
+   a [menu-boundary.svg](../akropia-game/src/graphics/menu-boundary.svg).
+   Obsahují vektorové cesty, černý tah `#000000` široký 2 logické px
+   a ploché výplně bez textur. PNG se vykreslují v původní velikosti;
+   hranice vody se pouze opakují vodorovně. Krátký odraz končí přibližně
+   124 px pod horizontem, další výška vody zůstává prázdná.
+3. Opakovatelný export vlastní skupina `menu-background` v manifestu:
+   `python3 scripts/graphics/export-graphics.py menu-background --install`;
+   kontrola používá stejný příkaz s `--check`. Starší `sunset2.svg`, jeho
+   exporty a `menu-title-waves.svg` zůstávají zachované jako zdrojová historie;
+   současné pozadí menu je nepoužívá. Návrhové obrázky z ImageGen nejsou
+   produkčními podklady.
+4. Zůstává šířkový limit 1440 px, pravý odstup slunce 16 px a náhled vlevo
+   od tlačítek. Nastavení a načítání využívají celou výšku moře mezi pevnými
+   pásy. Skutečné ověření vede [funkční evidence](functional-tests.md#compact-menu-2026-11-30).
+
 ## Náhled vlevo, tlačítka vpravo — 26. listopadu 2026
 
 Schválené pořadí je náhled a poté menu. Levá hrana rámečku navazuje
@@ -1904,7 +1929,7 @@ Odkazy v této části otevírají editovatelné zdroje. **Skriptovaná vazba** 
 
 | SVG | Obsah a vrstvy | Výstup a způsob použití |
 | --- | --- | --- |
-| [sunset2.svg](../akropia-game/src/graphics/sunset2.svg) | Scéna moře, slunce a pobřeží; vrstvy `fill` a `contours`. | Zdroj funkce `sunset()`: `sunset.png` **781 × 651**, z něj `sunset-top-line.png` **65 × 90** a `sunset-bottom-line.png` **48 × 75**. Menu skládá středovou scénu a opakované kraje. |
+| [sunset2.svg](../akropia-game/src/graphics/sunset2.svg) | Scéna moře, slunce a pobřeží; vrstvy `fill` a `contours`. | Zdroj funkce `sunset()`: `sunset.png` **781 × 651**, z něj `sunset-top-line.png` **65 × 90** a `sunset-bottom-line.png` **48 × 75**. Historické menu skládalo středovou scénu a opakované kraje; současný zdroj vlastní [nové rozložení](#compact-menu-2026-11-30). |
 | [sunset.svg](../akropia-game/src/graphics/sunset.svg) | Jednodušší varianta scény, jedna vrstva. Staré exportní metadata ukazují na Windows cestu k `sunset.png`. | Současná funkce `sunset()` tento soubor **nebere**; používá `sunset2.svg`. Jde o alternativní podklad bez aktuální skriptované vazby. Stejné jméno PNG v metadatech neznamená, že se používají obě SVG. |
 | [europe1.svg](../akropia-game/src/graphics/europe1.svg) | Evropský přístav; `background`, skrytá `house1`, viditelná `house2`. | Zdroj funkce `europe()`: `europe.png` **780 × 624** a kraje `europe-left.png` **83 × 624**, `europe-right.png` **22 × 624**. Lodě, lidé a zboží jsou nad scénou samostatné prvky UI. |
 | [europe.svg](../akropia-game/src/graphics/europe.svg) | Jiná kompozice přístavu; vrstvy `background` a `port`. | Také má metadata pro `europe.png`, ale současný skript vybírá `europe1.svg`. Tento zdroj proto nelze automaticky považovat za aktuální předlohu runtime pozadí. |
@@ -2334,7 +2359,7 @@ Pozadí menu, Evropy, tržiště a kolonie mají společný princip: barevné pl
 
 | Obrazovka a kód | Střed | Opakované kraje a posun Y | Barevné výplně |
 | --- | --- | --- | --- |
-| [GameMenuBackground](../akropia-game/src/main/java/org/akropia/gui/screen/menu/GameMenuBackground.java) | `sunset.png` | `sunset-top-line.png` obě strany, −260; `sunset-bottom-line.png` obě strany, +230 | Obloha, moře, tráva |
+| [GameMenuBackground](../akropia-game/src/main/java/org/akropia/gui/screen/menu/GameMenuBackground.java) | `menu-sun.png`, pevná velikost a pravý odstup 16 px | `menu-boundary.png`, opakování na hranách vody 100 px od horního a dolního okraje | Obloha, moře, tráva; [současné rozložení](#compact-menu-2026-11-30) |
 | [EuropeBackground](../akropia-game/src/main/java/org/akropia/gui/screen/europe/EuropeBackground.java) | `europe.png` | `europe-left.png` vlevo a `europe-right.png` vpravo, obě −312 | Obloha, moře, hlína |
 | [MarketBackground](../akropia-game/src/main/java/org/akropia/gui/screen/market/MarketBackground.java) | `market.png` | `market-top.png` vlevo, `market-bottom.png` vpravo, obě −299 | Obloha, moře, tráva |
 | [ColonyBackground](https://github.com/jajir/microcol/blob/75a75a4e/microcol-game/src/main/java/org/microcol/gui/screen/colony/ColonyBackground.java) | `colony.png` | `colony-top1.png` vlevo −305; `colony-top2.png` vpravo −298; `colony-bottom.png` obě strany +265 | Obloha, tráva, tráva |

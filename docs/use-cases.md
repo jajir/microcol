@@ -1,3 +1,15 @@
+## UC-001/002/114/115/119: výška úvodního menu — 30. listopadu 2026
+
+1. Úvodní menu používá stejně vysokou oblohu a zem, pružnou výšku moře,
+   krátký odraz a nadpis bez vlnek zarovnaný spodní hranou písmen se sluncem.
+   Pravidla a ovládání Pokračovat, Nová hra, Nastavení a Načíst hru zůstávají.
+2. `TC_83_F74_wooden_buttons_test.TC_01_menu_navigation_uses_wooden_buttons`
+   ověřuje barvy, pásy, skutečné obrysy nadpisu a slunce, pevnou délku odrazu,
+   jazyky a změny velikosti. TC21/13 ověřuje náhled a nabídku; TC192/07–08
+   oba hostitele nastavení a načítání. Výsledky vlastní
+   [funkční evidence](functional-tests.md#compact-menu-2026-11-30), vzhled
+   [grafická dokumentace](graphics.md#compact-menu-2026-11-30).
+
 ## Regresní opravy podle současných pravidel — 23. listopadu 2026
 
 1. TC01 a TC101 ověřují ruční vylodění v přístavu včetně zachování pasažérů

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="214" viewBox="0 0 96 214">
+  <title>Menu sun and fixed-length reflection</title>
+  <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#D5BA76" d="M47 1 C61 2 72 1 77 10 C84 19 88 30 88 40 C87 51 82 62 73 67 C65 72 54 73 44 73 C32 73 21 70 15 64 C8 57 7 47 9 37 C11 25 16 15 24 8 C30 3 39 0 47 1 Z"/>
+    <g fill="none">
+      <path d="M30 91 Q38 90 45 91 T61 91"/>
+      <path d="M36 100 Q44 101 53 100"/>
+      <path d="M32 109 Q43 107 59 109"/>
+      <path d="M37 118 Q44 119 54 118"/>
+      <path d="M34 128 Q43 126 58 128"/>
+      <path d="M38 138 Q45 139 55 138"/>
+      <path d="M39 149 Q46 148 53 149"/>
+      <path d="M40 160 Q46 161 55 160"/>
+      <path d="M42 172 Q47 171 52 172"/>
+      <path d="M41 184 Q46 185 50 184"/>
+      <path d="M44 197 L50 197"/>
+      <path d="M45 211 L48 211"/>
+    </g>
+  </g>
+</svg>

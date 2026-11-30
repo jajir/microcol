@@ -29,14 +29,11 @@
 	-fx-spacing: 10;
 }
 
-/* Only the opening menu adopts the map toolbar's controls and title waves. */
+/* The opening title shares the sun's bottom edge; controls use toolbar style. */
 .welcome-screen .main-title {
     -fx-max-width: Infinity;
     -fx-alignment: center-left;
-    -fx-graphic: url("../images/menu-title-waves.png");
-    -fx-content-display: bottom;
-    -fx-graphic-text-gap: 6;
-    -fx-min-height: 100;
+    -fx-min-height: 0;
 }
 .welcome-screen .game-menu-inner {
     -fx-padding: 0;
@@ -58,7 +55,7 @@
 }
 
 .welcome-screen .titled-content {
-    -fx-translate-y: 20;
+    -fx-translate-y: 0;
 }
 
 .welcome-screen .centered-page-row {
@@ -67,9 +64,6 @@
 }
 .welcome-screen .main-title, .welcome-screen .titled-content {
     -fx-translate-x: 0;
-}
-.welcome-screen .main-title {
-    -fx-translate-y: -270;
 }
 
 /* Settings grows with its title in normal flow, without overlay offsets. */

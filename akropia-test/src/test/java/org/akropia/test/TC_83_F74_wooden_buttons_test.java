@@ -37,12 +37,14 @@ public class TC_83_F74_wooden_buttons_test extends AbstractAkropiaTest {
         welcome.resizeWindow(1000, 800);
         welcome.verifyOpeningControls(false, false);
         welcome.verifyMenuPalette();
+        welcome.verifyCompactScenery(100, 86, 224);
         page.captureDialog("buttonSetting", "R-0308-menu-english.png");
 
         // Changing window size preserves the column and continuous background.
-        welcome.resizeWindow(1400, 1000);
+        welcome.resizeWindow(1600, 1000);
         welcome.verifyOpeningControls(false, false);
         welcome.verifyMenuPalette();
+        welcome.verifyCompactScenery(100, 86, 224);
         page.captureDialog("buttonSetting", "R-0308-menu-wide.png");
 
         // Keyboard activation still opens Settings; Czech labels fit on return.
@@ -55,6 +57,7 @@ public class TC_83_F74_wooden_buttons_test extends AbstractAkropiaTest {
         settings.setCzechLanguage();
         settings.goBack().verifyMainScreen();
         welcome.resizeWindow(1000, 700);
+        welcome.verifyCompactScenery(100, 86, 224);
         welcome.verifyOpeningControls(true, false);
         page.captureDialog("buttonSetting", "R-0308-menu-czech-small.png");
 

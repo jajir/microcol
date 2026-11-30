@@ -768,6 +768,37 @@
         }
       ]
     },
+    "menu-background": {
+      "family": "Compact menu bands, sun and short reflection, 2026-11-30",
+      "outputs": [
+        {
+          "output": "menu-sun.png",
+          "source": "menu-sun.svg",
+          "render": "native",
+          "size": [
+            96,
+            214
+          ],
+          "transparent": true,
+          "consumer": "GameMenuBackground",
+          "display": "native logical size, fixed above the horizon",
+          "stroke": "2 logical px, black #000000"
+        },
+        {
+          "output": "menu-boundary.png",
+          "source": "menu-boundary.svg",
+          "render": "native",
+          "size": [
+            128,
+            6
+          ],
+          "transparent": true,
+          "consumer": "GameMenuBackground horizon and shoreline",
+          "display": "native logical size, repeated horizontally",
+          "stroke": "2 logical px, black #000000"
+        }
+      ]
+    },
     "menu": {
       "family": "opening menu scene, icons, title waves and JVM splash, R-0266/R-0297/R-0250",
       "outputs": [
@@ -779,7 +810,7 @@
           "preserveAspectRatio": "none",
           "size": [781, 651],
           "fonts": true,
-          "consumer": "ImageLoaderExtra and GameMenuBackground centre",
+          "consumer": "ImageLoaderExtra legacy sunset alias; no longer used by the menu",
           "display": "native 781 x 651, centred without scaling",
           "stroke": "scene contours at native size"
         },
@@ -790,7 +821,7 @@
           "crop": [0, 65, 65, 90],
           "size": [65, 90],
           "fonts": true,
-          "consumer": "GameMenuBackground repeated edge, Y -260 from centre",
+          "consumer": "Legacy sunset scene edge; no longer used by the menu",
           "display": "native, repeated horizontally",
           "stroke": "same as sunset.png"
         },
@@ -801,7 +832,7 @@
           "crop": [0, 555, 48, 75],
           "size": [48, 75],
           "fonts": true,
-          "consumer": "GameMenuBackground repeated edge, Y +230 from centre",
+          "consumer": "Legacy sunset scene edge; no longer used by the menu",
           "display": "native, repeated horizontally",
           "stroke": "same as sunset.png"
         },
@@ -825,7 +856,7 @@
           "render": "native",
           "size": [120, 18],
           "transparent": true,
-          "consumer": "GameMenu.css .main-title graphic",
+          "consumer": "Legacy title ornament; no longer displayed",
           "display": "native 120 x 18",
           "stroke": "native size"
         },
