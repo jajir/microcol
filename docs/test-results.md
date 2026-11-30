@@ -22,6 +22,12 @@ completion also refresh Pages. A failed Pages deployment or image caching may
 delay an update: use the linked Actions run for the authoritative current state.
 No test-result commits are written to `main`.
 
+The README links the full-regression workflow history without GitHub's generic
+workflow badge: a successful planning-only invocation is not a new test pass.
+The two test-count badges in the README report the actual model and UI results instead.
+Since 2026-11-30, failed or incomplete nightly attempts require another full run;
+only a complete successful regression can justify a later no-change skip.
+
 Reports retain the compact counts and failed-case list for 90 days. Raw XML,
 logs and UI screenshots are downloadable from the linked Actions run for 14 days;
 downloading Actions artifacts requires signing in to GitHub. Expired or missing

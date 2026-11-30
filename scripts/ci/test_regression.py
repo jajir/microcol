@@ -146,20 +146,68 @@ class RegressionTests(unittest.TestCase):
         self.assertIn('unknown', (self.root / 'test-results-model.svg').read_text())
         self.assertIn('unavailable', (self.root / 'report.md').read_text())
 
-    def test_manual_run_is_unconditional_and_scheduled_same_revision_skips(self):
+    def test_manual_run_is_unconditional(self):
         output = self.root / 'outputs'
+        report = self.root / 'plan.md'
         environment = {'GITHUB_EVENT_NAME': 'workflow_dispatch', 'GITHUB_SHA': 'a' * 40,
-                       'GITHUB_OUTPUT': str(output), 'GITHUB_RUN_ID': '45'}
+                       'GITHUB_OUTPUT': str(output), 'GITHUB_RUN_ID': '45',
+                       'GITHUB_STEP_SUMMARY': str(report)}
         with patch.dict(os.environ, environment), patch.object(regression, 'latest_run') as latest:
             with redirect_stdout(io.StringIO()):
                 regression.plan('jajir/microcol')
             latest.assert_not_called()
         self.assertEqual('game_required=true\n', output.read_text())
-        environment['GITHUB_EVENT_NAME'] = 'schedule'
-        with patch.dict(os.environ, environment), patch.object(regression, 'latest_run', return_value=(self.run, None)):
-            with redirect_stdout(io.StringIO()):
-                regression.plan('jajir/microcol')
-        self.assertTrue(output.read_text().endswith('game_required=false\n'))
+        self.assertIn('Manual dispatch', report.read_text())
+        self.assertIn('not a new test result', report.read_text())
+
+    def test_nightly_skips_only_after_complete_success_with_no_relevant_changes(self):
+        passed = {'groups': {key: {'state': 'passed'} for key in regression.GROUPS}}
+        success = {'status': 'completed', 'conclusion': 'success'}
+        cases = [
+            ('same revision passed', self.run, success, passed, False, False),
+            ('relevant changes', self.run, success, passed, True, True),
+            ('no history', None, None, None, False, True),
+            ('missing job', self.run, None, None, False, True),
+            ('unfinished run', dict(self.run, status='in_progress'), success, None, False, True),
+            ('unfinished job', self.run, dict(success, status='in_progress'), None, False, True),
+            ('expired summary', self.run, success, {'groups': {}, 'error': 'expired'}, False, True),
+            ('missing UI group', self.run, success, {'groups': {'model': {'state': 'passed'}}}, False, True),
+            ('failed verification', self.run, success, dict(passed, error='incomplete'), False, True),
+        ]
+        for conclusion in ('failure', 'cancelled', 'timed_out', 'skipped', None):
+            cases.append((str(conclusion), self.run, dict(success, conclusion=conclusion), None, False, True))
+        for key in regression.GROUPS:
+            for state in ('failed', 'incomplete'):
+                groups = dict(passed['groups'], **{key: {'state': state}})
+                cases.append((key + state, self.run, success, {'groups': groups}, False, True))
+        for label, run, job, summary, changed, required in cases:
+            with self.subTest(label=label):
+                output, report = self.root / 'outputs', self.root / 'plan.md'
+                output.write_text('')
+                report.write_text('')
+                environment = {'GITHUB_EVENT_NAME': 'schedule', 'GITHUB_SHA': 'a' * 40,
+                               'GITHUB_OUTPUT': str(output), 'GITHUB_RUN_ID': '45',
+                               'GITHUB_STEP_SUMMARY': str(report)}
+                with (patch.dict(os.environ, environment),
+                      patch.object(regression, 'latest_run', return_value=(run, job)) as latest,
+                      patch.object(regression, 'read_summary', return_value=summary) as read,
+                      patch.object(regression, 'needs_regression', return_value=changed) as compare,
+                      redirect_stdout(io.StringIO())):
+                    regression.plan('jajir/microcol')
+                latest.assert_called_once_with('jajir/microcol', '45')
+                self.assertEqual(f'game_required={str(required).lower()}\n', output.read_text())
+                self.assertIn('required' if required else 'skipped', report.read_text())
+                self.assertIn('not a new test result', report.read_text())
+                if run:
+                    self.assertIn(run['html_url'], report.read_text())
+                if summary is None:
+                    read.assert_not_called()
+                if summary != passed:
+                    compare.assert_not_called()
+                else:
+                    compare.assert_called_once_with(self.run['head_sha'], 'a' * 40)
+                if not required:
+                    self.assertIn('No tests run in this invocation', report.read_text())
 
     def test_artifact_identity_counts_and_rerun_attempt_are_validated(self):
         summary = {'revision': 'a' * 40, 'attempt': 2, 'groups': {

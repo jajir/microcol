@@ -164,13 +164,18 @@ and unconditional; the nightly schedule retains its change filter.
    workflow has one daily schedule at 02:17 UTC and manual dispatch. It does not
    run on every push. Only main is eligible. One full run finishes at a time;
    only the newest pending request is retained.
-2. A scheduled run compares its entire revision range against the most recent
-   actual regression attempt. A run whose functional job was explicitly skipped
-   is not a new baseline. If the revision is unchanged, or the complete difference
-   contains only paths under `docs/`, skip game testing, packaging and publication.
-   Earlier code changes cannot be hidden by a final documentation-only commit.
-   Missing history conservatively requires tests. An unchanged failed attempt is
-   not retried every night; manual dispatch deliberately reruns it.
+2. **Amended on 2026-11-30:** a scheduled run may skip game testing, packaging and
+   publication only when the latest actual regression has a completed successful
+   functional job and valid passing summaries for both model/JUnit and full UI/support.
+   It then compares the entire revision range: an unchanged revision or a complete
+   difference containing only paths under `docs/` can be skipped. Earlier code
+   changes cannot be hidden by a final documentation-only commit. Failed, canceled,
+   incomplete or missing results (including expired summaries) require another full
+   run even when the revision is unchanged. Explicitly skipped functional jobs are
+   not new baselines; an older success never hides a newer failed attempt. Manual
+   dispatch always runs the tests. The planning log and workflow summary explain
+   the decision and link the preceding actual attempt; a skip states that no tests
+   ran in that invocation and does not claim a new pass.
 3. The existing [push classifier](../scripts/ci/game_changes.py) still controls
    the Java compatibility matrix. Unknown/non-doc paths, invalid comparison data
    and manual runs require those checks. The nightly adapter is
@@ -196,6 +201,24 @@ and unconditional; the nightly schedule retains its change filter.
    remote CI without explicit instruction. A push, scheduled run, green old badge
    or local smoke pass does not prove a new distribution or website was published.
    Historical evidence, including the former every-push policy, remains unchanged.
+
+### Regression status correction — 2026-11-30
+
+1. The planner now requires a successful functional job and complete passing
+   model/UI summaries before skipping an unchanged revision. The README replaces
+   the generic workflow-status badge with a history link; the actual result badges
+   remain authoritative. Existing failed attempts retain their original results.
+2. Local acceptance on base `41650ce9ad73` plus this change: all 28 CI-tooling tests
+   passed, including retry/skip decisions and report generation. All 4,936
+   model/JUnit tests passed in a 155.994-second verification; the fixed smoke
+   selection passed all 23 cases (10 player scenarios and 13 support checks) in
+   281.605 seconds, within the 420-second budget. Both phases had zero failures,
+   errors or skips. Reports: `target/verification/run-p_un14lf/` (model) and
+   `target/verification/run-4jyrouxp/` (smoke). Tested script sources match the change.
+3. This is tooling and reporting acceptance. No full local or remote regression
+   was dispatched, and Pages publication was not verified. The six UI errors from
+   the [27 November regression](https://github.com/jajir/microcol/actions/runs/45928072937)
+   remain unresolved; this change does not claim a full regression pass.
 
 ## Build identity and saved games
 

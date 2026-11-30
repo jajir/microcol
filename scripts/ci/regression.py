@@ -58,14 +58,35 @@ def needs_regression(previous, revision, root=ROOT):
 
 def plan(repository):
     required = True
+    reason = 'Manual dispatch always runs the full regression.'
+    run = job = None
     if os.environ['GITHUB_EVENT_NAME'] == 'schedule':
         run, job = latest_run(repository, os.environ.get('GITHUB_RUN_ID'))
-        previous = run['head_sha'] if run and run['status'] == 'completed' else None
-        required = needs_regression(previous, os.environ['GITHUB_SHA'])
+        reason = 'The latest regression attempt has no completed successful functional job; run all tests.'
+        if (run and run['status'] == 'completed' and job
+                and job['status'] == 'completed' and job['conclusion'] == 'success'):
+            summary = read_summary(repository, run)
+            reason = 'The latest regression has no complete passing model and UI evidence; run all tests.'
+            if (not summary.get('error')
+                    and all(summary['groups'].get(key, {}).get('state') == 'passed' for key in GROUPS)):
+                required = needs_regression(run['head_sha'], os.environ['GITHUB_SHA'])
+                reason = ('Relevant changes or an unverified revision comparison require all tests.' if required else
+                          'No relevant changes since the successful full regression. No tests run in this invocation.')
     line = f'game_required={str(required).lower()}\n'
     print(line, end='')
     with open(os.environ['GITHUB_OUTPUT'], 'a') as destination:
         destination.write(line)
+    lines = [f'## Full regression: {"required" if required else "skipped"}', '', reason,
+             '', 'This planning step is not a new test result.']
+    if run:
+        conclusion = job.get('conclusion') if job else None
+        lines += ['', f'Previous actual attempt: [{run["head_sha"]}]({run["html_url"]}); '
+                  f'functional job: **{conclusion or "unfinished or missing"}**.']
+    message = '\n'.join(lines) + '\n'
+    print(message, end='')
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as destination:
+            destination.write(message)
 
 
 def collect_group(directory, expected):
