@@ -82,10 +82,10 @@ public final class GameToolbarPage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
-    public void verifyMapHeading(final boolean focused) {
+    public void verifyMapHeading(final String expected, final boolean focused) {
         getRobot().interact(() -> {
             final Labeled heading = getLabeledById("mapHeading");
-            assertEquals("Mappa Mundi", heading.getText());
+            assertEquals(expected, heading.getText());
             assertEquals(focused, heading.isFocused());
             verifyHeading(getNodeFinder().lookup(".screen-toolbar")
                     .queryAs(javafx.scene.layout.Region.class));

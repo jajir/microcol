@@ -164,7 +164,7 @@ public class ScreenGame implements GameScreen {
         // panel takes the place of the normal right panel while it is on.
         gamePanelComponents.addMapControl(tradeRoutePlanningPanel.getToggle(),
                 header.getTitle());
-        tradeRoutePlanning.addListener(this::showRightPanel);
+        tradeRoutePlanning.addListener(() -> showRightPanel(i18n));
 
         mainBox = new VBox();
         mainBox.setId("mainPanel");
@@ -174,7 +174,9 @@ public class ScreenGame implements GameScreen {
         header.getTitle().setText("Mappa Mundi");
         header.getTitle().setFocusTraversable(true);
         statusBar.bindHint(header.getTitle(),
-                () -> i18n.get(Buttons.mapHeadingExplanation));
+                () -> i18n.get(tradeRoutePlanning.isActive()
+                        ? Buttons.tradeMapHeadingExplanation
+                        : Buttons.mapHeadingExplanation));
         mainBox.paddingProperty()
                 .bind(javafx.beans.binding.Bindings
                         .createObjectBinding(
@@ -196,11 +198,15 @@ public class ScreenGame implements GameScreen {
         StackPane.setAlignment(header, javafx.geometry.Pos.TOP_CENTER);
     }
 
-    private void showRightPanel() {
+    private void showRightPanel(final I18n i18n) {
         final Node wanted = tradeRoutePlanning.isActive()
                 ? tradeRoutePlanningPanel.getContent()
                 : rightPanel.getContent();
         if (panelContent.getChildren().get(0) != wanted) {
+            header.getTitle()
+                    .setText(tradeRoutePlanning.isActive() ? "Mappa mercatoria"
+                            : "Mappa Mundi");
+            statusBar.updateLanguage(i18n);
             panelContent.getChildren().set(0, wanted);
             panelContent.applyCss();
             updateWindowMinimum();

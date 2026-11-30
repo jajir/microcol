@@ -142,6 +142,7 @@
     <entry key="nextTurnExplanation">Dokončit tento tah a zahájit další.</entry>
     <entry key="plowProblemRiver">Na říčním políčku nelze zorat pole.</entry>
     <entry key="mapHeadingExplanation">Mappa Mundi je latinsky „mapa světa“. Latina se tehdy běžně používala.</entry>
+    <entry key="tradeMapHeadingExplanation">Mappa mercatoria je latinsky „obchodní mapa“. Tato mapa zobrazuje vaše obchodní trasy.</entry>
     <entry key="goToEurope">Domovský přístav</entry>
     <entry key="endTurnWarningTitle">Před koncem tahu</entry>
     <entry key="endTurnWarningCaption">Nečinné jednotky se ještě mohou pohybovat. Otevřete kolonii a přidělte práci, vyberte jednotku na mapě, vraťte se do hry, nebo přesto ukončete tento tah.</entry>

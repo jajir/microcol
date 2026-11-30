@@ -1,3 +1,44 @@
+## Mappa mercatoria — 2026-11-30
+
+1. UC-029/030: obchodní plánovač používá přesný nadpis **Mappa mercatoria**
+   v obou jazycích. Česká a anglická nápověda vysvětlí význam názvu;
+   návrat na běžnou mapu obnoví **Mappa Mundi**. Herní pravidla a uložená
+   data se nemění. Zdrojový základ: `64ed00ad2cf4f26ac21daf7921bfd004289d1f07`.
+2. `TC_116_F107_trade_route_creation_test` /05 a /06 ověřují nadpis,
+   lokalizovanou nápovědu, přepnutí zpět, Escape, Continue a čitelnost
+   v menším okně při zachování stávajících herních kontrol. Cílený výběr
+   zahrnuje také /08 (změna šířky), TC188 (sdílený nadpis a klávesnice)
+   a `PageVerificationContractTest`.
+3. První modelový pokus `20261130T162736Z-863319e98dd8` (PID `98069`)
+   skončil po 25,150 s při kompilaci: obnovení nápovědy odkazovalo na
+   `i18n` mimo rozsah konstruktoru. Testy nezačaly. Oprava předává
+   překladač existujícímu callbacku; neúspěšný report zůstává v
+   `target/verification/run-naicanqk/`.
+4. Opravený model/JUnit prošel: completion `20261130T162852Z-7f7963d2751b`,
+   supervisor PID `98342`, limit 600 s, skutečnost 157,235 s včetně úklidu;
+   **4 937 testů v 396 XML reportech, 0 selhání, 0 chyb, 0 vynechání**.
+   Evidence: `target/verification/run-pbiybzgl/`. Všech sedm změněných
+   souborů kódu, prostředků a testů odpovídá ověřenému snímku.
+5. Cílené Docker/Xvfb prošlo: completion `20261130T163203Z-50e76b1f93b5`,
+   supervisor PID `99771`, limit 1 200 s, skutečnost 162,838 s;
+   **9 testů ve třech XML reportech, 0 selhání, 0 chyb, 0 vynechání**.
+   Přesný výběr: TC116/05, /06, /08; všechny tři TC188; tři kontroly
+   `PageVerificationContractTest`. Evidence: `target/docker-ui/run-Dco5Du/`.
+   Vizuálně zkontrolovány `warehouse-qa/trade-route-planner-empty.png`
+   a `warehouse-qa/trade-route-planner-narrow-czech.png`: celý nadpis
+   je čitelný a nekoliduje s ovládáním v anglickém ani úzkém českém okně.
+6. Pevná smoke/support sada prošla: completion
+   `20261130T163559Z-bae7d05f4f0e`, supervisor PID `322`,
+   **23 testů ve 13 XML reportech, 0 selhání, 0 chyb, 0 vynechání**;
+   290,478 s včetně přípravy a úklidu, pod limitem 420 s.
+   Evidence: `target/verification/run-fzpjnqcy/`. Všech deset předepsaných
+   UI scénářů i podpůrné testy je přítomno; zdroje souhlasí s modelem
+   a cíleným během.
+7. Lokální přejímku doplňuje sdílený Java formatter, kontrola diffu,
+   14 kontrol dokumentace, audit názvů bez nevysvětlených výskytů
+   a striktní MkDocs. Záznam se týká lokálního ověření; vzdálená CI,
+   webová publikace ani nová herní distribuce nebyly ověřovány.
+
 <a id="menu-preview-first-2026-11-26"></a>
 ## Náhled před tlačítky hlavního menu — 26. listopadu 2026
 

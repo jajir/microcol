@@ -4,10 +4,10 @@ import org.akropia.i18n.MessageKeyResource;
 
 public enum Buttons implements MessageKeyResource {
     endTurnWarningTitle, endTurnWarningCaption, endTurnProceed, endTurnBack,
-    mapHeadingExplanation, toolbarColonies, toolbarCongress, toolbarCenter,
-    toolbarStatistics, toolbarTurnReport, toolbarGoals, toolbarHelp,
-    toolbarEurope, toolbarNextTurn, toolbarRetire, toolbarExit,
-    toolbarIndependence, coloniesExplanation, congressExplanation,
+    mapHeadingExplanation, tradeMapHeadingExplanation, toolbarColonies,
+    toolbarCongress, toolbarCenter, toolbarStatistics, toolbarTurnReport,
+    toolbarGoals, toolbarHelp, toolbarEurope, toolbarNextTurn, toolbarRetire,
+    toolbarExit, toolbarIndependence, coloniesExplanation, congressExplanation,
     nextTurnExplanation, waitUnavailable, skipUnavailable, sentryUnavailable,
     fortifyUnavailable, goToColonyUnavailable, goToEurope, chooseUnit,
     cancelPlowingLabel, cancelClearingLabel, cancelRoadLabel,

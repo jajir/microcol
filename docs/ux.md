@@ -443,6 +443,13 @@ odstupem od záhlaví a okrajů.
 
 ## Přepínač mapy obchodních tras — 13. listopadu 2026
 
+Od 30. listopadu 2026 má plánovač horní nadpis **Mappa mercatoria**
+v českém i anglickém rozhraní. Najetí myší nebo fokus klávesnicí vysvětlí
+v místním jazyce význam „obchodní mapa“ a zobrazení vlastních obchodních tras.
+Návrat přepínačem nebo Escape obnoví **Mappa Mundi** a jeho vysvětlení.
+Přístup přes přepínač Obchodní trasy a práce s trasami zůstávají stejné.
+Ověření vede [funkční evidence](functional-tests.md#mappa-mercatoria-2026-11-30).
+
 1. Přepínač běžné mapy a plánování obchodních tras sleduje levou hranu
    nadpisu a obsahu stavového řádku, také při změně šířky okna. V obou
    režimech zůstává nahoře nad mapou na stejném místě. Řídí se společným

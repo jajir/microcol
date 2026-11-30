@@ -13,6 +13,7 @@ import org.akropia.model.TradeRouteStop;
 import org.akropia.page.ColonyScreen;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.GamePage;
+import org.akropia.page.GameToolbarPage;
 import org.akropia.page.FogPage;
 import org.akropia.page.SettingPage;
 import org.akropia.page.TradeRouteDialog;
@@ -235,9 +236,12 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
                 getContext());
         final TradeRouteDialog route = new TradeRouteDialog(getContext());
 
+        final GameToolbarPage toolbar = new GameToolbarPage(getContext());
+
         // The normal map shows the planner switch in its upper-left corner;
         // New trade route belongs to the planner only.
         planner.verifyPlannerShown(false);
+        toolbar.verifyMapHeading("Mappa Mundi", false);
         planner.verifyToggleText("Trade routes");
         planner.verifyToggleInMapCorner();
         planner.hoverToggle();
@@ -252,6 +256,12 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         planner.rememberMapFog();
         // The planner replaces the right panel and explains the empty list.
         planner.open();
+        toolbar.hover("mapHeading");
+        toolbar.verifyMapHeading("Mappa mercatoria", false);
+        toolbar.verifyExplanation(
+                "Mappa mercatoria is Latin for “trade map”. This map shows your trade routes.",
+                null);
+        toolbar.leaveMapHeading();
         planner.verifyPlannerFog();
         planner.captureScreen("trade-route-planner-fog.png");
         // Return to the towns before the existing route-creation journey.
@@ -317,6 +327,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         // The corner switch returns to the normal map and right panel.
         planner.close();
         planner.verifyPlannerShown(false);
+        toolbar.verifyMapHeading("Mappa Mundi", false);
         planner.verifyToggleText("Trade routes");
         planner.verifyNewRouteButton(null);
 
@@ -325,6 +336,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         game.exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         planner.verifyPlannerShown(false);
+        toolbar.verifyMapHeading("Mappa Mundi", false);
         planner.open();
         planner.verifyPlannedRoutes("Wagon Road");
         planner.verifyNoSelection(
@@ -338,6 +350,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         // Escape leaves the planner as well.
         planner.pressEscape();
         planner.verifyPlannerShown(false);
+        toolbar.verifyMapHeading("Mappa Mundi", false);
     }
 
     @Test
@@ -351,9 +364,17 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
                 getContext());
         final TradeRouteDialog route = new TradeRouteDialog(getContext());
 
+        final GameToolbarPage toolbar = new GameToolbarPage(getContext());
+
         // Czech texts on the switch, the bar button and the empty list.
         planner.verifyToggleText("Obchodní trasy");
         planner.open();
+        toolbar.hover("mapHeading");
+        toolbar.verifyMapHeading("Mappa mercatoria", false);
+        toolbar.verifyExplanation(
+                "Mappa mercatoria je latinsky „obchodní mapa“. Tato mapa zobrazuje vaše obchodní trasy.",
+                null);
+        toolbar.leaveMapHeading();
         planner.verifyToggleText("Zpět na mapu");
         planner.verifyNewRouteButton("Nová obchodní trasa");
         planner.verifyEmpty(
@@ -380,9 +401,15 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         // In a small window the detail panel stays within the window.
         planner.resizeWindow(1024, 640);
         planner.verifyPanelFitsWindow();
+        toolbar.verifyMapHeading("Mappa mercatoria", false);
         planner.captureScreen("trade-route-planner-narrow-czech.png");
         planner.close();
         planner.verifyPlannerShown(false);
+        toolbar.hover("mapHeading");
+        toolbar.verifyMapHeading("Mappa Mundi", false);
+        toolbar.verifyExplanation(
+                "Mappa Mundi je latinsky „mapa světa“. Latina se tehdy běžně používala.",
+                null);
     }
 
     @Test
