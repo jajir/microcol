@@ -47,7 +47,8 @@ public class TC_152_F186_royal_deployment_test extends AbstractAkropiaTest {
         final DialogMessagePage dialogMessagePage = DialogMessagePage
                 .of(getContext());
         dialogMessagePage.verifyReady();
-        dialogMessagePage.close();
+        dialogMessagePage
+                .verifyDialogTextContains("You declared an independent polis.");
         dialogMessagePage.close();
         independence.verifyDeclared(true);
         gamePage = GamePage.of(getContext());

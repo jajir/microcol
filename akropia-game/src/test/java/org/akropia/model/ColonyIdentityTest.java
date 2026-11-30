@@ -1,9 +1,14 @@
 package org.akropia.model;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -17,6 +22,47 @@ class ColonyIdentityTest {
 
     @TempDir
     Path directory;
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void mapLookupKeepsMembershipSnapshotWhileColoniesAreReplaced()
+            throws Exception {
+        final Model model = load(fixture().getModel());
+        // Force the painter/AI interleaving without relying on thread timing.
+        final var field = Model.class.getDeclaredField("colonies");
+        field.setAccessible(true);
+        final List<Colony> colonies = (List<Colony>) field.get(model);
+        colonies.clear();
+        final Colony first = mock(Colony.class);
+        final Colony second = mock(Colony.class);
+        final Location firstLocation = Location.of(1, 1);
+        final Location secondLocation = Location.of(2, 2);
+        final CountDownLatch readerEntered = new CountDownLatch(1);
+        final CountDownLatch releaseReader = new CountDownLatch(1);
+        when(first.getLocation()).thenAnswer(invocation -> {
+            readerEntered.countDown();
+            assertTrue(releaseReader.await(5, TimeUnit.SECONDS));
+            return firstLocation;
+        });
+        when(second.getLocation()).thenReturn(secondLocation);
+        colonies.add(first);
+        final var executor = Executors.newSingleThreadExecutor();
+        try {
+            final var result = executor
+                    .submit(() -> model.getColonyAt(firstLocation));
+            assertTrue(readerEntered.await(5, TimeUnit.SECONDS));
+            colonies.remove(first);
+            colonies.add(second);
+            releaseReader.countDown();
+            assertEquals(Optional.of(first), result.get(5, TimeUnit.SECONDS));
+            assertTrue(model.getColonyAt(firstLocation).isEmpty());
+            assertEquals(Optional.of(second),
+                    model.getColonyAt(secondLocation));
+        } finally {
+            releaseReader.countDown();
+            executor.shutdownNow();
+        }
+    }
 
     private GameModelPo fixture() {
         return new GameModelPoDao()

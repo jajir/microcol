@@ -20282,3 +20282,43 @@ passed 23 tests with zero failures/errors/skips in 288.358 supervised seconds
 (limit 420). All changed executable files and the scene match its frozen source
 snapshot. Shared Java formatting, final source review, 14 documentation checks
 and strict MkDocs passed. No remote CI or distribution publication was verified.
+
+## Regression repair run 46382134703 — 30 November 2026
+
+1. The [failed GitHub run](https://github.com/jajir/microcol/actions/runs/46382134703)
+   checked `753575b07f304afcc2f93296f402790fcba91bdf`: 4,936 model/JUnit
+   tests passed; 875 UI cases completed with seven errors, no assertion
+   failures and no skips. The downloaded reports remain in
+   `target/regression-46382134703/ci/`; the historical run remains failed.
+2. Six errors shared an obsolete second message dismissal after independence:
+   TC03, TC81 method 04, TC150 method 02, TC152, and TC154 methods 02/03.
+   Following campaign removal, the game emits one declaration message. Those
+   scenarios now verify its text, dismiss it once and retain their declaration,
+   muster, royal-force, port-closure and Continue checks (UC-080/081/082).
+3. TC147 failed while the map queried colonies during AI expansion (UC-068).
+   `Model` now stores colony membership in `CopyOnWriteArrayList`, as already
+   used by `UnitStorage`, so a lookup can finish on its snapshot while another
+   thread adds or removes colonies. This does not make mutable colony contents
+   a snapshot. `ColonyIdentityTest` deterministically pauses a lookup, replaces
+   membership and checks both the in-flight result and subsequent lookups.
+4. Targeted Docker/Xvfb selection covers all six affected scenario classes
+   (TC03/81/147/150/152/154), founding and destruction (TC02/09), colony capture
+   (TC76), and `PageVerificationContractTest`. All **30 cases** passed with
+   zero failures, errors or skips; all seven methods from the failure inventory
+   are present and passing. Reports: `target/docker-ui/run-b3Avfl`;
+   completion `20261130T152941Z-e2b686c87c81`, 696.223 supervised seconds.
+5. Local acceptance used the changes on base `753575b07`; executable-source
+   hashes still matched the model and smoke manifests at final review.
+   All **4,937 model/JUnit tests** passed in `target/verification/run-2_2zb4dr`
+   (completion `20261130T152630Z-bbfcd4782581`, 158.529 supervised seconds).
+   The fixed **23 smoke/support cases** passed in
+   `target/verification/run-ov68qd5a` (completion
+   `20261130T154151Z-352a3e363e52`, 289.486 seconds including preparation and
+   cleanup, below the 420-second limit). Both phases had zero failures,
+   errors or skips. The shared Eclipse formatter was applied to all seven
+   changed Java files and the resulting diff was reviewed.
+6. Documentation acceptance: 14 consistency tests, zero unexplained legacy
+   names and strict MkDocs passed; logs are in
+   `target/regression-46382134703/`. Unrelated backlog/output changes are
+   excluded. No full local regression, new remote run or publication
+   verification is claimed.

@@ -79,12 +79,10 @@ public class TC_150_F141_royal_roster_test extends AbstractAkropiaTest {
         IndependencePage independence = game.declareIndependence();
         independence.confirm();
         independence.verifyConfirmationClosed();
-        // The mission announces the declaration and the closed port in two
-        // modal messages; they must be dismissed before the next turn button
-        // can be used.
+        // Dismiss the declaration message before ending the turn.
         DialogMessagePage messages = DialogMessagePage.of(getContext());
         messages.verifyReady();
-        messages.close();
+        messages.verifyDialogTextContains("You declared an independent polis.");
         messages.close();
         independence.verifyDeclared(true);
         // The colonies produce owls after the declaration, but the Crown

@@ -43,16 +43,16 @@ public class TC_03_F03_declare_independence_test extends AbstractAkropiaTest {
         independence.confirm();
         independence.verifyConfirmationClosed();
 
-        // the mission messages follow the declaration
+        // The declaration shows one message.
         final DialogMessagePage dialogMessagePage = DialogMessagePage
                 .of(getContext());
         dialogMessagePage.verifyReady();
+        dialogMessagePage
+                .verifyDialogTextContains("You declared an independent polis.");
 
-        // close first dialog
+        // Dismiss the declaration message.
         dialogMessagePage.close();
 
-        // close second dialog
-        dialogMessagePage.close();
         independence.verifyDeclared(true);
         independence.verifyDeclareButtonVisible(false);
 

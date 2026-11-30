@@ -1758,3 +1758,12 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
 1. `TC_39_F31_shared_colony_fields_test` zachovává scénáře přímého přesunu mezi poli a odmítnutí bez pohybu; TC_11 přidává odmítnutí nad budovou i Outside colony, OK/Esc a úplné zachování světa. TC_12 ověřuje přímý přesun z pole do budovy bez rušení práce, jediné zaplacení pohybu a zachování města i zásob.
 2. Modelové hranice a skutečné výsledky vlastní [testová evidence](functional-tests.md#colony-worker-drop-2026-11-21). Nejde o novou hráčskou studii. TC53 pokrývá odchod pod tři, dočasné vyprázdnění, návrat, Save/Continue, rozpuštění posledního pracovníka a potvrzení zániku; modelové testy navíc odmítají zastaralý souhlas a chrání cizí města.
 3. UC-047 a stavba: `TC_32_F24_construction_eligibility_test.TC_13` ověřuje pozastavené čelo fronty, odmítnutí placeného dokončení, pokračující přírůstek společných kladiv a automatické obnovení po návratu pracovníka. TC72 ověřuje odchod po získání bezplatné palisády; TC09 ponechání prázdného města po hladomoru až do potvrzení konce tahu.
+
+## UC-068/080/081/082: regresní oprava — 2026-11-30
+
+1. Při expanzi AI zůstává vyhledávání kolonií pro mapu bezpečné i během změny
+   seznamu kolonií. TC147 zachovává cestu přes čtyřicet tahů; TC02/09/76
+   pokrývají založení, odstranění a dobytí nad stejným modelovým úložištěm.
+2. TC03/81/150/152/154 ověřují jediné oznámení nezávislosti a zachovávají
+   následné kontroly herních důsledků. Skutečnou přejímku zaznamenává
+   [regresní evidence](functional-tests.md#regression-repair-run-46382134703-30-november-2026).

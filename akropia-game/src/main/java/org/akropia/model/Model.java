@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -259,7 +260,9 @@ public class Model {
 
         colonyNames = new ColonyNames(this);
 
-        this.colonies = new ArrayList<>();
+        // Map rendering reads colony membership while AI founds or removes
+        // colonies.
+        this.colonies = new CopyOnWriteArrayList<>();
         modelPo.getColonies().forEach(colonyPo -> {
             final List<ColonyBuildingItemProgress<?>> buildingQueue = new ArrayList<>();
             final Set<Integer> queueIds = new HashSet<>();

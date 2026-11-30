@@ -215,14 +215,15 @@ public class TC_81_F73_declare_independence_support_test
         independence.verifyMustered();
         independence.verifyUnitCountUnchanged();
 
-        // Confirm once: the mission messages follow the declaration.
+        // Confirm once and dismiss the declaration message.
         gamePage.declareIndependence();
         independence.confirm();
         independence.verifyConfirmationClosed();
         final DialogMessagePage dialogMessagePage = DialogMessagePage
                 .of(getContext());
         dialogMessagePage.verifyReady();
-        dialogMessagePage.close();
+        dialogMessagePage
+                .verifyDialogTextContains("You declared an independent polis.");
         dialogMessagePage.close();
 
         // Three of five at New Amsterdam, both at Delft, none at Haarlem and
