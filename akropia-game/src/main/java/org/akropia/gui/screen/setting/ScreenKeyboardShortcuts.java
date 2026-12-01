@@ -171,7 +171,7 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
             buttons.setMinHeight(Region.USE_PREF_SIZE);
             root.getStyleClass().remove("in-game-page");
             menuHolder.setTitle(i18n.get(ShortcutText.title));
-            menuHolder.showScrollOnCoast(scroll, buttons, 1408);
+            menuHolder.showScrollOnCoast(scroll, buttons);
             menuHolder.beforeShow();
             root.setCenter(menuHolder.getContent());
         } else {
@@ -180,8 +180,6 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
                 root.getStyleClass().add("in-game-page");
             }
             scroll.getStyleClass().remove("coast-scroll");
-            scroll.setMaxWidth(Double.MAX_VALUE);
-            scroll.setPrefWidth(Region.USE_COMPUTED_SIZE);
             root.setTop(header);
             header.setActions(buttons);
             root.setBottom(statusBar.getContent());

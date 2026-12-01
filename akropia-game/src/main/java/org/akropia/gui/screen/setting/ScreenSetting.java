@@ -22,11 +22,6 @@ import javafx.scene.layout.Region;
 @Singleton
 public class ScreenSetting extends AbstractScreenMenu implements GameScreen {
 
-    /**
-     * One readable column inside the menu sea.
-     */
-    private static final double MENU_WIDTH = 560;
-
     private final MenuHolderPanel menuHolderPanel;
 
     private final SettingButtonsView settingButtons;
@@ -95,7 +90,7 @@ public class ScreenSetting extends AbstractScreenMenu implements GameScreen {
         if (menuHosted) {
             toolbar.getChildren().clear();
             menuHolderPanel.showOnCoast(settingButtons.getContent(),
-                    settingButtons.getButtonBack(), MENU_WIDTH);
+                    settingButtons.getButtonBack());
             menuHolderPanel.beforeShow();
             root.getChildren().setAll(menuHolderPanel.getContent());
         } else {

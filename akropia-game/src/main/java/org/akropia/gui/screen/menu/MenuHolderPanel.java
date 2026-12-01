@@ -99,33 +99,29 @@ public final class MenuHolderPanel implements JavaFxComponent, ScreenLifeCycle {
      *
      * @param content required page content
      * @param back    existing return control
-     * @param width   preferred content width, reduced in a narrow window
      */
-    public void showOnCoast(final Region content, final Node back,
-            final double width) {
+    public void showOnCoast(final Region content, final Node back) {
         // The in-game host may have adopted the same content node meanwhile.
         coastScroll.setContent(null);
         coastScroll.setContent(content);
         coastActions.getChildren().setAll(back);
-        showCoastScroll(coastScroll, width);
+        showCoastScroll(coastScroll);
     }
 
     /**
      * Hosts an editor with fixed actions below the title, clear of the sun.
      */
-    public void showScrollOnCoast(final ScrollPane scroll, final Node actions,
-            final double width) {
+    public void showScrollOnCoast(final ScrollPane scroll, final Node actions) {
         coastActions.getChildren().clear();
-        showCoastScroll(scroll, width);
+        showCoastScroll(scroll);
         coastPanel.getChildren().add(0, actions);
     }
 
-    private void showCoastScroll(final ScrollPane scroll, final double width) {
+    private void showCoastScroll(final ScrollPane scroll) {
         if (!scroll.getStyleClass().contains("coast-scroll")) {
             scroll.getStyleClass().add("coast-scroll");
         }
-        scroll.setPrefWidth(width);
-        scroll.setMaxWidth(width);
+        scroll.setMaxWidth(Double.MAX_VALUE);
         VBox.setVgrow(scroll, Priority.ALWAYS);
         coastPanel.getChildren().setAll(scroll);
         background.showLightCoast();

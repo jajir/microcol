@@ -255,6 +255,8 @@ Rozhodnutí 8. listopadu 2026:
     v pevném řádku pod nadpisem, aby se v malém okně nepřekrývaly s názvem
     ani sluncem; ve hře zůstávají v horní liště. Jsou stále viditelné; obsah i konfigurace jsou společné. Konfliktní řádky obsahují
     vysvětlení přímo u ovládání, dostupné i bez herního stavového řádku.
+    Posuvná plocha má stejnou šířku a pravý okraj jako Nastavení, Nová hra
+    a Načtení podle [společného rámu](ux.md#light-coast-2026-12-01).
     Ověření obou vstupů a návratů vlastní
     [funkční evidence](functional-tests.md#menu-forms-shortcuts-2026-12-01).
 

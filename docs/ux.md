@@ -21,6 +21,10 @@
 5. Doplnění schválené 1. prosince 2026: formuláře Nové hry, Nastavení a
    Načtení začínají vlevo na stejné ose jako nadpis, uvnitř vystředěné
    stránky o maximální šířce 1440 logických px včetně bočních okrajů 16 px.
+   Celá posuvná plocha i její obsah vyplňují tuto společnou šířku, proto
+   svislý posuvník všech čtyř stránek leží na stejném pravém okraji.
+   Ovládací prvky zůstávají vlevo a mají přirozené rozměry. Dřívější úzké
+   limity jednotlivých formulářů nejsou limity posuvné plochy.
    Kliknutí ani klávesový fokus posuvného panelu nemění jeho podklad.
 6. Editor kláves přebírá prostředí podle vstupu: z menu světlé pobřeží,
    ze hry herní rám se stavovým řádkem. Platí to i pro menu s rozehranou

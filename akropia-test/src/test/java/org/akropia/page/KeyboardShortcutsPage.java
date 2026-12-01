@@ -401,6 +401,12 @@ public class KeyboardShortcutsPage extends AbstractScreen {
                         getNodeFinder().lookup("#statusBar").tryQuery()
                                 .isEmpty(),
                         "Menu shortcuts have no game status or treasury");
+                final double width = getPrimaryStage().getScene().getWidth();
+                assertEquals(Math.min(1408, width - 32), scroll.getWidth(), 1,
+                        "Menu shortcuts use the shared page width");
+                assertEquals(Math.max(16, (width - 1408) / 2),
+                        scroll.localToScene(0, 0).getX(), 1,
+                        "Menu shortcuts share the forms' left and right edges");
                 assertTrue(
                         footer.localToScene(footer.getBoundsInLocal())
                                 .getMaxY() < scroll

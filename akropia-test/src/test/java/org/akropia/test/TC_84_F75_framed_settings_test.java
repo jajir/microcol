@@ -734,6 +734,14 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         shortcuts.verifyCompleteLayout();
         shortcuts.captureDialog(ScreenKeyboardShortcuts.STATUS_ID,
                 "r0432-shortcuts-editor-layout-en.png");
+        // A wide window keeps the same 1440px page and right scroll edge.
+        new FramedSettingsPage(getContext()).resizeWindow(1600, 900);
+        shortcuts.verifyScrollingLayout(false);
+        shortcuts.verifyCompleteLayout();
+        new HostedPanelPage(getContext()).verifyScrollBarFollowsOverflow();
+        shortcuts.captureDialog(ScreenKeyboardShortcuts.STATUS_ID,
+                "menu-shortcuts-shared-width.png");
+        new FramedSettingsPage(getContext()).resizeWindow(1000, 700);
         shortcuts.cancel();
         // Czech names every action, key and button in full.
         settings.setCzechLanguage();

@@ -1,3 +1,43 @@
+<a id="menu-scroll-width-2026-12-01"></a>
+
+## Společná šířka posuvných ploch menu — 1. prosince 2026
+
+1. Upřesněný rozsah UC-001/002/114/115/119: Nastavení, Nová hra, Načtení
+   a editor kláves vyplňují celou společnou oblast nejvýše 1440 logických
+   px včetně bočních okrajů 16 px. Obsah je vlevo, svislý posuvník na
+   společné pravé hraně. `MenuHolderPanel` již nepřijímá různé šířky od
+   jednotlivých stránek; přirozené rozměry ovladačů zůstávají zachované.
+2. `HostedPanelPage.verifyMenuHosted` nyní vyžaduje přesnou pravou hranu
+   a vyplnění šířky obsahu; původní užší panely by již neprošly.
+   Ověření přetečení měří i skutečný pravý okraj posuvníku.
+   TC84/12 přidává editor v okně 1600 × 900 vedle malého EN/CS okna.
+3. Cílený výběr: TC21/17, TC84/08+10+12+15, TC192/07+08,
+   TC24/03+06+13 a `PageVerificationContractTest`. Ověřuje menu, oba
+   vstupy editoru, návraty, všechny kroky přípravy a ovládání načítání.
+4. Modelová přejímka `20261201T085902Z-1d792d636b36` (PID 59518,
+   limit 600 s) prošla za 155,468 s: **4 937 testů / 396 XML, nula
+   selhání/chyb/vynechání**. Report `target/verification/run-zbbt2zbi/`
+   se shoduje se všemi pěti změněnými produkčními soubory.
+   Zdrojový základ je `32b4bd6e49c29b0f4d7c7d15d3caa496d79de088` plus tato změna.
+5. Cílená UI přejímka výběru z bodu 3
+   `20261201T090225Z-355159dd5567` (PID 61131, limit 1 200 s)
+   prošla za 235,458 s: **13 testů / 5 XML, nula selhání/chyb/vynechání**.
+   Report je v `target/docker-ui/run-cIxclo/`. Kontrola snímků
+   `light-coast-settings-wide.png`, `light-coast-world-wide.png`,
+   `light-coast-load-wide.png` a `menu-shortcuts-shared-width.png`
+   v jeho `akropia-test/warehouse-qa/` potvrdila společné okraje stránky
+   a přirozené rozměry ovladačů. Menší okna dokládají také
+   `r0377-settings-menu-narrow-en.png` a `r0432-shortcuts-editor-layout-cs.png`.
+6. Pevná smoke sada `20261201T090713Z-540248efb79c` (PID 62081,
+   watchdog 480 s, přejímací limit 420 s) prošla za 289,897 s:
+   **23 testů / 13 XML, nula selhání/chyb/vynechání**.
+   Report `target/verification/run-01e3w9l7/` má úplný očekávaný výběr.
+   Jeho zdrojový snímek i kontrolní součty cílené UI přejímky se shodují
+   se všemi osmi změněnými Java soubory.
+7. Osm změněných Java souborů prošlo sdíleným Eclipse formatterem.
+   Dokumentace: 14 kontrol, nulový nález auditu názvů a přísné sestavení
+   MkDocs. Nejde o plnou regresi, nativní kontrolu macOS ani ověření publikace.
+
 <a id="menu-forms-shortcuts-2026-12-01"></a>
 
 ## Zarovnání formulářů a prostředí editoru kláves — 1. prosince 2026

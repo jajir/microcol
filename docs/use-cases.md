@@ -4,6 +4,10 @@
    TC17 kontroluje levé zarovnání a podklad při fokusu. `TC_84_F75_framed_settings_test`
    TC08/10–15 pokrývají menu a herní vstup do editoru, návraty a EN/CS.
    Výsledky jsou v [lokální evidenci](functional-tests.md#menu-forms-shortcuts-2026-12-01).
+2. Upřesnění šířky téhož dne měří přesnou společnou pravou hranu posuvných
+   ploch a vyplnění obsahu, včetně širokého editoru kláves v TC84/12.
+   Přejímku uvádí [evidence šířky](functional-tests.md#menu-scroll-width-2026-12-01).
+
 
 ## UC-001/002/114/115/119: výška úvodního menu — 30. listopadu 2026
 

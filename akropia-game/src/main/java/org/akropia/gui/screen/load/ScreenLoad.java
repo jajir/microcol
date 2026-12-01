@@ -42,11 +42,6 @@ public final class ScreenLoad extends AbstractScreenMenu implements GameScreen {
 
     public static final String BUTTON_BACK_ID = "savedGamesCancel";
 
-    /**
-     * The list and the wider detail need more room than the Settings column.
-     */
-    private static final double MENU_WIDTH = 960;
-
     private static final String STYLE_SHEET_SAVED_GAMES = ScreenLoad.class
             .getResource("/gui/SavedGames.css").toExternalForm();
 
@@ -121,7 +116,7 @@ public final class ScreenLoad extends AbstractScreenMenu implements GameScreen {
         refresh();
         if (menuHosted) {
             toolbar.getChildren().clear();
-            menuHolderPanel.showOnCoast(view.getContent(), back, MENU_WIDTH);
+            menuHolderPanel.showOnCoast(view.getContent(), back);
             menuHolderPanel.beforeShow();
             root.getChildren().setAll(menuHolderPanel.getContent());
         } else {

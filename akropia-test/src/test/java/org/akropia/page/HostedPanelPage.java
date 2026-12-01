@@ -146,8 +146,12 @@ public final class HostedPanelPage extends AbstractScreen {
             assertEquals(scene.getHeight() - 88, viewport.getMaxY(), 1);
             assertEquals(head.getMinX(), viewport.getMinX(), 1,
                     "Forms start at the shared 1440px page's left edge");
-            assertTrue(viewport.getMaxX() <= Math.min(scene.getWidth() - 16,
-                    head.getMinX() + 1408));
+            assertEquals(Math.min(scene.getWidth() - 16, head.getMinX() + 1408),
+                    viewport.getMaxX(), 1,
+                    "Every menu scroll pane reaches the same right edge");
+            assertEquals(scroll().getViewportBounds().getWidth(),
+                    scroll().getContent().getLayoutBounds().getWidth(), 1,
+                    "Content fills the shared viewport width");
             final Button button = (Button) scene.lookup("#" + backId);
             assertEquals(back, button.getText());
             assertEquals(back, ((Text) button.lookup(".text")).getText(),
@@ -259,6 +263,15 @@ public final class HostedPanelPage extends AbstractScreen {
                     assertEquals(overflow, bar.isVisible(),
                             "Vertical bar exactly on overflow: needed=" + needed
                                     + " viewport=" + viewport);
+                    if (bar.isVisible()) {
+                        assertEquals(
+                                scroll.localToScene(scroll.getBoundsInLocal())
+                                        .getMaxX(),
+                                bar.localToScene(bar.getBoundsInLocal())
+                                        .getMaxX(),
+                                1,
+                                "The vertical scroll bar follows the pane's right edge");
+                    }
                 }
             }
         });

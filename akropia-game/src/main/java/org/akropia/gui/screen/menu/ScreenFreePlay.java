@@ -103,7 +103,6 @@ public final class ScreenFreePlay extends AbstractScreenMenu
         this.localizationHelper = localizationHelper;
         form.setId("freePlaySetup");
         form.getStyleClass().add("game-menu-inner");
-        form.setPrefWidth(600);
         maps.setId(ID_MAP);
         maps.getItems().setAll(mapNames(i18n));
         maps.getSelectionModel().select(GENERATED_INDEX);
@@ -189,7 +188,7 @@ public final class ScreenFreePlay extends AbstractScreenMenu
         });
         updateLanguage(i18n);
         updateNation();
-        holder.showOnCoast(form, back, 600);
+        holder.showOnCoast(form, back);
         holder.getContent().getStyleClass().add("free-play-screen");
         holder.getContent().getStylesheets().add(STYLE_SHEET_GAME_MENU);
     }
