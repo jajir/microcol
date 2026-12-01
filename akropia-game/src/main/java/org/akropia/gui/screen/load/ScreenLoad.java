@@ -121,7 +121,7 @@ public final class ScreenLoad extends AbstractScreenMenu implements GameScreen {
         refresh();
         if (menuHosted) {
             toolbar.getChildren().clear();
-            menuHolderPanel.showInSea(view.getContent(), back, MENU_WIDTH);
+            menuHolderPanel.showOnCoast(view.getContent(), back, MENU_WIDTH);
             menuHolderPanel.beforeShow();
             root.getChildren().setAll(menuHolderPanel.getContent());
         } else {

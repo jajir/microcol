@@ -1,3 +1,23 @@
+<a id="light-coast-2026-12-01"></a>
+
+## Světlé pobřeží před zahájením hry — 1. prosince 2026
+
+1. Z hlavního menu hráč otevře Nastavení, Načtení nebo Novou hru. Všechny
+   tři stránky mají světlé pracovní pozadí a nadpis na místě názvu Akropia.
+   První menu se nemění. Rozměry a zdroje vlastní
+   [grafická dokumentace](graphics.md#light-coast-2026-12-01).
+2. Každá stránka přemisťuje svůj existující návratový ovladač do záhlaví;
+   žádný další Zpět se nepřidává. Nadpis a návrat jsou viditelné i při
+   posouvání dlouhého obsahu. Nová hra zachovává návrat do předchozího kroku
+   i jeho vstupy; první krok vrací menu. Pokračování zůstává u formuláře.
+3. Nastavení zachovává okamžité použití voleb, Načtení výběr a potvrzení
+   existující pozice. Escape a návraty do rozehrané hry si zachovávají
+   dosavadní význam; sdílené stránky otevřené ze hry používají herní rám.
+4. Jde o výslovně schválenou úpravu vzhledu. Automatické ověření a snímky
+   v češtině, angličtině a různých velikostech okna vede
+   [funkční evidence](functional-tests.md#light-coast-2026-12-01), nikoli
+   hráčská studie.
+
 ## Pevné okraje úvodního menu — 30. listopadu 2026
 
 1. Hráč po otevření aplikace dál nachází náhled vlevo a hlavní akce vpravo.

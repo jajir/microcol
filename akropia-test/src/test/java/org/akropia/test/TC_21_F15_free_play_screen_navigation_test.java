@@ -30,6 +30,56 @@ public class TC_21_F15_free_play_screen_navigation_test
 
     @Test
     @Tag("local")
+    void TC_17_light_coast_keeps_titles_returns_and_wizard_steps_usable()
+            throws Exception {
+        // The welcome screen keeps its original sky, sea and ground.
+        final WelcomePage welcome = WelcomePage.of(getContext());
+        final HostedPanelPage hosted = new HostedPanelPage(getContext());
+        welcome.resizeWindow(1600, 900);
+        welcome.verifyMenuPalette();
+        welcome.verifyCompactScenery(100, 86, 224);
+
+        // Settings reuses its return control above the scrollable paper field.
+        final SettingPage settings = welcome.openSetting();
+        hosted.verifyMenuHosted("Settings", "buttonBack", "Back");
+        hosted.captureDialog("buttonBack", "light-coast-settings-wide.png");
+        settings.goBack().verifyMainScreen();
+
+        // Load uses the same header and keeps its list usable in a small
+        // window.
+        final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
+        audit.openLoadWithoutSelection();
+        hosted.verifyMenuHosted("Load game", "savedGamesCancel", "Back");
+        hosted.captureDialog("savedGamesCancel", "light-coast-load-wide.png");
+        welcome.resizeWindow(1000, 800);
+        hosted.verifyMenuHosted("Load game", "savedGamesCancel", "Back");
+        hosted.verifyScrollBarFollowsOverflow();
+        hosted.captureDialog("savedGamesCancel", "light-coast-load-small.png");
+        audit.closeLoadPage();
+
+        // Every wizard step keeps the single existing Back button in the
+        // header.
+        final FreePlaySetupPage setup = welcome.openGeneratedWorldSetup();
+        hosted.verifyMenuHosted("New Game", "freePlayBack", "Back");
+        setup.verifyWizardStep(false);
+        hosted.captureDialog("freePlayBack", "light-coast-world-small.png");
+        setup.nextStep();
+        hosted.verifyMenuHosted("New Game", "freePlayBack", "Back");
+        setup.verifyWizardStep(true);
+        hosted.captureDialog("freePlayBack", "light-coast-player-small.png");
+        hosted.press(KeyCode.ESCAPE);
+        setup.verifyWizardStep(false);
+        welcome.resizeWindow(1600, 900);
+        hosted.verifyMenuHosted("New Game", "freePlayBack", "Back");
+        hosted.captureDialog("freePlayBack", "light-coast-world-wide.png");
+        hosted.press(KeyCode.ESCAPE);
+        welcome.verifyMainScreen();
+        welcome.verifyMenuPalette();
+        welcome.verifyCompactScenery(100, 86, 224);
+    }
+
+    @Test
+    @Tag("local")
     void TC_16_studio_identifies_the_founder_during_the_field_walk()
             throws Exception {
         // Inspect the founder halfway between the colony and the assigned

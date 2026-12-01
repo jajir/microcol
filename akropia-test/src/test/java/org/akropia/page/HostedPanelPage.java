@@ -10,7 +10,6 @@ import java.util.Optional;
 
 import org.akropia.gui.screen.game.gamepanel.SelectedUnitManager;
 import org.akropia.gui.screen.game.gamepanel.VisibleAreaService;
-import org.akropia.gui.screen.menu.GameMenuBackground;
 import org.akropia.model.Unit;
 import org.testfx.util.WaitForAsyncUtils;
 
@@ -30,8 +29,8 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.text.Text;
 
 /**
- * Settings and Load in the menu sea or the in-game frame (R-0377): player keys,
- * scrolling and explicit checks of host, bounds and origin.
+ * Opening subpages on the light coast or in the in-game frame (R-0377): player
+ * keys, scrolling and explicit checks of host, bounds and origin.
  */
 public final class HostedPanelPage extends AbstractScreen {
 
@@ -49,7 +48,7 @@ public final class HostedPanelPage extends AbstractScreen {
     }
 
     private ScrollPane scroll() {
-        final Node sea = scene().lookup(".sea-scroll");
+        final Node sea = scene().lookup(".coast-scroll");
         if (sea != null) {
             return (ScrollPane) sea;
         }
@@ -124,10 +123,7 @@ public final class HostedPanelPage extends AbstractScreen {
         return found;
     }
 
-    /**
-     * The panel lies inside the menu's sea stripe, with its title above and the
-     * return control below the scrolled content.
-     */
+    /** The light page keeps one existing return control in its header. */
     public void verifyMenuHosted(final String title, final String backId,
             final String back) {
         WaitForAsyncUtils.waitForFxEvents();
@@ -135,33 +131,57 @@ public final class HostedPanelPage extends AbstractScreen {
             final Scene scene = scene();
             assertNull(scene.lookup(".in-game-page"),
                     "A menu origin never shows the in-game frame");
-            final Node panel = scene.lookup(".sea-panel");
-            assertNotNull(panel);
+            assertNotNull(scene.lookup(".coast-panel"));
             final Labeled heading = (Labeled) scene
-                    .lookup(".sea-page .main-title");
+                    .lookup(".coast-page .main-title");
             assertEquals(title, heading.getText());
-            final Bounds sea = panel.localToScene(panel.getBoundsInLocal());
-            final double seaTop = GameMenuBackground.EDGE_HEIGHT;
-            assertEquals(seaTop, sea.getMinY(), 1.5, "Panel starts at sea");
-            assertEquals(scene.getHeight() - seaTop, sea.getMaxY(), 1.5,
-                    "Panel ends at sea");
-            assertTrue(sea.getMinX() >= 0 && sea.getMaxX() <= scene.getWidth(),
-                    "Panel fits the window width");
             final Bounds head = heading
                     .localToScene(heading.getBoundsInLocal());
-            assertTrue(head.getMinY() >= 0 && head.getMaxY() <= sea.getMinY(),
-                    "Title stays visible above the sea");
+            assertEquals(Math.max(16, (scene.getWidth() - 1408) / 2),
+                    head.getMinX(), 1,
+                    "Title uses the opening menu's left edge");
+            final Bounds viewport = scroll()
+                    .localToScene(scroll().getBoundsInLocal());
+            assertEquals(116, viewport.getMinY(), 1);
+            assertEquals(scene.getHeight() - 88, viewport.getMaxY(), 1);
+            assertTrue(viewport.getMinX() >= 16
+                    && viewport.getMaxX() <= scene.getWidth() - 16);
             final Button button = (Button) scene.lookup("#" + backId);
             assertEquals(back, button.getText());
             assertEquals(back, ((Text) button.lookup(".text")).getText(),
                     "Return label must not be truncated");
-            final Bounds backBounds = button
+            assertEquals(1,
+                    scene.getRoot().lookupAll(".coast-actions .button").size(),
+                    "The header reuses exactly one return button");
+            final Bounds returnBounds = button
                     .localToScene(button.getBoundsInLocal());
-            final Bounds viewport = scroll()
-                    .localToScene(scroll().getBoundsInLocal());
-            assertTrue(sea.contains(backBounds), "Return stays in the sea");
-            assertTrue(backBounds.getMinY() >= viewport.getMaxY() - 1,
-                    "Return is outside the scrolled content");
+            assertTrue(returnBounds.getMinY() >= 0
+                    && returnBounds.getMaxY() <= 100);
+            assertTrue(head.getMaxX() < returnBounds.getMinX(),
+                    "The title and return action do not overlap");
+            final javafx.scene.image.WritableImage frame = snapshotScene(scene);
+            final Node letters = heading.lookup(".text");
+            final Bounds text = letters
+                    .localToScene(letters.getBoundsInLocal());
+            assertEquals(86,
+                    WelcomePage.lastInkRow(frame, (int) text.getMinX(),
+                            (int) Math.ceil(text.getMaxX()), 0, 96),
+                    1, "Title ink ends at the same height as Akropia");
+            final int height = (int) frame.getHeight();
+            final int[] rows = { 110, height / 2, height - 76, height - 60,
+                    height - 8 };
+            final int[] colors = { 0xFFF9EC, 0xFFF9EC, 0xFFF9EC, 0x649B97,
+                    0xC5C18A };
+            for (int i = 0; i < rows.length; i++) {
+                assertEquals(colors[i],
+                        frame.getPixelReader().getArgb(10, rows[i]) & 0xFFFFFF,
+                        "Light page and narrow coast at " + rows[i]);
+            }
+            final int sunX = (int) ((scene.getWidth()
+                    + Math.min(1440, scene.getWidth())) / 2 - 60);
+            assertEquals(0xFFF9EC,
+                    frame.getPixelReader().getArgb(sunX, 140) & 0xFFFFFF,
+                    "No reflection crosses the light content field");
         });
     }
 
@@ -169,7 +189,7 @@ public final class HostedPanelPage extends AbstractScreen {
     public void verifyInGameHosted(final String title) {
         WaitForAsyncUtils.waitForFxEvents();
         getRobot().interact(() -> {
-            assertNull(scene().lookup(".sea-panel"));
+            assertNull(scene().lookup(".coast-panel"));
             final Node page = scene().lookup(".in-game-page");
             assertNotNull(page, "A game origin uses the in-game frame");
             assertEquals(title,
@@ -296,7 +316,7 @@ public final class HostedPanelPage extends AbstractScreen {
         getRobot().interact(() -> {
             final Scene scene = scene();
             final Node title = Optional
-                    .ofNullable(scene.lookup(".sea-page .main-title"))
+                    .ofNullable(scene.lookup(".coast-page .main-title"))
                     .orElse(scene.lookup(".in-game-page .screen-title"));
             final Node back = scene.lookup("#" + backId);
             for (final Node node : List.of(title, back)) {

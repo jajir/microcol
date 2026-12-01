@@ -169,8 +169,10 @@ public final class ScreenFreePlay extends AbstractScreenMenu
         finalSummary.setWrapText(true);
         objectives.getChildren().addAll(finalSummary, independence, congress,
                 domination, goalNote);
+        final HBox actions = new HBox(12, next, start);
+        actions.setAlignment(Pos.CENTER_RIGHT);
         form.getChildren().addAll(steps, world, player, objectives, error,
-                progress, new HBox(12, back, next, start));
+                progress, actions);
         maps.valueProperty().addListener((o, a, b) -> {
             updateNation();
             refresh();
@@ -187,8 +189,7 @@ public final class ScreenFreePlay extends AbstractScreenMenu
         });
         updateLanguage(i18n);
         updateNation();
-        holder.setMenuPanel(() -> form);
-        holder.stackTitleAboveContent();
+        holder.showOnCoast(form, back, 600);
         holder.getContent().getStyleClass().add("free-play-screen");
         holder.getContent().getStylesheets().add(STYLE_SHEET_GAME_MENU);
     }

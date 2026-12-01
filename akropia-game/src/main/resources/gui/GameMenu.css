@@ -74,20 +74,22 @@
     -fx-spacing: 4;
 }
 
-/* Sea pages place the title above the sea; the code derives both offsets. */
-.sea-page .main-title {
+/* Light subpages share the opening title position and a clear paper field. */
+.coast-page .main-title {
     -fx-translate-x: 0;
-    -fx-alignment: center;
+    -fx-min-width: 0;
+    -fx-min-height: 0;
+    -fx-alignment: center-left;
 }
-.sea-page .label-slider {
+.coast-page .label-slider {
     -fx-padding: 0 20 0 0;
 }
-.sea-scroll, .sea-scroll > .viewport {
+.coast-scroll, .coast-scroll > .viewport {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-padding: 0;
 }
-.sea-page .settings-controls {
+.coast-page .settings-controls {
     -fx-background-color: #FFF9EC;
     -fx-padding: 16;
 }
@@ -98,5 +100,5 @@
     -fx-translate-y: 0;
     -fx-min-width: 0;
 }
-.free-play-screen .main-title { -fx-min-height: 60; }
+.free-play-screen .main-title { -fx-min-height: 0; }
 .free-play-screen .titled-content { -fx-min-height: 0; }

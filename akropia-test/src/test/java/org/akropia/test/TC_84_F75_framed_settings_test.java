@@ -390,7 +390,7 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
                 getContext());
         saves.rememberGame();
         hosted.showMainMenuOverLiveGame();
-        // Settings opened from the menu stays in the menu sea, not the game
+        // Settings opened from the menu stays on the light coast, not the game
         // frame.
         SettingPage settings = WelcomePage.of(getContext()).openSetting();
         hosted.verifyMenuHosted("Settings", "buttonBack", "Back");

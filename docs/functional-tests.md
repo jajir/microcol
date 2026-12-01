@@ -20445,3 +20445,83 @@ and strict MkDocs passed. No remote CI or distribution publication was verified.
    `target/regression-46382134703/`. Unrelated backlog/output changes are
    excluded. No full local regression, new remote run or publication
    verification is claimed.
+
+
+<a id="light-coast-2026-12-01"></a>
+
+## Světlé pobřeží úvodních stránek — 1. prosince 2026
+
+1. Schválený rozsah UC-114/119: Nastavení, Načtení a kroky Nové hry mají
+   společné světlé pozadí, nadpis na místě Akropia a jediné existující Zpět
+   v záhlaví. První menu i návraty a data rozehrané hry zůstávají zachované.
+2. TC_21_F15_free_play_screen_navigation_test/TC_17 kontroluje odstupy,
+   inkoust nadpisu, barvy pozadí, počet návratových tlačítek, změnu velikosti,
+   kroky průvodce a návrat do původního menu; ukládá snímky `light-coast-*`.
+   Existující scénáře TC24, TC84 a TC192 zachovávají hráčské aserce,
+   včetně českých popisků a vnitroherních návratů. Přejímka dosud probíhá.
+3. Model/JUnit přejímka prošla: **4 937 testů ve 396 úplných XML reportech,
+   nula selhání/chyb/vynechání**. Základ `2b80e2374bbdba2e9a0700be44fdbb1ee5aa8524`
+   a lokální změna, completion `20261201T062408Z-d0229666c650`, PID 37144,
+   155,971 s z limitu 600 s; výsledky `target/verification/run-32q7shcz`.
+   Všech 11 změněných produkčních/testových souborů se shoduje se snímkem.
+4. Cílená Docker/Xvfb přejímka byla zadána jako TC21/17, TC83/01,
+   TC84/08+15, TC192/07+08, TC24/03+06+13 a `PageVerificationContractTest`.
+   Completion `20261201T062713Z-df307a0934d0`, PID 37865, limit 1 200 s.
+   Výsledek UI, kontrola snímků a následný pevný smoke dosud čekají.
+5. Sdílený Eclipse formatter byl použit na všech deset změněných Java
+   souborů. Kontrola dvou exportů `menu-background`, 14 dokumentačních
+   testů, audit názvu (nula nevysvětlených výskytů) a strict MkDocs prošly.
+   Lokální záznamy jsou v `target/light-coast/`; po doplnění výsledků se
+   dokumentační kontrola zopakuje. Plná regrese a vzdálená publikace
+   nebyly požadovány ani ověřovány.
+6. První cílený pokus selhal při kompilaci `HostedPanelPage`: metoda
+   `lookupAll` patří kořenovému uzlu, nikoli `Scene`. UI scénáře nezačaly.
+   Completion `20261201T062713Z-df307a0934d0` zůstává neúspěšný,
+   43,444 s z limitu 1 200 s. Oprava používá `scene.getRoot().lookupAll`;
+   produkční zdroje a platná modelová přejímka se nemění. Stejná cílená
+   sada se opakuje, bez oslabení asercí.
+7. Druhý cílený pokus `20261201T062919Z-9bad284efd34` (PID 37999)
+   dokončil 12 kontrol: 7 prošlo, 5 chyb, nula vynechání; 174,795 s z limitu
+   1 200 s, reporty `target/docker-ui/run-zA4RKk`. Velké snímky Nastavení
+   a Načtení byly čitelné. Po zmenšení okna však centrovací obal zachovával
+   předchozí výšku a posouval obsah i návrat vzhůru (například očekávaný
+   začátek obsahu 116 px, skutečně 41 px); TC83 pak nenašel viditelné Zpět.
+8. Oprava hostuje navazující stránku přímo ve stávající vrstvě `StackPane`,
+   s pružnou výškou a omezenou šířkou, bez vazby preferované/minimální výšky
+   přes centrované obaly prvního menu. Přesné geometrické i hráčské aserce
+   zůstávají. Kvůli změně produkčního zdroje se opakuje modelová fáze,
+   následně celá stejná cílená sada; neúspěšné výsledky zůstávají zachované.
+9. Opravený produkční zdroj prošel opakovanou modelovou fází:
+   **4 937 testů / 396 XML, nula selhání/chyb/vynechání**,
+   `target/verification/run-nd9f57bx`, completion
+   `20261201T063356Z-0ecd629d52b3` (PID 38746), 162,022 s z 600 s.
+   Všech 11 změněných produkčních/testových souborů odpovídá snímku;
+   hashe jsou v `target/light-coast/repaired-source-hashes.json`.
+10. Celá opakovaná cílená sada prošla: **12 kontrol v 6 úplných XML,
+    nula selhání/chyb/vynechání** (9 hráčských scénářů a 3 source-contract
+    testy). Completion `20261201T063709Z-5a6903ab63a1`, PID 39766,
+    211,379 s z limitu 1 200 s; reporty `target/docker-ui/run-ZKVSgF`.
+    Produkční i testové hashe zůstaly shodné s opravenou modelovou fází.
+11. Vizuálně zkontrolovány snímky `light-coast-world-small.png`,
+    `light-coast-world-wide.png`, `r0377-settings-menu-narrow-en.png`,
+    `r0377-settings-menu-wide-cs.png` a `r0377-load-menu-narrow-cs.png`.
+    Světlá plocha je souvislá, nadpis a jediné Zpět zůstávají v záhlaví,
+    formulář nepřekrývá pobřeží. Automatické geometrické kontroly prošly
+    také po zmenšení; první menu a vnitroherní návraty prošly beze změny
+    očekávaných výsledků. Snímky jsou v `warehouse-qa` stejného běhu.
+12. Pevný smoke/support je zadán completion
+    `20261201T064112Z-19d8353764d8`, PID 40707; vnější watchdog 480 s,
+    nepřekročitelný přejímkový rozpočet 420 s. Výsledek dosud čeká.
+13. Pevný smoke/support prošel: **23 testů / 13 úplných XML,
+    nula selhání/chyb/vynechání**, `target/verification/run-kx69flhi`.
+    Completion `20261201T064112Z-19d8353764d8`, PID 40707, 296,661 s
+    včetně dohledu a úklidu, tedy pod přejímkovým limitem 420 s.
+    Všech 11 změněných produkčních/testových souborů odpovídá jak snímku
+    smoke, tak hashům opravené modelové a cílené UI fáze.
+14. Lokální přejímka je dokončena: **4 937 model/JUnit + 12 cílených UI
+    a source-contract + 23 smoke/support testů**, vše bez selhání,
+    chyb a vynechání. Úspěšná oprava změny velikosti je doložena původními
+    nezmírněnými asercemi a snímky. Neúspěšné pokusy zůstávají neúspěšné.
+    Změny backlogu a dřívější návrhy v `output/` nejsou součástí tohoto
+    commitu. Plná regrese, vzdálené CI a publikace distribuce nebyly
+    ověřovány; lokální přejímka je nenahrazuje.

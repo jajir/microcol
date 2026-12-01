@@ -1,3 +1,24 @@
+<a id="light-coast-2026-12-01"></a>
+
+## Světlé pobřeží navazujících úvodních obrazovek — 1. prosince 2026
+
+1. Uživatel schválil variantu „Světlé pobřeží“ pro Nastavení, Načtení hry
+   a všechny kroky Nové hry. První hlavní menu zachovává dosavadní kompozici.
+   Souvislá krémová plocha `#FFF9EC` dosahuje za obsah; dole zůstává
+   56 logických px moře a 16 px země. Samostatný panel nad mořem odpadá.
+2. Nadpis přebírá místo názvu Akropia: levý okraj společné vystředěné
+   oblasti široké nejvýše 1440 px s bočním odstupem 16 px, spodní inkoust
+   písmen 86 px od horního okraje. Existující návratové tlačítko je vpravo
+   v záhlaví před sluncem; žádné druhé návratové tlačítko nevzniká.
+3. Pod nadpisem zůstává 16px odstup, obsah se posouvá samostatně a končí
+   16 px před pobřežím. Slunce na světlých stránkách nemá odraz přes formulář.
+   Používají se beze změny skutečně vektorové `menu-sun.svg` a
+   `menu-boundary.svg` i jejich stávající exporty; mění se pouze rozmístění
+   a ořez při vykreslení. Pero zůstává černé a 2 px, výplně jednobarevné.
+4. [UX pravidlo](ux.md#light-coast-2026-12-01) vlastní návraty a čitelnost;
+   [funkční evidence](functional-tests.md#light-coast-2026-12-01) vlastní
+   skutečnou přejímku. Schválený vzhled sám není výsledkem testů.
+
 <a id="compact-menu-2026-11-30"></a>
 
 ## Úvodní menu s krátkým odrazem — 30. listopadu 2026

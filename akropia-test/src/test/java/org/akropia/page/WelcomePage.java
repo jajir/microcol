@@ -108,7 +108,7 @@ public class WelcomePage extends AbstractMenuScreen {
         });
     }
 
-    private static int lastInkRow(final WritableImage frame, final int left,
+    static int lastInkRow(final WritableImage frame, final int left,
             final int right, final int top, final int bottom) {
         for (int y = bottom - 1; y >= top; y--) {
             for (int x = left; x < right; x++) {

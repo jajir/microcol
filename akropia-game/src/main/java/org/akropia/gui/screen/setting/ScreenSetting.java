@@ -93,7 +93,7 @@ public class ScreenSetting extends AbstractScreenMenu implements GameScreen {
         updateLanguage(i18n);
         if (menuHosted) {
             toolbar.getChildren().clear();
-            menuHolderPanel.showInSea(settingButtons.getContent(),
+            menuHolderPanel.showOnCoast(settingButtons.getContent(),
                     settingButtons.getButtonBack(), MENU_WIDTH);
             menuHolderPanel.beforeShow();
             root.getChildren().setAll(menuHolderPanel.getContent());
