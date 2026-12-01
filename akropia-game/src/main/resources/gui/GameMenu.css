@@ -91,7 +91,7 @@
 }
 .coast-page .settings-controls {
     -fx-background-color: #FFF9EC;
-    -fx-padding: 16;
+    -fx-padding: 16 0;
 }
 
 /* The wizard title and fields share normal layout in both steps. */

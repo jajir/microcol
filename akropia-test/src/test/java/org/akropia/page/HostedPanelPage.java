@@ -144,8 +144,10 @@ public final class HostedPanelPage extends AbstractScreen {
                     .localToScene(scroll().getBoundsInLocal());
             assertEquals(116, viewport.getMinY(), 1);
             assertEquals(scene.getHeight() - 88, viewport.getMaxY(), 1);
-            assertTrue(viewport.getMinX() >= 16
-                    && viewport.getMaxX() <= scene.getWidth() - 16);
+            assertEquals(head.getMinX(), viewport.getMinX(), 1,
+                    "Forms start at the shared 1440px page's left edge");
+            assertTrue(viewport.getMaxX() <= Math.min(scene.getWidth() - 16,
+                    head.getMinX() + 1408));
             final Button button = (Button) scene.lookup("#" + backId);
             assertEquals(back, button.getText());
             assertEquals(back, ((Text) button.lookup(".text")).getText(),
@@ -182,6 +184,32 @@ public final class HostedPanelPage extends AbstractScreen {
             assertEquals(0xFFF9EC,
                     frame.getPixelReader().getArgb(sunX, 140) & 0xFFFFFF,
                     "No reflection crosses the light content field");
+        });
+    }
+
+    /** A container click must not replace the page paper with white. */
+    public void verifyPanelFocusBackground() {
+        final ScrollPane panel = scroll();
+        getRobot().interact(() -> panel.getParent().requestFocus());
+        WaitForAsyncUtils.waitForFxEvents();
+        final javafx.scene.layout.Background paper = panel.getBackground();
+        final javafx.scene.layout.Region viewport = (javafx.scene.layout.Region) panel
+                .lookup(".viewport");
+        final javafx.scene.layout.Background viewportPaper = viewport
+                .getBackground();
+        getRobot().clickOn(panel.localToScreen(panel.getWidth() - 24, 2));
+        WaitForAsyncUtils.waitForFxEvents();
+        getRobot().interact(() -> {
+            assertTrue(panel.isFocused(),
+                    "Click focuses the scrolling container");
+            assertEquals(paper, panel.getBackground(),
+                    "Focus keeps the panel paper");
+            assertEquals(viewportPaper, viewport.getBackground(),
+                    "Focus keeps the viewport paper");
+            for (final javafx.scene.layout.BackgroundFill fill : panel
+                    .getBackground().getFills()) {
+                assertNotEquals(javafx.scene.paint.Color.WHITE, fill.getFill());
+            }
         });
     }
 

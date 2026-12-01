@@ -19,6 +19,11 @@
    [funkční evidence](functional-tests.md#light-coast-2026-12-01) vlastní
    skutečnou přejímku. Schválený vzhled sám není výsledkem testů.
 
+5. Doplnění z 1. prosince 2026 zarovnává celé formuláře k levému okraji
+   této stránky a zachovává podklad posuvných panelů i při fokusu. Editor
+   kláves otevřený z menu používá stejné pobřeží; ze hry ponechává herní
+   rám. Jde o CSS a rozmístění stávajících prvků, bez změny SVG či PNG.
+
 <a id="compact-menu-2026-11-30"></a>
 
 ## Úvodní menu s krátkým odrazem — 30. listopadu 2026

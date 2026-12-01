@@ -42,6 +42,7 @@ public class TC_21_F15_free_play_screen_navigation_test
         // Settings reuses its return control above the scrollable paper field.
         final SettingPage settings = welcome.openSetting();
         hosted.verifyMenuHosted("Settings", "buttonBack", "Back");
+        hosted.verifyPanelFocusBackground();
         hosted.captureDialog("buttonBack", "light-coast-settings-wide.png");
         settings.goBack().verifyMainScreen();
 
@@ -50,9 +51,11 @@ public class TC_21_F15_free_play_screen_navigation_test
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
         audit.openLoadWithoutSelection();
         hosted.verifyMenuHosted("Load game", "savedGamesCancel", "Back");
+        hosted.verifyPanelFocusBackground();
         hosted.captureDialog("savedGamesCancel", "light-coast-load-wide.png");
         welcome.resizeWindow(1000, 800);
         hosted.verifyMenuHosted("Load game", "savedGamesCancel", "Back");
+        hosted.verifyPanelFocusBackground();
         hosted.verifyScrollBarFollowsOverflow();
         hosted.captureDialog("savedGamesCancel", "light-coast-load-small.png");
         audit.closeLoadPage();
@@ -61,16 +64,19 @@ public class TC_21_F15_free_play_screen_navigation_test
         // header.
         final FreePlaySetupPage setup = welcome.openGeneratedWorldSetup();
         hosted.verifyMenuHosted("New Game", "freePlayBack", "Back");
+        hosted.verifyPanelFocusBackground();
         setup.verifyWizardStep(false);
         hosted.captureDialog("freePlayBack", "light-coast-world-small.png");
         setup.nextStep();
         hosted.verifyMenuHosted("New Game", "freePlayBack", "Back");
+        hosted.verifyPanelFocusBackground();
         setup.verifyWizardStep(true);
         hosted.captureDialog("freePlayBack", "light-coast-player-small.png");
         hosted.press(KeyCode.ESCAPE);
         setup.verifyWizardStep(false);
         welcome.resizeWindow(1600, 900);
         hosted.verifyMenuHosted("New Game", "freePlayBack", "Back");
+        hosted.verifyPanelFocusBackground();
         hosted.captureDialog("freePlayBack", "light-coast-world-wide.png");
         hosted.press(KeyCode.ESCAPE);
         welcome.verifyMainScreen();

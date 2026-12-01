@@ -246,7 +246,17 @@ Rozhodnutí 8. listopadu 2026:
    zachytávání má význam Zrušit; během zachytávání ruší pouze zadávání.
    Globální zkratka Načíst hru nesmí editor opustit a ztratit rozpracované změny.
 
-9. Dohodnuto 2026-11-10 v [R-0443](requirements/done/R-0443.md): společné herní zápatí zůstává viditelné pod posuvným obsahem. Úvodní vysvětlení, platforma a stav editace se posouvají společně se seznamem. Názvy operací včetně zalomených řádků jsou zarovnané doprava ke zkratkám.
+9. Dohodnuto 2026-11-10 v [R-0443](requirements/done/R-0443.md): při vstupu ze hry společné herní zápatí zůstává viditelné pod posuvným obsahem. Úvodní vysvětlení, platforma a stav editace se posouvají společně se seznamem. Názvy operací včetně zalomených řádků jsou zarovnané doprava ke zkratkám.
+
+10. Doplnění schválené 2026-12-01: vstup z hlavního menu používá světlé
+    pobřeží a záhlaví menu, bez herního stavového řádku a pokladny. Rozhoduje
+    místo otevření Nastavení, nikoli přítomnost načtené partie. Vstup ze hry
+    zachovává herní rám. Obnovit výchozí, Zrušit a Uložit a zpět jsou v menu
+    v pevném řádku pod nadpisem, aby se v malém okně nepřekrývaly s názvem
+    ani sluncem; ve hře zůstávají v horní liště. Jsou stále viditelné; obsah i konfigurace jsou společné. Konfliktní řádky obsahují
+    vysvětlení přímo u ovládání, dostupné i bez herního stavového řádku.
+    Ověření obou vstupů a návratů vlastní
+    [funkční evidence](functional-tests.md#menu-forms-shortcuts-2026-12-01).
 
 ## 7. Kód
 

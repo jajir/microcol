@@ -1,3 +1,85 @@
+<a id="menu-forms-shortcuts-2026-12-01"></a>
+
+## Zarovnání formulářů a prostředí editoru kláves — 1. prosince 2026
+
+1. UC-001/002/114/115/119: společné panely zachovávají podklad po kliknutí
+   a formuláře menu začínají na levé ose stránky s limitem 1440 px.
+   Editor kláves přebírá menu nebo herní rám podle původu Nastavení.
+2. `TC_21_F15_free_play_screen_navigation_test` TC17 ověřuje osu, fokus,
+   Načtení a kroky Nové hry v malém a velkém okně.
+   `TC_84_F75_framed_settings_test` TC08/10–15 ověřují oba vstupy, přepnutí
+   stejného editoru, uložit/zrušit, konflikty a EN/CS. Sdílený kontrakt
+   kontroluje `PageVerificationContractTest`.
+3. První modelový pokus `20261201T071751Z-bdff179695b1` (PID 46426,
+   limit 600 s) za 155,896 s vykonal 4 937 testů; jeden selhal na zákazu
+   tooltipů, chyby a vynechání byly nulové. Report zůstává
+   `target/verification/run-526xej7s/`. Tooltip byl odstraněn a konflikty
+   nyní vysvětluje text přímo u ovládání.
+4. Opakovaná modelová přejímka `20261201T072134Z-5e8af9133bc1` (PID 46831,
+   limit 600 s) prošla za 154,794 s: **4 937 testů / 396 XML, nula
+   selhání/chyb/vynechání**. Report: `target/verification/run-f2fnp1fn/`.
+   Všech pět změněných produkčních souborů se shoduje s jeho snímkem.
+   Zdrojový základ je `9ee9de7a49bc711e0c732daba702b07b2e7aac0b` plus změna úkolu.
+5. Cílená přejímka `20261201T072450Z-d8bbb1314812` (PID 47660, limit
+   1 200 s): TC21/17, TC84/08+10–15, TC192/01+02+07+08,
+   TC24/03+06+13 a `PageVerificationContractTest`. TC192 přidává kontrolu
+   fokusu na Cílech, Statistikách a Nápovědě. Výsledek tohoto pokusu je uveden níže.
+6. První cílený pokus skončil za 43,283 s při kompilaci testů: v nové
+   kontrole chyběl import `assertFalse`. UI testy nezačaly. Report zůstává
+   `target/docker-ui/run-5WiAxx/`. Import byl doplněn; produkční zdroj
+   zůstává shodný s přijatým modelem.
+7. Druhý cílený pokus `20261201T072622Z-6112d3c62cbf` (PID 48098)
+   za 288,697 s dokončil 18 testů: 14 úspěšných, 4 chyby, nula vynechání.
+   Report `target/docker-ui/run-B9EsAb/` zachovává chyby TC84/08+10+12
+   kvůli nepodporovanému kombinovanému selektoru nadpisu a timeout TC84/15
+   při otevření Nastavení. Kontroly fokusu v TC21 a TC192 prošly.
+   Snímek `r0432-shortcuts-save-failed-en.png` navíc odhalil překrytí
+   menu nadpisu akcemi při malé šířce. Selektor používá postupné vyhledání;
+   menu editor má pevný řádek akcí pod nadpisem. Tato změna vyžaduje novou
+   modelovou přejímku a opakování cíleného výběru včetně TC84/15.
+8. Nová modelová přejímka po úpravě záhlaví
+   `20261201T073301Z-4b1cc28a743c` (PID 49402, limit 600 s) prošla za
+   162,968 s: **4 937 testů / 396 XML, nula selhání/chyb/vynechání**.
+   Report `target/verification/run-nekrov26/` odpovídá všem pěti změněným
+   produkčním souborům; tento výsledek nahrazuje předchozí modelovou přejímku.
+9. Opakování celého stejného cíleného výběru:
+   `20261201T073606Z-26fac6e82649` (PID 50446, limit 1 200 s).
+   Výsledek tohoto pokusu je uveden níže.
+10. Třetí cílený pokus skončil za 306,378 s: 18 testů, 15 úspěšných,
+    3 chyby, nula vynechání. Report `target/docker-ui/run-qTeWKl/` ukazuje
+    TC84/08+12: dlouhý seznam stlačil samostatný řádek akcí na nulovou
+    výšku. Snímek `r0432-shortcuts-save-failed-en.png` potvrzuje překrytí
+    tlačítek obsahem. Menu řádek nyní vyžaduje svoji preferovanou výšku;
+    herní hlavička si ponechává svůj původní kontrakt. TC84/15 znovu
+    skončil timeoutem otevření Nastavení; zůstává součástí opravy a opakování.
+11. Aktuální modelová přejímka po opravě výšky řádku akcí:
+    `20261201T074255Z-b623c2b783ea` (PID 51097, limit 600 s), 153,568 s,
+    **4 937 testů / 396 XML, nula selhání/chyb/vynechání**.
+    `target/verification/run-_xthah63/` se shoduje se všemi pěti změněnými
+    produkčními soubory a nahrazuje předchozí modelové výsledky pro tuto změnu.
+12. Cílená UI přejímka `20261201T074556Z-408a34616441` (PID 52112,
+    limit 1 200 s) prošla za 315,971 s: **18 testů / 5 XML, nula
+    selhání/chyb/vynechání**. Kompletní výběr z bodu 5 včetně TC84/15
+    odpovídá reportům `target/docker-ui/run-JcsOpC/`.
+13. Vizuálně zkontrolovány snímky `light-coast-world-wide.png`,
+    `light-coast-settings-wide.png`, `light-coast-load-small.png`,
+    `menu-shortcuts-small-live-game.png`, `r0432-shortcuts-editor-layout-cs.png`
+    a `r0442-shortcuts-paper.png` v adresáři `akropia-test/warehouse-qa/`.
+    Formuláře používají levou osu, panely nebelají; menu editor v malém okně
+    má celé akce pod nadpisem a pobřeží bez pokladny, herní editor zachovává
+    horní lištu a stavový řádek. Jde o kontrolu snímků z Docker/Xvfb, nikoli
+    nativní kontrolu macOS nebo hráčskou studii.
+14. Pevná smoke/support sada `20261201T075136Z-a9e6bca0e3e9`
+    (PID 52933, watchdog 480 s) prošla: **23 testů / 13 XML, nula
+    selhání/chyb/vynechání**. Celkový běh 287,322 s splnil přejímkový limit
+    420 s. Report `target/verification/run-tco0nldr/` a jeho manifest
+    obsahují pevný výběr; všech deset změněných produkčních/testových
+    souborů se shoduje se snímkem. Model se ve smoke neopakoval.
+15. Sdílený Eclipse formatter byl použit na všech osmi změněných Java
+    souborech. Závěrečná přejímka zahrnuje 14 dokumentačních kontrol,
+    audit názvu, strict MkDocs a kontrolu diffu. Nejde o plnou regresi,
+    nativní test macOS ani ověření vzdálené publikace.
+
 <a id="compact-menu-2026-11-30"></a>
 
 ## Krátký odraz a pružná výška menu — 2026-11-30

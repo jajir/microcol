@@ -1,6 +1,7 @@
 package org.akropia.page;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -179,7 +180,18 @@ public class KeyboardShortcutsPage extends AbstractScreen {
     }
 
     public void verifyConflictStatus(final String expected) {
-        assertEquals(expected, getLabeledById("statusBarLabel").getText());
+        final List<Node> hints = new ArrayList<>(getNodeFinder()
+                .lookup("#keyboardShortcutsScreen .label").queryAll());
+        hints.removeIf(node -> node.getId() == null
+                || !node.getId().endsWith("-conflictHint"));
+        assertFalse(hints.isEmpty(), "Conflicts explain their warning inline");
+        for (final Node hint : hints) {
+            assertEquals(expected,
+                    ((javafx.scene.control.Label) hint).getText());
+        }
+        if (getNodeFinder().lookup("#statusBarLabel").tryQuery().isPresent()) {
+            assertEquals(expected, getLabeledById("statusBarLabel").getText());
+        }
     }
 
     public void verifyStatus(final String expected) {
@@ -279,6 +291,13 @@ public class KeyboardShortcutsPage extends AbstractScreen {
                 .getClassFromGuice(ShortcutController.class).label(action));
     }
 
+    private javafx.scene.control.Label editorTitle() {
+        return getNodeFinder().lookup("#shortcutsTitle")
+                .tryQueryAs(javafx.scene.control.Label.class).orElseGet(
+                        () -> getNodeFinder().lookup(".coast-page .main-title")
+                                .queryAs(javafx.scene.control.Label.class));
+    }
+
     /**
      * @param title    dialog heading
      * @param platform platform caption
@@ -286,7 +305,7 @@ public class KeyboardShortcutsPage extends AbstractScreen {
      */
     public void verifyEditorTexts(final String title, final String platform,
             final String... buttons) {
-        assertEquals(title, getLabeledById("shortcutsTitle").getText());
+        assertEquals(title, editorTitle().getText());
         assertEquals(platform,
                 getLabeledById(ScreenKeyboardShortcuts.PLATFORM_ID).getText());
         assertEquals(List.of(buttons), List.of(
@@ -354,7 +373,9 @@ public class KeyboardShortcutsPage extends AbstractScreen {
         final javafx.scene.control.ScrollPane scroll = getNodeFinder()
                 .lookup("#shortcutsRows")
                 .queryAs(javafx.scene.control.ScrollPane.class);
-        final Node footer = getNodeFinder().lookup("#statusBar").query();
+        final Node footer = runningGame
+                ? getNodeFinder().lookup("#statusBar").query()
+                : getNodeFinder().lookup("#shortcutsActions").query();
         final Node information = getNodeFinder()
                 .lookup("#" + ScreenKeyboardShortcuts.PLATFORM_ID).query();
         getRobot().interact(() -> scroll.setVvalue(0));
@@ -370,10 +391,23 @@ public class KeyboardShortcutsPage extends AbstractScreen {
                     "Introduction scrolls with operations");
             assertEquals(footerY, footer.localToScene(0, 0).getY(), .5,
                     "Footer remains fixed");
-            assertTrue(
-                    scroll.localToScene(scroll.getBoundsInLocal())
-                            .getMaxY() <= footerY + .5,
-                    "Content stays above footer");
+            if (runningGame) {
+                assertTrue(
+                        scroll.localToScene(scroll.getBoundsInLocal())
+                                .getMaxY() <= footerY + .5,
+                        "Content stays above the footer");
+            } else {
+                assertTrue(
+                        getNodeFinder().lookup("#statusBar").tryQuery()
+                                .isEmpty(),
+                        "Menu shortcuts have no game status or treasury");
+                assertTrue(
+                        footer.localToScene(footer.getBoundsInLocal())
+                                .getMaxY() < scroll
+                                        .localToScene(scroll.getBoundsInLocal())
+                                        .getMinY(),
+                        "Menu actions stay above the scrolling content");
+            }
             assertTrue(footer.localToScene(footer.getBoundsInLocal())
                     .getMaxY() <= getPrimaryStage().getScene().getHeight() + .5,
                     "Footer fits window");
@@ -424,8 +458,7 @@ public class KeyboardShortcutsPage extends AbstractScreen {
             final javafx.scene.control.Label sample = (javafx.scene.control.Label) getLabeledById(
                     ScreenKeyboardShortcuts.id(ShortcutAction.HELP) + "-label");
             assertEquals(sample.getFont().getName(),
-                    ((javafx.scene.control.Label) getLabeledById(
-                            "shortcutsTitle")).getFont().getName());
+                    editorTitle().getFont().getName());
             for (final Node heading : editor.lookupAll(".shortcut-group")) {
                 assertEquals(sample.getFont().getName(),
                         ((javafx.scene.control.Label) heading).getFont()
@@ -493,6 +526,8 @@ public class KeyboardShortcutsPage extends AbstractScreen {
                                 && bounds.getMaxX() <= scene.getWidth() + 0.5,
                         labeled.getText() + " stays inside the editor");
             }
+            final javafx.geometry.Bounds heading = editorTitle()
+                    .localToScene(editorTitle().getBoundsInLocal());
             double previousRight = 0;
             for (final String id : new String[] {
                     ScreenKeyboardShortcuts.RESET_ID,
@@ -501,6 +536,10 @@ public class KeyboardShortcutsPage extends AbstractScreen {
                 final Node button = getNodeFinder().lookup("#" + id).query();
                 final javafx.geometry.Bounds bounds = button
                         .localToScene(button.getBoundsInLocal());
+                assertTrue(
+                        bounds.getMinX() >= heading.getMaxX()
+                                || bounds.getMinY() >= heading.getMaxY(),
+                        "Header actions never cover the title");
                 assertTrue(bounds.getMinX() >= previousRight,
                         "Header actions keep reset, cancel, save order without overlap");
                 previousRight = bounds.getMaxX();

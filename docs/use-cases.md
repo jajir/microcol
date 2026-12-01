@@ -1,3 +1,10 @@
+## Formuláře menu a klávesové zkratky — 1. prosince 2026
+
+1. UC-001/002/114/115/119: `TC_21_F15_free_play_screen_navigation_test`
+   TC17 kontroluje levé zarovnání a podklad při fokusu. `TC_84_F75_framed_settings_test`
+   TC08/10–15 pokrývají menu a herní vstup do editoru, návraty a EN/CS.
+   Výsledky jsou v [lokální evidenci](functional-tests.md#menu-forms-shortcuts-2026-12-01).
+
 ## UC-001/002/114/115/119: výška úvodního menu — 30. listopadu 2026
 
 1. Úvodní menu používá stejně vysokou oblohu a zem, pružnou výšku moře,

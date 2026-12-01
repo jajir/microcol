@@ -18,6 +18,16 @@
    [funkční evidence](functional-tests.md#light-coast-2026-12-01), nikoli
    hráčská studie.
 
+5. Doplnění schválené 1. prosince 2026: formuláře Nové hry, Nastavení a
+   Načtení začínají vlevo na stejné ose jako nadpis, uvnitř vystředěné
+   stránky o maximální šířce 1440 logických px včetně bočních okrajů 16 px.
+   Kliknutí ani klávesový fokus posuvného panelu nemění jeho podklad.
+6. Editor kláves přebírá prostředí podle vstupu: z menu světlé pobřeží,
+   ze hry herní rám se stavovým řádkem. Platí to i pro menu s rozehranou
+   partií v paměti. Oba vstupy sdílejí konfiguraci, zachytávání, konflikty
+   a návrat do původního Nastavení; podrobnosti vlastní
+   [editor kláves](keyboard-shortcuts.md#6-editor-v-nastaveni).
+
 ## Pevné okraje úvodního menu — 30. listopadu 2026
 
 1. Hráč po otevření aplikace dál nachází náhled vlevo a hlavní akce vpravo.

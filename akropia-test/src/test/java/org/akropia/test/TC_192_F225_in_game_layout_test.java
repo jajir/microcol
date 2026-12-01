@@ -37,6 +37,7 @@ public class TC_192_F225_in_game_layout_test extends AbstractAkropiaTest {
         window.resize(1000, 925);
         // Goals and every statistics tab share the frame.
         page.open("goals");
+        new HostedPanelPage(getContext()).verifyPanelFocusBackground();
         page.verifyFreePlayGoals(
                 "Complete any enabled objective to win. Opponents share these objectives. No time limit.",
                 "Independence");
@@ -45,6 +46,7 @@ public class TC_192_F225_in_game_layout_test extends AbstractAkropiaTest {
         page.saveEvidence("r0307-goals.png");
         page.open("closeButtonId");
         page.open("statistics");
+        new HostedPanelPage(getContext()).verifyPanelFocusBackground();
         page.verifyFrame(484, 1);
         page.verifyBackToGame("closeButtonId", "Back to game");
         page.open("coloniesTab");
@@ -111,6 +113,7 @@ public class TC_192_F225_in_game_layout_test extends AbstractAkropiaTest {
         page.verifyMapReturned();
         // Help and in-game Settings share the same visible return label.
         page.open("help");
+        new HostedPanelPage(getContext()).verifyPanelFocusBackground();
         page.verifyBackToGame("buttonOk", "Back to game");
         page.open("buttonOk");
         page.verifyMapReturned();

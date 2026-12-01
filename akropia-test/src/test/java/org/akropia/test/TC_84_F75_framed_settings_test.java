@@ -405,6 +405,17 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         hosted.verifyTitleAndBackVisible("buttonBack");
         hosted.captureDialog("buttonBack",
                 "r0377-settings-menu-scrolled-en.png");
+        // A live game in memory must not give the menu editor a game frame.
+        final KeyboardShortcutsPage shortcuts = new KeyboardShortcutsPage(
+                getContext());
+        shortcuts.open();
+        shortcuts.verifyScrollingLayout(false);
+        shortcuts.verifyCompleteLayout();
+        hosted.verifyPanelFocusBackground();
+        shortcuts.captureDialog(ScreenKeyboardShortcuts.STATUS_ID,
+                "menu-shortcuts-small-live-game.png");
+        shortcuts.cancel();
+        hosted.verifyMenuHosted("Settings", "buttonBack", "Back");
         // Czech keeps the same order, full labels and menu return.
         settings.setCzechLanguage();
         hosted.verifyMenuHosted("Nastavení", "buttonBack", "Zpět");
@@ -422,6 +433,14 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         hosted.verifyMenuHosted("Settings", "buttonBack", "Back");
         settings.goBack().verifyMainScreen();
         saves.verifyGameUnchanged();
+        // The same editor can then switch to the game frame and save back.
+        WelcomePage.of(getContext()).loadGame().waitWhileMoving();
+        new DeveloperModePage(getContext()).openGameSettings();
+        shortcuts.open();
+        shortcuts.verifyScrollingLayout(true);
+        shortcuts.verifyCompleteLayout();
+        shortcuts.saveAndBack();
+        hosted.verifyInGameHosted("Settings");
     }
 
     @Test
@@ -520,6 +539,7 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         width.verifyContents(1000, 968);
         // The game footer stays fixed while the whole editor body scrolls.
         shortcuts.verifyScrollingLayout(true);
+        new HostedPanelPage(getContext()).verifyPanelFocusBackground();
         shortcuts.verifyCompleteLayout();
         shortcuts.verifyBindings(ShortcutAction.HELP, "H");
         shortcuts.verifyStatus("Changes take effect after Save and back.");
@@ -710,6 +730,7 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         shortcuts.verifyBindings(ShortcutAction.SKIP_UNIT, "Space");
         shortcuts.verifyKeycaps(ShortcutAction.OPEN_SETTINGS, "Ctrl", ",");
         shortcuts.verifyScrollingLayout(false);
+        new HostedPanelPage(getContext()).verifyPanelFocusBackground();
         shortcuts.verifyCompleteLayout();
         shortcuts.captureDialog(ScreenKeyboardShortcuts.STATUS_ID,
                 "r0432-shortcuts-editor-layout-en.png");
@@ -727,6 +748,7 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         shortcuts.verifyKeycaps(ShortcutAction.SKIP_UNIT, "Mezerník");
         shortcuts.verifyStatus("Změny začnou platit po Uložit a zpět.");
         shortcuts.verifyScrollingLayout(false);
+        new HostedPanelPage(getContext()).verifyPanelFocusBackground();
         shortcuts.verifyCompleteLayout();
         shortcuts.captureDialog(ScreenKeyboardShortcuts.STATUS_ID,
                 "r0432-shortcuts-editor-layout-cs.png");

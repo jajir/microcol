@@ -65,7 +65,8 @@ public final class MenuHolderPanel implements JavaFxComponent, ScreenLifeCycle {
         coastScroll.setMinSize(0, 0);
         coastScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         VBox.setVgrow(coastScroll, Priority.ALWAYS);
-        coastPanel.setAlignment(Pos.TOP_CENTER);
+        coastPanel.setAlignment(Pos.TOP_LEFT);
+        coastPanel.setSpacing(PAGE_GAP);
         coastPanel.setPadding(new Insets(PAGE_GAP, 0,
                 GameMenuBackground.COAST_HEIGHT + PAGE_GAP, 0));
         coastPanel.getStyleClass().add("coast-panel");
@@ -106,8 +107,27 @@ public final class MenuHolderPanel implements JavaFxComponent, ScreenLifeCycle {
         coastScroll.setContent(null);
         coastScroll.setContent(content);
         coastActions.getChildren().setAll(back);
-        coastScroll.setPrefWidth(width);
-        coastScroll.setMaxWidth(width);
+        showCoastScroll(coastScroll, width);
+    }
+
+    /**
+     * Hosts an editor with fixed actions below the title, clear of the sun.
+     */
+    public void showScrollOnCoast(final ScrollPane scroll, final Node actions,
+            final double width) {
+        coastActions.getChildren().clear();
+        showCoastScroll(scroll, width);
+        coastPanel.getChildren().add(0, actions);
+    }
+
+    private void showCoastScroll(final ScrollPane scroll, final double width) {
+        if (!scroll.getStyleClass().contains("coast-scroll")) {
+            scroll.getStyleClass().add("coast-scroll");
+        }
+        scroll.setPrefWidth(width);
+        scroll.setMaxWidth(width);
+        VBox.setVgrow(scroll, Priority.ALWAYS);
+        coastPanel.getChildren().setAll(scroll);
         background.showLightCoast();
         // Subpages fill the viewport instead of inheriting the menu's
         // centering.

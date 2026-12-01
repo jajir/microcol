@@ -14,9 +14,9 @@
 /**
  */
 
-/* disable focused border on component */
-.scroll-pane:focused {
-  -fx-background-color: -fx-focus-color,-fx-box-border,-fx-control-inner-background;
+/* Containers keep the page background, including while focused. */
+.scroll-pane, .scroll-pane > .viewport {
+  -fx-background-color: transparent;
   -fx-background-insets: 0.0,0.0,0.0,0.0;
   -fx-background-radius: 0.0;
 }

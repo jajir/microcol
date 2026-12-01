@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import org.akropia.gui.image.ButtonIcon;
+import org.akropia.gui.screen.menu.MenuHolderPanel;
 import org.akropia.gui.shortcut.KeyBinding;
 import org.akropia.gui.shortcut.ShortcutAction;
 import org.akropia.gui.shortcut.ShortcutConfiguration;
@@ -75,6 +76,10 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
     private final EventBus eventBus;
 
     private final BorderPane root = new BorderPane();
+    private final MenuHolderPanel menuHolder;
+    private final GameScreenHeader header = new GameScreenHeader();
+    private final ScrollPane scroll = new ScrollPane();
+    private final HBox buttons = new HBox(28);
     private final EventHandler<KeyEvent> keyFilter = this::onKey;
     private Window window;
     private Runnable returnToSettings;
@@ -99,7 +104,8 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
     @Inject
     ScreenKeyboardShortcuts(final I18n i18n,
             final ShortcutController controller, final StatusBar statusBar,
-            final EventBus eventBus) {
+            final EventBus eventBus, final MenuHolderPanel menuHolder) {
+        this.menuHolder = menuHolder;
         this.statusBar = statusBar;
         this.eventBus = Preconditions.checkNotNull(eventBus);
         statusBar.setShowEventsFromSource(Source.GAME);
@@ -115,7 +121,6 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
         status.setWrapText(true);
         status.setMaxWidth(Double.MAX_VALUE);
         status.setMinHeight(Region.USE_PREF_SIZE);
-        final ScrollPane scroll = new ScrollPane(rows);
         scroll.setId("shortcutsRows");
         scroll.setFitToWidth(true);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
@@ -134,10 +139,10 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
         cancel.setOnAction(event -> close());
         save.setOnAction(event -> onSave());
         final HBox commitButtons = new HBox(10, cancel, save);
-        final HBox buttons = new HBox(28, reset, commitButtons);
+        buttons.setId("shortcutsActions");
+        buttons.getChildren().setAll(reset, commitButtons);
         buttons.setAlignment(Pos.CENTER_RIGHT);
         save.setStyle("-fx-font-weight: bold;");
-        final GameScreenHeader header = new GameScreenHeader();
         header.setTitle(title);
         header.setActions(buttons);
         final VBox information = new VBox(10, description, platform, status);
@@ -152,9 +157,36 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
         root.getStyleClass().add("in-game-page");
         root.getStylesheets().add(
                 getClass().getResource("/gui/InGamePage.css").toExternalForm());
+        root.getStylesheets().add(
+                getClass().getResource("/gui/GameMenu.css").toExternalForm());
     }
 
-    public void open(final Runnable returnToSettings) {
+    public void open(final boolean menuHosted,
+            final Runnable returnToSettings) {
+        root.setTop(null);
+        root.setBottom(null);
+        root.setCenter(null);
+        if (menuHosted) {
+            buttons.setAlignment(Pos.CENTER_LEFT);
+            buttons.setMinHeight(Region.USE_PREF_SIZE);
+            root.getStyleClass().remove("in-game-page");
+            menuHolder.setTitle(i18n.get(ShortcutText.title));
+            menuHolder.showScrollOnCoast(scroll, buttons, 1408);
+            menuHolder.beforeShow();
+            root.setCenter(menuHolder.getContent());
+        } else {
+            buttons.setAlignment(Pos.CENTER_RIGHT);
+            if (!root.getStyleClass().contains("in-game-page")) {
+                root.getStyleClass().add("in-game-page");
+            }
+            scroll.getStyleClass().remove("coast-scroll");
+            scroll.setMaxWidth(Double.MAX_VALUE);
+            scroll.setPrefWidth(Region.USE_COMPUTED_SIZE);
+            root.setTop(header);
+            header.setActions(buttons);
+            root.setBottom(statusBar.getContent());
+            root.setCenter(scroll);
+        }
         this.returnToSettings = returnToSettings;
         statusBar.updateLanguage(i18n);
         draft = controller.getActive();
@@ -169,6 +201,7 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
     }
 
     private void close() {
+        menuHolder.beforeHide();
         captureBlink.stop();
         window.removeEventFilter(KeyEvent.ANY, keyFilter);
         capturing = null;
@@ -367,9 +400,10 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
             refresh();
         });
         final HBox bindings = new HBox(12, binding, remove);
-        if (draft.findConflicts().stream()
+        final boolean conflicting = draft.findConflicts().stream()
                 .anyMatch(conflict -> conflict.getFirst() == action
-                        || conflict.getSecond() == action)) {
+                        || conflict.getSecond() == action);
+        if (conflicting) {
             final Label warning = new Label();
             warning.setGraphic(ButtonIcon.WARNING.createView());
             warning.setId(id + "-conflict");
@@ -388,6 +422,14 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
         row.getStyleClass().add("shortcut-row");
         row.setId(id);
         row.setAlignment(Pos.CENTER_LEFT);
+        if (conflicting) {
+            final Label hint = new Label(i18n.get(ShortcutText.conflictHint));
+            hint.setId(id + "-conflictHint");
+            hint.setWrapText(true);
+            hint.setMinHeight(Region.USE_PREF_SIZE);
+            hint.setMaxWidth(Double.MAX_VALUE);
+            return new VBox(4, row, hint);
+        }
         return row;
     }
 
