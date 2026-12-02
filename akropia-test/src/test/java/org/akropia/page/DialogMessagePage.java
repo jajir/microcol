@@ -58,7 +58,7 @@ public class DialogMessagePage extends AbstractScreen {
                 .lookup((Node node) -> node instanceof Label
                         && ((Label) node).getText() != null
                         && ((Label) node).getText().contains(expectedPart))
-                .queryAs(Label.class);
+                .tryQueryAs(Label.class).orElse(null);
     }
 
 }

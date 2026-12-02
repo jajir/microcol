@@ -226,8 +226,9 @@ public final class ConstructionPage extends AbstractScreen {
 
     public void verifyOffer(final boolean available, final String reason,
             final int hammers, final int tools) {
-        assertEquals(!available, getButtonById("constructionAdd").isDisabled());
         final String detail = getLabeledById("constructionDetail").getText();
+        assertEquals(!available, getButtonById("constructionAdd").isDisabled(),
+                detail);
         assertTrue(detail.contains(reason), detail);
         assertTrue(
                 detail.contains(

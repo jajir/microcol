@@ -20662,3 +20662,56 @@ and strict MkDocs passed. No remote CI or distribution publication was verified.
 7. The whole TC119 class and `PageVerificationContractTest` passed in `20261202T063406Z-59e098245f39`, PID 9563, 1,200 s limit, elapsed 276.454 s: reports in `target/docker-ui/run-nX7mIj/` contain **11 tests, 0 failures, 0 errors, 0 skips**. Together with the 28 passing cases from the other unchanged classes in `run-hANRmK`, all **39 selected cases** are accepted. Source comparison confirms that only the corrected TC119 assertion changed between these two runs.
 8. The fixed smoke/support selection passed via `bash scripts/ui-tests/verify.sh --smoke`: completion `20261202T064105Z-ea753476d0cd`, supervisor PID 12312, outer timeout 480 s. Reports in `target/verification/run-xepw9lyw/precommit/run-XWJtFz/` contain **23 tests, 0 failures, 0 errors, 0 skips**. Total supervised time was **287.207 s**, including preparation and cleanup, below the **420 s** acceptance budget; lock waiting was 0 s. Task executable sources match both the accepted targeted sources and the smoke snapshot.
 9. Final review covers creation, persistence, carrier navigation, editing, exact-stroke selection, callers and fixture updates. The shared Java formatter was applied to the changed Java files. Documentation consistency checks passed **14 tests, 0 failures, 0 errors, 0 skips**; the name audit, strict MkDocs build and `git diff --check` passed. Final logs and the source/report inventory are in `target/trade-route-stroke-20261202/`. The unrelated backlog edits and `output/` are excluded from this task's commit. Existing player saves are not migrated.
+
+
+<a id="regression-46561759597-2026-12-02"></a>
+## Regression repair for run 46561759597 — 2026-12-02
+
+1. The [failed GitHub run](https://github.com/jajir/microcol/actions/runs/46561759597)
+   checked `2b80e2374bbdba2e9a0700be44fdbb1ee5aa8524`. Its retained XML reports
+   contain **5,813 tests, 2 failures, 2 errors and 0 skips**. The inventory is
+   TC42/04 (save-error message lookup), TC42/05 (autosave setting lookup),
+   TC57/01 (construction offer availability) and TC119/09 (wrong route opened).
+   This historical run remains failed; no full local regression or remote rerun
+   is part of this repair.
+2. On `6796937ead5adc2916b5b693481c27100c9a15eb`, `DialogMessagePage`
+   uses an optional lookup so its existing wait can retry until the message
+   appears. `SettingPage` waits for the autosave checkbox before interacting.
+   Assertions, player actions and expected save outcomes remain intact.
+3. TC57/01 did not reproduce in the first targeted run. Contrary to the initial
+   fixture hypothesis, F48 already has eight residents and satisfies the factory
+   population prerequisite. No fixture or gameplay rule is changed.
+   `ConstructionPage.verifyOffer` now includes the displayed detail in its
+   availability assertion, so a recurrence records the actual rejection reason.
+   TC119/09 also passed with the already accepted
+   [stroke-selection repair](#trade-route-stops-and-stroke-selection-2026-12-02).
+4. Model/JUnit: completion `20261202T080436Z-766d19ccf5f8`, PID **19531**,
+   600-second limit, **160.020 s** supervised time, no lock wait;
+   `target/verification/run-lq6j7h58` contains **4,942 tests in 396 XML reports,
+   0 failures/errors/skips**.
+5. The four reported scenarios plus `PageVerificationContractTest` passed:
+   **7 tests in 4 reports, 0 failures/errors/skips** in
+   `target/docker-ui/run-lPy7CF`. Completion `20261202T080738Z-a0ede0ec01d0`,
+   PID **20484**, 1,200-second limit, **160.362 s**, no lock wait.
+6. Full TC42, TC43, TC57, TC99, TC119 and `PageVerificationContractTest`
+   passed **28 tests in 6 reports, 0 failures/errors/skips** in
+   `target/docker-ui/run-mRRUzX`; completion `20261202T081119Z-a3bce6c2e1b8`,
+   PID **21050**, 2,400-second limit, **609.632 s**, no lock wait. This also
+   repeats all four originally failing scenarios; TC57/01 passed twice without
+   a fixture or rule change, so the historical construction cause remains
+   unconfirmed.
+7. Fixed smoke passed **23 tests in 13 reports, 0 failures/errors/skips** in
+   `target/verification/run-24l2xnvh`; completion
+   `20261202T082150Z-6023a72ea532`, PID **22022**, 480-second outer timeout,
+   **293.748 s** including preparation and cleanup, below the **420-second**
+   acceptance budget; no lock wait.
+8. The shared Eclipse formatter was applied to the three changed Java files.
+   Review preserved every gameplay assertion and checked the shared helper
+   callers. All **2,565** tracked game/test/runner/build files in the accepted
+   model snapshot match the smoke snapshot and final working sources; hashes
+   are retained in `target/regression-46561759597/accepted-source-hashes.json`.
+   Documentation consistency passed **14 tests**, name audit reported **0**
+   unexplained occurrences and strict MkDocs passed. `git diff --check` passed.
+   Unrelated backlog edits and `output/` are excluded from this task's commit.
+   This is local acceptance only: no new distribution, remote publication or
+   full-regression success is claimed.

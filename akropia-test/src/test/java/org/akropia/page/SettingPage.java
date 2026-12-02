@@ -39,7 +39,10 @@ public class SettingPage extends AbstractMenuScreen {
         clickOnButtonWithId(SettingLanguageView.RB_ENGLISH_ID);
     }
 
-    public void setAutosaveEnabled(final boolean enabled) {
+    public void setAutosaveEnabled(final boolean enabled) throws Exception {
+        org.testfx.util.WaitForAsyncUtils.waitFor(10,
+                java.util.concurrent.TimeUnit.SECONDS,
+                () -> isCssIdShown("autosaveEnabled"));
         final javafx.scene.control.CheckBox check = getNodeFinder()
                 .lookup("#autosaveEnabled")
                 .queryAs(javafx.scene.control.CheckBox.class);
