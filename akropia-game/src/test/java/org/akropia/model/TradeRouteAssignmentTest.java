@@ -161,8 +161,7 @@ class TradeRouteAssignmentTest {
                 .getOwner();
         final UnitWithCargo ship = ship(model);
         final TradeRoute landRoute = new TradeRoute(42, dutch, "Land",
-                TradeRouteKind.LAND, DELFT,
-                List.of(TradeRouteStop.ofColony(DELFT)),
+                TradeRouteKind.LAND, List.of(TradeRouteStop.ofColony(DELFT)),
                 TradeRouteMode.TOUCH_AND_GO);
 
         assertEquals(Optional.of(TradeRouteAssignmentProblem.NOT_CARRIER),
@@ -202,7 +201,7 @@ class TradeRouteAssignmentTest {
         assertEquals(2, model.getPlayers().size());
         final UnitWithCargo ship = ship(model);
         final TradeRoute foreign = new TradeRoute(42, other, "Foreign",
-                TradeRouteKind.SEA, DELFT,
+                TradeRouteKind.SEA,
                 List.of(TradeRouteStop.europe(),
                         TradeRouteStop.ofColony(DELFT)),
                 TradeRouteMode.TOUCH_AND_GO);

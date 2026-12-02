@@ -19,6 +19,8 @@ import org.akropia.model.game.GameModel;
 import org.akropia.model.game.po.GameModelPoDao;
 import org.akropia.model.store.ModelPo;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.api.Test;
+import javafx.scene.shape.Path;
 import org.junit.jupiter.params.provider.EnumSource;
 
 /**
@@ -64,6 +66,46 @@ class TradeRoutePlanningPainterTest {
     private Area area() {
         when(visibleArea.getTopLeft()).thenReturn(Point.of(0, 0));
         return new Area(visibleArea);
+    }
+
+    @Test
+    void hitAreaFollowsTheStrokeAcrossTileBoundaries() {
+        final Path path = TradeRoutePlanningPainter
+                .linePath(new double[][] { { 15, 60 }, { 29, 74 } });
+        path.setStrokeWidth(6);
+        // This visible diagonal crosses a tile which is not a route square.
+        assertTrue(path.contains(38, 52));
+        assertFalse(path.contains(22, 22));
+        assertFalse(path.contains(38, 58));
+        assertTrue(path.contains(38, 54));
+    }
+
+    @Test
+    void bendsAndDashGapsUseThePaintedGeometry() {
+        final Path curve = TradeRoutePlanningPainter
+                .linePath(new double[][] { { 15, 60, 105 }, { 29, 74, 29 } });
+        curve.setStrokeWidth(6);
+        assertTrue(curve.contains(54.375, 57.125));
+        assertFalse(curve.contains(60, 74));
+        final Path dashed = TradeRoutePlanningPainter
+                .linePath(new double[][] { { 0, 100 }, { 0, 0 } });
+        dashed.setStrokeWidth(6);
+        dashed.getStrokeDashArray().setAll(11.0, 7.0);
+        assertTrue(TradeRoutePlanningPainter.containsStroke(dashed, 4, 0));
+        assertFalse(TradeRoutePlanningPainter.containsStroke(dashed, 14.5, 0));
+    }
+
+    @Test
+    void routeHitUsesItsLaneAndVisibleWidth() {
+        final Model model = channelModel();
+        final TradeRoutePreview preview = loop(model, NEW_AMSTERDAM, DELFT,
+                TradeRouteKind.LAND);
+        final Point start = area().convertToCanvasPoint(Location.of(24, 16))
+                .add(Tile.TILE_CENTER);
+        assertTrue(TradeRoutePlanningPainter.contains(preview, area(), 0, 3,
+                start.add(Point.of(-7, 7))));
+        assertFalse(TradeRoutePlanningPainter.contains(preview, area(), 0, 3,
+                start.add(Point.of(-20, -20))));
     }
 
     @ParameterizedTest

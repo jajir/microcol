@@ -284,7 +284,6 @@ class TradeRouteEditTimingTest {
         assertEquals(ORE_CART_ID, edited.getId());
         assertEquals(ORE_CART, edited.getName());
         assertEquals(TradeRouteKind.LAND, edited.getKind());
-        assertEquals(NEW_AMSTERDAM, edited.getStartColonyId());
         assertEquals(2, edited.getStops().size());
         assertEquals(DELFT, edited.getStops().get(0).getColonyId());
         assertEquals(List.of(GoodsType.ORE),
@@ -434,7 +433,7 @@ class TradeRouteEditTimingTest {
                 .getProcessedTradeRouteVisit().orElseThrow();
         assertEquals(LOST_CART_ID, visit.getRouteId());
         assertEquals(Optional.of(HAARLEM_AT), visit.getLocation());
-        assertEquals(0, w.assignment(LOST_WAGON).getStopIndex());
+        assertEquals(2, w.assignment(LOST_WAGON).getStopIndex());
     }
 
     @Test

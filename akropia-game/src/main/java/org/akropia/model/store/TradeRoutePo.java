@@ -15,7 +15,6 @@ public final class TradeRoutePo {
     private String ownerName;
     private String name;
     private TradeRouteKind kind;
-    private Integer startColonyId;
     private List<TradeRouteStopPo> stops;
     private TradeRouteMode mode;
 
@@ -57,14 +56,6 @@ public final class TradeRoutePo {
 
     public void setKind(final TradeRouteKind kind) {
         this.kind = kind;
-    }
-
-    public Integer getStartColonyId() {
-        return startColonyId;
-    }
-
-    public void setStartColonyId(final Integer startColonyId) {
-        this.startColonyId = startColonyId;
     }
 
     public List<TradeRouteStopPo> getStops() {

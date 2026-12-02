@@ -470,11 +470,11 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         cargo.verifyAcceptedStop(LOST_WAGON_ID, LOST_STOP, "Haarlem");
 
         // Another turn: it arrives in Haarlem, processes the stop once and
-        // heads for the first stop of its route.
+        // heads for the next ordinary stop, New Amsterdam.
         game.nextTurnAndCloseDialogs();
         cargo.verifyUnitAt(LOST_WAGON_ID, HAARLEM_LOCATION);
         cargo.verifyVisitProcessed(LOST_WAGON_ID, true);
-        cargo.verifyAssignment(LOST_WAGON_ID, "Lost cart", 0, false);
+        cargo.verifyAssignment(LOST_WAGON_ID, "Lost cart", 2, false);
         cargo.verifyWarehouse(HAARLEM_ID, Goods.of(GoodsType.ORE, 40));
         cargo.verifyWarehouse(HAARLEM_ID, Goods.of(GoodsType.WEAPONS, 20));
         cargo.verifyGold(10000);
@@ -503,7 +503,7 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
                 "trade-route-header-czech.png");
         cargo.chooseRouteWithKeyboard("Lost cart");
         cargo.verifyChosenRoute("Lost cart");
-        cargo.verifyRouteSummary("Trasa Pozemní (vůz) · počet zastávek: 2");
+        cargo.verifyRouteSummary("Trasa Pozemní (vůz) · počet zastávek: 3");
         cargo.openCarriersTab();
         cargo.verifyCarrierRow(LOST_WAGON_ID, "Povoz č. 8",
                 "\u2192 ztracená kolonie",
@@ -594,7 +594,8 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         // Switching with the mouse shows the other route's stops.
         cargo.chooseRoute("Lost cart");
         cargo.verifyChosenRoute("Lost cart");
-        cargo.verifyStopChoices("1. Delft", "2. lost colony");
+        cargo.verifyStopChoices("1. Delft", "2. lost colony",
+                "3. New Amsterdam");
         cargo.verifyHeaderLayout();
 
         // Back with the keyboard returns to the colony; Escape does the same
@@ -626,12 +627,13 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
                 "Paths: some stops are unreachable; see the details below.");
         planner.verifyCarriers("Carriers: Wagon #8");
         planner.verifyStops("1. Delft — unload: nothing; load: nothing\n"
-                + "2. lost colony — unload: nothing; load: nothing");
+                + "2. lost colony — unload: nothing; load: nothing\n"
+                + "3. New Amsterdam — unload: nothing; load: nothing");
         planner.verifyLegsContain("New Amsterdam → Delft: by land");
         planner.verifyLegsContain(
                 "Delft → lost colony: not shown, a stop is no longer your colony.");
         planner.verifyLegsContain(
-                "lost colony → Delft: not shown, a stop is no longer your colony.");
+                "lost colony → New Amsterdam: not shown, a stop is no longer your colony.");
         planner.captureScreen("trade-route-planner-lost-stop.png");
 
         // Replacing the stop in the shared route window brings the leg back.
@@ -640,9 +642,10 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         cargo.replaceStation(LOST_STOP, "Haarlem");
         cargo.close();
         planner.verifyStops("1. Delft — unload: nothing; load: nothing\n"
-                + "2. Haarlem — unload: nothing; load: nothing");
+                + "2. Haarlem — unload: nothing; load: nothing\n"
+                + "3. New Amsterdam — unload: nothing; load: nothing");
         planner.verifyLegsContain("Delft → Haarlem: by land");
-        planner.verifyLegsContain("Haarlem → Delft: by land");
+        planner.verifyLegsContain("Haarlem → New Amsterdam: by land");
         planner.verifyRouteDrawnOver("Lost cart", HAARLEM_LOCATION);
         cargo.verifyUnitAt(LOST_WAGON_ID, NEW_AMSTERDAM_LOCATION);
 
@@ -670,23 +673,26 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         final TradeRouteCargoDialog cargo = new TradeRouteCargoDialog(
                 getContext());
 
-        // A single map click selects the route without opening its editor.
+        // A click beside a thick route must neither select it nor open it.
         planner.open();
         planner.chooseRoute("Atlantic run");
-        planner.clickMap(ROAD_LOCATION);
+        planner.clickBesideRoute("Ore cart", false);
+        planner.verifySelectedRoute("Atlantic run");
+        cargo.verifyDialogClosed();
+        planner.clickBesideRoute("Ore cart", true);
+        planner.verifySelectedRoute("Atlantic run");
+        cargo.verifyDialogClosed();
+
+        // Each visible lane selects its own route in the right panel.
+        planner.chooseRoute("Lost cart");
+        planner.verifySelectedRoute("Lost cart");
+        cargo.verifyDialogClosed();
+        planner.chooseRoute("Ore cart");
         planner.verifySelectedRoute("Ore cart");
         cargo.verifyDialogClosed();
 
-        // Another map click selects the overlapping route without editing.
-        planner.clickMap(ROAD_LOCATION);
-        planner.verifySelectedRoute("Lost cart");
-        cargo.verifyDialogClosed();
-
-        // These routes overlap: the first click selects Ore cart; the second
-        // opens it instead of cycling again to Lost cart.
-        planner.verifyRouteDrawnOver("Ore cart", ROAD_LOCATION);
-        planner.verifyRouteDrawnOver("Lost cart", ROAD_LOCATION);
-        planner.doubleClickMap(ROAD_LOCATION);
+        // A double-click directly on the stroke opens the same route.
+        planner.doubleClickRoute("Ore cart");
         cargo.verifyChosenRoute("Ore cart");
         cargo.verifyStopChoices("1. Delft", "2. New Amsterdam");
         // Escape works with the initial route-menu focus, without focusing
@@ -698,13 +704,13 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         planner.verifySelectedRoute("Ore cart");
 
         // Each tab keeps the same Escape return path with its own focus.
-        planner.doubleClickMap(ROAD_LOCATION);
+        planner.doubleClickRoute("Lost cart");
         cargo.openCarriersTab();
         cargo.closeWithEscape();
         cargo.verifyDialogClosed();
         planner.verifyPlannerShown(true);
         planner.verifySelectedRoute("Lost cart");
-        planner.doubleClickMap(ROAD_LOCATION);
+        planner.doubleClickRoute("Ore cart");
         cargo.openGoodsTab();
         cargo.closeWithEscape();
         cargo.verifyDialogClosed();
@@ -712,7 +718,7 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         planner.verifySelectedRoute("Ore cart");
 
         // The next double-click selects and opens the other overlapping route.
-        planner.doubleClickMap(ROAD_LOCATION);
+        planner.doubleClickRoute("Lost cart");
         cargo.verifyChosenRoute("Lost cart");
         cargo.close();
         planner.verifyPlannerShown(true);

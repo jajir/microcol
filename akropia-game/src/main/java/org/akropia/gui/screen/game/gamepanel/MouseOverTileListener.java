@@ -72,8 +72,7 @@ public final class MouseOverTileListener {
         // In the planner a square on a route names the routes drawn there.
         final Optional<String> routes = gameModelController.getModel().getMap()
                 .isValid(event.getMouseOverTileLocaton())
-                        ? tradeRoutePlanningPanel
-                                .hoverText(event.getMouseOverTileLocaton())
+                        ? tradeRoutePlanningPanel.hoverText()
                         : Optional.empty();
         if (routes.isPresent()) {
             eventBus.post(new StatusBarMessageEvent(routes.get(), Source.GAME));

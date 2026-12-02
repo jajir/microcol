@@ -285,14 +285,13 @@ public final class TradeRoutePlanningPanel
      * Status text for a hovered map square: the name and basic details of each
      * route drawn over it. Empty when no route passes the square.
      *
-     * @param location required hovered square
      * @return the text, or empty
      */
-    public Optional<String> hoverText(final Location location) {
+    public Optional<String> hoverText() {
         if (!planning.isActive()) {
             return Optional.empty();
         }
-        final List<String> routes = planning.getRoutesAt(location).stream()
+        final List<String> routes = planning.getHovered().stream()
                 .map(preview -> i18n.get(TradeRoutePlanningText.hoverRoute,
                         preview.getRoute().getName(),
                         kindText(preview.getRoute().getKind()),

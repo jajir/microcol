@@ -193,21 +193,26 @@
     "nextTradeRouteId": 1,
     "tradeRoutes": [
       {
-        "id": 0,
-        "ownerName": "Dutch",
-        "name": "Idle cart",
-        "kind": "LAND",
-        "mode": "TOUCH_AND_GO",
-        "startColonyId": 0,
-        "stops": [
-          {
-            "europe": false,
-            "colonyId": 1,
-            "unloadGoods": [],
-            "loadGoods": []
-          }
-        ]
-      }
+  "id": 0,
+  "ownerName": "Dutch",
+  "name": "Idle cart",
+  "kind": "LAND",
+  "mode": "TOUCH_AND_GO",
+  "stops": [
+    {
+      "europe": false,
+      "colonyId": 1,
+      "unloadGoods": [],
+      "loadGoods": []
+    },
+    {
+      "europe": false,
+      "colonyId": 0,
+      "unloadGoods": [],
+      "loadGoods": []
+    }
+  ]
+}
     ],
     "nativeSettlementKnowledge": [],
     "landOwnership":[{"location":{"x":26,"y":16},"owner":"Dutch","nativeClaim":null,"purchased":false},{"location":{"x":25,"y":16},"owner":"Dutch","nativeClaim":null,"purchased":false},{"location":{"x":28,"y":16},"owner":"Dutch","nativeClaim":null,"purchased":false},{"location":{"x":27,"y":16},"owner":"Dutch","nativeClaim":null,"purchased":false}],

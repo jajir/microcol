@@ -47,8 +47,8 @@ class TradeRouteDistinctStopsTest {
 
         // Add choices never repeat a chosen stop.
         assertEquals(
-                List.of("A1", "A3", "B1", "B2", "B3", "C1", "C2", "C3", "D1",
-                        "D2", "D3"),
+                List.of("A3", "B1", "B2", "B3", "C1", "C2", "C3", "D1", "D2",
+                        "D3"),
                 names(model, model.getTradeRouteAddableStops(dutch, created,
                         created.getStops())));
         final List<TradeRouteStop> five = List.of(colony(1), colony(4),

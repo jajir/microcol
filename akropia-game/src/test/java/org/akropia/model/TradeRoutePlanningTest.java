@@ -128,7 +128,8 @@ class TradeRoutePlanningTest {
     private static TradeRoute landRoute(final Model model) {
         return model.createTradeRoute(dutch(model), "Wagon Road",
                 TradeRouteKind.LAND, NEW_AMSTERDAM,
-                List.of(TradeRouteStop.ofColony(DELFT)));
+                List.of(TradeRouteStop.ofColony(DELFT),
+                        TradeRouteStop.ofColony(NEW_AMSTERDAM)));
     }
 
     private static TradeRoute seaRoute(final Model model) {
@@ -189,7 +190,7 @@ class TradeRoutePlanningTest {
 
         final TradeRoutePreview preview = preview(model, route);
         assertSame(wagon, preview.getCarrier().orElseThrow());
-        assertEquals(1, preview.getLegs().size());
+        assertEquals(2, preview.getLegs().size());
         final TradeRoutePreview.LegPath path = preview.getLegs().get(0)
                 .getPaths().get(0);
         // Seven road steps of one third beat four grassland steps of three.
@@ -212,7 +213,13 @@ class TradeRoutePlanningTest {
             playRound(model);
         }
         // Actual travel takes exactly the previewed squares.
-        assertEquals(ROAD.subList(1, ROAD.size()), walked);
+        // The ordinary origin is visited on the way back; remaining movement
+        // then starts the next circuit along the same cheapest road.
+        final List<Location> expected = new ArrayList<>(
+                ROAD.subList(1, ROAD.size()));
+        expected.addAll(Lists.reverse(ROAD).subList(1, ROAD.size()));
+        expected.addAll(ROAD.subList(1, ROAD.size()));
+        assertEquals(expected, walked);
     }
 
     private static int cost(final Model model, final List<Location> squares) {
@@ -304,10 +311,10 @@ class TradeRoutePlanningTest {
                 "Town Road", TradeRouteKind.LAND, DELFT,
                 List.of(TradeRouteStop.ofColony(NEW_AMSTERDAM)));
         final Unit wagon = unitOf(model, WAGON_ID);
-        model.assignTradeRoute(wagon, route, 0);
+        model.assignTradeRoute(wagon, route, 1);
 
         final TradeRoutePreview.LegPath path = preview(model, route).getLegs()
-                .get(0).getPaths().get(0);
+                .get(1).getPaths().get(0);
         final List<Location> squares = path.getSquares();
         assertEquals(DELFT_AT, squares.get(0));
         // Four grassland steps to the road, then one third into the town:
@@ -426,7 +433,7 @@ class TradeRoutePlanningTest {
                     List.of(TradeRouteStop.ofColony(DELFT)));
             final TradeRoutePreview preview = preview(model, route);
             assertTrue(preview.getCarrier().isEmpty());
-            final TradeRoutePreview.Leg leg = preview.getLegs().get(0);
+            final TradeRoutePreview.Leg leg = preview.getLegs().get(1);
             assertEquals(List.of(kind), kinds(leg));
             assertTrue(leg.getProblem().isEmpty());
             assertEquals(kind, route.getKind());

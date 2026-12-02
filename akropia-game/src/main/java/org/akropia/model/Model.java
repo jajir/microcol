@@ -1048,14 +1048,19 @@ public class Model {
         Preconditions.checkNotNull(owner);
         Preconditions.checkNotNull(kind);
         Preconditions.checkNotNull(chosen);
-        final List<TradeRouteStop> options = new ArrayList<>();
         if (owner != getCurrentPlayer() || !owner.isColonialNation()
                 || !isOwnedColony(owner, startColonyId)) {
-            return options;
+            return List.of();
         }
         final TradeRouteStop from = chosen.isEmpty()
                 ? TradeRouteStop.ofColony(startColonyId)
                 : chosen.get(chosen.size() - 1);
+        return tradeRouteStopOptions(owner, kind, from);
+    }
+
+    private List<TradeRouteStop> tradeRouteStopOptions(final Player owner,
+            final TradeRouteKind kind, final TradeRouteStop from) {
+        final List<TradeRouteStop> options = new ArrayList<>();
         for (final Colony colony : colonies) {
             final TradeRouteStop candidate = TradeRouteStop
                     .ofColony(colony.getId());
@@ -1087,11 +1092,12 @@ public class Model {
             final TradeRoute route, final List<TradeRouteStop> stops) {
         Preconditions.checkNotNull(route, "Route is null");
         Preconditions.checkNotNull(stops, "Stops are null");
-        if (route.getOwner() != owner) {
+        if (route.getOwner() != owner || owner != getCurrentPlayer()
+                || stops.isEmpty()) {
             return List.of();
         }
-        return getTradeRouteStopOptions(owner, route.getKind(),
-                route.getStartColonyId(), stops).stream()
+        return tradeRouteStopOptions(owner, route.getKind(),
+                stops.get(stops.size() - 1)).stream()
                 .filter(stop -> !stops.contains(stop))
                 .collect(Collectors.toList());
     }
@@ -1147,18 +1153,26 @@ public class Model {
         if (stops.isEmpty()) {
             return Optional.of(TradeRouteProblem.STOP_COUNT);
         }
-        TradeRouteStop from = TradeRouteStop.ofColony(startColonyId);
-        for (final TradeRouteStop to : stops) {
-            if (to == null) {
+        final List<TradeRouteStop> cycle = tradeRouteStops(startColonyId,
+                stops);
+        for (final TradeRouteStop stop : cycle) {
+            if (stop == null) {
                 return Optional.of(TradeRouteProblem.STOP_UNAVAILABLE);
             }
-            if (to.isEurope() && kind == TradeRouteKind.LAND) {
+            if (stop.isEurope() && kind == TradeRouteKind.LAND) {
                 return Optional.of(TradeRouteProblem.EUROPE_BY_LAND);
             }
-            if (!to.isEurope() && !isOwnedColony(owner, to.getColonyId())) {
+            if (!stop.isEurope() && !isOwnedColony(owner, stop.getColonyId())) {
                 return Optional.of(TradeRouteProblem.STOP_UNAVAILABLE);
             }
+        }
+        TradeRouteStop from = cycle.get(cycle.size() - 1);
+        for (int index = 0; index < cycle.size(); index++) {
+            final TradeRouteStop to = cycle.get(index);
             if (to.equals(from)) {
+                if (index == 0 && cycle.size() > 1) {
+                    continue;
+                }
                 return Optional.of(TradeRouteProblem.SAME_STOP);
             }
             if (!tradeRouteRules.isLegalLeg(owner, kind, from, to)) {
@@ -1173,10 +1187,9 @@ public class Model {
      * Checks a whole edited configuration of a saved route without changing
      * anything: its ordered stops with their goods instructions and the
      * route-wide mode. Every stop is a live owned colony or, for a sea route,
-     * Europe; no stop follows the same stop; each leg from the starting colony
-     * on is legal. A stop whose colony was lost may stay where it already is,
-     * so a route is repaired one stop at a time; legs next to it are not
-     * judged.
+     * Europe; no stop follows the same stop; each leg in the cycle is legal. A
+     * stop whose colony was lost may stay where it already is, so a route is
+     * repaired one stop at a time; legs next to it are not judged.
      *
      * @param owner required route owner
      * @param route required route as currently saved
@@ -1221,7 +1234,7 @@ public class Model {
                 return Optional.of(TradeRouteProblem.SAME_STOP);
             }
         }
-        TradeRouteStop from = TradeRouteStop.ofColony(route.getStartColonyId());
+        TradeRouteStop from = stops.get(stops.size() - 1);
         for (final TradeRouteStop to : stops) {
             if (!to.equals(from) && !isLostTradeRouteStop(owner, from)
                     && !isLostTradeRouteStop(owner, to) && !tradeRouteRules
@@ -1330,12 +1343,22 @@ public class Model {
         }
         // A new route starts with a blank cargo policy at every stop and
         // touches each stop without waiting.
-        return tradeRoutes.add(owner, name, kind, startColonyId,
-                stops.stream()
+        return tradeRoutes.add(owner, name, kind,
+                tradeRouteStops(startColonyId, stops).stream()
                         .map(stop -> stop.isEurope() ? TradeRouteStop.europe()
                                 : TradeRouteStop.ofColony(stop.getColonyId()))
                         .collect(Collectors.toList()),
                 TradeRouteMode.TOUCH_AND_GO);
+    }
+
+    private static List<TradeRouteStop> tradeRouteStops(final int startColonyId,
+            final List<TradeRouteStop> stops) {
+        final TradeRouteStop start = TradeRouteStop.ofColony(startColonyId);
+        final List<TradeRouteStop> cycle = new ArrayList<>(stops);
+        if (!cycle.contains(start)) {
+            cycle.add(0, start);
+        }
+        return cycle;
     }
 
     /**
@@ -1796,12 +1819,12 @@ public class Model {
         if (!stop.isEurope() && !isOwnedColony(owner, stop.getColonyId())) {
             return Optional.of(TradeRouteProblem.STOP_UNAVAILABLE);
         }
-        final TradeRouteStop from = stopIndex == 0
-                ? TradeRouteStop.ofColony(route.getStartColonyId())
-                : stops.get(stopIndex - 1);
-        final boolean hasNext = stopIndex + 1 < stops.size();
-        if (stop.equals(from)
-                || hasNext && stop.equals(stops.get(stopIndex + 1))) {
+        final TradeRouteStop from = stops
+                .get(Math.floorMod(stopIndex - 1, stops.size()));
+        final int nextIndex = (stopIndex + 1) % stops.size();
+        final boolean hasNext = stops.size() > 1;
+        if (hasNext && stop.equals(from)
+                || hasNext && stop.equals(stops.get(nextIndex))) {
             return Optional.of(TradeRouteProblem.SAME_STOP);
         }
         // A leg to or from a lost colony cannot be judged; it stays visible as
@@ -1809,12 +1832,12 @@ public class Model {
         // lost stops can be mended one stop at a time.
         final boolean fromLost = isLostTradeRouteStop(owner, from);
         final boolean nextLost = hasNext
-                && isLostTradeRouteStop(owner, stops.get(stopIndex + 1));
-        if (!fromLost
+                && isLostTradeRouteStop(owner, stops.get(nextIndex));
+        if (hasNext && !fromLost
                 && !tradeRouteRules.isLegalLeg(owner, route.getKind(), from,
                         stop)
                 || hasNext && !nextLost && !tradeRouteRules.isLegalLeg(owner,
-                        route.getKind(), stop, stops.get(stopIndex + 1))) {
+                        route.getKind(), stop, stops.get(nextIndex))) {
             return Optional.of(TradeRouteProblem.STOP_NOT_REACHABLE);
         }
         return Optional.empty();
@@ -1823,7 +1846,7 @@ public class Model {
     /**
      * Replaces the identity of one stop after every check of
      * {@link #getTradeRouteStopEditProblem} passes. The route keeps its ID,
-     * name, owner, kind, start and stop count; the stop keeps its cargo policy.
+     * name, owner, kind and stop count; the stop keeps its cargo policy.
      *
      * @return the stored replacement route
      * @throws IllegalArgumentException when a rule rejects the edit

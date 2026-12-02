@@ -1441,3 +1441,10 @@ přesune jednotku z `from` na její již platnou modelovou polohu `to`; jiný c�
 odmítne. První scéna ji používá bezprostředně po `found`: zakladatel ID 0
 plynule přejde z [25,15] na přidělené pole [25,14] během 1 200 ms. Herní
 přiřazení práce zůstává součástí založení kolonie. Lokální přejímku dokládá [funkční evidence](functional-tests.md#demo-studio-hover-identity-and-founder-walk-2026-11-25).
+
+
+## Jediný seznam zastávek obchodní trasy — 2. prosince 2026
+
+1. `model.TradeRoute` a `model.store.TradeRoutePo` ukládají jen cyklický seznam zastávek; samostatný `startColonyId` byl odstraněn. `Model.createTradeRoute` zahrne město vybrané při založení jako běžnou zastávku, pokud v seznamu ještě není. Validace úprav i `TradeRoutePlanner` vycházejí ze sousedních zastávek tohoto seznamu, včetně návratu z poslední na první. Připravené scénáře používají aktuální schéma; migrace hráčských uložených her se nepřidává.
+2. `gui.screen.game.gamepanel.TradeRoutePlanningPainter` sdílí geometrii tahů mezi kresbou a detekcí zásahu. `TradeRoutePlanning` vybírá a zvýrazňuje podle bodu na canvasu a skutečné šířky tahu včetně obrysu a námořního čárkování. Modelová políčka nadále určují cestu dopravce, nikoli klikací oblast.
+3. Odpovědnosti balíčků zůstávají stejné. [Chování hráče](ux.md#planovani-obchodnich-tras), [funkční evidence](functional-tests.md#trade-route-stops-and-stroke-selection-2026-12-02).

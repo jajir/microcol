@@ -75,20 +75,15 @@ final class TradeRoutePlanner {
     }
 
     /**
-     * The leg from the starting colony to the first stop, the legs between
-     * successive stops, and the leg back from the last stop to the first one,
-     * as a repeating carrier travels them. A stop pair is listed once.
+     * The legs between successive stops and back from the last to the first, as
+     * a repeating carrier travels them. A stop pair is listed once.
      */
     private static List<List<TradeRouteStop>> legPairs(final TradeRoute route) {
         final List<TradeRouteStop> stops = route.getStops();
         final List<List<TradeRouteStop>> pairs = new ArrayList<>();
-        addPair(pairs, TradeRouteStop.ofColony(route.getStartColonyId()),
-                stops.get(0));
-        for (int index = 0; index + 1 < stops.size(); index++) {
-            addPair(pairs, stops.get(index), stops.get(index + 1));
-        }
-        if (stops.size() > 1) {
-            addPair(pairs, stops.get(stops.size() - 1), stops.get(0));
+        for (int index = 0; index < stops.size(); index++) {
+            addPair(pairs, stops.get(Math.floorMod(index - 1, stops.size())),
+                    stops.get(index));
         }
         return pairs;
     }

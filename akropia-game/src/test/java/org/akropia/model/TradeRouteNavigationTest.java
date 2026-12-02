@@ -341,6 +341,8 @@ class TradeRouteNavigationTest {
         final World w = new World();
         TradeRoute route = w.model.createTradeRoute(w.dutch, "Europe only",
                 TradeRouteKind.SEA, DELFT, List.of(TradeRouteStop.europe()));
+        route = w.model.updateTradeRoute(w.dutch, route,
+                List.of(TradeRouteStop.europe()), route.getMode());
         route = w.model.configureTradeRouteStopCargo(w.dutch, route, 0,
                 List.of(GoodsType.OLIVE_OIL), List.of());
         w.model.getEurope().getPort().placeShipToPort(w.ship);

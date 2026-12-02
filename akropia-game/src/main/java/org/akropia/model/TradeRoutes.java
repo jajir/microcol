@@ -58,16 +58,12 @@ final class TradeRoutes {
 
     private static TradeRoute restore(final Model model,
             final Integer nextColonyId, final TradeRoutePo po) {
-        Preconditions.checkArgument(po != null && po.getId() != null
-                && po.getId() >= 0 && po.getOwnerName() != null
-                && po.getName() != null && po.getKind() != null
-                && po.getStartColonyId() != null && po.getMode() != null
-                && po.getStops() != null && po.getStops().size() >= 1,
-                "Invalid trade route");
         Preconditions.checkArgument(
-                po.getStartColonyId() >= 0
-                        && po.getStartColonyId() < nextColonyId,
-                "Trade route refers to an unallocated colony id");
+                po != null && po.getId() != null && po.getId() >= 0
+                        && po.getOwnerName() != null && po.getName() != null
+                        && po.getKind() != null && po.getMode() != null
+                        && po.getStops() != null && po.getStops().size() >= 1,
+                "Invalid trade route");
         final Player owner = model.getPlayerStore().getPlayers().stream()
                 .filter(player -> player.getName().equals(po.getOwnerName())
                         && player.isColonialNation())
@@ -98,7 +94,7 @@ final class TradeRoutes {
                     .withCargo(stopPo.getUnloadGoods(), stopPo.getLoadGoods()));
         }
         return new TradeRoute(po.getId(), owner, po.getName(), po.getKind(),
-                po.getStartColonyId(), stops, po.getMode());
+                stops, po.getMode());
     }
 
     List<TradeRoute> getRoutes(final Player owner) {
@@ -127,8 +123,8 @@ final class TradeRoutes {
     }
 
     /**
-     * Replaces one stop of a stored route. The ID, name, owner, kind, start and
-     * stop order stay the same; the caller has already validated the stop.
+     * Replaces one stop of a stored route. The ID, name, owner, kind and stop
+     * order stay the same; the caller has already validated the stop.
      *
      * @param route     required stored route, by identity
      * @param stopIndex index of the stop in {@code route}
@@ -147,7 +143,7 @@ final class TradeRoutes {
 
     /**
      * Replaces the stops and mode of a stored route. The ID, name, owner, kind
-     * and start stay the same; the caller has already validated the change.
+     * stay the same; the caller has already validated the change.
      *
      * @param route required stored route, by identity
      * @param stops required stops in travel order
@@ -160,8 +156,8 @@ final class TradeRoutes {
         Preconditions.checkState(at >= 0, "Trade route %s is not stored",
                 route.getId());
         final TradeRoute updated = new TradeRoute(route.getId(),
-                route.getOwner(), route.getName(), route.getKind(),
-                route.getStartColonyId(), stops, mode);
+                route.getOwner(), route.getName(), route.getKind(), stops,
+                mode);
         routes.set(at, updated);
         return updated;
     }
@@ -273,11 +269,11 @@ final class TradeRoutes {
      * @return the stored route with its new stable ID
      */
     TradeRoute add(final Player owner, final String name,
-            final TradeRouteKind kind, final int startColonyId,
-            final List<TradeRouteStop> stops, final TradeRouteMode mode) {
+            final TradeRouteKind kind, final List<TradeRouteStop> stops,
+            final TradeRouteMode mode) {
         Preconditions.checkState(hasIdCapacity(), "No trade route id left");
         final TradeRoute route = new TradeRoute(nextId, owner,
-                ColonyNames.normalize(name), kind, startColonyId, stops, mode);
+                ColonyNames.normalize(name), kind, stops, mode);
         routes.add(route);
         nextId++;
         return route;
@@ -295,7 +291,6 @@ final class TradeRoutes {
         po.setOwnerName(route.getOwner().getName());
         po.setName(route.getName());
         po.setKind(route.getKind());
-        po.setStartColonyId(route.getStartColonyId());
         po.setMode(route.getMode());
         po.setStops(route.getStops().stream().map(TradeRoutes::savePoStop)
                 .collect(Collectors.toList()));

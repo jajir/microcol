@@ -363,18 +363,18 @@ public class TC_118_F109_trade_route_assignment_test
                 NEW_AMSTERDAM_LOCATION, BETWEEN_TOWNS_LOCATION, DELFT_LOCATION);
         planner.verifyDrawnConnectionCount("Ore Cart", TradeRouteKind.SEA, 0);
 
-        // Hovering the shared town names both routes.
-        game.hoverTile(DELFT_LOCATION);
+        // Hovering the actual overlap names both visible strokes.
+        planner.hoverOverlappingRoutes("Idle cart", "Ore Cart");
         planner.verifyStatusBar(
-                "Routes here: Idle cart: Land route, stops: 1, Carriers: Wagon #6. "
+                "Routes here: Idle cart: Land route, stops: 2, Carriers: Wagon #6. "
                         + "Ore Cart: Land route, stops: 2, No carrier assigned.");
         planner.captureScreen("trade-route-planner-overlap.png");
 
         // Clicks on the shared square step through the routes there; the
         // list picks either one by name.
-        planner.clickMap(DELFT_LOCATION);
+        planner.clickHoveredMap();
         planner.verifySelectedRoute("Idle cart");
-        planner.clickMap(DELFT_LOCATION);
+        planner.clickHoveredMap();
         planner.verifySelectedRoute("Ore Cart");
         planner.chooseRoute("Idle cart");
         planner.verifySelectedRoute("Idle cart");

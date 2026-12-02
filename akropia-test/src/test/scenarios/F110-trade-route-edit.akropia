@@ -238,7 +238,6 @@
         "name": "Ore cart",
         "kind": "LAND",
         "mode": "TOUCH_AND_GO",
-        "startColonyId": 0,
         "stops": [
           {
             "europe": false,
@@ -263,34 +262,38 @@
         ]
       },
       {
-        "id": 1,
-        "ownerName": "Dutch",
-        "name": "Lost cart",
-        "kind": "LAND",
-        "mode": "TOUCH_AND_GO",
-        "startColonyId": 0,
-        "stops": [
-          {
-            "europe": false,
-            "colonyId": 1,
-            "unloadGoods": [],
-            "loadGoods": []
-          },
-          {
-            "europe": false,
-            "colonyId": 3,
-            "unloadGoods": [],
-            "loadGoods": []
-          }
-        ]
-      },
+  "id": 1,
+  "ownerName": "Dutch",
+  "name": "Lost cart",
+  "kind": "LAND",
+  "mode": "TOUCH_AND_GO",
+  "stops": [
+    {
+      "europe": false,
+      "colonyId": 1,
+      "unloadGoods": [],
+      "loadGoods": []
+    },
+    {
+      "europe": false,
+      "colonyId": 3,
+      "unloadGoods": [],
+      "loadGoods": []
+    },
+    {
+      "europe": false,
+      "colonyId": 0,
+      "unloadGoods": [],
+      "loadGoods": []
+    }
+  ]
+},
       {
         "id": 2,
         "ownerName": "Dutch",
         "name": "Atlantic run",
         "kind": "SEA",
         "mode": "TOUCH_AND_GO",
-        "startColonyId": 1,
         "stops": [
           {
             "europe": true,

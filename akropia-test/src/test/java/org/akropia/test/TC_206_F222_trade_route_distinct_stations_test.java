@@ -45,20 +45,26 @@ public class TC_206_F222_trade_route_distinct_stations_test
         final GamePage game = WelcomePage.of(getContext()).loadGame();
         final ColonyScreen colony = game.openColonyAt(A1_LOCATION, "A1");
 
-        // A land route from A1 with A2 as its only stop.
+        // A new land route includes A1 and A2 as ordinary stops.
         final TradeRouteDialog route = new TradeRouteDialog(getContext());
         route.open();
         route.enterName("Grid Run");
         route.chooseKind(TradeRouteKind.LAND);
         route.chooseStop(0, A2);
         route.create();
-        route.verifyStoredRoute("Grid Run", TradeRouteKind.LAND, "A2");
+        route.verifyStoredRoute("Grid Run", TradeRouteKind.LAND, "A1", "A2");
 
         // Add destination offers every legal colony except the chosen one.
         final TradeRouteCargoDialog cargo = new TradeRouteCargoDialog(
                 getContext());
         cargo.open();
         cargo.chooseRoute("Grid Run");
+        cargo.verifyStopChoices("1. A1", "2. A2");
+        cargo.verifyAddStationOffers("A3", "B1", "B2", "B3", "C1", "C2", "C3",
+                "D1", "D2", "D3");
+        // The original city can be removed and later added just like any stop.
+        cargo.removeStation(0);
+        cargo.verifyStoredStops("Grid Run", "A2");
         cargo.verifyStopChoices("1. A2");
         cargo.verifyAddStationOffers("A1", "A3", "B1", "B2", "B3", "C1", "C2",
                 "C3", "D1", "D2", "D3");

@@ -17,8 +17,8 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 class DialogCarrierTradeRouteTest {
     @ParameterizedTest
-    @CsvSource(delimiter = '|', value = { "1 | Route — A1",
-            "3 | Route — A1, A2, A3", "4 | Route — A1, A2, A3, …" })
+    @CsvSource(delimiter = '|', value = { "1 | Route — D3, A1",
+            "3 | Route — D3, A1, A2, …", "4 | Route — D3, A1, A2, …" })
     void colonyPreviewHasAtMostThreeNames(final int count,
             final String expected) {
         final Model model = Model.make(new GameModelPoDao()

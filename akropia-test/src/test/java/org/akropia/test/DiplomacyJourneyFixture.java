@@ -290,9 +290,8 @@ final class DiplomacyJourneyFixture {
         units.add(resident);
         model.add("tradeRoutes", gson.fromJson("[{\"id\": 0, "
                 + "\"ownerName\": \"France\", \"name\": \"" + ROUTE + "\", "
-                + "\"mode\": \"TOUCH_AND_GO\", \"kind\": \"SEA\", \"startColonyId\": "
-                + HIDDEN_QUEBEC
-                + ", \"stops\": [{\"europe\": false, \"colonyId\": "
+                + "\"mode\": \"TOUCH_AND_GO\", \"kind\": \"SEA\", "
+                + "\"stops\": [{\"europe\": false, \"colonyId\": "
                 + FORT_ORLEANS + ", \"unloadGoods\": [], \"loadGoods\": []}, "
                 + "{\"europe\": false, \"colonyId\": " + HIDDEN_QUEBEC
                 + ", \"unloadGoods\": [], \"loadGoods\": []}]}]",

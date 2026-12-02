@@ -56,7 +56,10 @@ public final class CarrierRoutePage extends AbstractScreen {
             for (int i = 0; i < 20; i++) {
                 getModel().createTradeRoute(template.getOwner(),
                         String.format("ZZ extra %02d", i), template.getKind(),
-                        template.getStartColonyId(), template.getStops());
+                        template.getStops().stream()
+                                .filter(stop -> !stop.isEurope()).findFirst()
+                                .orElseThrow().getColonyId(),
+                        template.getStops());
             }
         });
     }

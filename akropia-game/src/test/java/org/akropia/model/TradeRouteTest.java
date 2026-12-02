@@ -50,6 +50,47 @@ class TradeRouteTest {
     }
 
     @Test
+    void startingColonyIsAnOrdinarySavedStop() {
+        final Model model = load(fixture().getModel());
+        final Player owner = owner(model);
+        TradeRoute route = model.createTradeRoute(owner, "Two towns",
+                TradeRouteKind.LAND, NEW_AMSTERDAM, List.of(colony(DELFT)));
+        assertEquals(List.of(colony(NEW_AMSTERDAM), colony(DELFT)),
+                route.getStops());
+        assertEquals(2,
+                model.getTradeRoutePreview(owner, route).getLegs().size());
+        final Model restored = load(model.save());
+        assertEquals(route.getStops(),
+                restored.getTradeRoutes(owner(restored)).get(0).getStops());
+
+        route = model.updateTradeRoute(owner, route,
+                List.of(colony(DELFT), colony(NEW_AMSTERDAM).withCargo(
+                        List.of(GoodsType.ORE), List.of(GoodsType.GRAIN))),
+                route.getMode());
+        assertEquals(NEW_AMSTERDAM, route.getStops().get(1).getColonyId());
+        assertEquals(List.of(GoodsType.GRAIN),
+                route.getStops().get(1).getLoadGoods());
+        route = model.updateTradeRoute(owner, route, List.of(colony(DELFT)),
+                route.getMode());
+        assertEquals(List.of(colony(DELFT)), route.getStops());
+        assertTrue(
+                model.getTradeRoutePreview(owner, route).getLegs().isEmpty());
+        final Model afterRemoval = load(model.save());
+        assertEquals(List.of(colony(DELFT)), afterRemoval
+                .getTradeRoutes(owner(afterRemoval)).get(0).getStops());
+    }
+
+    @Test
+    void invalidLastStopIsRejectedBeforeMutation() {
+        final Model model = load(fixture().getModel());
+        assertEquals(Optional.of(TradeRouteProblem.STOP_UNAVAILABLE),
+                model.getTradeRouteProblem(owner(model), "Invalid",
+                        TradeRouteKind.LAND, NEW_AMSTERDAM,
+                        java.util.Arrays.asList((TradeRouteStop) null)));
+        assertTrue(model.getTradeRoutes(owner(model)).isEmpty());
+    }
+
+    @Test
     void landRouteWithOneStopKeepsIdentityNameAndOrder() {
         final Model model = load(fixture().getModel());
         final Player owner = owner(model);
@@ -59,8 +100,8 @@ class TradeRouteTest {
         assertEquals("Wagon Road", route.getName());
         assertEquals(TradeRouteKind.LAND, route.getKind());
         assertSame(owner, route.getOwner());
-        assertEquals(NEW_AMSTERDAM, route.getStartColonyId());
-        assertEquals(List.of(colony(DELFT)), route.getStops());
+        assertEquals(List.of(colony(NEW_AMSTERDAM), colony(DELFT)),
+                route.getStops());
         assertEquals(List.of(route), model.getTradeRoutes(owner));
         assertEquals(1, model.save().getNextTradeRouteId());
     }
@@ -259,7 +300,6 @@ class TradeRouteTest {
         po.setName(name);
         po.setKind(TradeRouteKind.LAND);
         po.setMode(TradeRouteMode.TOUCH_AND_GO);
-        po.setStartColonyId(0);
         po.setStops(List.of(stop));
         return po;
     }
@@ -310,7 +350,6 @@ class TradeRouteTest {
         route.setName("Broken");
         route.setKind(TradeRouteKind.SEA);
         route.setMode(TradeRouteMode.TOUCH_AND_GO);
-        route.setStartColonyId(DELFT);
         final TradeRouteStopPo stop = new TradeRouteStopPo();
         stop.setEurope(true);
         stop.setColonyId(DELFT);

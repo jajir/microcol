@@ -16,18 +16,16 @@ public final class TradeRoute {
     private final Player owner;
     private final String name;
     private final TradeRouteKind kind;
-    private final int startColonyId;
     private final List<TradeRouteStop> stops;
     private final TradeRouteMode mode;
 
     TradeRoute(final int id, final Player owner, final String name,
-            final TradeRouteKind kind, final int startColonyId,
-            final List<TradeRouteStop> stops, final TradeRouteMode mode) {
+            final TradeRouteKind kind, final List<TradeRouteStop> stops,
+            final TradeRouteMode mode) {
         this.id = id;
         this.owner = owner;
         this.name = name;
         this.kind = kind;
-        this.startColonyId = startColonyId;
         this.stops = ImmutableList.copyOf(stops);
         this.mode = Preconditions.checkNotNull(mode, "Mode is null");
     }
@@ -47,10 +45,6 @@ public final class TradeRoute {
 
     public TradeRouteKind getKind() {
         return kind;
-    }
-
-    public int getStartColonyId() {
-        return startColonyId;
     }
 
     /** @return stops in travel order, at least one */

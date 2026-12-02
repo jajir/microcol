@@ -5,7 +5,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import org.akropia.gui.Point;
 import org.akropia.gui.Tile;
@@ -22,6 +21,12 @@ import com.google.inject.Inject;
 import javafx.geometry.VPos;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Path;
+import javafx.scene.shape.Shape;
+import javafx.scene.shape.MoveTo;
+import javafx.scene.shape.LineTo;
+import javafx.scene.shape.QuadCurveTo;
+import javafx.scene.shape.PathElement;
 import javafx.scene.shape.StrokeLineCap;
 import javafx.scene.shape.StrokeLineJoin;
 import javafx.scene.text.Font;
@@ -49,16 +54,12 @@ final class TradeRoutePlanningPainter {
 
     private final TradeRoutePlanning planning;
 
-    private final MouseOverTileManager mouseOverTileManager;
-
     private final I18n i18n;
 
     @Inject
     TradeRoutePlanningPainter(final TradeRoutePlanning planning,
-            final MouseOverTileManager mouseOverTileManager, final I18n i18n) {
+            final I18n i18n) {
         this.planning = Preconditions.checkNotNull(planning);
-        this.mouseOverTileManager = Preconditions
-                .checkNotNull(mouseOverTileManager);
         this.i18n = Preconditions.checkNotNull(i18n);
     }
 
@@ -76,10 +77,6 @@ final class TradeRoutePlanningPainter {
     void paintRoutes(final GraphicsContext graphics, final Area area) {
         final List<TradeRoutePreview> previews = planning.getPreviews();
         final Optional<Integer> selected = planning.getSelectedRouteId();
-        final Set<Integer> hovered = mouseOverTileManager.getMouseOverTile()
-                .map(planning::getRoutesAt).orElse(List.of()).stream()
-                .map(preview -> preview.getRoute().getId())
-                .collect(Collectors.toSet());
         final Set<Location> europe = new LinkedHashSet<>();
         graphics.save();
         try {
@@ -89,14 +86,14 @@ final class TradeRoutePlanningPainter {
                 final int id = previews.get(lane).getRoute().getId();
                 if (!selected.filter(value -> value == id).isPresent()) {
                     paintRoute(graphics, area, previews.get(lane), lane,
-                            hovered.contains(id) ? 4.5 : 3, europe);
+                            planning.strokeWidth(previews.get(lane)), europe);
                 }
             }
             for (int lane = 0; lane < previews.size(); lane++) {
                 final int id = previews.get(lane).getRoute().getId();
                 if (selected.filter(value -> value == id).isPresent()) {
-                    paintRoute(graphics, area, previews.get(lane), lane, 6,
-                            europe);
+                    paintRoute(graphics, area, previews.get(lane), lane,
+                            planning.strokeWidth(previews.get(lane)), europe);
                 }
             }
             europe.forEach(at -> paintEurope(graphics, area, at));
@@ -130,12 +127,13 @@ final class TradeRoutePlanningPainter {
             final boolean dashed = preview.getCarrier().isEmpty()
                     && connections.get(index).getKind() == TradeRouteKind.SEA;
             graphics.setLineDashes(dashed ? new double[] { 11, 7 } : null);
+            final Path path = linePath(line);
             graphics.setStroke(UNDERLINE);
             graphics.setLineWidth(width + 3);
-            stroke(graphics, line);
+            stroke(graphics, path);
             graphics.setStroke(ink);
             graphics.setLineWidth(width);
-            stroke(graphics, line);
+            stroke(graphics, path);
         }
         graphics.setLineDashes(null);
     }
@@ -209,25 +207,73 @@ final class TradeRoutePlanningPainter {
      * A soft curve: each tile center pulls the line toward it, and the line
      * passes the midpoints between centers, so corners become bends.
      */
-    private static void stroke(final GraphicsContext graphics,
-            final double[][] line) {
+    static Path linePath(final double[][] line) {
         final double[] xs = line[0];
         final double[] ys = line[1];
+        final Path path = new Path();
+        path.setFill(null);
+        path.setStroke(Color.BLACK);
+        path.setStrokeLineCap(StrokeLineCap.ROUND);
+        path.setStrokeLineJoin(StrokeLineJoin.ROUND);
         if (xs.length < 2) {
-            return;
+            return path;
         }
-        graphics.beginPath();
-        graphics.moveTo(xs[0], ys[0]);
+        path.getElements().add(new MoveTo(xs[0], ys[0]));
         for (int index = 1; index < xs.length - 1; index++) {
-            graphics.quadraticCurveTo(xs[index], ys[index],
-                    (xs[index] + xs[index + 1]) / 2,
-                    (ys[index] + ys[index + 1]) / 2);
+            path.getElements()
+                    .add(new QuadCurveTo(xs[index], ys[index],
+                            (xs[index] + xs[index + 1]) / 2,
+                            (ys[index] + ys[index + 1]) / 2));
         }
-        graphics.lineTo(xs[xs.length - 1], ys[ys.length - 1]);
+        path.getElements()
+                .add(new LineTo(xs[xs.length - 1], ys[ys.length - 1]));
+        return path;
+    }
+
+    static boolean contains(final TradeRoutePreview preview, final Area area,
+            final int lane, final double width, final Point point) {
+        final double offset = (Math.floorMod(lane, 5) - 2) * LANE;
+        final List<double[][]> lines = lines(preview, area, offset);
+        for (int index = 0; index < lines.size(); index++) {
+            final Path path = linePath(lines.get(index));
+            path.setStrokeWidth(width + 3);
+            if (preview.getCarrier().isEmpty() && preview.getConnections()
+                    .get(index).getKind() == TradeRouteKind.SEA) {
+                path.getStrokeDashArray().setAll(11.0, 7.0);
+            }
+            if (containsStroke(path, point.getX(), point.getY())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    static boolean containsStroke(final Path path, final double x,
+            final double y) {
+        // Shape.contains ignores dash gaps; the stroked area preserves them.
+        return path.getStrokeDashArray().isEmpty() ? path.contains(x, y)
+                : Shape.union(path, new Path()).contains(x, y);
+    }
+
+    private static void stroke(final GraphicsContext graphics,
+            final Path path) {
+        graphics.beginPath();
+        for (final PathElement element : path.getElements()) {
+            if (element instanceof MoveTo) {
+                final MoveTo move = (MoveTo) element;
+                graphics.moveTo(move.getX(), move.getY());
+            } else if (element instanceof QuadCurveTo) {
+                final QuadCurveTo curve = (QuadCurveTo) element;
+                graphics.quadraticCurveTo(curve.getControlX(),
+                        curve.getControlY(), curve.getX(), curve.getY());
+            } else {
+                final LineTo end = (LineTo) element;
+                graphics.lineTo(end.getX(), end.getY());
+            }
+        }
         graphics.stroke();
     }
 
-    /** Europe is a stop out on the high sea, where its ships depart. */
     private void paintEurope(final GraphicsContext graphics, final Area area,
             final Location at) {
         final Point corner = area.convertToCanvasPoint(at);

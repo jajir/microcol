@@ -142,29 +142,29 @@ public final class TradeRoutePlanningPage extends AbstractScreen {
     public void editSelected() {
         final TradeRoutePreview selected = planning().getSelected()
                 .orElseThrow();
-        final Location square = routeSquare(selected);
+        final Point point = revealRoutePoint(selected);
         final List<TradeRoutePreview> overlapping = planning()
-                .getRoutesAt(square);
+                .getRoutesAt(point, getContext().getArea());
         final int index = overlapping.indexOf(selected);
         chooseRoute(overlapping
                 .get((index + overlapping.size() - 1) % overlapping.size())
                 .getRoute().getName());
         getRobot().sleep(600);
-        doubleClickMap(square);
+        doubleClickPoint(point);
     }
 
     /** Selects the named route using clicks on its drawn map path. */
     public void chooseRoute(final String name) {
-        final TradeRoutePreview route = previewOf(name);
-        final Location square = routeSquare(route);
-        for (int attempt = 0; attempt <= planning().getRoutesAt(square)
+        final Point point = revealRoutePoint(previewOf(name));
+        for (int attempt = 0; attempt <= planning().getPreviews()
                 .size(); attempt++) {
             if (planning().getSelected().filter(
                     selected -> selected.getRoute().getName().equals(name))
                     .isPresent()) {
                 return;
             }
-            clickMap(square);
+            hoverPoint(point);
+            clickHoveredMap();
         }
         throw new IllegalStateException("Cannot select route on map: " + name);
     }
@@ -175,8 +175,78 @@ public final class TradeRoutePlanningPage extends AbstractScreen {
         GamePage.of(getContext()).clickTile(square);
     }
 
+    private Point revealRoutePoint(final TradeRoutePreview route) {
+        GamePage.of(getContext()).revealTile(routeSquare(route));
+        final int lane = planning().getPreviews().indexOf(route);
+        final double offset = (Math.floorMod(lane, 5) - 2) * 3.5;
+        return getContext().getArea().convertToCanvasPoint(routeSquare(route))
+                .add(org.akropia.gui.Tile.TILE_CENTER)
+                .add(Point.of(offset, -offset));
+    }
+
+    private void hoverPoint(final Point point) {
+        final javafx.scene.canvas.Canvas canvas = getContext()
+                .getClassFromGuice(
+                        org.akropia.gui.screen.game.gamepanel.GamePanelComponent.class)
+                .getCanvas();
+        final javafx.geometry.Point2D screen = canvas
+                .localToScreen(point.getX(), point.getY());
+        getRobot().moveTo(screen.getX(), screen.getY());
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    public void hoverRoute(final String name) {
+        hoverPoint(revealRoutePoint(previewOf(name)));
+    }
+
+    public void hoverOverlappingRoutes(final String first,
+            final String second) {
+        final Point one = revealRoutePoint(previewOf(first));
+        final Point two = revealRoutePoint(previewOf(second));
+        hoverPoint(one.add(two).divide(2));
+    }
+
+    public void clickHoveredMap() {
+        getRobot().sleep(600);
+        getRobot().clickOn(MouseButton.PRIMARY);
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    public void doubleClickRoute(final String name) {
+        getRobot().sleep(600);
+        doubleClickPoint(revealRoutePoint(previewOf(name)));
+    }
+
+    private void doubleClickPoint(final Point point) {
+        hoverPoint(point);
+        getRobot().doubleClickOn(MouseButton.PRIMARY);
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    /** The center of a route tile can still be outside its shifted stroke. */
+    public void clickBesideRoute(final String name, final boolean doubleClick) {
+        final Point point = revealRoutePoint(previewOf(name))
+                .add(Point.of(-12, -12));
+        getRobot().sleep(600);
+        hoverPoint(point);
+        if (doubleClick) {
+            getRobot().doubleClickOn(MouseButton.PRIMARY);
+        } else {
+            getRobot().clickOn(MouseButton.PRIMARY);
+        }
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
     private Location routeSquare(final TradeRoutePreview route) {
-        return route.getConnections().get(0).getSquares().get(0);
+        final List<Location> squares = route.getConnections().get(0)
+                .getSquares();
+        final Location first = squares.get(0);
+        final Location last = squares.get(squares.size() - 1);
+        // The painter starts each dashed stroke at this canonical endpoint.
+        return first.getX() < last.getX()
+                || first.getX() == last.getX() && first.getY() <= last.getY()
+                        ? first
+                        : last;
     }
 
     public void doubleClickMap(final Location location) {

@@ -193,7 +193,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         route.verifyDialogClosed();
         route.verifyStoredRoutes(2);
         route.verifyStoredRoute("Přístav svobody 🌊", TradeRouteKind.LAND,
-                "Delft");
+                "New Amsterdam", "Delft");
         colony.close();
     }
 
@@ -300,7 +300,8 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         route.chooseStop(0, DELFT);
         route.create();
         route.verifyDialogClosed();
-        route.verifyStoredRoute("Wagon Road", TradeRouteKind.LAND, "Delft");
+        route.verifyStoredRoute("Wagon Road", TradeRouteKind.LAND,
+                "New Amsterdam", "Delft");
         planner.verifyMessage("Route Wagon Road was created.");
         planner.verifyPlannedRoutes("Wagon Road");
         planner.chooseRoute("Wagon Road");
@@ -309,16 +310,28 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         planner.verifyCarriers("No carrier assigned");
         planner.verifyPreviewNote(
                 "No carrier yet: the grey lines show where a wagon (solid) or a ship (dashed) could travel. The route kind does not change: Land route.");
-        planner.verifyStops("1. Delft — unload: nothing; load: nothing");
+        planner.verifyStops(
+                "1. New Amsterdam — unload: nothing; load: nothing\n"
+                        + "2. Delft — unload: nothing; load: nothing");
         planner.verifyLegsContain("New Amsterdam → Delft: by land");
         planner.verifyRouteDrawnOver("Wagon Road", Location.of(24, 16));
         planner.verifyRouteDrawnOver("Wagon Road", Location.of(28, 16));
 
-        // Hovering a town on the route names it; clicking it keeps the
-        // planner open instead of opening the colony.
-        game.hoverTile(Location.of(28, 16));
+        // The original town has the same reorder controls as every stop.
+        final org.akropia.page.TradeRouteCargoDialog cargo = new org.akropia.page.TradeRouteCargoDialog(
+                getContext());
+        planner.editSelected();
+        cargo.verifyStopChoices("1. New Amsterdam", "2. Delft");
+        cargo.moveStationDown(0);
+        cargo.verifyStoredStops("Wagon Road", "Delft", "New Amsterdam");
+        cargo.moveStationUp(1);
+        cargo.verifyStoredStops("Wagon Road", "New Amsterdam", "Delft");
+        cargo.close();
+
+        // Hovering the stroke names it; a map click does not open a colony.
+        planner.hoverRoute("Wagon Road");
         planner.verifyStatusBar(
-                "Wagon Road: Land route, stops: 1, No carrier assigned.");
+                "Wagon Road: Land route, stops: 2, No carrier assigned.");
         planner.captureScreen("trade-route-planner-route.png");
         game.clickTile(Location.of(28, 16));
         planner.verifyPlannerShown(true);
@@ -345,7 +358,8 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         planner.chooseRoute("Wagon Road");
         planner.verifySelectedRoute("Wagon Road");
         planner.verifyPathStatus("Paths: all stops are reachable.");
-        route.verifyStoredRoute("Wagon Road", TradeRouteKind.LAND, "Delft");
+        route.verifyStoredRoute("Wagon Road", TradeRouteKind.LAND,
+                "New Amsterdam", "Delft");
 
         // Escape leaves the planner as well.
         planner.pressEscape();
@@ -388,13 +402,14 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         route.enterName("Povozová cesta");
         route.chooseStop(0, NEW_AMSTERDAM);
         route.create();
-        route.verifyStoredRoute("Povozová cesta", TradeRouteKind.LAND,
+        route.verifyStoredRoute("Povozová cesta", TradeRouteKind.LAND, "Delft",
                 "New Amsterdam");
         planner.chooseRoute("Povozová cesta");
         planner.verifySelectedRoute("Povozová cesta");
         planner.verifyKind("Pozemní trasa");
         planner.verifyCarriers("Bez přiřazeného dopravce");
-        planner.verifyStops("1. New Amsterdam — vyložit: nic; naložit: nic");
+        planner.verifyStops("1. Delft — vyložit: nic; naložit: nic\n"
+                + "2. New Amsterdam — vyložit: nic; naložit: nic");
         planner.verifyLegsContain("Delft → New Amsterdam: po souši");
         planner.captureScreen("trade-route-planner-czech.png");
 

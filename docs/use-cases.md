@@ -1790,3 +1790,8 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
 2. TC03/81/150/152/154 ověřují jediné oznámení nezávislosti a zachovávají
    následné kontroly herních důsledků. Skutečnou přejímku zaznamenává
    [regresní evidence](functional-tests.md#regression-repair-run-46382134703-30-november-2026).
+
+
+## Obchodní zastávky a výběr čáry — 2. prosince 2026
+
+1. UC-029/030: `TC_116_F107_trade_route_creation_test` ověřuje obě města po vytvoření a Continue; `TC_119_F110_trade_route_edit_test.TC_09_planner_map_double_click_opens_the_clicked_route_details` ověřuje výběr přímo na čáře, odmítnutí kliknutí vedle čáry a otevření editoru dvojklikem. Modelové testy pokrývají běžné úpravy původní zastávky a shodu uloženého cyklu s mapovým náhledem; `TradeRoutePlanningPainterTest` hranice zásahu křivek. [Výsledky přejímky](functional-tests.md#trade-route-stops-and-stroke-selection-2026-12-02) jsou oddělené od popisu pokrytí.

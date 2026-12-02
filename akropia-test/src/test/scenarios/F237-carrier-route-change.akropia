@@ -194,28 +194,32 @@
     "nextTradeRouteId": 3,
     "tradeRoutes": [
       {
-        "id": 0,
-        "ownerName": "Dutch",
-        "name": "Idle cart",
-        "kind": "LAND",
-        "mode": "TOUCH_AND_GO",
-        "startColonyId": 0,
-        "stops": [
-          {
-            "europe": false,
-            "colonyId": 1,
-            "unloadGoods": [],
-            "loadGoods": []
-          }
-        ]
-      },
+  "id": 0,
+  "ownerName": "Dutch",
+  "name": "Idle cart",
+  "kind": "LAND",
+  "mode": "TOUCH_AND_GO",
+  "stops": [
+    {
+      "europe": false,
+      "colonyId": 1,
+      "unloadGoods": [],
+      "loadGoods": []
+    },
+    {
+      "europe": false,
+      "colonyId": 0,
+      "unloadGoods": [],
+      "loadGoods": []
+    }
+  ]
+},
       {
         "id": 1,
         "ownerName": "Dutch",
         "name": "Supply circuit",
         "kind": "LAND",
         "mode": "TOUCH_AND_GO",
-        "startColonyId": 0,
         "stops": [
           {
             "europe": false,
@@ -237,7 +241,6 @@
         "name": "Ocean circuit",
         "kind": "SEA",
         "mode": "TOUCH_AND_GO",
-        "startColonyId": 1,
         "stops": [
           {
             "europe": true,

@@ -131,6 +131,7 @@ public final class GamePanelMouseListener {
             }
         });
         gamePanelComponent.getCanvas().setOnMouseExited(e -> {
+            tradeRoutePlanning.hoverAt(null, gamePanelView.getArea());
             mouseOverTileManager.clearMouseOverTile();
             eventBus.post(
                     new org.akropia.gui.screen.game.components.StatusBarMessageEvent(
@@ -175,6 +176,7 @@ public final class GamePanelMouseListener {
     private void onMousePressed(final MouseEvent e) {
         final Point pressedAt = Point.of(e.getX(), e.getY());
         lastMousePosition = Optional.of(pressedAt);
+        tradeRoutePlanning.hoverAt(pressedAt, gamePanelView.getArea());
         canvas.requestFocus();
         gameButtons.get().hideUnitActions();
         contextPress = null;
@@ -204,11 +206,15 @@ public final class GamePanelMouseListener {
                 if (e.isPrimaryButtonDown()) {
                     if (e.getClickCount() == 2) {
                         tradeRoutePlanning.getSelected()
-                                .filter(route -> route.passes(location))
+                                .filter(route -> tradeRoutePlanning
+                                        .getRoutesAt(pressedAt,
+                                                gamePanelView.getArea())
+                                        .contains(route))
                                 .ifPresent(route -> tradeRoutePlanningPanel
                                         .get().editSelected());
                     } else {
-                        tradeRoutePlanning.selectAt(location);
+                        tradeRoutePlanning.selectAt(pressedAt,
+                                gamePanelView.getArea());
                     }
                 }
             } else if (e.getButton() == MouseButton.PRIMARY
@@ -344,6 +350,10 @@ public final class GamePanelMouseListener {
 
     private void onMouseMoved(final MouseEvent e) {
         final Point currentPosition = Point.of(e.getX(), e.getY());
+        if (tradeRoutePlanning.hoverAt(currentPosition,
+                gamePanelView.getArea())) {
+            mouseOverTileManager.clearMouseOverTile();
+        }
         final Location loc = gamePanelView.getArea()
                 .convertToLocation(currentPosition);
         mouseOverTileManager.setMouseOverTile(loc);

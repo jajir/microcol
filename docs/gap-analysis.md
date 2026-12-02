@@ -324,6 +324,9 @@ See [local acceptance evidence](functional-tests.md#depot-empty-states-and-plow-
 
 ### Automated trade routes
 
+**Agreed 2026-12-02 — ordinary starting stop:** creating a route includes the starting colony in the ordinary stop list, once if already explicitly selected. There is no separate saved origin or hidden approach leg. Reordering, cargo policies, replacement and removal treat this stop like every other stop. Preview and carrier travel follow the same saved cycle. Map selection and hover hit only the rendered stroke (including its outline); a single click shows the route in the right panel, and a double-click opens its editor. Overlap cycling applies only where strokes overlap.
+
+
 <a id="carrier-route-assignment"></a>
 
 **Agreed 2026-11-05 — carrier assignment ([R-0415](requirements/done/R-0415.md)):** the player selects the trade route only, with no first-stop selector. On assignment or explicit reassignment, the carrier joins at the nearest reachable stop and then follows the route's stored cyclic order. An Atlantic crossing already in progress is an executing task: no new or replacement route assignment or conflicting new task is accepted until arrival, and no replacement is queued. The current assignment remains visible with the reason why changing it is unavailable. This restriction concerns the Atlantic transit state, not all ordinary ship movement on the world map; it does not redefine existing explicit cancellation or voyage-reversal rules. These are accepted future behaviors, not implemented or runtime-verified results. They supersede manual first-stop choice for assignment; archived requirements retain their historical evidence.

@@ -7,6 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.akropia.gui.event.model.GameModelController;
+import org.akropia.gui.Point;
 import org.akropia.gui.util.Listener;
 import org.akropia.model.Location;
 import org.akropia.model.Model;
@@ -41,6 +42,8 @@ public final class TradeRoutePlanning {
     private final List<Runnable> listeners = new ArrayList<>();
     private boolean active;
     private Integer selectedRouteId;
+
+    private List<Integer> hoveredRouteIds = List.of();
     /** Previews of the current routes, or {@code null} when stale. */
     private List<TradeRoutePreview> previews;
 
@@ -73,6 +76,7 @@ public final class TradeRoutePlanning {
         }
         active = value;
         selectedRouteId = null;
+        hoveredRouteIds = List.of();
         previews = null;
         fireChanged();
     }
@@ -134,15 +138,51 @@ public final class TradeRoutePlanning {
                 .collect(Collectors.toList());
     }
 
-    /**
-     * Selects a route under a clicked square. Repeated clicks on a square
-     * shared by several routes step through them.
-     *
-     * @param location required clicked map square
-     * @return whether a route passes the square
-     */
-    public boolean selectAt(final Location location) {
-        final List<TradeRoutePreview> here = getRoutesAt(location);
+    /** Routes whose visible strokes contain this canvas point. */
+    public List<TradeRoutePreview> getRoutesAt(final Point point,
+            final Area area) {
+        final List<TradeRoutePreview> all = getPreviews();
+        final List<TradeRoutePreview> hits = new ArrayList<>();
+        for (int lane = 0; lane < all.size(); lane++) {
+            final TradeRoutePreview preview = all.get(lane);
+            final double width = strokeWidth(preview);
+            if (TradeRoutePlanningPainter.contains(preview, area, lane, width,
+                    point)) {
+                hits.add(preview);
+            }
+        }
+        return hits;
+    }
+
+    double strokeWidth(final TradeRoutePreview preview) {
+        final int id = preview.getRoute().getId();
+        return Objects.equals(selectedRouteId, id) ? 6
+                : hoveredRouteIds.contains(id) ? 4.5 : 3;
+    }
+
+    public List<TradeRoutePreview> getHovered() {
+        return getPreviews().stream().filter(
+                preview -> hoveredRouteIds.contains(preview.getRoute().getId()))
+                .collect(Collectors.toList());
+    }
+
+    /** Updates hover on every pointer movement, including within one tile. */
+    public boolean hoverAt(final Point point, final Area area) {
+        final List<Integer> ids = point == null ? List.of()
+                : getRoutesAt(point, area).stream()
+                        .map(preview -> preview.getRoute().getId())
+                        .collect(Collectors.toList());
+        if (hoveredRouteIds.equals(ids)) {
+            return false;
+        }
+        hoveredRouteIds = ids;
+        fireChanged();
+        return true;
+    }
+
+    /** Selects a visible stroke, cycling only where strokes overlap. */
+    public boolean selectAt(final Point point, final Area area) {
+        final List<TradeRoutePreview> here = getRoutesAt(point, area);
         if (here.isEmpty()) {
             return false;
         }
