@@ -42,6 +42,13 @@ the linked Java module. Native packaging also requires the platform tools docume
 
 ## Build commands
 
+CI regression, native packaging and Java compatibility checks use **Eclipse
+Temurin 25.0.2+10**. The Docker image is pinned by digest in
+[`scripts/ui-tests/Dockerfile`](../scripts/ui-tests/Dockerfile); both
+[`dev-builds.yml`](../.github/workflows/dev-builds.yml) and
+[`java-compatibility.yml`](../.github/workflows/java-compatibility.yml) pin the
+same JDK release. Update these together when changing the CI runtime.
+
 Run from the repository root. Set `JAVA_HOME` to the installed JDK 25 directory,
 then check that Maven reports that same JDK:
 
@@ -236,6 +243,35 @@ Developer ID signing/notarization, a broader compatibility matrix, stable-releas
 promotion, and any RPM format remain separate work.
 
 ## Verification evidence
+
+### JDK alignment — 2026-12-03
+
+This pin was selected on 2026-12-03 after
+[run 47002775706](https://github.com/jajir/microcol/actions/runs/47002775706):
+`TerrainBoundaryImagesTest` passed on Docker's 25.0.2+10 but failed its exact
+map-coverage assertion during packaging on 25.0.4.1+1 and 25.0.5.1+2. Pinning
+the previously passing version removes that environment mismatch; it does not
+establish the cause of the geometry difference or compatibility with newer JDKs.
+The original run remains failed and did not publish a distribution.
+
+Local verification on 2026-12-03, based on `fdcdd0acd7b9` plus these version
+pins, passed all **4,942 model/JUnit tests** in 396 XML reports, including all
+four `TerrainBoundaryImagesTest` cases, with zero failures, errors or skips.
+The reports identify Eclipse Temurin `25.0.2+10-LTS`, Linux amd64. Evidence:
+`target/verification/run-v610mkov/`; completion
+`20261203T055435Z-72741a2d4733` took 159.132 seconds against a 600-second limit.
+The changed build inputs match the verification snapshot. This is local test
+evidence, not verification of native macOS packages or a published release.
+
+The fixed smoke/support selection also passed **23 tests** in 13 XML reports,
+with zero failures, errors or skips (`target/verification/run-l4myrq99/`).
+Completion `20261203T055748Z-f03645bb8429` took 289.021 seconds, within the
+420-second acceptance budget. Both phases cover the same changed build inputs.
+CI tooling checks passed 28 tests; documentation checks passed 14 tests, the
+name audit and strict MkDocs build. No game code, test assertions or test
+selection changed, and no full local regression or remote rerun was performed.
+
+### Earlier distribution verification
 
 The Maven packaging migration is checked separately in
 [development delivery verification](development-builds.md#verification).
