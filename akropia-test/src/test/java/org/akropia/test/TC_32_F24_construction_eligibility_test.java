@@ -47,21 +47,29 @@ public class TC_32_F24_construction_eligibility_test
         construction.open();
         construction.select("LUMBER_MILL");
         construction.verifyOffer(true, "Available.", 52, 0);
+        construction.cancel();
         construction.moveCarpenterOutside(0);
+        construction.open();
         construction.verifyStocksAndPopulation(58, 19, 2);
         construction.verifyProjectOffered("LUMBER_MILL", false);
 
-        // Returning the worker restores the offer without reopening the picker.
+        // Returning the worker restores the offer when planning is reopened.
+        construction.cancel();
         construction.assignCarpenter(200);
+        construction.open();
         construction.verifyProjectOffered("LUMBER_MILL", true);
         construction.select("LUMBER_MILL");
         construction.verifyOffer(true, "Available.", 52, 0);
 
         // A second departure hides it again; returning permits confirmation.
+        construction.cancel();
         construction.moveCarpenterOutside(1);
+        construction.open();
         construction.verifyProjectOffered("LUMBER_MILL", false);
         construction.verifyQueue(List.of(), List.of(), 58);
+        construction.cancel();
         construction.assignCarpenter(200);
+        construction.open();
         construction.verifyProjectOffered("LUMBER_MILL", true);
         construction.select("LUMBER_MILL");
         construction.verifyOffer(true, "Available.", 52, 0);
@@ -206,6 +214,7 @@ public class TC_32_F24_construction_eligibility_test
         construction.open();
         construction.verifyStatus("Waiting for tools: 1.");
 
+        construction.cancel();
         // Bring the final tool; the turn completes only the first project
         // and preserves the queued warehouse.
         colony.selectUnitFromPort(0);
@@ -584,6 +593,7 @@ public class TC_32_F24_construction_eligibility_test
         construction.select("LUMBER_MILL");
         construction.confirm();
         construction.cancel();
+        construction.verifyUpcomingProjects(List.of("Lumber Mill"));
         // One carpenter leaves; the head remains blocked at three residents.
         construction.moveCarpenterOutside(0);
         construction.verifyStatus("Requires 4 residents; currently 3.");

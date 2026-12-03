@@ -22,4 +22,10 @@
   <entry key="inlineRule">Vyberte studenta a dovednost pro učitele na každém pracovním místě školy. Volbou Bez výuky výuku zrušíte.</entry>
   <entry key="noTeaching">Bez výuky</entry>
 <entry key="noTeacher">Ve školní budově není učitel.</entry>
+    <entry key="teaching">Výuka</entry>
+    <entry key="noStudent">Bez žáka</entry>
+    <entry key="vacant">Volné místo · Chybí učitel</entry>
+    <entry key="missingSchool">Škola není postavená</entry>
+    <entry key="overviewProgress">%s · %s / %s tahy · %s</entry>
+    <entry key="participants">%s → %s</entry>
 </properties>

@@ -85,6 +85,17 @@ final class PanelColonyConstruction implements JavaFxComponent {
                                 Math.max(1, turns)))
                         .orElse(i18n.get(ConstructionText.finishUnknown));
         mainVbox.getChildren().add(label("constructionForecast", forecast));
+        final var pending = colony.getColonyBuildingQueue().getBuildingQueue();
+        if (pending.size() > 1) {
+            mainVbox.getChildren().add(
+                    label("constructionNext", i18n.get(ConstructionText.next)));
+            for (int index = 1; index < pending.size(); index++) {
+                mainVbox.getChildren()
+                        .add(label("constructionNext-" + index,
+                                index + ". " + ConstructionText.name(i18n,
+                                        pending.get(index).getItem())));
+            }
+        }
     }
 
     private void addResource(final GridPane rows, final int row,

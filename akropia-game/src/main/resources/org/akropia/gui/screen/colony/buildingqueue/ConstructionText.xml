@@ -20,7 +20,7 @@
     <entry key="cancel">Close / cancel selection</entry>
     <entry key="changed">The colony has changed. Select a project again to review its current requirements.</entry>
     <entry key="added">Added to the queue.</entry>
-    <entry key="emptyHelp">Choose a project below. Work needs a carpenter and lumber.</entry>
+    <entry key="emptyHelp">Choose Plan to select a project. Work needs a carpenter and lumber.</entry>
     <entry key="empty">No construction selected.</entry>
     <entry key="hammers">Hammers: %s / %s (+%s/turn)</entry>
     <entry key="tools">Tools: %s / %s</entry>
@@ -54,4 +54,6 @@ Treasury after purchase: %s gold.</entry>
     <entry key="finishEstimate">Estimated turns: %s (at current production).</entry>
     <entry key="finishUnknown">Completion unknown at current production.</entry>
     <entry key="workInProgress">Construction in progress.</entry>
+    <entry key="plan">Plan</entry>
+    <entry key="next">Up next</entry>
 </properties>

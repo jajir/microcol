@@ -18,69 +18,59 @@ public final class EducationPage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
-    public void openInline() {
-        clickOnButtonWithId("colony-section-school");
-        revealGameContent(getNodeFinder().lookup("#schoolPanel").query());
+    public void revealSummary() {
+        revealGameContent(
+                getNodeFinder().lookup("#colony-card-school").query());
     }
 
-    public void verifyInline() {
-        for (int i = 0; i < 3; i++) {
-            javafx.scene.image.ImageView teacher = getNodeFinder()
-                    .lookup("#schoolTeacher-" + i)
-                    .queryAs(javafx.scene.image.ImageView.class);
-            assertEquals(i != 1, teacher.getImage() != null);
-            assertTrue(teacher.getParent().getParent().getLayoutBounds()
-                    .getWidth() <= 300.1);
-            for (String prefix : java.util.List.of("schoolStudent-",
-                    "schoolSkill-")) {
-                ComboBox<?> box = getNodeFinder().lookup("#" + prefix + i)
-                        .queryComboBox();
-                assertEquals(i != 1, box.getParent().isVisible());
-                assertEquals(i != 1, box.getParent().isManaged());
-                if (i != 1) {
-                    assertEquals(javafx.scene.paint.Color.web("#FFF9EC"),
-                            box.getBackground().getFills().get(0).getFill());
-                    javafx.scene.layout.Region cell = (javafx.scene.layout.Region) box
-                            .lookup(".list-cell");
-                    assertEquals(javafx.scene.paint.Color.web("#FFF9EC"),
-                            cell.getBackground().getFills().get(0).getFill());
-                }
-                assertNotEquals("Student", box.getPromptText());
-                assertNotEquals("Skill", box.getPromptText());
+    public void openFromPanel() {
+        clickOnButtonWithId("colony-section-school");
+    }
+
+    public void verifySummary(final java.util.List<Integer> activeRows) {
+        for (int index = 0; index < 3; index++) {
+            String teacher = getLabeledById("schoolTeacherName-" + index)
+                    .getText();
+            assertTrue(teacher.contains(index == 1 ? "Teacher needed"
+                    : index == 0 ? "#200" : "#201"), teacher);
+            assertEquals(activeRows.contains(index), !getNodeFinder()
+                    .lookup("#schoolProgress-" + index).queryAll().isEmpty());
+            if (activeRows.contains(index)) {
+                assertTrue(getLabeledById("schoolProgress-" + index).getText()
+                        .contains("0 / 4"));
+                assertEquals(0,
+                        getNodeFinder().lookup("#schoolProgressBar-" + index)
+                                .queryAs(javafx.scene.control.ProgressBar.class)
+                                .getProgress(),
+                        .001);
             }
         }
-        assertEquals("There is no teacher in the school building.",
-                getNodeFinder().lookup("#schoolTeacherName-1").queryLabeled()
-                        .getText());
-        for (String id : java.util.List.of("educationAssign", "educationClose",
-                "educationCourses", "educationCancelCourse"))
-            assertTrue(getNodeFinder().lookup("#" + id).queryAll().isEmpty());
-    }
-
-    public void chooseInlineStudent(int column, int student) {
-        selectUnit("schoolStudent-" + column, student);
-    }
-
-    public void chooseInlineSkill(int column, UnitType type) {
-        ComboBox<UnitType> combo = getNodeFinder()
-                .lookup("#schoolSkill-" + column).queryComboBox();
-        int index = combo.getItems().indexOf(type);
-        if (index < 0)
-            throw new IllegalArgumentException("Missing skill " + type);
-        getRobot().clickOn(combo).push(KeyCode.HOME);
-        for (int i = 0; i < index; i++)
-            getRobot().push(KeyCode.DOWN);
-        getRobot().push(KeyCode.ENTER);
-        WaitForAsyncUtils.waitForFxEvents();
-    }
-
-    public void verifyInlineCourses(java.util.List<Integer> activeColumns) {
-        assertEquals(activeColumns.size(), getModel().getColonyById(0)
+        assertEquals(activeRows.size(), getModel().getColonyById(0)
                 .orElseThrow().getEducationCourses().size());
-        for (int i = 0; i < 3; i++) {
-            assertEquals(activeColumns.contains(i),
-                    !getLabeledById("schoolProgress-" + i).getText().isEmpty());
-        }
+        assertTrue(getNodeFinder().lookup("#schoolPanel .combo-box").queryAll()
+                .isEmpty());
+    }
+
+    public void verifySummaryProgress(final int studentId, final int completed,
+            final int required, final boolean paused) {
+        final var courses = getModel().getColonyById(0).orElseThrow()
+                .getEducationCourses();
+        final var course = courses.stream()
+                .filter(item -> item.getStudentId() == studentId).findFirst()
+                .orElseThrow();
+        final var progress = getNodeFinder()
+                .lookup("#schoolPanel .progress-bar").queryAll().stream()
+                .map(node -> (javafx.scene.control.ProgressBar) node)
+                .findFirst().orElseThrow();
+        assertEquals(completed, course.getCompletedUpdates());
+        assertEquals(required, course.getRequiredUpdates());
+        assertEquals(paused, course.isPaused());
+        assertEquals((double) completed / required, progress.getProgress(),
+                .001);
+        assertTrue(progress.getAccessibleText()
+                .contains(completed + " / " + required));
+        assertTrue(progress.getAccessibleText()
+                .contains(paused ? "Paused" : "Active"));
     }
 
     public void close() {

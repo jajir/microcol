@@ -100,3 +100,15 @@
 
 .colony-depot { -fx-border-width: 0; -fx-padding: 7 7 0 7; -fx-spacing: 6; }
 .colony-depot .panel-dock { -fx-background-color: transparent; -fx-padding: 0; }
+
+/* Stable summaries scroll independently of their planning dialogs. */
+.colony-summary-scroll, .colony-summary-scroll > .viewport {
+    -fx-background-color: #fff9ec;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.school-summary-row {
+    -fx-border-color: #c6bea8;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 0 8 0;
+}

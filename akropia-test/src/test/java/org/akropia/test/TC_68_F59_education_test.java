@@ -56,6 +56,7 @@ public class TC_68_F59_education_test extends AbstractAkropiaTest {
         education.open();
         education.verifyCourses(1, 1);
         education.close();
+        education.verifySummaryProgress(0, 1, 4, false);
         game = colony.close();
         // Continue retains one completed update without advancing on load.
         game.exitToMenu();
@@ -64,6 +65,7 @@ public class TC_68_F59_education_test extends AbstractAkropiaTest {
         education.open();
         education.verifyCourses(1, 1);
         education.close();
+        education.verifySummaryProgress(0, 1, 4, false);
         game = colony.close();
         game.nextTurnAndCloseDialogs();
         game.nextTurnAndCloseDialogs();
@@ -142,6 +144,7 @@ public class TC_68_F59_education_test extends AbstractAkropiaTest {
         education.verifyCourses(1, 1);
         education.verifyPaused(true);
         education.close();
+        education.verifySummaryProgress(0, 1, 4, true);
         game = colony.close();
         game.nextTurnAndCloseDialogs();
         colony = game.openColonyAt(COLONY, "New Amsterdam");
@@ -331,8 +334,7 @@ public class TC_68_F59_education_test extends AbstractAkropiaTest {
 
     @Test
     @Tag("local")
-    void TC_09_inline_columns_assign_and_cancel_without_buttons()
-            throws Exception {
+    void TC_09_fixed_summary_and_teaching_dialog() throws Exception {
         // Prepare a university with capacity for multiple teachers.
         final JsonObject saved = new Gson().fromJson(Files.readString(
                 new File("src/test/scenarios/F59-education.akropia").toPath()),
@@ -374,24 +376,39 @@ public class TC_68_F59_education_test extends AbstractAkropiaTest {
         WelcomePage.of(getContext()).loadGame().openColonyAt(COLONY,
                 "New Amsterdam");
         EducationPage education = new EducationPage(getContext());
-        education.openInline();
-        education.verifyInline();
-        education.chooseInlineStudent(0, 0);
-        education.chooseInlineSkill(0, UnitType.MASTER_CARPENTER);
-        education.verifyInlineCourses(java.util.List.of(0));
+        education.revealSummary();
+        education.verifySummary(java.util.List.of());
+
+        // Assign the first teacher in the dialog and return to the summary.
+        education.openFromPanel();
+        education.chooseTeacher(200);
+        education.chooseStudent(0);
+        education.assign();
+        education.close();
+        education.verifySummary(java.util.List.of(0));
         education.verifyStudentKeptJob();
-        // A second column keeps the first course and assigns another teacher.
-        education.chooseInlineStudent(2, 1);
-        education.chooseInlineSkill(2, UnitType.MASTER_CARPENTER);
-        education.verifyInlineCourses(java.util.List.of(0, 2));
-        education.verifyInline();
-        education.captureDialog("schoolPanel", "school-three-columns.png");
-        // No teaching cancels only the selected course.
-        education.chooseInlineSkill(2, null);
-        education.verifyInlineCourses(java.util.List.of(0));
-        education.verifyCourseFor(0, UnitType.MASTER_CARPENTER, 0);
-        education.chooseInlineSkill(0, null);
-        education.verifyInlineCourses(java.util.List.of());
+
+        // The second course has an independent teacher and student.
+        education.openFromPanel();
+        education.chooseTeacher(201);
+        education.chooseStudent(1);
+        education.assign();
+        education.close();
+        education.verifySummary(java.util.List.of(0, 2));
+        education.revealSummary();
+        education.captureDialog("schoolPanel", "school-fixed-summary.png");
+
+        // Cancel one course; the other course and both school jobs remain.
+        education.openFromPanel();
+        education.cancelFirstCourse();
+        education.close();
+        education.verifySummary(java.util.List.of(2));
+        education.verifyCourseFor(1, UnitType.MASTER_CARPENTER, 0);
+        education.openFromPanel();
+        education.cancelFirstCourse();
+        education.close();
+        education.revealSummary();
+        education.verifySummary(java.util.List.of());
     }
 
     private void prepareEquippedVeteranExpert() throws Exception {

@@ -38,7 +38,6 @@ public final class DialogEducation extends AbstractMessageWindow {
     private final Button cancelCourse = ActionButtons.button(ButtonIcon.STOP);
     private final Button closeButton = ActionButtons.button(ButtonIcon.CANCEL);
     private VBox root;
-    private Runnable embeddedClose;
     private Model boundModel;
     private Colony colony;
     private Player owner;
@@ -142,20 +141,11 @@ public final class DialogEducation extends AbstractMessageWindow {
         closeButton.setText(i18n.get(EducationText.close));
         feedback.setText("");
         refresh();
-        if (embeddedClose == null)
-            showAndWait();
+        showAndWait();
     }
 
-    Region embedded(final Colony selected, final Runnable onClose) {
-        return new SchoolPanel(selected, game, i18n, events, images);
-    }
-
-    @Override
-    public void close() {
-        if (embeddedClose == null)
-            super.close();
-        else
-            embeddedClose.run();
+    SchoolPanel summary(final Colony selected) {
+        return new SchoolPanel(selected, i18n);
     }
 
     private String typeName(UnitType type) {

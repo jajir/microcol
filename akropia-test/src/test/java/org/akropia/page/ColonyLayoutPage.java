@@ -12,6 +12,7 @@ import javafx.scene.Node;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.RadioButton;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.Region;
 import org.akropia.model.ColonyJobChoice;
 import org.akropia.model.Direction;
 import org.akropia.model.Goods;
@@ -298,9 +299,9 @@ public final class ColonyLayoutPage extends AbstractScreen {
                 }
             }
             final Node stock = getNodeFinder().lookup(".colony-stock").query();
-            final javafx.scene.layout.HBox cards = getNodeFinder()
+            final javafx.scene.layout.Pane cards = getNodeFinder()
                     .lookup("#colony-overviews")
-                    .queryAs(javafx.scene.layout.HBox.class);
+                    .queryAs(javafx.scene.layout.Pane.class);
             final Node detail = getNodeFinder().lookup("#colony-detail")
                     .query();
             assertEquals(4, cards.getChildren().size());
@@ -334,10 +335,12 @@ public final class ColonyLayoutPage extends AbstractScreen {
                 final VBox card = getNodeFinder()
                         .lookup("#colony-card-" + section).queryAs(VBox.class);
                 final Node body = card.getChildren().get(1);
-                assertEquals(section.equals(expected), body.isVisible(),
-                        section);
-                assertEquals(section.equals(expected), body.isManaged(),
-                        section);
+                assertEquals(
+                        !"area".equals(section) || section.equals(expected),
+                        body.isVisible(), section);
+                assertEquals(
+                        !"area".equals(section) || section.equals(expected),
+                        body.isManaged(), section);
                 assertEquals(section.equals(expected),
                         getButtonById("colony-section-" + section)
                                 .getPseudoClassStates()
@@ -371,7 +374,8 @@ public final class ColonyLayoutPage extends AbstractScreen {
     public void openSection(final String section) {
         clickOnButtonWithId("colony-section-" + section);
         final Node detail = getNodeFinder().lookup("#colony-detail").query();
-        revealGameContent(detail);
+        if ("area".equals(section))
+            revealGameContent(detail);
         WaitForAsyncUtils.waitForFxEvents();
     }
 
@@ -382,9 +386,9 @@ public final class ColonyLayoutPage extends AbstractScreen {
                 .isEmpty());
         assertEquals("Surrounding area",
                 getLabeledById("colony-section-area").getText());
-        assertEquals("Construction",
+        assertEquals("Plan",
                 getLabeledById("colony-section-construction").getText());
-        assertEquals("School",
+        assertEquals("Teaching",
                 getLabeledById("colony-section-school").getText());
         for (String id : java.util.List.of("colony-section-cargo",
                 "colony-section-people", "educationOpen", "tradeRouteOpen")) {
@@ -810,33 +814,64 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     .getInsets().equals(javafx.geometry.Insets.EMPTY));
             Node title = getNodeFinder().lookup("#europe-cargo-title").query();
             Node area = getNodeFinder().lookup("#colony-section-area").query();
-            assertEquals(area.localToScene(area.getBoundsInLocal()).getMinY(),
-                    title.localToScene(title.getBoundsInLocal()).getMinY(), 2);
+            final Bounds areaBounds = area
+                    .localToScene(area.getBoundsInLocal());
+            final Bounds titleBounds = title
+                    .localToScene(title.getBoundsInLocal());
+            final Bounds depotBounds = depot
+                    .localToScene(depot.getBoundsInLocal());
+            assertTrue(titleBounds.getMinY() >= areaBounds.getMinY() - 2);
+            assertEquals(depotBounds.getMinY() + depot.getInsets().getTop(),
+                    titleBounds.getMinY(), 2);
+            assertTrue(titleBounds.getMaxY() <= depotBounds.getMaxY());
         });
     }
 
-    public void verifySchoolInputs() {
-        for (int column = 0; column < 3; column++) {
-            assertNull(getNodeFinder().lookup("#schoolTeacher-" + column)
-                    .queryAs(javafx.scene.image.ImageView.class).getImage());
-            for (String prefix : java.util.List.of("schoolStudent-",
-                    "schoolSkill-")) {
-                javafx.scene.Node box = getNodeFinder()
-                        .lookup("#" + prefix + column).query();
-                assertFalse(box.getParent().isVisible());
-                assertFalse(box.getParent().isManaged());
+    public void revealSummaries() {
+        revealGameContent(
+                getNodeFinder().lookup("#colony-card-school").query());
+    }
+
+    public void verifyOverviewControlsReachable() {
+        getRobot().interact(() -> {
+            for (String id : List.of("colony-section-area",
+                    "colony-section-construction", "colony-section-school")) {
+                final javafx.scene.control.Button button = getButtonById(id);
+                assertTrue(button.getWidth() > 60, id);
+                final Bounds bounds = button
+                        .localToScene(button.getBoundsInLocal());
+                assertTrue(bounds.getMinX() >= 0, id);
+                assertTrue(bounds.getMaxX() <= button.getScene().getWidth(),
+                        id);
             }
-        }
-        for (String id : java.util.List.of("educationAssign", "educationClose",
-                "educationCourses", "educationCancelCourse")) {
-            assertTrue(getNodeFinder().lookup("#" + id).queryAll().isEmpty());
-        }
+        });
+    }
+
+    public void verifySummaryPanels() {
+        getRobot().interact(() -> {
+            for (String section : List.of("construction", "school")) {
+                Region card = getNodeFinder().lookup("#colony-card-" + section)
+                        .queryAs(Region.class);
+                assertEquals(300, card.getWidth(), .1);
+                assertEquals(360, card.getHeight(), .1);
+                javafx.scene.control.ScrollPane scroll = getNodeFinder()
+                        .lookup("#colony-scroll-" + section)
+                        .queryAs(javafx.scene.control.ScrollPane.class);
+                assertTrue(scroll.isVisible());
+                assertTrue(scroll.isFitToWidth());
+                assertTrue(scroll.getViewportBounds().getHeight() > 200);
+            }
+            assertTrue(getNodeFinder().lookup("#schoolPanel .combo-box")
+                    .queryAll().isEmpty());
+            assertEquals("School not built",
+                    getLabeledById("schoolState").getText());
+        });
     }
 
     public void verifySectionOrder(final String... expected) {
-        final javafx.scene.layout.HBox cards = getNodeFinder()
+        final javafx.scene.layout.Pane cards = getNodeFinder()
                 .lookup("#colony-overviews")
-                .queryAs(javafx.scene.layout.HBox.class);
+                .queryAs(javafx.scene.layout.Pane.class);
         assertEquals(java.util.Arrays.asList(expected), cards.getChildren()
                 .stream().map(Node::getId).collect(Collectors.toList()));
     }
@@ -848,7 +883,7 @@ public final class ColonyLayoutPage extends AbstractScreen {
         assertTrue(control.isVisible());
         assertTrue(control.isManaged());
         assertEquals(4, getNodeFinder().lookup("#colony-overviews")
-                .queryAs(javafx.scene.layout.HBox.class).getChildren().size());
+                .queryAs(javafx.scene.layout.Pane.class).getChildren().size());
     }
 
     public void verifyCenter() {
@@ -1017,8 +1052,10 @@ public final class ColonyLayoutPage extends AbstractScreen {
                 assertTrue(
                         visible.contains(rendered
                                 .localToScene(rendered.getLayoutBounds())),
-                        "Product text stays in the viewport: "
-                                + label.getText());
+                        "Product text stays in the viewport: " + label.getText()
+                                + "; viewport=" + visible + "; text="
+                                + rendered.localToScene(
+                                        rendered.getLayoutBounds()));
             }
             assertEquals(expected.size(), output.getChildren().size());
             assertEquals(expected.size(),

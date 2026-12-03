@@ -1,3 +1,19 @@
+## UC-031/033/042/043/114/119: pevné přehledy školy a výstavby — 3. prosince 2026
+
+1. `TC_195_F227_colony_layout_test/TC_06` kontroluje současnou viditelnost
+   a pevné rozměry přehledů, menší okno, otevření obou dialogů, návrat
+   a pořadí zavírání klávesou Escape.
+2. `TC_68_F59_education_test/TC_09` přiřadí dvě nezávislé výuky přes dialog
+   a ověří jejich přehledy i samostatné zrušení; TC_01/03 kontrolují postup
+   a pozastavený kurz po odchodu učitele.
+3. `TC_32_F24_construction_eligibility_test` zachovává herní aserce a ovládá
+   plán v dialogu; TC_12 po změně práce plán znovu otevře, TC_13 ověřuje
+   následný projekt i nedostatečnou populaci. Školní přiřazení zůstává
+   modelové, student nemění práci.
+4. Aktuální chování popisují [UX pravidla](ux.md#fixed-colony-panels-2026-12-03),
+   skutečné výsledky [testová evidence](functional-tests.md#fixed-colony-panels-2026-12-03).
+   Starší inline ovládání níže je nahrazené tímto postupem.
+
 ## Formuláře menu a klávesové zkratky — 1. prosince 2026
 
 1. UC-001/002/114/115/119: `TC_21_F15_free_play_screen_navigation_test`

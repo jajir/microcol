@@ -1,3 +1,83 @@
+<a id="fixed-colony-panels-2026-12-03"></a>
+
+## Pevné přehledy školy a výstavby — 3. prosince 2026
+
+1. Oba přehledy jsou trvale viditelné, formuláře se otevírají v dialozích.
+   Rozsah a cesty hráče popisují [UX pravidla](ux.md#fixed-colony-panels-2026-12-03)
+   a [mapování UC](use-cases.md#uc-031033042043114119-pevne-prehledy-skoly-a-vystavby-3-prosince-2026).
+2. Aktuální zdroj na základu `e90cb6d8` prošel model/JUnit fází:
+   **4 942 kontrol v 396 XML reportech, 0 failures/errors/skips**,
+   `target/verification/run-quki_19f`, completion
+   `20261203T083129Z-2e01b5b40c3a` (PID 88983, 155,517 s z limitu 600 s,
+   bez čekání na zámek). Porovnání herních zdrojů potvrdilo shodu se snapshotem.
+3. První cílený výběr `run-ugIykv` prošel 7 kontrolami bez chyb za 139,537 s,
+   ale ještě používal nezalamovanou spodní řadu. Kontrola snímku v okně 900 px
+   odhalila stlačené tlačítko okolí; oprava používá zalamování karet a testuje
+   šířku i dostupnost ovládání. Tento starší průchod není přejímkou opravy.
+   Navazující meziběhy `20261203T073319Z-fa9517371758` (128,550 s)
+   a `20261203T073518Z-96fbbe97f344` (63,819 s, čekání na zámek 9,531 s)
+   byly záměrně ukončeny při opravě, s úklidem bez chyb. Jejich důkazy zůstaly
+   v completion adresářích; zrušení není úspěšný výsledek testů.
+4. Cílený běh `20261203T074033Z-9dcb85d406f8`, PID 82836, skončil
+   za 817,773 s z limitu 1 800 s. Reporty `target/docker-ui/run-SMPo3y`
+   obsahují **45 kontrol, 6 failures, 4 errors, 0 skips**. Selhání zůstávají
+   zachovaná: staré testovací cesty ovládaly kolonii přes otevřený plán,
+   výběr projektů mohl aktivovat dvojklik a přepnutí okolního políčka měnilo
+   výšku detailu i posuvník. Oprava zachovává herní aserce, doplňuje zavření
+   dialogu před návratem/prací a klávesový výběr projektu. Otevřený detail
+   okolí rezervuje 360 px pro výrobní volby; skryté školní/stavební formuláře
+   žádnou plochu nerezervují. Nová přejímka následuje.
+5. Opakování `20261203T080022Z-5b18b370f574`, PID 84256, trvalo 900,064 s
+   z limitu 1 800 s. `target/docker-ui/run-PX2CmR` obsahuje **45 kontrol,
+   0 failures, 4 errors, 0 skips**. Prošlo všech TC54/55/57/68/185; TC195
+   neprošel kontrolou viditelnosti výrobních voleb; TC32/02 potřeboval
+   výslovné zavření plánovacího dialogu před přesunem nákladu.
+6. Diagnostický výběr `20261203T081729Z-34c22018df81`, PID 86816,
+   trval 185,061 s z limitu 1 200 s. `target/docker-ui/run-ASvWA5`
+   obsahuje **12 kontrol, 0 failures, 3 errors, 0 skips**. Přesun nákladu
+   TC32/02 prošel. Dokončení layoutu před měřením nevyřešilo TC195/01/02/05:
+   měření potvrdilo přesah posledního textu 8 px pod viewportem v obou
+   velikostech i jazycích. Výrobní volby proto dostaly spodní odstup 12 px;
+   tato oprava herního UI vyžaduje novou modelovou i UI přejímku.
+7. Odstup nezměnil přesah: `20261203T082500Z-14d49405f9e3`
+   (`run-XLgd29`, 81,675 s) skončil s 6 kontrolami, 0 failures, 3 errors,
+   0 skips. Jeden diagnostický scénář `20261203T082754Z-9ca57ef057c7`
+   (`run-xTFTDw`, 59,196 s) uchoval snímek i geometrii: posuvník už byl
+   na konci (`v=1`), obsah detailu však přesahoval jeho vyhrazenou výšku.
+   Neúčinný odstup a dočasná diagnostika byly odstraněny. Otevřený detail
+   okolního pole rezervuje 560 px pro všechny výrobní řádky; pevné panely
+   školy/výstavby nadále mají 300 × 360 px. Nová přejímka musí tuto opravu
+   ověřit, předchozí chyby zůstávají chybnými výsledky.
+8. Přímé ověření opravy `20261203T083419Z-d179e61289a0`, PID 89272,
+   prošlo za 98,302 s z limitu 900 s: `target/docker-ui/run-lhNkTw`,
+   **6 kontrol, 0 failures/errors/skips**. Výběr TC195/01/02/05 a
+   `PageVerificationContractTest` ověřil všechny původně ořezané výrobní
+   volby, obě jazykové varianty i zachování posuvu. Oprava je ověřená;
+   předchozí neúspěšné pokusy zůstávají zachované.
+9. Závěrečný cílený Docker/Xvfb běh `20261203T083616Z-33af990113fd`,
+   PID 89755, prošel za 922,501 s z limitu 1 800 s, bez čekání na zámek.
+   `target/docker-ui/run-YM6VlK` obsahuje **45 kontrol v 8 čerstvých XML
+   reportech, 0 failures/errors/skips**: TC32 (13), TC54 (3), TC55 (4),
+   TC57 (3), TC68 (9), TC185 (2), TC195 (8) a `PageVerificationContractTest`
+   (3). Herní i testovací zdroje se shodují s modelovým snapshotem z bodu 2.
+   Vizuální kontrola snímků potvrdila čitelné školní kurzy, pevné přehledy,
+   zalamování v úzkém okně a dostupnost výrobních voleb. Jde o automatické
+   Docker/Xvfb snímky, nikoli hráčskou studii.
+10. Pevný smoke/support výběr `bash scripts/ui-tests/verify.sh --smoke`
+    prošel v `target/verification/run-ac0fadtg`: **23 kontrol v 13 čerstvých
+    XML reportech, 0 failures/errors/skips**. Completion
+    `20261203T085159Z-0a997abcc3e6`, PID 90303, trval 291,022 s včetně
+    přípravy a úklidu z přejímkového rozpočtu 420 s (verifikátor 290,788 s,
+    supervisor limit 480 s, bez čekání na zámek). Herní i testovací zdroje
+    se shodují se snapshotem; smoke modelové testy neopakuje.
+11. Sdílený Java formatter byl aplikován na všech 15 změněných Java souborů;
+    závěrečné opakování nezměnilo žádný hash. Dokumentační přejímka prošla
+    14 kontrolami, auditem názvu a strict MkDocs buildem. Review ověřil
+    nové cesty dialogů, klávesové ovládání, stav kurzu bez učitele, frontu,
+    dostupnost okolí v úzkém okně i zachování herních asercí. Lokální
+    přejímka je dokončená. Plná regrese, vzdálené CI, Pages ani nová herní
+    distribuce nebyly ověřovány; předchozí selhání zůstávají selháními.
+
 <a id="menu-scroll-width-2026-12-01"></a>
 
 ## Společná šířka posuvných ploch menu — 1. prosince 2026

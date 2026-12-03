@@ -19,7 +19,7 @@ public enum ConstructionText implements MessageKeyResource {
     rushConfirm, rushCancel, rushDetail, rushUnavailable, rushNoGold,
     rushChanged, rushCompleted, missingFounder, missingArmory, work, toolsLabel,
     notRequired, resourceAmount, resourceRate, resourceTurns, resourceMissing,
-    availableNow, finishEstimate, finishUnknown, workInProgress;
+    availableNow, finishEstimate, finishUnknown, workInProgress, plan, next;
 
     public static String name(final I18n i18n, final ColonyBuildingItem item) {
         if (item instanceof ColonyBuildingItemConstruction) {

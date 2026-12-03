@@ -280,6 +280,8 @@ public class ColonyScreen extends AbstractScreen {
     }
 
     public GamePage close() {
+        if (isCssIdShown("constructionClose"))
+            clickOnButtonWithId("constructionClose");
         final Button buttonNextTurn = getButtonById(
                 ColonyButtonsPanel.CLOSE_BUTTON_ID);
         getRobot().clickOn(buttonNextTurn);
@@ -294,6 +296,8 @@ public class ColonyScreen extends AbstractScreen {
     }
 
     public GamePage closeWithEscape() {
+        if (isCssIdShown("constructionClose"))
+            clickOnButtonWithId("constructionClose");
         getRobot().push(javafx.scene.input.KeyCode.ESCAPE);
         WaitForAsyncUtils.waitForFxEvents();
         return GamePage.of(getContext());

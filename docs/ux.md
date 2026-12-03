@@ -1,3 +1,31 @@
+<a id="fixed-colony-panels-2026-12-03"></a>
+
+## Trvalé přehledy školy a výstavby — 3. prosince 2026
+
+1. Hráč vidí School i Construction současně, bez přepínání. Oba panely mají
+   pevný rozměr 300 × 360 logických pixelů a vlastní svislý posuvník pro delší
+   obsah. Při změně obsahu ani otevření dialogu se jejich rozměry nemění.
+   V úzkém okně se spodní karty zalomí do dalších řad, aby se ovládání
+   okolí ani sklad nevmáčkly do nulové šířky.
+2. School ukazuje stupeň školy, skutečná místa učitelů, přiřazené studenty,
+   odbornost a dokončené/potřebné tahy s ukazatelem průběhu. Rozlišuje chybějící
+   školu, volné místo, učitele bez žáka i pozastavený kurz po odchodu učitele.
+   Jednotky identifikuje jejich stávající číslo a odbornost.
+3. Tlačítko Teaching / Výuka otevírá stávající dialog pro přiřazení učitele,
+   studenta a odbornosti nebo zrušení kurzu. Učitel obsadí místo ve škole,
+   student zůstává na své práci; povolené možnosti i změny ověřuje model.
+4. Construction ukazuje současný projekt, zásobu a přírůstek kladiv a nástrojů,
+   nedostatek, překážku dokončení, odhad a další projekty v pořadí fronty.
+   Plan / Plán otevírá stávající formulář pro přidávání, řazení, odstranění
+   a nákup dokončení.
+5. Zavřít i Escape zavřou dialog a vrátí hráče k přehledům; další Escape
+   zavře kolonii. Změny se ihned promítají do přehledů. Přehledy neupravují
+   herní pravidla. Samostatný rozbalovací detail zůstává pro okolní pole;
+   prázdná plocha rezervovaná pro stavební a školní formuláře odpadá.
+6. Toto zadání nahrazuje starší přepínání těchto dvou karet a školní volby
+   přímo ve sloupcích. Jde o implementované chování, nikoli hráčskou studii;
+   výsledky přejímky uvádí [funkční evidence](functional-tests.md#fixed-colony-panels-2026-12-03).
+
 <a id="light-coast-2026-12-01"></a>
 
 ## Světlé pobřeží před zahájením hry — 1. prosince 2026

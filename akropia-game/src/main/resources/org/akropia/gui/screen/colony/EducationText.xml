@@ -22,4 +22,10 @@
   <entry key="inlineRule">Choose a student and skill for each teacher working in the school. Choose No teaching to cancel a course.</entry>
   <entry key="noTeaching">No teaching</entry>
 <entry key="noTeacher">There is no teacher in the school building.</entry>
+    <entry key="teaching">Teaching</entry>
+    <entry key="noStudent">No student</entry>
+    <entry key="vacant">Vacant place · Teacher needed</entry>
+    <entry key="missingSchool">School not built</entry>
+    <entry key="overviewProgress">%s · %s / %s turns · %s</entry>
+    <entry key="participants">%s → %s</entry>
 </properties>

@@ -284,7 +284,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
 
     @Test
     @Tag("local")
-    void TC_06_overviews_reorder_and_inline_editors() throws Exception {
+    void TC_06_fixed_summaries_and_planning_dialogs() throws Exception {
         // Simplified presentation cards preserve the colony and its jobs.
         final ColonyScreen town = WelcomePage.of(getContext()).loadGame()
                 .openColonyAt(Location.of(24, 16), "New Amsterdam");
@@ -299,29 +299,40 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
                 "colony-cargo-depot");
         jobs.verifyWorldUnchanged();
 
-        // Only the selected section opens; the depot stays available.
-        layout.openSection("construction");
-        layout.verifyDetail("constructionAdd");
-        layout.verifyConstructionLists();
+        // Both summaries remain visible and keep their size at smaller widths.
+        layout.verifySummaryPanels();
         layout.verifyEmptyConstructionMeters();
-        layout.verifyNoSectionSeparators();
-        layout.verifyExclusiveSection("construction");
+        new GameBarWidthPage(getContext()).resizeContent(900, 750);
+        layout.revealSummaries();
+        layout.verifySummaryPanels();
+        layout.verifyOverviewControlsReachable();
         new InGameLayoutPage(getContext())
-                .saveEvidence("colony-five-construction.png");
-        layout.openSection("school");
-        layout.verifyDetail("schoolPanel");
-        layout.verifySchoolInputs();
-        new InGameLayoutPage(getContext())
-                .saveEvidence("colony-five-school.png");
-        layout.verifyExclusiveSection("school");
-        layout.openSection("school");
+                .saveEvidence("colony-fixed-summaries-narrow.png");
+        new GameBarWidthPage(getContext()).resizeContent(1440, 1000);
+        final ConstructionPage construction = new ConstructionPage(
+                getContext());
+        construction.open();
+        layout.verifyConstructionLists();
+        construction.cancel();
+        construction.verifyPickerClosed();
+        layout.verifySummaryPanels();
         layout.verifyExclusiveSection(null);
+
+        // Education is opened from its summary; closing returns to both panels.
+        final EducationPage education = new EducationPage(getContext());
+        education.openFromPanel();
+        education.verifyAssignmentUnavailable();
+        education.close();
+        layout.verifySummaryPanels();
+        new InGameLayoutPage(getContext())
+                .saveEvidence("colony-fixed-summaries.png");
+
+        // Escape closes the planning dialog before it closes the colony.
+        construction.open();
+        construction.closeWithEscape();
+        construction.verifyPickerClosed();
+        layout.verifySummaryPanels();
         final GamePage game = town.closeWithEscape();
-        town.verifyClosed();
-        game.openColonyWithKeyboard(0, "New Amsterdam");
-        layout.openSection("construction");
-        layout.verifyDetail("constructionAdd");
-        town.closeWithEscape();
         town.verifyClosed();
         game.openColonyWithKeyboard(0, "New Amsterdam");
         layout.openSection("area");

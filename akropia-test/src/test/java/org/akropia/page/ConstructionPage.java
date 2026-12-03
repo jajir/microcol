@@ -26,18 +26,16 @@ public final class ConstructionPage extends AbstractScreen {
     }
 
     public void open() {
-        if (!getButtonById("colony-section-construction").getPseudoClassStates()
-                .contains(javafx.css.PseudoClass.getPseudoClass("selected"))) {
-            clickOnButtonWithId("colony-section-construction");
-        }
+        if (picker != null && picker.getScene().getWindow().isShowing())
+            return;
+        clickOnButtonWithId("colony-section-construction");
         picker = getButtonById("constructionAdd");
     }
 
     public void openWithKeyboard() {
-        if (!getButtonById("colony-section-construction").getPseudoClassStates()
-                .contains(javafx.css.PseudoClass.getPseudoClass("selected"))) {
-            pressWithKeyboard("colony-section-construction");
-        }
+        if (picker != null && picker.getScene().getWindow().isShowing())
+            return;
+        pressWithKeyboard("colony-section-construction");
         picker = getButtonById("constructionAdd");
     }
 
@@ -87,9 +85,11 @@ public final class ConstructionPage extends AbstractScreen {
                 .filter(value -> value.getName().equals(type)).findFirst()
                 .orElseThrow();
         revealGameContent(list);
-        getRobot().interact(() -> list.scrollTo(item));
-        WaitForAsyncUtils.waitForFxEvents();
-        getRobot().clickOn("#project-" + type);
+        getRobot().interact(list::requestFocus);
+        getRobot().push(KeyCode.HOME);
+        for (int index = 0; index < list.getItems().indexOf(item); index++) {
+            getRobot().push(KeyCode.DOWN);
+        }
         WaitForAsyncUtils.waitForFxEvents();
     }
 
@@ -150,8 +150,13 @@ public final class ConstructionPage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
+    public void closeWithEscape() {
+        getRobot().push(KeyCode.ESCAPE);
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
     public void cancel() {
-        clickOnButtonWithId("colony-section-area");
+        clickOnButtonWithId("constructionClose");
         WaitForAsyncUtils.waitForFxEvents();
     }
 
@@ -178,6 +183,8 @@ public final class ConstructionPage extends AbstractScreen {
     }
 
     public void assignCarpenter(final int unitId) throws Exception {
+        if (isCssIdShown("constructionClose"))
+            cancel();
         final javafx.scene.canvas.Canvas canvas = carpenterCanvas();
         revealGameContent(
                 getNodeFinder().lookup("#colonyUnit-" + unitId).query());
@@ -192,6 +199,8 @@ public final class ConstructionPage extends AbstractScreen {
     }
 
     public void moveCarpenterOutside(final int slot) {
+        if (isCssIdShown("constructionClose"))
+            cancel();
         final javafx.scene.canvas.Canvas canvas = carpenterCanvas();
         final javafx.scene.Node outside = getNodeFinder()
                 .lookup("#colony-outside-area").query();
@@ -219,9 +228,26 @@ public final class ConstructionPage extends AbstractScreen {
         return getModel().getColonyAt(Location.of(24, 16)).orElseThrow();
     }
 
+    public void verifyUpcomingProjects(final List<String> expected) {
+        final javafx.scene.Parent summary = getNodeFinder()
+                .lookup("#colony-card-construction")
+                .queryAs(javafx.scene.Parent.class);
+        final List<String> names = new java.util.ArrayList<>();
+        for (int index = 1; index <= expected.size(); index++) {
+            final javafx.scene.control.Label label = (javafx.scene.control.Label) summary
+                    .lookup("#constructionNext-" + index);
+            assertNotNull(label);
+            names.add(label.getText()
+                    .substring(label.getText().indexOf(' ') + 1));
+        }
+        assertEquals(expected, names);
+        assertNull(
+                summary.lookup("#constructionNext-" + (expected.size() + 1)));
+    }
+
     public void verifyPickerClosed() {
-        assertNull(picker.getScene(),
-                "Changing section must close the construction editor");
+        assertFalse(picker.getScene().getWindow().isShowing(),
+                "Closing planning must return to the colony overview");
     }
 
     public void verifyOffer(final boolean available, final String reason,
@@ -379,7 +405,7 @@ public final class ConstructionPage extends AbstractScreen {
 
     public void verifyEmptyProgress() {
         verifyStatus(
-                "Choose a project below. Work needs a carpenter and lumber.");
+                "Choose Plan to select a project. Work needs a carpenter and lumber.");
         final javafx.scene.control.Label instruction = (javafx.scene.control.Label) getLabeledById(
                 "constructionStatus");
         final javafx.scene.text.Text rendered = (javafx.scene.text.Text) instruction

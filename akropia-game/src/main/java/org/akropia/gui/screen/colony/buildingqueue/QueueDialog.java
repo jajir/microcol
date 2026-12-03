@@ -54,7 +54,6 @@ public class QueueDialog extends AbstractMessageWindow {
     private final Button rush = ActionButtons.button(ButtonIcon.GOLD);
     private final ConstructionRushDialog rushDialog;
     private VBox root;
-    private Runnable embeddedClose;
     private final Button closeButton = ActionButtons.button(ButtonIcon.CANCEL);
     private final ModalActions actions = new ModalActions(closeButton);
     private List<?> selectionState = List.of();
@@ -199,33 +198,11 @@ public class QueueDialog extends AbstractMessageWindow {
         getScene().getStylesheets().add(MainStageBuilder.STYLE_SHEET_AKROPIA);
     }
 
-    void showColony() {
+    public void showColony() {
         controller.begin();
         refresh();
         feedback.setText("");
         showAndWait();
-    }
-
-    public javafx.scene.layout.Region embedded(final Runnable onClose) {
-        embeddedClose = onClose;
-        actions.setVisible(false);
-        actions.setManaged(false);
-        ((javafx.scene.layout.Pane) root.getParent()).getChildren()
-                .remove(root);
-        root.getStyleClass().remove("modal-content");
-        root.setPrefSize(javafx.scene.layout.Region.USE_COMPUTED_SIZE,
-                javafx.scene.layout.Region.USE_COMPUTED_SIZE);
-        projects.setMinHeight(150);
-        projects.setPrefHeight(200);
-        queue.setMinHeight(150);
-        queue.setPrefHeight(200);
-        root.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
-        add.setDefaultButton(false);
-        controller.begin();
-        refresh();
-        updateLanguage(i18n);
-        feedback.setText("");
-        return root;
     }
 
     @Override
@@ -407,10 +384,7 @@ public class QueueDialog extends AbstractMessageWindow {
     @Override
     public void close() {
         projects.getSelectionModel().clearSelection();
-        if (embeddedClose == null)
-            super.close();
-        else
-            embeddedClose.run();
+        super.close();
         eventBus.post(new RepaintColonyEvent());
     }
 }
