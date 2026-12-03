@@ -854,13 +854,15 @@ public final class ColonyLayoutPage extends AbstractScreen {
                         .queryAs(Region.class);
                 assertEquals(300, card.getWidth(), .1);
                 assertEquals(360, card.getHeight(), .1);
-                javafx.scene.control.ScrollPane scroll = getNodeFinder()
-                        .lookup("#colony-scroll-" + section)
-                        .queryAs(javafx.scene.control.ScrollPane.class);
-                assertTrue(scroll.isVisible());
-                assertTrue(scroll.isFitToWidth());
-                assertTrue(scroll.getViewportBounds().getHeight() > 200);
             }
+            assertTrue(getNodeFinder().lookup("#colony-scroll-construction")
+                    .queryAll().isEmpty());
+            javafx.scene.control.ScrollPane scroll = getNodeFinder()
+                    .lookup("#colony-scroll-school")
+                    .queryAs(javafx.scene.control.ScrollPane.class);
+            assertTrue(scroll.isVisible());
+            assertTrue(scroll.isFitToWidth());
+            assertTrue(scroll.getViewportBounds().getHeight() > 200);
             assertTrue(getNodeFinder().lookup("#schoolPanel .combo-box")
                     .queryAll().isEmpty());
             assertEquals("School not built",

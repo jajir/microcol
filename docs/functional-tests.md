@@ -1,3 +1,50 @@
+<a id="construction-next-summary-2026-12-03"></a>
+
+## Pouze další stavba v přehledu Construction — 3. prosince 2026
+
+1. UC-031/033/114/119: přehled zobrazuje pouze první čekající projekt nebo
+   výslovný text, že další stavba není naplánována. Construction nemá posuvník;
+   celý seznam a jeho ovládání zůstávají v dialogu Plán. Chování vlastní
+   [UX pravidla](ux.md#fixed-colony-panels-2026-12-03).
+2. `TC_32_F24_construction_eligibility_test/TC_14` kontroluje prázdnou frontu,
+   jediný aktuální projekt, tři projekty v Plánu, jediný další projekt v přehledu
+   a jeho obnovu po odstranění. TC_05 kontroluje české texty; TC_13 zachovává
+   kontrolu následného projektu a nedostatečné populace. Page verifikace
+   kontroluje umístění textu uvnitř karty a nepřítomnost posuvníku.
+   `TC_195_F227_colony_layout_test/TC_06` kontroluje pevné rozměry, úzké okno,
+   návrat z dialogů a zachovaný posuvník školy.
+3. Model/JUnit na zdrojích založených na `e5a6eee963345d9f0b06871750840bc2b170bbb9`:
+   **4 942 testů v 396 XML, 0 failures/errors/skips**, Docker/Linux,
+   `target/verification/run-m54hmba4/`. Completion
+   `20261203T112713Z-69d5773d3712`, PID 9055, 158,264 s z limitu 600 s.
+4. První cílená UI přejímka `20261203T113021Z-5097805394c2`, PID 9912,
+   trvala 289,531 s z limitu 1 200 s; `target/docker-ui/run-OXyeGU/` obsahuje
+   **18 kontrol, 0 failures, 2 errors, 0 skips**. TC32/05 a TC32/14 vybíraly
+   povoz před dokončením pily, takže nabídka právem položku neobsahovala.
+   Oprava se týká pouze testovací přípravy: TC14 přidá čtvrtého obyvatele
+   a zahájí kovářství, TC05 naplánuje dostupné sklady. Herní zdroje zůstávají
+   totožné s úspěšnou modelovou přejímkou; neúspěšná evidence se zachovává.
+5. Opakování `20261203T113627Z-dd4b29d2a3b2`, PID 10539, prošlo za
+   **306,873 s** z limitu 1 200 s: **18 kontrol, 0 failures/errors/skips**,
+   Docker/Linux/Xvfb, JDK 25.0.2. `target/docker-ui/run-dfr8k3/` obsahuje
+   všech 14 scénářů TC32, TC195/06 a tři kontroly `PageVerificationContractTest`.
+   Vizuální kontrola `construction-next-czech.png` a `construction-next-only.png`
+   potvrdila čitelný text a nepřítomnost posuvníku Construction při šířce
+   900 px; dlouhý anglický odhad se zalamuje a další stavba zůstává viditelná.
+6. Pevná smoke/support přejímka `20261203T114155Z-42f3c959a98c`, PID 11289,
+   prošla za **289,851 s** v celkovém limitu 420 s (vnější watchdog 480 s):
+   **23 kontrol v 13 XML, 0 failures/errors/skips**,
+   `target/verification/run-wm26ytw5/`. Výběr odpovídá pevné
+   [smoke/support sadě](#pre-commit-smoke); všechny změněné herní zdroje,
+   prostředky a UI testy odpovídají ověřenému zdrojovému snapshotu.
+7. Šest změněných Java souborů prošlo sdíleným formatterem. Konečné kontroly
+   dokumentace: **14 testů bez chyb**, audit názvu **0 nevysvětlených výskytů**,
+   **striktní MkDocs** a `git diff --check`. Logy: `target/construction-next/`.
+   Review zahrnuje obnovu po návratu z Plánu, oba jazyky, zachované herní
+   aserce a rozsah změn; nesouvisející změny backlogu nejsou součástí commitu.
+   Plná regrese, vzdálené CI a publikace nebyly součástí tohoto ověření.
+
+
 <a id="fixed-colony-panels-2026-12-03"></a>
 
 ## Pevné přehledy školy a výstavby — 3. prosince 2026

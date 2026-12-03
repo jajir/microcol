@@ -38,6 +38,51 @@ public class TC_32_F24_construction_eligibility_test
 
     @Test
     @Tag("local")
+    void TC_14_summary_shows_only_next_construction_without_scrolling()
+            throws Exception {
+        // An empty queue and a sole current project have no next construction.
+        WelcomePage.of(getContext()).loadGame().openColonyWithKeyboard(0,
+                "New Amsterdam");
+        final ConstructionPage construction = new ConstructionPage(
+                getContext());
+        construction.verifyNextConstruction("No further construction planned.");
+        construction.assignCarpenter(4);
+        construction.open();
+        construction.select("BLACKSMITHS_SHOP");
+        construction.confirm();
+        construction.cancel();
+        construction.verifyNextConstruction("No further construction planned.");
+
+        // The summary names only the first waiting project; Plan keeps all
+        // three.
+        construction.open();
+        construction.select("LUMBER_MILL");
+        construction.confirm();
+        construction.select("WAREHOUSE");
+        construction.confirm();
+        construction.verifyQueue(
+                List.of("BLACKSMITHS_SHOP", "LUMBER_MILL", "WAREHOUSE"),
+                List.of(0, 1, 2), 58);
+        construction.cancel();
+        construction.verifyNextConstruction("Next construction: Lumber Mill");
+        new InGameLayoutPage(getContext())
+                .saveEvidence("construction-next-only.png");
+
+        // Removing the next project refreshes the summary, then removing all
+        // clears it.
+        construction.open();
+        construction.doubleClickQueue("LUMBER_MILL");
+        construction.cancel();
+        construction.verifyNextConstruction("Next construction: Warehouse");
+        construction.open();
+        construction.doubleClickQueue("BLACKSMITHS_SHOP");
+        construction.doubleClickQueue("WAREHOUSE");
+        construction.cancel();
+        construction.verifyNextConstruction("No further construction planned.");
+    }
+
+    @Test
+    @Tag("local")
     void TC_12_open_project_tracks_worker_arrival_and_departure()
             throws Exception {
         // Keep the selected project open while its population boundary changes.
@@ -340,6 +385,15 @@ public class TC_32_F24_construction_eligibility_test
         construction.verifyForecast("Odhad tahů: 1 (při současné produkci).");
         new InGameLayoutPage(getContext())
                 .saveEvidence("construction-czech-panel.png");
+        construction.cancel();
+        construction.verifyNextConstruction("Další stavba není naplánována.");
+        construction.open();
+        construction.select("WAREHOUSE");
+        construction.confirm();
+        construction.cancel();
+        construction.verifyNextConstruction("Další stavba: Sklady");
+        new InGameLayoutPage(getContext())
+                .saveEvidence("construction-next-czech.png");
     }
 
     @Test
@@ -593,7 +647,7 @@ public class TC_32_F24_construction_eligibility_test
         construction.select("LUMBER_MILL");
         construction.confirm();
         construction.cancel();
-        construction.verifyUpcomingProjects(List.of("Lumber Mill"));
+        construction.verifyNextConstruction("Next construction: Lumber Mill");
         // One carpenter leaves; the head remains blocked at three residents.
         construction.moveCarpenterOutside(0);
         construction.verifyStatus("Requires 4 residents; currently 3.");

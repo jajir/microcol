@@ -55,5 +55,6 @@ Pokladnice po nákupu: %s zlata.</entry>
     <entry key="finishUnknown">Při současné produkci nelze určit dokončení.</entry>
     <entry key="workInProgress">Stavba pokračuje.</entry>
     <entry key="plan">Plán</entry>
-    <entry key="next">Dále ve frontě</entry>
+    <entry key="next">Další stavba: %s</entry>
+    <entry key="nextEmpty">Další stavba není naplánována.</entry>
 </properties>

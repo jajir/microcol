@@ -44,9 +44,17 @@ final class PanelColonyConstruction implements JavaFxComponent {
         final Optional<BuildingStatus<ColonyBuildingItem>> oStats = colony
                 .getColonyBuildingQueue().getActuallyBuildingStat();
         mainVbox.getChildren().clear();
+        final var pending = colony.getColonyBuildingQueue().getBuildingQueue();
+        final Label next = label("constructionNext",
+                pending.size() > 1
+                        ? i18n.get(ConstructionText.next,
+                                ConstructionText.name(i18n,
+                                        pending.get(1).getItem()))
+                        : i18n.get(ConstructionText.nextEmpty));
         if (oStats.isEmpty()) {
             mainVbox.getChildren().add(label("constructionStatus",
                     i18n.get(ConstructionText.emptyHelp)));
+            mainVbox.getChildren().add(next);
             return;
         }
         final BuildingStatus<ColonyBuildingItem> stats = oStats.get();
@@ -85,17 +93,7 @@ final class PanelColonyConstruction implements JavaFxComponent {
                                 Math.max(1, turns)))
                         .orElse(i18n.get(ConstructionText.finishUnknown));
         mainVbox.getChildren().add(label("constructionForecast", forecast));
-        final var pending = colony.getColonyBuildingQueue().getBuildingQueue();
-        if (pending.size() > 1) {
-            mainVbox.getChildren().add(
-                    label("constructionNext", i18n.get(ConstructionText.next)));
-            for (int index = 1; index < pending.size(); index++) {
-                mainVbox.getChildren()
-                        .add(label("constructionNext-" + index,
-                                index + ". " + ConstructionText.name(i18n,
-                                        pending.get(index).getItem())));
-            }
-        }
+        mainVbox.getChildren().add(next);
     }
 
     private void addResource(final GridPane rows, final int row,

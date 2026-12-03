@@ -55,5 +55,6 @@ Treasury after purchase: %s gold.</entry>
     <entry key="finishUnknown">Completion unknown at current production.</entry>
     <entry key="workInProgress">Construction in progress.</entry>
     <entry key="plan">Plan</entry>
-    <entry key="next">Up next</entry>
+    <entry key="next">Next construction: %s</entry>
+    <entry key="nextEmpty">No further construction planned.</entry>
 </properties>

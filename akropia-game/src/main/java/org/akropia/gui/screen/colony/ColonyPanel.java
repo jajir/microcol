@@ -282,14 +282,16 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
             HBox.setHgrow(title, Priority.NEVER);
             header.getChildren().add(0, heading);
             header.setSpacing(8);
-            final ScrollPane scroll = new ScrollPane(body);
-            scroll.setId("colony-scroll-" + key);
-            scroll.setFitToWidth(true);
-            scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-            scroll.getStyleClass().add("colony-summary-scroll");
-            scroll.setMinHeight(0);
-            VBox.setVgrow(scroll, Priority.ALWAYS);
-            card.getChildren().set(1, scroll);
+            if (!"construction".equals(key)) {
+                final ScrollPane scroll = new ScrollPane(body);
+                scroll.setId("colony-scroll-" + key);
+                scroll.setFitToWidth(true);
+                scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+                scroll.getStyleClass().add("colony-summary-scroll");
+                scroll.setMinHeight(0);
+                VBox.setVgrow(scroll, Priority.ALWAYS);
+                card.getChildren().set(1, scroll);
+            }
             card.setMinSize(300, 360);
             card.setPrefSize(300, 360);
             card.setMaxSize(300, 360);

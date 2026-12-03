@@ -228,21 +228,26 @@ public final class ConstructionPage extends AbstractScreen {
         return getModel().getColonyAt(Location.of(24, 16)).orElseThrow();
     }
 
-    public void verifyUpcomingProjects(final List<String> expected) {
+    public void verifyNextConstruction(final String expected) {
         final javafx.scene.Parent summary = getNodeFinder()
                 .lookup("#colony-card-construction")
                 .queryAs(javafx.scene.Parent.class);
-        final List<String> names = new java.util.ArrayList<>();
-        for (int index = 1; index <= expected.size(); index++) {
-            final javafx.scene.control.Label label = (javafx.scene.control.Label) summary
-                    .lookup("#constructionNext-" + index);
-            assertNotNull(label);
-            names.add(label.getText()
-                    .substring(label.getText().indexOf(' ') + 1));
-        }
-        assertEquals(expected, names);
-        assertNull(
-                summary.lookup("#constructionNext-" + (expected.size() + 1)));
+        revealGameContent(summary);
+        getRobot().interact(() -> {
+            summary.applyCss();
+            summary.layout();
+            final javafx.scene.control.Label next = (javafx.scene.control.Label) summary
+                    .lookup("#constructionNext");
+            assertEquals(expected, next.getText());
+            assertTrue(next.isVisible());
+            assertTrue(
+                    summary.localToScene(summary.getLayoutBounds()).contains(
+                            next.localToScene(next.getLayoutBounds())),
+                    "The next construction must fit inside the fixed summary");
+            assertNull(summary.lookup(".scroll-pane"));
+            assertNull(summary.lookup("#constructionNext-1"));
+            assertNull(summary.lookup("#constructionNext-2"));
+        });
     }
 
     public void verifyPickerClosed() {

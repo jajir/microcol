@@ -3,8 +3,9 @@
 ## Trvalé přehledy školy a výstavby — 3. prosince 2026
 
 1. Hráč vidí School i Construction současně, bez přepínání. Oba panely mají
-   pevný rozměr 300 × 360 logických pixelů a vlastní svislý posuvník pro delší
-   obsah. Při změně obsahu ani otevření dialogu se jejich rozměry nemění.
+   pevný rozměr 300 × 360 logických pixelů. School má vlastní svislý posuvník
+   pro delší obsah; Construction se zobrazuje bez posuvníku.
+   Při změně obsahu ani otevření dialogu se jejich rozměry nemění.
    V úzkém okně se spodní karty zalomí do dalších řad, aby se ovládání
    okolí ani sklad nevmáčkly do nulové šířky.
 2. School ukazuje stupeň školy, skutečná místa učitelů, přiřazené studenty,
@@ -15,9 +16,11 @@
    studenta a odbornosti nebo zrušení kurzu. Učitel obsadí místo ve škole,
    student zůstává na své práci; povolené možnosti i změny ověřuje model.
 4. Construction ukazuje současný projekt, zásobu a přírůstek kladiv a nástrojů,
-   nedostatek, překážku dokončení, odhad a další projekty v pořadí fronty.
-   Plan / Plán otevírá stávající formulář pro přidávání, řazení, odstranění
-   a nákup dokončení.
+   nedostatek, překážku dokončení a odhad. Dole uvádí pouze první čekající
+   projekt jako „Další stavba: Povoz“; pokud žádný nečeká (i při prázdné frontě),
+   uvádí „Další stavba není naplánována.“ Názvy odpovídají jazyku hry.
+   Plan / Plán otevírá stávající formulář s celou frontou pro přidávání,
+   řazení, odstranění a nákup dokončení.
 5. Zavřít i Escape zavřou dialog a vrátí hráče k přehledům; další Escape
    zavře kolonii. Změny se ihned promítají do přehledů. Přehledy neupravují
    herní pravidla. Samostatný rozbalovací detail zůstává pro okolní pole;

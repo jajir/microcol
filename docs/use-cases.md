@@ -8,10 +8,13 @@
    a pozastavený kurz po odchodu učitele.
 3. `TC_32_F24_construction_eligibility_test` zachovává herní aserce a ovládá
    plán v dialogu; TC_12 po změně práce plán znovu otevře, TC_13 ověřuje
-   následný projekt i nedostatečnou populaci. Školní přiřazení zůstává
-   modelové, student nemění práci.
+   následný projekt i nedostatečnou populaci. TC_14 ověřuje pouze první čekající
+   projekt bez posuvníku, prázdnou frontu, samotnou aktuální stavbu i obnovu
+   po odstranění projektů; TC_05 kontroluje český text. Celá fronta zůstává
+   v dialogu Plán. Školní přiřazení zůstává modelové, student nemění práci.
 4. Aktuální chování popisují [UX pravidla](ux.md#fixed-colony-panels-2026-12-03),
    skutečné výsledky [testová evidence](functional-tests.md#fixed-colony-panels-2026-12-03).
+   Zjednodušení Construction má [samostatnou přejímku](functional-tests.md#construction-next-summary-2026-12-03).
    Starší inline ovládání níže je nahrazené tímto postupem.
 
 ## Formuláře menu a klávesové zkratky — 1. prosince 2026
