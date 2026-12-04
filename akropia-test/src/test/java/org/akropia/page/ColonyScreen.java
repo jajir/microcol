@@ -90,8 +90,11 @@ public class ColonyScreen extends AbstractScreen {
     }
 
     public void verifyTownCommons(final String expectedText) {
-        new ColonyLayoutPage(getContext()).verifyCenter();
-        assertEquals(expectedText,
+        new ColonyLayoutPage(getContext()).verifyCenter(colony.getId());
+        assertEquals(
+                getContext().getClassFromGuice(org.akropia.i18n.I18n.class).get(
+                        org.akropia.gui.screen.colony.ColonyMsg.yieldSummary,
+                        expectedText),
                 getLabeledById("colony-field-yield").getText());
     }
 
@@ -108,21 +111,24 @@ public class ColonyScreen extends AbstractScreen {
         revealGameContent(getNodeFinder().lookup(".colony-stock").query());
     }
 
-    /**
-     * The commons text is shown whole: the label shows exactly the expected
-     * text, its skin did not shorten it with an ellipsis and its width holds
-     * the full text.
-     */
+    /** The complete commons text remains readable when it wraps. */
     public void verifyTownCommonsNotEllipsized(final String expectedText) {
         final Labeled label = getLabeledById("colony-field-yield");
-        assertEquals(expectedText, label.getText());
+        final String expected = getContext()
+                .getClassFromGuice(org.akropia.i18n.I18n.class)
+                .get(org.akropia.gui.screen.colony.ColonyMsg.yieldSummary,
+                        expectedText);
+        assertEquals(expected, label.getText());
         final javafx.scene.text.Text shown = (javafx.scene.text.Text) label
                 .lookup(".text");
-        assertEquals(expectedText, shown.getText(),
+        assertEquals(expected, shown.getText(),
                 "Commons text was shortened on screen");
-        assertTrue(label.getWidth() + 0.5 >= label.prefWidth(-1),
-                String.format("Commons label width %s is below its text %s",
-                        label.getWidth(), label.prefWidth(-1)));
+        assertTrue(label.getHeight() + .5 >= label.prefHeight(label.getWidth()),
+                "Commons label has room for every wrapped line");
+        final Bounds textBounds = shown.localToScene(shown.getLayoutBounds());
+        final Bounds labelBounds = label.localToScene(label.getLayoutBounds());
+        assertTrue(textBounds.getMinX() >= labelBounds.getMinX() - .5);
+        assertTrue(textBounds.getMaxX() <= labelBounds.getMaxX() + .5);
     }
 
     /**
@@ -363,9 +369,10 @@ public class ColonyScreen extends AbstractScreen {
             final int cargoSlotIndex) {
         final Pane worker = getUnitsAtPier().get(unitIndexInPier);
         final StackPane crate = getListOfCrates().get(cargoSlotIndex);
-        revealGameContent(worker, crate);
-        getRobot().drag(worker, MouseButton.PRIMARY).dropTo(crate)
-                .release(MouseButton.PRIMARY);
+        revealGameContent(worker);
+        getRobot().drag(worker, MouseButton.PRIMARY).moveBy(12, 0);
+        revealGameContent(crate);
+        getRobot().dropTo(crate).release(MouseButton.PRIMARY);
     }
 
     public DialogChooseGoodsAmount dragGoodsFromWarehouseToShipCargoSlotWithPressedControll(
@@ -382,9 +389,10 @@ public class ColonyScreen extends AbstractScreen {
         final Pane goods = getListOfGoodsImagesInWarehouse()
                 .get(goodsIndexInWarehouse);
         final StackPane crate = getListOfCrates().get(cargoSlotIndex);
-        revealGameContent(goods, crate);
-        getRobot().drag(goods, MouseButton.PRIMARY).dropTo(crate)
-                .release(MouseButton.PRIMARY);
+        revealGameContent(goods);
+        getRobot().drag(goods, MouseButton.PRIMARY).moveBy(12, 0);
+        revealGameContent(crate);
+        getRobot().dropTo(crate).release(MouseButton.PRIMARY);
     }
 
     public DialogChooseGoodsAmount dragGoodsFromShipCargoSlotToWarehouseWithPressedControll(
@@ -691,12 +699,10 @@ public class ColonyScreen extends AbstractScreen {
                 .findAny().get();
         final Pane worker = getUnitsAtPier().get(indexOfUnitAtPier);
         showSurroundingArea();
-        final Canvas fields = getNodeFinder().lookup("#colony-field-map")
-                .queryAs(Canvas.class);
-        revealGameContent(worker, fields);
+        revealGameContent(worker);
+        getRobot().drag(worker, MouseButton.PRIMARY).moveBy(12, 0);
         final Point2D target = findPlaceOfField(colonyField);
-        getRobot().drag(worker, MouseButton.PRIMARY).dropTo(target)
-                .release(MouseButton.PRIMARY);
+        getRobot().dropTo(target).release(MouseButton.PRIMARY);
         WaitForAsyncUtils.waitForFxEvents();
         return colony.getGoodsStats().getStatsByType(GoodsType.GRAIN)
                 .getNetProduction();
@@ -713,13 +719,11 @@ public class ColonyScreen extends AbstractScreen {
         final Node worker = getNodeFinder().lookup("#colonyUnit-" + unitId)
                 .query();
         showSurroundingArea();
-        final Node fieldMap = getNodeFinder().lookup("#colony-field-map")
-                .query();
-        revealGameContent(worker, fieldMap);
+        revealGameContent(worker);
+        getRobot().drag(worker, MouseButton.PRIMARY).moveBy(12, 0);
         final Point2D target = findPlaceOfField(
                 colony.getColonyFieldInDirection(direction));
-        getRobot().drag(worker, MouseButton.PRIMARY).dropTo(target)
-                .release(MouseButton.PRIMARY);
+        getRobot().dropTo(target).release(MouseButton.PRIMARY);
         WaitForAsyncUtils.waitForFxEvents();
     }
 
@@ -1037,8 +1041,6 @@ public class ColonyScreen extends AbstractScreen {
     public void verifyFieldPreview(final org.akropia.model.Direction direction,
             final boolean blocked) {
         final ColonyField field = colony.getColonyFieldInDirection(direction);
-        getRobot().clickOn(findPlaceOfField(field));
-        WaitForAsyncUtils.waitForFxEvents();
         final javafx.scene.canvas.Canvas preview = getRobot()
                 .lookup("#colony-field-preview")
                 .queryAs(javafx.scene.canvas.Canvas.class);
@@ -1060,15 +1062,16 @@ public class ColonyScreen extends AbstractScreen {
                                         .getBlue()) < 0.01;
             }
         }
-        assertEquals(blocked, allGrey);
+        assertEquals(blocked, field.isWorkedByAnotherColony());
+        assertFalse(allGrey, "The detail keeps the field terrain visible");
         if (blocked) {
-            assertEquals("", getRobot().lookup("#colony-field-name")
-                    .queryAs(javafx.scene.control.Label.class).getText());
-            assertEquals("", getRobot().lookup("#colony-field-worker")
-                    .queryAs(javafx.scene.control.Label.class).getText());
-            assertTrue(getRobot().lookup("#colony-field-output")
-                    .queryAs(javafx.scene.layout.VBox.class).getChildren()
-                    .isEmpty());
+            assertFalse(
+                    getLabeledById("colony-field-name").getText().isBlank());
+            assertEquals(getContext()
+                    .getClassFromGuice(org.akropia.i18n.I18n.class)
+                    .get(org.akropia.gui.screen.colony.ColonyMsg.fieldWorked),
+                    getLabeledById("colony-field-worker-state").getText());
+            new ColonyLayoutPage(getContext()).verifyNoProductionChoices();
         }
     }
 

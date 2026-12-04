@@ -37,7 +37,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyCompactBuildings(46, 22, 32, 12);
         layout.verifyBuildingLevel("id_warehouse",
                 ConstructionType.WAREHOUSE_BASIC);
-        layout.verifyCenter();
+        layout.verifyCenter(0);
         new InGameLayoutPage(getContext())
                 .saveEvidence("r0371-colony-english.png");
 
@@ -63,9 +63,13 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.revealProductionChoices();
         layout.verifyProductionChoices(0, GoodsType.WOOL, GoodsType.LUMBER,
                 "Farming: provides 2 food per turn.");
+        for (final GoodsType product : layout.getProductionChoices()) {
+            layout.showProductionChoice(product);
+            layout.verifyProductionOptionVisible(product);
+        }
         layout.verifyPreviewMatchesMap(0, 1);
         layout.hoverProductionChoices();
-        layout.verifyTileFacts(0);
+        layout.verifyTileFacts(0, "Select a product to change work.");
         new InGameLayoutPage(getContext())
                 .saveEvidence("r0362-production-en.png");
         jobs.verifyWorldUnchanged();
@@ -81,13 +85,17 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.revealProductionChoices();
         layout.verifyProductionChoices(0, GoodsType.WOOL, GoodsType.GRAIN,
                 "Farming: provides 2 food per turn.");
+        for (final GoodsType product : layout.getProductionChoices()) {
+            layout.showProductionChoice(product);
+            layout.verifyProductionOptionVisible(product);
+        }
         layout.verifyLayout("New Amsterdam", 7);
         layout.verifyCompactBuildings(46, 22, 32, 12);
         layout.selectTile(2, 0);
         layout.verifyEmptyField();
         layout.verifyPreviewMatchesMap(2, 0);
         layout.selectTile(1, 1);
-        layout.verifyCenter();
+        layout.verifyCenter(0);
 
         // The warehouse remains reachable at the original window width.
         new GameBarWidthPage(getContext()).resizeContent(1000, 925);
@@ -101,9 +109,14 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.revealProductionChoices();
         layout.verifyProductionChoices(0, GoodsType.WOOL, GoodsType.GRAIN,
                 "Farming: provides 2 food per turn.");
+        for (final GoodsType product : layout.getProductionChoices()) {
+            layout.showProductionChoice(product);
+            layout.verifyProductionOptionVisible(product);
+        }
         layout.verifyPreviewMatchesMap(0, 1);
         layout.hoverProductionChoices();
-        layout.verifyTileFacts(0);
+        layout.verifyTileFacts(0,
+                "Farming: provides 2 food per turn. Select a product to change work.");
         layout.selectTile(1, 1);
         layout.showStock();
         town.verifyWarehouseGoodsLayout(19, 45);
@@ -144,20 +157,27 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyBuildingLevel("id_warehouse",
                 ConstructionType.WAREHOUSE_EXPANSION);
         layout.verifyBuildingLevel("id_dock", ConstructionType.SHIPYARD);
-        layout.verifyCenter();
+        layout.verifyCenter(1);
         layout.selectTile(0, 1);
         layout.verifyTileClickKeepsScroll();
         layout.revealProductionChoices();
         layout.verifyProductionChoices(1, GoodsType.LUMBER, GoodsType.GRAIN,
                 "Zemědělství: jídlo za tah — 3.");
+        for (final GoodsType product : layout.getProductionChoices()) {
+            layout.showProductionChoice(product);
+            layout.verifyProductionOptionVisible(product);
+        }
         layout.verifyPreviewMatchesMap(0, 1);
         layout.hoverProductionChoices();
         new InGameLayoutPage(getContext())
                 .saveEvidence("colony-hover-czech.png");
-        layout.verifyTileFacts(1);
+        layout.verifyTileFacts(1, "Vyberte surovinu pro změnu práce.");
+        layout.verifySelectedFieldUnit(1, "Na tomto poli pracuje");
         new InGameLayoutPage(getContext())
                 .saveEvidence("r0362-production-cs.png");
         layout.selectTile(1, 1);
+        layout.verifyFieldUnits();
+        layout.verifyCenter(1);
         layout.showStock();
         town.verifyWarehouseGoodsLayout(19, 45);
         new InGameLayoutPage(getContext())
@@ -179,6 +199,14 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         final ColonyScreen other = town.close()
                 .openColonyAt(Location.of(24, 16), "New Amsterdam");
         layout.verifyConditionalActions(false, false);
+        // A civilian at the town center is not one of its field workers.
+        final ColonyJobPage jobs = new ColonyJobPage(getContext());
+        jobs.rememberWorld();
+        layout.verifyCenter(0);
+        layout.selectFieldUnit(4);
+        layout.verifySelectedFieldUnit(4, "Na tomto poli nepracuje");
+        layout.verifyNoProductionChoices();
+        jobs.verifyWorldUnchanged();
         other.close();
     }
 
@@ -269,6 +297,10 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.revealProductionChoices();
         layout.verifyProductionChoices(0, GoodsType.WOOL, GoodsType.GRAIN,
                 "Farming: provides 2 food per turn.");
+        for (final GoodsType product : layout.getProductionChoices()) {
+            layout.showProductionChoice(product);
+            layout.verifyProductionOptionVisible(product);
+        }
 
         // A source job changed after rendering invalidates the captured offer.
         layout.changeSourceCropWithoutRefresh(GoodsType.LUMBER);
@@ -291,7 +323,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         final ColonyLayoutPage layout = new ColonyLayoutPage(getContext());
         final ColonyJobPage jobs = new ColonyJobPage(getContext());
         new GameBarWidthPage(getContext()).resizeContent(1440, 1000);
-        layout.verifyExclusiveSection(null);
+        layout.verifyOverviewSectionsVisible();
         jobs.rememberWorld();
         layout.verifySimplifiedCards();
         layout.verifySectionOrder("colony-card-area",
@@ -316,7 +348,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         construction.cancel();
         construction.verifyPickerClosed();
         layout.verifySummaryPanels();
-        layout.verifyExclusiveSection(null);
+        layout.verifyOverviewSectionsVisible();
 
         // Education is opened from its summary; closing returns to both panels.
         final EducationPage education = new EducationPage(getContext());
@@ -337,7 +369,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         game.openColonyWithKeyboard(0, "New Amsterdam");
         layout.openSection("area");
         layout.verifyDetail("colony-field-name");
-        layout.verifyExclusiveSection("area");
+        layout.verifyOverviewSectionsVisible();
         jobs.verifyWorldUnchanged();
         new InGameLayoutPage(getContext())
                 .saveEvidence("colony-five-overviews.png");
@@ -466,6 +498,91 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyOutsideHighlight(false);
         new InGameLayoutPage(getContext())
                 .saveEvidence("depot-worker-outside.png");
+        town.close();
+    }
+
+    /** Selecting units on a field never silently assigns or cancels work. */
+    @Test
+    @Tag("local")
+    void TC_09_field_unit_selection_keeps_jobs_and_fixed_layout()
+            throws Exception {
+        // Keep the shared fixture intact and add units only for this scenario.
+        final ColonyLayoutPage layout = new ColonyLayoutPage(getContext());
+        layout.prepareFieldUnitSelectionScenario();
+        final ColonyScreen town = WelcomePage.of(getContext()).loadGame()
+                .openColonyAt(Location.of(24, 16), "New Amsterdam");
+        final ColonyJobPage jobs = new ColonyJobPage(getContext());
+        new GameBarWidthPage(getContext()).resizeContent(1440, 1000);
+        layout.verifyCenter(0);
+        layout.verifyFieldUnits(4);
+        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        jobs.rememberWorld();
+
+        // The worker is selected among all units, including those below the
+        // fold.
+        layout.selectTile(0, 1);
+        layout.verifyFieldUnits(0, 200, 201, 202, 203, 204, 205, 206, 207);
+        layout.verifySelectedFieldUnit(0, "Working here");
+        layout.verifyOutput(GoodsType.LUMBER, 2);
+        layout.verifyFieldYield(
+                org.akropia.model.Goods.of(GoodsType.LUMBER, 2));
+        layout.verifyFieldUnitsScrollable();
+        layout.captureDialog("colony-fields-panel", "colony-fields-worker.png");
+
+        // A different colonist has no production controls and keeps every job.
+        layout.selectFieldUnit(207);
+        layout.verifySelectedFieldUnit(207, "Not working on this square");
+        layout.verifyNoProductionChoices();
+        layout.verifyFieldYield(
+                org.akropia.model.Goods.of(GoodsType.LUMBER, 2));
+        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        layout.captureDialog("colony-fields-panel",
+                "colony-fields-nonworker.png");
+        jobs.verifyWorldUnchanged();
+        layout.repaintColony();
+        layout.verifySelectedFieldUnit(207, "Not working on this square");
+        layout.verifyNoProductionChoices();
+        jobs.verifyWorldUnchanged();
+
+        // The map still opens the actual worker's context menu.
+        town.openCropMenu(0);
+        town.verifyWorkerContextMenu();
+        town.cancelCropMenu();
+        jobs.verifyWorldUnchanged();
+
+        // Presence alone cannot turn an empty field into an assignment.
+        layout.selectTile(2, 0);
+        layout.verifyFieldUnits(208);
+        layout.verifyNoFieldUnitSelected("Select a unit");
+        layout.verifyNoProductionChoices();
+        layout.verifyFieldYield();
+        layout.selectFieldUnit(208);
+        layout.verifySelectedFieldUnit(208, "Not working on this square");
+        layout.verifyNoProductionChoices();
+        layout.verifyFieldYield();
+        jobs.verifyWorldUnchanged();
+        layout.selectTile(1, 0);
+        layout.verifyFieldUnits();
+        layout.verifyEmptyField();
+        layout.selectTile(1, 1);
+        layout.verifyFieldUnits(4);
+        layout.verifyCenter(0);
+        jobs.verifyWorldUnchanged();
+
+        // Returning to the field restores its worker; only a radio edits its
+        // job.
+        layout.selectTile(0, 1);
+        layout.verifySelectedFieldUnit(0, "Working here");
+        layout.chooseOutput(GoodsType.GRAIN);
+        layout.verifyOutput(GoodsType.GRAIN, 2);
+        layout.verifyFieldYield(org.akropia.model.Goods.of(GoodsType.GRAIN, 2));
+        jobs.verifyFieldJob(0, Location.of(23, 16),
+                org.akropia.model.Goods.of(GoodsType.GRAIN, 2));
+        new GameBarWidthPage(getContext()).resizeContent(1000, 925);
+        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        layout.verifyFieldUnitsScrollable();
+        new InGameLayoutPage(getContext())
+                .saveEvidence("colony-field-unit-selection.png");
         town.close();
     }
 

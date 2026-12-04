@@ -111,6 +111,13 @@
     <entry key="noWorker">Bez pracovníka · přetáhněte kolonistu</entry>
     <entry key="yieldSummary">Výnos / tah: %s</entry>
     <entry key="automaticProduction">Střed města · automatická produkce</entry>
+    <entry key="fieldUnits">Vlastní jednotky na poli</entry>
+    <entry key="fieldWorking">Na tomto poli pracuje</entry>
+    <entry key="fieldWorkerMark">pracuje</entry>
+    <entry key="fieldNotWorking">Na tomto poli nepracuje</entry>
+    <entry key="fieldSelectUnit">Vyberte jednotku</entry>
+    <entry key="fieldNoUnits">Na poli nejsou jednotky</entry>
+    <entry key="fieldSelectProduct">Vyberte produkci</entry>
     <entry key="exportsAction">Vývoz</entry>
     <entry key="treasureAction">Poklad</entry>
     <entry key="loadAction">Naložit</entry>

@@ -2,6 +2,9 @@ package org.akropia.gui.screen.colony;
 
 import static org.akropia.gui.Tile.TILE_WIDTH_IN_PX;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import org.akropia.gui.Point;
@@ -42,6 +45,8 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.ContextMenu;
@@ -96,15 +101,19 @@ public final class PanelColonyFields implements JavaFxComponent {
     private final DialogMessage dropMessage;
 
     private final HBox mainPanel = new HBox(10);
-    private final VBox overview = new VBox(4);
-    private Runnable onSelect = () -> {
-    };
-    private final Label mapTitle = new Label();
     private final Label detailTitle = new Label();
     private final Canvas preview = new Canvas(TILE_WIDTH_IN_PX,
             TILE_WIDTH_IN_PX);
     private final Label tileName = new Label();
     private final Label workerName = new Label();
+    private final Label workerState = new Label();
+    private final Label unitsTitle = new Label();
+    private final Label noUnits = new Label();
+    private final ListView<Unit> units = new ListView<>();
+    private Unit selectedUnit;
+    private Unit workingUnit;
+    private Location unitSelectionLocation;
+    private boolean refreshingUnits;
     private final Label yield = new Label();
     private final VBox output = new VBox(3);
     private final Label productHeader = new Label();
@@ -154,6 +163,7 @@ public final class PanelColonyFields implements JavaFxComponent {
                 return;
             } else
                 return;
+            unitSelectionLocation = null;
             paint(canvas.getGraphicsContext2D());
             refreshDetail();
             event.consume();
@@ -171,40 +181,94 @@ public final class PanelColonyFields implements JavaFxComponent {
         contextMenu.getStyleClass().add("popup");
         contextMenu.setAutoHide(true);
 
-        overview.getChildren().setAll(canvas);
         canvas.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
-            onSelect.run();
             canvas.requestFocus();
         });
         canvas.addEventHandler(javafx.scene.input.KeyEvent.KEY_PRESSED,
                 event -> {
-                    onSelect.run();
                     Platform.runLater(this::revealProduction);
                 });
-        final HBox tile = new HBox(8, preview,
-                new VBox(4, tileName, workerName));
-        tile.setAlignment(Pos.CENTER_LEFT);
+        final HBox worker = new HBox(8, preview, workerName);
+        worker.setAlignment(Pos.CENTER_LEFT);
+        worker.setMinHeight(Region.USE_PREF_SIZE);
+        HBox.setHgrow(workerName, Priority.ALWAYS);
         final Region headerSpace = new Region();
         HBox.setHgrow(headerSpace, Priority.ALWAYS);
         final HBox columns = new HBox(8, productHeader, headerSpace,
                 yieldHeader);
         columns.getStyleClass().add("field-output-header");
         production = new VBox(4, columns, output);
-        production.setMaxWidth(480);
+        production.setMaxWidth(Double.MAX_VALUE);
         production.setOnMouseEntered(
                 event -> eventBus.post(new StatusBarMessageEvent(
                         i18n.get(ColonyMsg.outputHelp), Source.COLONY)));
         production.setOnMouseMoved(production.getOnMouseEntered());
         production.setOnMouseExited(event -> eventBus
                 .post(new StatusBarMessageEvent(Source.COLONY)));
-        final VBox detail = new VBox(4, detailTitle, tile, tileInfo, yield,
-                production);
+        final VBox detail = new VBox(6, detailTitle, tileName, tileInfo, yield);
         detail.getStyleClass().add("tile-detail");
-        detail.setMinWidth(200);
-        detail.setMaxWidth(Double.MAX_VALUE);
-        HBox.setHgrow(detail, Priority.ALWAYS);
+        final ScrollPane tileScroll = new ScrollPane(detail);
+        tileScroll.setId("colony-field-detail-scroll");
+        tileScroll.setFitToWidth(true);
+        tileScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        tileScroll.setMinHeight(0);
+        tileScroll.getStyleClass().add("colony-summary-scroll");
+        VBox.setVgrow(tileScroll, Priority.ALWAYS);
+        final VBox left = new VBox(8, canvas, tileScroll);
+        left.setAlignment(Pos.TOP_CENTER);
+        left.setId("colony-field-left");
+        left.setMinSize(220, 420);
+        left.setPrefSize(220, 420);
+        left.setMaxSize(220, 420);
+
+        units.setId("colony-field-units");
+        units.getStyleClass().add("field-unit-list");
+        units.setMinHeight(104);
+        units.setPrefHeight(104);
+        units.setMaxHeight(104);
+        units.setFixedCellSize(48);
+        units.setPlaceholder(noUnits);
+        units.setCellFactory(view -> new ListCell<>() {
+            @Override
+            protected void updateItem(final Unit unit, final boolean empty) {
+                super.updateItem(unit, empty);
+                setId(empty || unit == null ? null
+                        : "colony-field-unit-" + unit.getId());
+                setText(empty || unit == null ? null
+                        : i18n.get(UnitTypes.getUnitName(unit.getType())) + " #"
+                                + unit.getId()
+                                + (unit == workingUnit
+                                        ? " · " + i18n
+                                                .get(ColonyMsg.fieldWorkerMark)
+                                        : ""));
+                setWrapText(true);
+            }
+        });
+        units.getSelectionModel().selectedItemProperty()
+                .addListener((observable, oldUnit, unit) -> {
+                    if (!refreshingUnits) {
+                        selectedUnit = unit;
+                        refreshDetail();
+                    }
+                });
+        final ScrollPane productionScroll = new ScrollPane(production);
+        productionScroll.setId("colony-field-production-scroll");
+        productionScroll.setFitToWidth(true);
+        productionScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        productionScroll.setMinHeight(0);
+        productionScroll.getStyleClass().add("colony-summary-scroll");
+        VBox.setVgrow(productionScroll, Priority.ALWAYS);
+        final VBox right = new VBox(6, unitsTitle, units, worker, workerState,
+                productionScroll);
+        right.setId("colony-field-right");
+        right.setMinSize(320, 420);
+        right.setPrefSize(320, 420);
+        right.setMaxSize(320, 420);
         tileName.setWrapText(true);
         workerName.setWrapText(true);
+        workerState.setWrapText(true);
+        workerState.setMinHeight(Region.USE_PREF_SIZE);
+        unitsTitle.setMinHeight(Region.USE_PREF_SIZE);
         yield.setWrapText(true);
         tileInfo.setWrapText(true);
         tileInfo.setId("colony-field-info");
@@ -212,17 +276,15 @@ public final class PanelColonyFields implements JavaFxComponent {
         preview.setId("colony-field-preview");
         tileName.setId("colony-field-name");
         workerName.setId("colony-field-worker");
+        workerState.setId("colony-field-worker-state");
         yield.setId("colony-field-yield");
-        mainPanel.getChildren().add(detail);
+        mainPanel.setId("colony-fields-panel");
+        mainPanel.getChildren().addAll(left, right);
         mainPanel.getStyleClass().add("colony-fields");
     }
 
-    Region getOverview() {
-        return overview;
-    }
-
-    void onSelect(final Runnable action) {
-        onSelect = action;
+    void focusMap() {
+        canvas.requestFocus();
     }
 
     private Optional<Unit> fieldWorker(final ColonyField field) {
@@ -256,6 +318,7 @@ public final class PanelColonyFields implements JavaFxComponent {
         canvas.requestFocus();
         selectedX = Math.min(2, Math.max(0, (int) (event.getX() / tileSize())));
         selectedY = Math.min(2, Math.max(0, (int) (event.getY() / tileSize())));
+        unitSelectionLocation = null;
         paint(canvas.getGraphicsContext2D());
         refreshDetail();
         if (contextMenu.isShowing()) {
@@ -458,6 +521,8 @@ public final class PanelColonyFields implements JavaFxComponent {
                     - colony.getLocation().getX() + 1;
             selectedY = worker.getLocation().getY()
                     - colony.getLocation().getY() + 1;
+            selectedUnit = worker;
+            unitSelectionLocation = worker.getLocation();
             paint(canvas.getGraphicsContext2D());
             refreshDetail();
         }
@@ -468,6 +533,8 @@ public final class PanelColonyFields implements JavaFxComponent {
         if (this.colony != colony) {
             selectedX = 1;
             selectedY = 1;
+            unitSelectionLocation = null;
+            selectedUnit = null;
         }
         this.colony = Preconditions.checkNotNull(colony);
         paint(canvas.getGraphicsContext2D());
@@ -572,11 +639,14 @@ public final class PanelColonyFields implements JavaFxComponent {
     }
 
     private void refreshDetail() {
-        mapTitle.setText(i18n.get(ColonyMsg.surroundingSection));
         detailTitle.setText(i18n.get(ColonyMsg.selectedSection));
         productHeader.setText(i18n.get(ColonyMsg.outputLabel));
         yieldHeader.setText(i18n.get(ColonyMsg.outputYield));
+        unitsTitle.setText(i18n.get(ColonyMsg.fieldUnits));
+        noUnits.setText(i18n.get(ColonyMsg.fieldNoUnits));
+        units.setAccessibleText(unitsTitle.getText());
         tileInfo.setText("");
+        workerState.setText("");
         output.setAccessibleText(i18n.get(ColonyMsg.outputLabel));
         canvas.setAccessibleText(i18n.get(ColonyMsg.surroundingSection));
         final boolean center = selectedX == 1 && selectedY == 1;
@@ -591,61 +661,103 @@ public final class PanelColonyFields implements JavaFxComponent {
         production.setVisible(false);
         production.setManaged(false);
         workerName.setText(i18n.get(ColonyMsg.noWorker));
-        yield.setVisible(center);
-        yield.setManaged(center);
+        yield.setText(i18n.get(ColonyMsg.yieldSummary, "0"));
         if (!center && !field.isValid()) {
+            refreshUnits(location, List.of(), null);
             tileName.setText(i18n.get(ColonyMsg.fieldChanged));
             return;
         }
-        if (!center && field.isWorkedByAnotherColony()) {
-            tileName.setText("");
-            workerName.setText("");
-            gc.setFill(Color.GRAY);
-            gc.fillRect(0, 0, preview.getWidth(), preview.getHeight());
-            return;
-        }
+        final Unit worker = center ? null : fieldWorker(field).orElse(null);
+        final List<Unit> present = gameModelController.getHumanPlayer()
+                .getObservedUnitsAt(location).stream()
+                .filter(unit -> unit.getOwner() == colony.getOwner())
+                .sorted(Comparator.comparingInt(Unit::getId)).toList();
+        refreshUnits(location, present, worker);
         final Terrain terrain = gameModelController.getModel().getMap()
                 .getTerrainAt(location);
         tileInfo.setText(describeTerrain(terrain));
-        gc.save();
         paintService.paintTerrainOnTile(gc, Point.of(0, 0), location, terrain,
                 false, 0);
         if (center) {
             paintService.paintColony(gc, Point.of(0, 0), colony, false);
             tileName.setText(colony.getName());
-            workerName.setText(i18n.get(ColonyMsg.automaticProduction));
-            yield.setText(colony.getTownCommonsProduction().stream()
-                    .map(goods -> i18n.get(
-                            GoodsTypeName.getNameForGoodsType(goods.getType()))
-                            + ": " + goods.getAmount())
-                    .collect(java.util.stream.Collectors.joining(", ")));
+            showYield(colony.getTownCommonsProduction());
         } else {
             tileName.setText(new LocalizationHelper(i18n)
                     .getTerrainName(field.getTerrainType()));
-            fieldWorker(field).ifPresent(unit -> {
-                paintService.paintUnitWithoutFlag(gc, Point.of(0, 0), unit);
-                workerName.setText(
-                        i18n.get(UnitTypes.getUnitName(unit.getType())));
-                final ToggleGroup group = new ToggleGroup();
-                final GoodsType current = unit.isAtPlaceColonyField()
-                        ? unit.getPlaceColonyField().getProducedGoodsType()
-                        : null;
-                // Only work on this field; a best-field offer for the same
-                // field would repeat the product.
-                colony.getJobChoices(unit).stream()
-                        .filter(choice -> choice
-                                .getKind() == ColonyJobChoice.Kind.CURRENT_FIELD
-                                && choice.getTargetLocation()
-                                        .filter(field.getLocation()::equals)
-                                        .isPresent()
-                                && choice.getUnavailableReason().isEmpty())
-                        .forEach(choice -> addOutputChoice(choice, current,
-                                group));
-                production.setVisible(true);
-                production.setManaged(true);
-            });
+            showYield(field.getProduction().stream().toList());
         }
-        gc.restore();
+        if (selectedUnit == null) {
+            workerName.setText(i18n.get(center ? ColonyMsg.automaticProduction
+                    : present.isEmpty() ? ColonyMsg.noWorker
+                            : ColonyMsg.fieldSelectUnit));
+            if (!center && field.isWorkedByAnotherColony()) {
+                workerState.setText(i18n.get(ColonyMsg.fieldWorked));
+            } else if (!center && field.isMissingDock()) {
+                workerState.setText(i18n.get(ColonyMsg.fieldMissingDock));
+            }
+            return;
+        }
+        paintService.paintUnitWithoutFlag(gc, Point.of(0, 0), selectedUnit);
+        workerName.setText(
+                i18n.get(UnitTypes.getUnitName(selectedUnit.getType())));
+        if (selectedUnit != worker) {
+            workerState
+                    .setText(i18n.get(!center && field.isWorkedByAnotherColony()
+                            ? ColonyMsg.fieldWorked
+                            : ColonyMsg.fieldNotWorking));
+            return;
+        }
+        workerState
+                .setText(i18n.get(field.isEmpty() ? ColonyMsg.fieldSelectProduct
+                        : ColonyMsg.fieldWorking));
+        final ToggleGroup group = new ToggleGroup();
+        final GoodsType current = worker.isAtPlaceColonyField()
+                ? worker.getPlaceColonyField().getProducedGoodsType()
+                : null;
+        // A best-field offer would repeat a product or move the worker.
+        colony.getJobChoices(worker).stream().filter(
+                choice -> choice.getKind() == ColonyJobChoice.Kind.CURRENT_FIELD
+                        && choice.getTargetLocation().filter(location::equals)
+                                .isPresent()
+                        && choice.getUnavailableReason().isEmpty())
+                .forEach(choice -> addOutputChoice(choice, current, group));
+        production.setVisible(true);
+        production.setManaged(true);
+    }
+
+    private void refreshUnits(final Location location, final List<Unit> present,
+            final Unit worker) {
+        workingUnit = worker;
+        final boolean reset = !Objects.equals(unitSelectionLocation, location)
+                || selectedUnit != null && !present.contains(selectedUnit);
+        if (reset) {
+            selectedUnit = worker;
+        }
+        unitSelectionLocation = location;
+        refreshingUnits = true;
+        try {
+            if (!units.getItems().equals(present)) {
+                units.getItems().setAll(present);
+            }
+            units.getSelectionModel().select(selectedUnit);
+            if (reset && selectedUnit != null) {
+                units.scrollTo(selectedUnit);
+            }
+            units.refresh();
+        } finally {
+            refreshingUnits = false;
+        }
+    }
+
+    private void showYield(final List<Goods> goods) {
+        final String text = goods.stream()
+                .map(item -> i18n
+                        .get(GoodsTypeName.getNameForGoodsType(item.getType()))
+                        + ": " + item.getAmount())
+                .collect(java.util.stream.Collectors.joining(", "));
+        yield.setText(
+                i18n.get(ColonyMsg.yieldSummary, text.isEmpty() ? "0" : text));
     }
 
     private void addOutputChoice(final ColonyJobChoice choice,
@@ -699,39 +811,45 @@ public final class PanelColonyFields implements JavaFxComponent {
         output.getChildren().add(row);
     }
 
-    /**
-     * Scrolls the colony page just enough to show the whole product list, so
-     * keyboard focus never moves to a choice the player cannot read.
-     */
+    /** Keeps the focused choice visible inside both the panel and the page. */
     private void revealProduction() {
-        Parent parent = production.getParent();
-        while (parent != null && !(parent instanceof ScrollPane)) {
-            parent = parent.getParent();
-        }
-        if (parent == null || production.getScene() == null) {
+        if (!production.isVisible() || production.getScene() == null) {
             return;
         }
-        final ScrollPane scroll = (ScrollPane) parent;
-        scroll.applyCss();
-        scroll.layout();
-        final Node content = scroll.getContent();
-        final Bounds target = content.sceneToLocal(
-                production.localToScene(production.getLayoutBounds()));
-        final Bounds view = scroll.getViewportBounds();
-        final Bounds all = content.getLayoutBounds();
-        final double width = all.getWidth() - view.getWidth();
-        if (width > 0) {
-            scroll.setHvalue(scrollValue(scroll.getHvalue(), scroll.getHmin(),
-                    scroll.getHmax(), width, target.getMinX(), target.getMaxX(),
-                    view.getWidth()));
+        final Node choice = output.getChildren().stream()
+                .filter(Node::isFocused).findFirst()
+                .orElseGet(() -> output.getChildren().stream()
+                        .filter(node -> ((RadioButton) node).isSelected())
+                        .findFirst().orElse(production));
+        Parent parent = choice.getParent();
+        while (parent != null) {
+            if (parent instanceof ScrollPane) {
+                final ScrollPane scroll = (ScrollPane) parent;
+                scroll.applyCss();
+                scroll.layout();
+                final Node content = scroll.getContent();
+                final Bounds target = content.sceneToLocal(
+                        choice.localToScene(choice.getLayoutBounds()));
+                final Bounds view = scroll.getViewportBounds();
+                final Bounds all = content.getLayoutBounds();
+                final double width = all.getWidth() - view.getWidth();
+                if (width > 0) {
+                    scroll.setHvalue(
+                            scrollValue(scroll.getHvalue(), scroll.getHmin(),
+                                    scroll.getHmax(), width, target.getMinX(),
+                                    target.getMaxX(), view.getWidth()));
+                }
+                final double height = all.getHeight() - view.getHeight();
+                if (height > 0) {
+                    scroll.setVvalue(
+                            scrollValue(scroll.getVvalue(), scroll.getVmin(),
+                                    scroll.getVmax(), height, target.getMinY(),
+                                    target.getMaxY(), view.getHeight()));
+                }
+                scroll.layout();
+            }
+            parent = parent.getParent();
         }
-        final double height = all.getHeight() - view.getHeight();
-        if (height > 0) {
-            scroll.setVvalue(scrollValue(scroll.getVvalue(), scroll.getVmin(),
-                    scroll.getVmax(), height, target.getMinY(),
-                    target.getMaxY(), view.getHeight()));
-        }
-        scroll.layout();
     }
 
     private static double scrollValue(final double value, final double min,

@@ -1,3 +1,95 @@
+<a id="colony-field-panel-2026-12-04"></a>
+
+## Pevné okolí města a přítomné jednotky — 4. prosince 2026
+
+1. UC-031/033/114/119: dvousloupcový panel odděluje stav pole od výběru
+   přítomné jednotky. [UX pravidla](ux.md#colony-field-panel-2026-12-04)
+   vlastní rozložení, výchozí střed, lokální posouvání a chování výroby.
+2. Model/JUnit na zdrojích založených na
+   `ef95eccfcbe0e7aa8deb56ebf3fcbe206fdf2642`: **4 942 testů v 396 XML,
+   0 failures/errors/skips**, Docker/Linux,
+   `target/verification/run-6b92a_nt/`. Completion
+   `20261204T080120Z-80064ae2eeae`, PID 81968, 157,149 s z limitu 600 s.
+   Porovnání změněných herních a testovacích souborů se snapshotem prošlo.
+3. První cílený běh `20261204T080434Z-85add187003c`, PID 82853,
+   skončil po 339,147 s z limitu 1 800 s. Zachovaná evidence
+   `target/docker-ui/run-O37QAY/`: **24 kontrol v 7 XML, 1 failure,
+   2 errors, 0 skips**. TC195/01 očekával obecnou nápovědu při najetí
+   na řádek jídla, který správně přidává jeho výnos. TC195/05 hlásil rozdíl
+   normalizovaného posuvu; další ověření měří skutečnou polohu mapy. TC195/08
+   před zahájením přetažení odscrolloval zdroj při odhalování vzdáleného
+   cíle. Opravy mění jen testovací akce a oracle: výslovný očekávaný text,
+   polohu mapy v pixelech a zahájení tahu před odhalením cíle. Kontroly
+   výrobních důsledků, obrázku tahu, dropu i zrušení zůstávají zachované.
+4. Druhý cílený běh `20261204T081354Z-298cf82f7d40`, PID 83609,
+   `target/docker-ui/run-9Djf95/`, trval 345,460 s z limitu 1 800 s:
+   **24 kontrol, 0 failures, 2 errors, 0 skips**. Nápověda i první
+   přetažení/drop prošly. TC195/08 selhal až při druhém tahu z venkovního
+   seznamu; akce nyní odhalí i tento zdroj. TC195/05 naměřil posun mapy
+   z 541 na 543 px; další pokus dokončí čekající layout po přípravném
+   posuvu před zachycením výchozí geometrie. Tolerance se nezvyšuje.
+5. Zúžený běh TC195/05+08 a `PageVerificationContractTest`
+   `20261204T082148Z-2ad12c2a7e82`, PID 84201,
+   `target/docker-ui/run-aQRI8U/`, trval 69,909 s z limitu 600 s:
+   **5 kontrol, 0 failures, 1 error, 0 skips**. Oba tahy v TC195/08 prošly;
+   dokončení layoutu před měřením neodstranilo posun 2 px v TC195/05.
+   Tento pokus proto nepotvrzuje původní hypotézu čekajícího layoutu.
+6. Diagnostický TC195/05 `20261204T082421Z-8c0e50c4eabf`, PID 84687,
+   `target/docker-ui/run-XMYnKw/`, 57,460 s z limitu 300 s, zůstal neúspěšný
+   (1 error). Výpis geometrie potvrzuje stejné rozměry area karty, detailu,
+   obou sloupců a přehledů; celá stránka přitom dorovnala výšku z 1 579
+   na 1 602 px. Další diagnostika ověřuje invalidaci jejího výpočtu před
+   zachycením testovací výchozí polohy.
+7. Navazující diagnostika TC195/05 `20261204T082717Z-f3235e72a3bb`,
+   PID 84947, `target/docker-ui/run-qWWFh7/`, prošla: **1 kontrola,
+   0 failures/errors/skips**, 60,712 s z limitu 300 s. Invalidace rozložení
+   `.colony-layout` před měřením nastaví správnou výšku 1 602 px;
+   před i po kliknutí zůstane poloha stránky −13 px. Test zachovává
+   toleranci 1 px a následně ověří klávesnici i odmítnutí zastaralé volby.
+   Do finálního zdroje zůstává příprava layoutu; dočasný diagnostický
+   výpis je odstraněn. Herní zdroje se proti modelové přejímce nezměnily.
+8. Další kompletní cílený běh `20261204T082920Z-5bac7f886172`, PID 85106,
+   `target/docker-ui/run-WiDf7T/`, **24 kontrol v 7 XML,
+   0 failures/errors/skips**, 350,809 s z limitu 1 800 s. Výběr:
+   všech 9 TC195; TC39/01+05+06+07+12; TC40/01; TC202/01+04;
+   TC109/01+02+03; TC201/01; 3 kontroly `PageVerificationContractTest`.
+   Herní i testovací zdroje zůstaly během běhu stejné. Vizualizace
+   `colony-fields-worker.png`, `colony-fields-nonworker.png`,
+   `r0362-production-cs.png`, `colony-field-unit-selection.png` a
+   `depot-worker-outside.png` zachycují pracovníka, jinou jednotku,
+   češtinu, menší okno a zachované přetažení. Kontrola snímků potvrdila
+   pevné sloupce a místní posouvání; nejde o uživatelskou studii.
+9. První smoke/support `20261204T083549Z-a5588c127b46`, PID 85539,
+   `target/verification/run-rerd_4b0/`, skončil po 291,202 s z limitu
+   420 s (vnější watchdog 480 s): **23 kontrol v 13 XML, 0 failures,
+   1 error, 0 skips**. TC02/`TC_02_embark_disembark` nezačal tah z jednotky,
+   kterou pomocná metoda skryla při současném odhalování vzdáleného pole.
+   Sdílené akce pro pier → field, pier → cargo a warehouse → cargo nyní
+   nejprve odhalí zdroj a zahájí tah, teprve poté odhalí cíl. Jde o stejný
+   postup jako u existujícího opačného přesunu; herní pravidla, cíle,
+   modifikátory a aserce se nemění. Cílená selekce se rozšiřuje o TC39/08,
+   TC02/`TC_02_embark_disembark`, TC51/01, TC01/`TC_01_embark_disembark`
+   a TC05/`TC_05_moving_goods` (včetně Ctrl a částečného množství).
+10. Rozšířený cílený běh `20261204T084350Z-fb6d43397ab3`, PID 86470,
+    `target/docker-ui/run-ol0oFO/`, **29 kontrol v 11 XML,
+    0 failures/errors/skips**, 508,821 s z limitu 1 800 s. Výběr je
+    předchozích 24 kontrol a pět scénářů vyjmenovaných v bodě 9.
+    Ověření zahrnuje zahájení tahu, skutečné přiřazení nebo odmítnutí,
+    nezměněný stav při zamítnutí, nalodění i Ctrl s částečným množstvím.
+    Modelová přejímka se opakovaně porovnala s nezměněnými herními zdroji.
+11. Opakovaný smoke/support `20261204T085246Z-2c6902c17e61`, PID 86845,
+    `target/verification/run-4sz3exbk/`, **23 kontrol v 13 XML,
+    0 failures/errors/skips**, 285,565 s včetně přípravy a úklidu z limitu
+    420 s (vnější watchdog 480 s). Všech 13 změněných herních a testovacích
+    souborů se shoduje s jeho snapshotem. Model/JUnit a rozšířená cílená
+    selekce pokrývají stejné finální herní zdroje.
+12. Java formatter použil sdílený profil na všech 10 změněných Java
+    souborech; kontrola tokenů i idempotence prošla. Dokumentační přejímka:
+    14 kontrol konzistence, audit názvu bez nevysvětleného výskytu a strict
+    MkDocs. Jde o lokální přejímku; plná regrese, vzdálené CI a publikace
+    nového herního balíčku se v tomto úkolu neověřovaly. Dřívější neúspěšné
+    pokusy zůstávají neúspěšnými evidencemi.
+
 <a id="construction-next-summary-2026-12-03"></a>
 
 ## Pouze další stavba v přehledu Construction — 3. prosince 2026

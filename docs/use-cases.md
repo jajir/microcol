@@ -1814,3 +1814,17 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
 ## Obchodní zastávky a výběr čáry — 2. prosince 2026
 
 1. UC-029/030: `TC_116_F107_trade_route_creation_test` ověřuje obě města po vytvoření a Continue; `TC_119_F110_trade_route_edit_test.TC_09_planner_map_double_click_opens_the_clicked_route_details` ověřuje výběr přímo na čáře, odmítnutí kliknutí vedle čáry a otevření editoru dvojklikem. Modelové testy pokrývají běžné úpravy původní zastávky a shodu uloženého cyklu s mapovým náhledem; `TradeRoutePlanningPainterTest` hranice zásahu křivek. [Výsledky přejímky](functional-tests.md#trade-route-stops-and-stroke-selection-2026-12-02) jsou oddělené od popisu pokrytí.
+<a id="colony-field-panel-2026-12-04"></a>
+
+## UC-031/033/114/119: okolní pole a přítomné jednotky — 4. prosince 2026
+
+1. Hráč v trvale otevřeném okolí vybere pole, prohlédne jeho aktuální výnos
+   a rozliší pracovníka od ostatních přítomných jednotek. Výběr jednotky
+   nemění pracovní zařazení. Hráč mění produkci jen u pracovníka prostřednictvím
+   stávajících modelových operací; střed zachovává automatickou produkci.
+2. `TC_195_F227_colony_layout_test` pokrývá rozložení, oba jazyky, klávesnici,
+   odmítnutí zastaralé nabídky a výběr více přítomných jednotek. Sdílené pole
+   nadále chrání TC39 a TC201/01, shodu výrobních nabídek TC40 a rybáře TC202.
+   Přesný výběr a výsledky vede
+   [funkční evidence](functional-tests.md#colony-field-panel-2026-12-04);
+   chování vlastní [UX pravidla](ux.md#colony-field-panel-2026-12-04).

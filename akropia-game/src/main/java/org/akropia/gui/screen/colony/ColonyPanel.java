@@ -53,8 +53,6 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
     private SchoolPanel school;
     private final Provider<DialogEducation> education;
     private final java.util.Map<String, Button> sections = new java.util.LinkedHashMap<>();
-    private String selected;
-    private final java.util.Map<String, Region> summaries = new java.util.LinkedHashMap<>();
 
     private final Label goodsTitle = new Label();
     private final PanelColonyConstruction construction;
@@ -132,24 +130,21 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         overview.setId("colony-overviews");
         overview.setRowValignment(javafx.geometry.VPos.TOP);
         detail.setId("colony-detail");
-        // Reserve room for all production rows without moving the viewport.
-        detail.setMinHeight(560);
         detail.getStyleClass().add("colony-detail");
+        detail.getChildren().add(colonyFields.getContent());
         politics.setId("colony-politics");
-        addSection("area", colonyFields.getOverview());
+        addSection("area", detail);
         addSection("construction", construction.getContent());
         addSection("school", schoolSummary);
         overview.getChildren().add(dockDetail);
         dockDetail.setMinWidth(320);
         dockDetail.setPrefWidth(320);
-        colonyFields.onSelect(() -> selectSection("area"));
         final VBox stock = new VBox(2, goodsTitle, goods.getContent());
         stock.getStyleClass().add("colony-stock");
         mainPanel = new VBox(10, politics, colonyStructures.getContent(), stock,
-                overview, detail);
+                overview);
         mainPanel.getStyleClass().add("colony-layout");
         mainPanel.setMinWidth(860);
-        selectSection(null);
         updateLanguage(i18n);
 
         mainPanel.getStylesheets().add(MainStageBuilder.STYLE_SHEET_AKROPIA);
@@ -192,7 +187,7 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         goods.setColony(colony);
         school = education.get().summary(colony);
         schoolSummary.getChildren().setAll(school);
-        selectSection(null);
+        activeQueue = null;
         repaint();
     }
 
@@ -264,10 +259,9 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
                 education.get().showFor(colony);
                 repaint();
             } else {
-                selectSection(key.equals(selected) ? null : key);
+                colonyFields.focusMap();
             }
         });
-        summaries.put(key, body);
         sections.put(key, title);
         final HBox header = new HBox(title);
         header.setMinHeight(Region.USE_PREF_SIZE);
@@ -299,9 +293,11 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         card.setId("colony-card-" + key);
         card.getStyleClass().add("colony-overview");
         if ("area".equals(key)) {
-            card.setMinWidth(200);
-            card.setPrefWidth(200);
-            card.setMaxWidth(200);
+            card.setMinWidth(600);
+            card.setPrefWidth(600);
+            card.setMaxWidth(600);
+            title.pseudoClassStateChanged(
+                    javafx.css.PseudoClass.getPseudoClass("selected"), true);
         }
         header.setOnDragDetected(event -> {
             final javafx.scene.input.ClipboardContent clipboard = new javafx.scene.input.ClipboardContent();
@@ -333,28 +329,6 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
             }
         });
         overview.getChildren().add(card);
-    }
-
-    private void selectSection(final String key) {
-        if (java.util.Objects.equals(key, selected)
-                && !detail.getChildren().isEmpty())
-            return;
-        selected = key;
-        activeQueue = null;
-        detail.getChildren().clear();
-        summaries.forEach((name, body) -> {
-            body.setVisible(!"area".equals(name) || name.equals(key));
-            body.setManaged(!"area".equals(name) || name.equals(key));
-        });
-        sections.forEach((name, button) -> button.pseudoClassStateChanged(
-                javafx.css.PseudoClass.getPseudoClass("selected"),
-                name.equals(key)));
-        detail.setVisible(key != null);
-        detail.setManaged(key != null);
-        if ("area".equals(key)) {
-            detail.getChildren().add(colonyFields.getContent());
-
-        }
     }
 
     private void refreshOverview() {

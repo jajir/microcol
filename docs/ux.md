@@ -1,3 +1,43 @@
+<a id="colony-field-panel-2026-12-04"></a>
+
+## Okolí města a výběr jednotky — 4. prosince 2026
+
+1. Hráč potřebuje současně vidět okolí města, stav vybraného pole a člověka,
+   kterému nastavuje produkci. Okolí je trvale otevřený blok se dvěma sloupci:
+   vlevo mapka 3 × 3 a pod ní terén, úpravy a aktuální výnos za tah; vpravo
+   seznam vlastních přítomných jednotek, vybraná jednotka a výrobní volby.
+   Levý sloupec má 220 × 420 a pravý 320 × 420 logických pixelů. Delší údaje,
+   seznam jednotek a výrobní volby se posouvají uvnitř svých oblastí.
+2. Pokud pole ještě nebylo vybráno, panel vybírá střed a ukazuje jeho
+   automatickou produkci.
+   Střed nemá běžného pracovníka ani přepínače produkce. Ostatní jednotky,
+   které stojí na městském poli, lze prohlížet, ale jejich výběr nemění práci.
+3. Kliknutí na okolní pole nebo výběr šipkami předvolí jeho pracovníka.
+   Seznam identifikuje vlastní přítomné jednotky stávajícím číslem a typem;
+   pracovníka navíc označuje. Jednotky uvnitř budov a cestující v nákladu
+   nepatří mezi jednotky stojící na poli. Pole, které využívá jiná kolonie,
+   místo nabídky práce vysvětlí svou nedostupnost.
+4. Výběr jiné jednotky zobrazí její typ a text „Na tomto poli nepracuje“.
+   Výrobní přepínače nejsou dostupné a aktuální výnos pole vlevo se nemění.
+   Na neobsazeném poli se jednotka sama nestane pracovníkem; panel vyzve
+   k výběru jednotky nebo ukáže chybějícího pracovníka. Prohlížení nemění
+   model, zásoby ani pracovní zařazení. Obnova stejného pole zachová vybranou
+   jednotku, dokud na něm zůstává.
+5. Skutečný pracovník volí jeden produkt rádiovým přepínačem. Změnu ověřuje
+   stávající modelová operace a výnos se ihned obnoví. Odmítnutá zastaralá
+   nabídka zachová herní stav a vysvětlí odmítnutí. Pravidlo nejvýše jednoho
+   pracujícího na světovém poli se nemění. Místní rybář po zrušení práce
+   zachovává stávající možnost znovu vybrat rybolov; bez zadané práce je
+   skutečná produkce nulová.
+6. Mapka zachovává přetahování a kontextové akce pracovníka. Enter nebo Space
+   přesune fokus z mapky na vybranou produkci, šipky ovládají její přepínače;
+   zaměřená volba se odhalí ve vlastním posuvníku i na stránce města.
+   Escape dál zavírá město. V menším okně se karty zalamují, pevný pravý
+   sloupec se nezmenšuje podle počtu jednotek či výrobků.
+7. Jde o schválené rozložení a implementaci, nikoli hráčskou studii.
+   Stav přejímky a použité scénáře vede
+   [funkční evidence](functional-tests.md#colony-field-panel-2026-12-04).
+
 <a id="fixed-colony-panels-2026-12-03"></a>
 
 ## Trvalé přehledy školy a výstavby — 3. prosince 2026
@@ -23,7 +63,8 @@
    řazení, odstranění a nákup dokončení.
 5. Zavřít i Escape zavřou dialog a vrátí hráče k přehledům; další Escape
    zavře kolonii. Změny se ihned promítají do přehledů. Přehledy neupravují
-   herní pravidla. Samostatný rozbalovací detail zůstává pro okolní pole;
+   herní pravidla. Okolí má vlastní
+   [trvalý dvousloupcový panel](#colony-field-panel-2026-12-04);
    prázdná plocha rezervovaná pro stavební a školní formuláře odpadá.
 6. Toto zadání nahrazuje starší přepínání těchto dvou karet a školní volby
    přímo ve sloupcích. Jde o implementované chování, nikoli hráčskou studii;

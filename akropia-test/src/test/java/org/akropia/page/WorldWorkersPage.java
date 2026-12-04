@@ -178,9 +178,17 @@ public final class WorldWorkersPage extends AbstractScreen {
         getRobot().moveTo("#colony-good-GRAIN");
     }
 
-    public void verifySelectedFieldWorker() {
-        assertFalse(getRobot().lookup("#colony-field-worker")
-                .queryAs(javafx.scene.control.Label.class).getText().isBlank());
+    public void verifySelectedFieldWorker(final int expectedUnitId) {
+        getRobot().interact(() -> {
+            final javafx.scene.control.ListView<?> units = getRobot()
+                    .lookup("#colony-field-units")
+                    .queryAs(javafx.scene.control.ListView.class);
+            assertSame(getModel().getUnitById(expectedUnitId),
+                    units.getSelectionModel().getSelectedItem());
+            assertFalse(getRobot().lookup("#colony-field-worker")
+                    .queryAs(javafx.scene.control.Label.class).getText()
+                    .isBlank());
+        });
     }
 
     public void verifyReturned(final int unitId, final Location home) {

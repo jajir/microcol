@@ -16,12 +16,15 @@ import javafx.scene.layout.Region;
 import org.akropia.model.ColonyJobChoice;
 import org.akropia.model.Direction;
 import org.akropia.model.Goods;
+import org.akropia.model.Unit;
 import java.util.List;
 import java.util.stream.Collectors;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Tooltip;
+import javafx.scene.control.ListView;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.text.Text;
 import javafx.stage.Window;
 import javafx.scene.input.KeyCode;
@@ -207,7 +210,7 @@ public final class ColonyLayoutPage extends AbstractScreen {
         });
     }
 
-    private double scrollBeforeTileClick;
+    private double mapTopBeforeTileClick;
 
     public void selectTile(final int column, final int row) {
         if (!getButtonById("colony-section-area").getPseudoClassStates()
@@ -217,8 +220,16 @@ public final class ColonyLayoutPage extends AbstractScreen {
         final Canvas canvas = getNodeFinder().lookup("#colony-field-map")
                 .queryAs(Canvas.class);
         revealGameContent(canvas);
-        scrollBeforeTileClick = getNodeFinder().lookup(".screen-scroll")
-                .queryAs(javafx.scene.control.ScrollPane.class).getVvalue();
+        getRobot().interact(() -> {
+            // Settle wrapped overview sizes before comparing viewport
+            // positions.
+            getNodeFinder().lookup(".colony-layout").queryAs(Region.class)
+                    .requestLayout();
+            canvas.getScene().getRoot().applyCss();
+            canvas.getScene().getRoot().layout();
+            mapTopBeforeTileClick = canvas
+                    .localToScene(canvas.getLayoutBounds()).getMinY();
+        });
         getRobot().clickOn(
                 canvas.localToScreen((column + .5) * canvas.getWidth() / 3,
                         (row + .5) * canvas.getHeight() / 3));
@@ -227,11 +238,11 @@ public final class ColonyLayoutPage extends AbstractScreen {
 
     public void verifyTileClickKeepsScroll() {
         getRobot().interact(() -> {
-            assertEquals(scrollBeforeTileClick,
-                    getNodeFinder().lookup(".screen-scroll")
-                            .queryAs(javafx.scene.control.ScrollPane.class)
-                            .getVvalue(),
-                    0.001);
+            final Node map = getNodeFinder().lookup("#colony-field-map")
+                    .query();
+            assertEquals(mapTopBeforeTileClick,
+                    map.localToScene(map.getLayoutBounds()).getMinY(), 1,
+                    "Selecting a tile keeps the map at the same screen position");
         });
         verifyMapFocused();
     }
@@ -242,6 +253,8 @@ public final class ColonyLayoutPage extends AbstractScreen {
     }
 
     public void chooseOutput(final GoodsType type) {
+        revealGameContent(getNodeFinder()
+                .lookup("#colony-field-output-" + type.name()).query());
         getRobot().clickOn("#colony-field-output-" + type.name());
         WaitForAsyncUtils.waitForFxEvents();
     }
@@ -311,16 +324,28 @@ public final class ColonyLayoutPage extends AbstractScreen {
             assertTrue(stock.localToScene(stock.getLayoutBounds())
                     .getMaxY() <= cards.localToScene(cards.getLayoutBounds())
                             .getMinY());
-            assertTrue(cards.localToScene(cards.getLayoutBounds())
-                    .getMaxY() <= detail.localToScene(detail.getLayoutBounds())
-                            .getMinY());
-            double right = 0;
+            final Node area = getNodeFinder().lookup("#colony-card-area")
+                    .query();
+            assertSame(detail, area.lookup("#colony-detail"));
+            assertTrue(area.localToScene(area.getLayoutBounds())
+                    .contains(detail.localToScene(detail.getLayoutBounds())));
             for (Node card : cards.getChildren()) {
                 final Bounds bounds = card.localToScene(card.getLayoutBounds());
                 assertTrue(card.isVisible());
-                assertTrue(bounds.getMinX() >= right);
+                assertTrue(bounds.getMinX() >= 0);
                 assertTrue(bounds.getMaxX() <= card.getScene().getWidth());
-                right = bounds.getMaxX();
+                for (Node other : cards.getChildren()) {
+                    if (other == card)
+                        continue;
+                    final Bounds next = other
+                            .localToScene(other.getLayoutBounds());
+                    assertTrue(
+                            bounds.getMaxX() <= next.getMinX() + 1
+                                    || next.getMaxX() <= bounds.getMinX() + 1
+                                    || bounds.getMaxY() <= next.getMinY() + 1
+                                    || next.getMaxY() <= bounds.getMinY() + 1,
+                            "Colony overviews overlap");
+                }
             }
             assertTrue(isCssIdVisible("colony-politics"));
             assertFalse(isCssIdVisible("colony-summary"));
@@ -328,20 +353,16 @@ public final class ColonyLayoutPage extends AbstractScreen {
         });
     }
 
-    public void verifyExclusiveSection(final String expected) {
+    public void verifyOverviewSectionsVisible() {
         getRobot().interact(() -> {
             for (final String section : List.of("area", "construction",
                     "school")) {
                 final VBox card = getNodeFinder()
                         .lookup("#colony-card-" + section).queryAs(VBox.class);
                 final Node body = card.getChildren().get(1);
-                assertEquals(
-                        !"area".equals(section) || section.equals(expected),
-                        body.isVisible(), section);
-                assertEquals(
-                        !"area".equals(section) || section.equals(expected),
-                        body.isManaged(), section);
-                assertEquals(section.equals(expected),
+                assertTrue(body.isVisible(), section);
+                assertTrue(body.isManaged(), section);
+                assertEquals("area".equals(section),
                         getButtonById("colony-section-" + section)
                                 .getPseudoClassStates()
                                 .contains(javafx.css.PseudoClass
@@ -349,8 +370,8 @@ public final class ColonyLayoutPage extends AbstractScreen {
             }
             final Node detail = getNodeFinder().lookup("#colony-detail")
                     .query();
-            assertEquals(expected != null, detail.isVisible());
-            assertEquals(expected != null, detail.isManaged());
+            assertTrue(detail.isVisible());
+            assertTrue(detail.isManaged());
         });
     }
 
@@ -574,6 +595,37 @@ public final class ColonyLayoutPage extends AbstractScreen {
                 .thenReturn(prepared);
     }
 
+    public void prepareFieldUnitSelectionScenario() throws Exception {
+        final com.google.gson.JsonObject saved = new com.google.gson.Gson()
+                .fromJson(java.nio.file.Files.readString(java.nio.file.Path
+                        .of("src/test/scenarios/F227-colony-layout.akropia")),
+                        com.google.gson.JsonObject.class);
+        final var units = saved.getAsJsonObject("model")
+                .getAsJsonArray("units");
+        final var source = java.util.stream.StreamSupport
+                .stream(units.spliterator(), false)
+                .map(com.google.gson.JsonElement::getAsJsonObject)
+                .filter(unit -> unit.get("id").getAsInt() == 4).findFirst()
+                .orElseThrow();
+        for (int id = 200; id <= 208; id++) {
+            final var unit = source.deepCopy();
+            unit.addProperty("id", id);
+            final var location = unit.getAsJsonObject("placeMap")
+                    .getAsJsonObject("location");
+            location.addProperty("x", id == 208 ? 25 : 23);
+            location.addProperty("y", id == 208 ? 15 : 16);
+            units.add(unit);
+        }
+        final java.io.File prepared = java.nio.file.Files
+                .createTempFile("colony-field-units-", ".akropia").toFile();
+        prepared.deleteOnExit();
+        java.nio.file.Files.writeString(prepared.toPath(), saved.toString());
+        org.mockito.Mockito.when(getContext()
+                .getClassFromGuice(org.akropia.gui.FileSelectingService.class)
+                .loadFile(org.mockito.ArgumentMatchers.any(java.io.File.class)))
+                .thenReturn(prepared);
+    }
+
     private javafx.scene.image.Image workerDragView;
 
     private void recordWorkerDragView(final Node source) {
@@ -608,6 +660,7 @@ public final class ColonyLayoutPage extends AbstractScreen {
     public void dragOutsideWorker(final int workerId) {
         final Node source = getNodeFinder().lookup("#colonyUnit-" + workerId)
                 .query();
+        revealGameContent(source);
         getRobot().interact(() -> recordWorkerDragView(source));
         getRobot().drag(source, javafx.scene.input.MouseButton.PRIMARY)
                 .moveBy(20, 0);
@@ -661,10 +714,13 @@ public final class ColonyLayoutPage extends AbstractScreen {
                 .orElseThrow();
         final Node target = getNodeFinder().lookup("#colony-outside-title")
                 .query();
-        revealGameContent(canvas, target);
+        revealGameContent(canvas);
         getRobot().interact(() -> recordWorkerDragView(canvas));
         getRobot().drag(canvas.localToScreen(16, 16),
-                javafx.scene.input.MouseButton.PRIMARY).moveTo(target);
+                javafx.scene.input.MouseButton.PRIMARY).moveBy(20, 0);
+        WaitForAsyncUtils.waitForFxEvents();
+        revealGameContent(target);
+        getRobot().moveTo(target);
         WaitForAsyncUtils.waitForFxEvents();
     }
 
@@ -888,19 +944,141 @@ public final class ColonyLayoutPage extends AbstractScreen {
                 .queryAs(javafx.scene.layout.Pane.class).getChildren().size());
     }
 
-    public void verifyCenter() {
+    public void selectFieldUnit(final int unitId) {
+        final ListView<Unit> units = getNodeFinder()
+                .lookup("#colony-field-units").queryAs(ListView.class);
+        final Unit target = units.getItems().stream()
+                .filter(unit -> unit.getId() == unitId).findFirst()
+                .orElseThrow();
+        getRobot().interact(() -> units.scrollTo(target));
+        WaitForAsyncUtils.waitForFxEvents();
+        final Node cell = getNodeFinder().lookup("#colony-field-unit-" + unitId)
+                .query();
+        revealGameContent(cell);
+        getRobot().clickOn(cell);
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    public void repaintColony() {
+        getRobot().interact(() -> getContext()
+                .getClassFromGuice(com.google.common.eventbus.EventBus.class)
+                .post(new org.akropia.gui.screen.colony.RepaintColonyEvent()));
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    public void verifyFieldUnits(final int... expectedIds) {
+        getRobot().interact(() -> {
+            final ListView<Unit> units = getNodeFinder()
+                    .lookup("#colony-field-units").queryAs(ListView.class);
+            assertEquals(
+                    java.util.Arrays.stream(expectedIds).sorted().boxed()
+                            .collect(Collectors.toList()),
+                    units.getItems().stream().map(Unit::getId).sorted()
+                            .collect(Collectors.toList()));
+        });
+    }
+
+    public void verifyFieldUnitsScrollable() {
+        getRobot().interact(() -> {
+            final ListView<?> units = getNodeFinder()
+                    .lookup("#colony-field-units").queryAs(ListView.class);
+            assertTrue(units.lookupAll(".scroll-bar").stream()
+                    .map(javafx.scene.control.ScrollBar.class::cast)
+                    .anyMatch(bar -> bar
+                            .getOrientation() == javafx.geometry.Orientation.VERTICAL
+                            && bar.isVisible() && bar.getMax() > bar.getMin()),
+                    "All field units remain reachable by local scrolling");
+        });
+    }
+
+    public void verifySelectedFieldUnit(final int expectedId,
+            final String expectedState) {
+        getRobot().interact(() -> {
+            final ListView<Unit> units = getNodeFinder()
+                    .lookup("#colony-field-units").queryAs(ListView.class);
+            assertSame(getModel().getUnitById(expectedId),
+                    units.getSelectionModel().getSelectedItem());
+            assertFalse(
+                    getLabeledById("colony-field-worker").getText().isBlank());
+            assertEquals(expectedState,
+                    getLabeledById("colony-field-worker-state").getText());
+        });
+    }
+
+    public void verifyNoFieldUnitSelected(final String expectedLabel) {
+        getRobot().interact(() -> {
+            final ListView<?> units = getNodeFinder()
+                    .lookup("#colony-field-units").queryAs(ListView.class);
+            assertNull(units.getSelectionModel().getSelectedItem());
+            assertEquals(expectedLabel,
+                    getLabeledById("colony-field-worker").getText());
+        });
+    }
+
+    public void verifyFieldYield(final Goods... expected) {
+        final I18n texts = getContext().getClassFromGuice(I18n.class);
+        final String goods = java.util.Arrays.stream(expected)
+                .map(item -> texts
+                        .get(org.akropia.gui.GoodsTypeName
+                                .getNameForGoodsType(item.getType()))
+                        + ": " + item.getAmount())
+                .collect(Collectors.joining(", "));
+        assertEquals(
+                texts.get(ColonyMsg.yieldSummary,
+                        goods.isEmpty() ? "0" : goods),
+                getLabeledById("colony-field-yield").getText());
+    }
+
+    public void verifyFixedFieldLayout(final double leftWidth,
+            final double rightWidth, final double height,
+            final double unitListHeight) {
+        getRobot().interact(() -> {
+            final Region left = getNodeFinder().lookup("#colony-field-left")
+                    .queryAs(Region.class);
+            final Region right = getNodeFinder().lookup("#colony-field-right")
+                    .queryAs(Region.class);
+            final ListView<?> units = getNodeFinder()
+                    .lookup("#colony-field-units").queryAs(ListView.class);
+            final Node map = getNodeFinder().lookup("#colony-field-map")
+                    .query();
+            final Node detail = getNodeFinder()
+                    .lookup("#colony-field-detail-scroll").query();
+            final Bounds leftBounds = left.localToScene(left.getLayoutBounds());
+            final Bounds rightBounds = right
+                    .localToScene(right.getLayoutBounds());
+            assertEquals(leftWidth, left.getWidth(), .1);
+            assertEquals(rightWidth, right.getWidth(), .1);
+            assertEquals(height, left.getHeight(), .1);
+            assertEquals(height, right.getHeight(), .1);
+            assertEquals(unitListHeight, units.getHeight(), .1);
+            assertEquals(leftBounds.getMinY(), rightBounds.getMinY(), .1);
+            assertTrue(leftBounds.getMaxX() <= rightBounds.getMinX());
+            assertSame(map, left.lookup("#colony-field-map"));
+            assertSame(detail, left.lookup("#colony-field-detail-scroll"));
+            assertSame(units, right.lookup("#colony-field-units"));
+            assertTrue(
+                    map.localToScene(map.getLayoutBounds()).getMaxY() <= detail
+                            .localToScene(detail.getLayoutBounds()).getMinY());
+            assertTrue(rightBounds
+                    .contains(units.localToScene(units.getLayoutBounds())));
+            assertTrue(getNodeFinder().lookup("#colony-detail").query()
+                    .isVisible());
+        });
+    }
+
+    public void verifyCenter(final int colonyId) {
         verifyNoProductionChoices();
         final I18n texts = getContext().getClassFromGuice(I18n.class);
-        assertEquals(texts.get(ColonyMsg.automaticProduction),
-                getLabeledById("colony-field-worker").getText());
+        verifyNoFieldUnitSelected(texts.get(ColonyMsg.automaticProduction));
+        verifyFieldYield(getModel().getColonyById(colonyId).orElseThrow()
+                .getTownCommonsProduction().toArray(new Goods[0]));
     }
 
     public void verifyEmptyField() {
         verifyNoProductionChoices();
-        assertEquals(
-                getContext().getClassFromGuice(I18n.class)
-                        .get(ColonyMsg.noWorker),
-                getLabeledById("colony-field-worker").getText());
+        verifyNoFieldUnitSelected(getContext().getClassFromGuice(I18n.class)
+                .get(ColonyMsg.noWorker));
+        verifyFieldYield();
     }
 
     public void verifyNoProductionChoices() {
@@ -966,18 +1144,26 @@ public final class ColonyLayoutPage extends AbstractScreen {
      * another field.
      */
     public void revealProductionChoices() {
-        revealGameContent(getNodeFinder().lookup("#colony-field-output").query()
-                .getParent());
+        final VBox output = getNodeFinder().lookup("#colony-field-output")
+                .queryAs(VBox.class);
+        revealGameContent(output.getChildren().stream()
+                .map(RadioButton.class::cast).filter(RadioButton::isSelected)
+                .findFirst().orElseThrow());
         WaitForAsyncUtils.waitForFxEvents();
     }
 
     public void hoverProductionChoices() {
-        getRobot().moveTo(getNodeFinder().lookup("#colony-field-output")
-                .queryAs(Node.class));
+        final VBox output = getNodeFinder().lookup("#colony-field-output")
+                .queryAs(VBox.class);
+        final RadioButton selected = output.getChildren().stream()
+                .map(RadioButton.class::cast).filter(RadioButton::isSelected)
+                .findFirst().orElseThrow();
+        revealGameContent(selected);
+        getRobot().moveTo(selected);
         WaitForAsyncUtils.waitForFxEvents();
     }
 
-    public void verifyTileFacts(final int colonyId) {
+    public void verifyTileFacts(final int colonyId, final String expectedHelp) {
         assertTrue(getNodeFinder().lookup("#colony-field-output").query()
                 .isHover());
         final I18n texts = getContext().getClassFromGuice(I18n.class);
@@ -996,15 +1182,13 @@ public final class ColonyLayoutPage extends AbstractScreen {
         javafx.scene.layout.Region production = (javafx.scene.layout.Region) getNodeFinder()
                 .lookup("#colony-field-output").query().getParent();
         assertTrue(production.getWidth() <= 480.1);
-        javafx.scene.layout.Region detail = (javafx.scene.layout.Region) production
-                .getParent();
-        assertTrue(detail.getBorder() == null
-                || detail.getBorder().getInsets().getLeft() == 0);
+        assertNotNull(getNodeFinder().lookup("#colony-field-left").query()
+                .lookup("#colony-field-info"));
         assertTrue(production.lookupAll(".label").stream().noneMatch(
                 node -> node instanceof Label && texts.get(ColonyMsg.outputHelp)
                         .equals(((Label) node).getText())));
-        assertEquals(texts.get(ColonyMsg.outputHelp), getNodeFinder()
-                .lookup("#statusBarLabel").queryLabeled().getText());
+        assertEquals(expectedHelp, getNodeFinder().lookup("#statusBarLabel")
+                .queryLabeled().getText());
     }
 
     public void verifyProductionChoices(final int colonyId,
@@ -1042,23 +1226,6 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     .queryAs(VBox.class);
             assertTrue(output.getParent().isVisible());
             assertTrue(output.getParent().isManaged());
-            final Node viewport = getNodeFinder()
-                    .lookup(".screen-scroll > .viewport").query();
-            final Bounds visible = viewport
-                    .localToScene(viewport.getLayoutBounds());
-            for (final Node node : output.getParent().lookupAll(".label")) {
-                final Label label = (Label) node;
-                final Text rendered = (Text) label.lookup(".text");
-                assertEquals(label.getText(), rendered.getText(),
-                        "Complete product text");
-                assertTrue(
-                        visible.contains(rendered
-                                .localToScene(rendered.getLayoutBounds())),
-                        "Product text stays in the viewport: " + label.getText()
-                                + "; viewport=" + visible + "; text="
-                                + rendered.localToScene(
-                                        rendered.getLayoutBounds()));
-            }
             assertEquals(expected.size(), output.getChildren().size());
             assertEquals(expected.size(),
                     output.getChildren().stream().map(Node::getUserData)
@@ -1113,6 +1280,48 @@ public final class ColonyLayoutPage extends AbstractScreen {
         });
     }
 
+    public List<GoodsType> getProductionChoices() {
+        return getNodeFinder().lookup("#colony-field-output")
+                .queryAs(VBox.class).getChildren().stream()
+                .map(node -> (GoodsType) node.getUserData())
+                .collect(Collectors.toList());
+    }
+
+    public void showProductionChoice(final GoodsType type) {
+        revealGameContent(getNodeFinder()
+                .lookup("#colony-field-output-" + type.name()).query());
+    }
+
+    public void verifyProductionOptionVisible(final GoodsType type) {
+        final Node option = getNodeFinder()
+                .lookup("#colony-field-output-" + type.name()).query();
+        getRobot().interact(() -> {
+            final ScrollPane production = getNodeFinder()
+                    .lookup("#colony-field-production-scroll")
+                    .queryAs(ScrollPane.class);
+            for (final Node viewport : List.of(production.lookup(".viewport"),
+                    getNodeFinder().lookup(".screen-scroll > .viewport")
+                            .query())) {
+                final Bounds visible = viewport
+                        .localToScene(viewport.getBoundsInLocal());
+                assertTrue(
+                        visible.contains(
+                                option.localToScene(option.getLayoutBounds())),
+                        "Product remains reachable in " + viewport);
+                for (final Node node : option.lookupAll(".label")) {
+                    final Label label = (Label) node;
+                    final Text rendered = (Text) label.lookup(".text");
+                    assertEquals(label.getText(), rendered.getText(),
+                            "Complete product text");
+                    assertTrue(
+                            visible.contains(rendered
+                                    .localToScene(rendered.getLayoutBounds())),
+                            label.getText());
+                }
+            }
+        });
+    }
+
     private ColonyJobChoice bestChoice(final List<ColonyJobChoice> choices,
             final GoodsType type) {
         return choices.stream().filter(
@@ -1124,9 +1333,10 @@ public final class ColonyLayoutPage extends AbstractScreen {
     }
 
     public void verifyOutputFocused(final GoodsType expected) {
-        assertTrue(getNodeFinder()
-                .lookup("#colony-field-output-" + expected.name()).query()
-                .isFocused());
+        final Node option = getNodeFinder()
+                .lookup("#colony-field-output-" + expected.name()).query();
+        assertTrue(option.isFocused());
+        verifyProductionOptionVisible(expected);
     }
 
     public void verifyMapFocused() {

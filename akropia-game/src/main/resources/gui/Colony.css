@@ -16,6 +16,25 @@
 .colony-section { -fx-padding: 8 0 0 0; -fx-border-color: #8c9077; -fx-border-width: 1 0 0 0; }
 .colony-fields { -fx-spacing: 10; }
 .tile-detail { -fx-spacing: 5; -fx-padding: 0; -fx-border-width: 0; }
+.colony-fields .field-unit-list {
+    -fx-background-color: #fff9ec;
+    -fx-background-insets: 0;
+    -fx-border-color: #000000;
+    -fx-border-width: 2;
+    -fx-padding: 0;
+}
+.colony-fields .field-unit-list .list-cell {
+    -fx-background-color: #fff9ec;
+    -fx-text-fill: #000000;
+    -fx-padding: 3 6;
+}
+.colony-fields .field-unit-list .list-cell:filled:selected {
+    -fx-background-color: #d8dfb5;
+}
+.colony-fields .field-unit-list .list-cell:filled:focused {
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+}
 .colony-unit-scroll, .colony-unit-scroll > .viewport { -fx-background-color: transparent; -fx-padding: 0; }
 .colony-unit-scroll { -fx-min-height: 68; -fx-pref-height: 68; -fx-max-height: 68; }
 .outside { -fx-min-height: 46; -fx-spacing: 6; }

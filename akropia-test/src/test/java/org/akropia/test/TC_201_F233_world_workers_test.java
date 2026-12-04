@@ -51,10 +51,15 @@ public class TC_201_F233_world_workers_test extends AbstractAkropiaTest {
         game.selectMapUnit(0);
         work.verifyRecipientInPanel(0, "Works for New Amsterdam");
 
-        // A field assigned to the other city hides all detail in this city.
+        // A field worked by the other city shows units but no production
+        // choices.
         final ColonyScreen colony = game.openColonyAt(Location.of(24, 16),
                 "New Amsterdam");
+        final ColonyLayoutPage layout = new ColonyLayoutPage(getContext());
+        layout.selectTile(2, 1);
         colony.verifyFieldPreview(org.akropia.model.Direction.east, true);
+        layout.verifyFieldUnits(1);
+        layout.verifyNoFieldUnitSelected("Select a unit");
         new InGameLayoutPage(getContext())
                 .saveEvidence("r0405-other-city-field-grey.png");
         colony.close();
