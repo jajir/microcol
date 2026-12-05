@@ -6,6 +6,10 @@ import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.akropia.gui.shortcut.ShortcutAction;
+import org.akropia.page.KeyboardShortcutsPage;
+import org.akropia.page.ColonyNameDialog;
+import javafx.scene.input.KeyCode;
 import org.akropia.model.Goods;
 import org.akropia.model.GoodsType;
 import org.akropia.model.Location;
@@ -736,4 +740,94 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         planner.close();
     }
 
+    @Test
+    @Tag("local")
+    void TC_10_brackets_cycle_colony_and_route_details_without_losing_edits()
+            throws Exception {
+        final GamePage game = WelcomePage.of(getContext()).loadGame();
+        final ColonyScreen colony = game.openColonyAt(NEW_AMSTERDAM_LOCATION,
+                "New Amsterdam");
+        final KeyboardShortcutsPage keys = new KeyboardShortcutsPage(
+                getContext());
+        final TradeRouteCargoDialog cargo = new TradeRouteCargoDialog(
+                getContext());
+
+        // The colony menu order is New Amsterdam, Delft, Haarlem; both ends
+        // wrap.
+        keys.pressKeys(KeyCode.OPEN_BRACKET);
+        colony.verifyColonyName("Haarlem");
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        colony.verifyColonyName("New Amsterdam");
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        colony.verifyColonyName("Delft");
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        colony.verifyColonyName("Haarlem");
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        colony.verifyColonyName("New Amsterdam");
+
+        // Brackets typed in the rename dialog belong to its text field.
+        final ColonyNameDialog rename = colony.rename();
+        rename.enterName("[]");
+        rename.verifyDraft("[]");
+        rename.cancel();
+        colony.verifyColonyName("New Amsterdam");
+
+        // The route menu order is Ore cart, Lost cart, Atlantic run.
+        cargo.open();
+        cargo.verifyChosenRoute("Ore cart");
+        cargo.replaceStation(NEW_AMSTERDAM_STOP, "Haarlem");
+        keys.pressKeys(KeyCode.OPEN_BRACKET);
+        cargo.verifyChosenRoute("Atlantic run");
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        cargo.verifyChosenRoute("Ore cart");
+        cargo.verifyStoredStop("Ore cart", NEW_AMSTERDAM_STOP, "Haarlem");
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        cargo.verifyChosenRoute("Lost cart");
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        cargo.verifyChosenRoute("Atlantic run");
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        cargo.verifyChosenRoute("Ore cart");
+        cargo.close();
+        colony.verifyColonyName("New Amsterdam");
+    }
+
+    @Test
+    @Tag("local")
+    void TC_11_remapped_detail_keys_apply_to_both_screens() throws Exception {
+        final SettingPage settings = WelcomePage.of(getContext()).openSetting();
+        final KeyboardShortcutsPage keys = new KeyboardShortcutsPage(
+                getContext());
+
+        // Configure the shared actions once in the normal settings editor.
+        keys.open();
+        keys.startChange(ShortcutAction.PREVIOUS_DETAIL, 0);
+        keys.pressKeys(KeyCode.F6);
+        keys.startChange(ShortcutAction.NEXT_DETAIL, 0);
+        keys.pressKeys(KeyCode.F7);
+        keys.verifySaveEnabled(true);
+        keys.saveAndBack();
+        final GamePage game = settings.goBack().loadGame();
+        final ColonyScreen colony = game.openColonyAt(NEW_AMSTERDAM_LOCATION,
+                "New Amsterdam");
+
+        // Original brackets stop navigating, and the replacement keys wrap.
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        colony.verifyColonyName("New Amsterdam");
+        keys.pressKeys(KeyCode.F6);
+        colony.verifyColonyName("Haarlem");
+        keys.pressKeys(KeyCode.F7);
+        colony.verifyColonyName("New Amsterdam");
+
+        // The same saved bindings select routes without changing game state.
+        final TradeRouteCargoDialog cargo = new TradeRouteCargoDialog(
+                getContext());
+        cargo.open();
+        keys.pressKeys(KeyCode.CLOSE_BRACKET);
+        cargo.verifyChosenRoute("Ore cart");
+        keys.pressKeys(KeyCode.F6);
+        cargo.verifyChosenRoute("Atlantic run");
+        keys.pressKeys(KeyCode.F7);
+        cargo.verifyChosenRoute("Ore cart");
+        cargo.close();
+    }
 }

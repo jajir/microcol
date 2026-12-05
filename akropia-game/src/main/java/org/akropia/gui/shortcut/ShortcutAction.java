@@ -119,6 +119,10 @@ public enum ShortcutAction {
             ShortcutText.actionColonyRouteCargo, Kind.PRESS),
     COLONY_TREASURE("colony.treasure", ShortcutContext.COLONY,
             ShortcutText.actionColonyTreasure, Kind.PRESS),
+    PREVIOUS_DETAIL("detail.previous", ShortcutContext.DETAIL,
+            ShortcutText.actionPreviousDetail, Kind.PRESS),
+    NEXT_DETAIL("detail.next", ShortcutContext.DETAIL,
+            ShortcutText.actionNextDetail, Kind.PRESS),
     EDITOR_SAVE("editor.save", ShortcutContext.EDITOR,
             ShortcutText.actionEditorSave, Kind.PRESS);
 

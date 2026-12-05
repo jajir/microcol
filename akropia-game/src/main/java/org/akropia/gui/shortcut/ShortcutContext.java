@@ -19,7 +19,7 @@ public enum ShortcutContext {
      * editor; each command checks which screen it accepts.
      */
     SESSION(EnumSet.of(Area.MENU, Area.MAP, Area.EUROPE, Area.COLONY,
-            Area.OTHER)),
+            Area.TRADE_ROUTE, Area.OTHER)),
 
     /**
      * Main menu.
@@ -44,10 +44,13 @@ public enum ShortcutContext {
     /**
      * Developer map editor.
      */
-    EDITOR(EnumSet.of(Area.EDITOR));
+    EDITOR(EnumSet.of(Area.EDITOR)),
+
+    /** Colony and trade-route detail pages share navigation keys. */
+    DETAIL(EnumSet.of(Area.COLONY, Area.TRADE_ROUTE));
 
     private enum Area {
-        MENU, MAP, EUROPE, COLONY, EDITOR, OTHER
+        MENU, MAP, EUROPE, COLONY, EDITOR, TRADE_ROUTE, OTHER
     }
 
     private final Set<Area> areas;

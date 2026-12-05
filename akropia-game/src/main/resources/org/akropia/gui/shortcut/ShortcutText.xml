@@ -89,4 +89,7 @@
     <entry key="contextEurope">Europe</entry>
     <entry key="contextColony">Colony</entry>
 <entry key="conflictHint">This keyboard shortcut is already used by another action.</entry>
+    <entry key="actionPreviousDetail">Previous detail</entry>
+    <entry key="actionNextDetail">Next detail</entry>
+    <entry key="contextDetail">Colony / trade-route detail</entry>
 </properties>

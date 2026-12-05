@@ -1,5 +1,11 @@
 package org.akropia.gui.screen.colony;
 
+import java.util.Comparator;
+import java.util.stream.Collectors;
+
+import org.akropia.gui.event.model.GameModelController;
+import org.akropia.gui.shortcut.DetailNavigation;
+import org.akropia.gui.shortcut.KeyboardShortcuts;
 import org.akropia.gui.screen.GameScreen;
 import org.akropia.gui.screen.game.components.StatusBarMessageEvent.Source;
 import org.akropia.gui.util.InGamePage;
@@ -25,7 +31,8 @@ public class ScreenColony implements GameScreen {
     @Inject
     ScreenColony(final ColonyPanel colonyPanel, final InGamePage page,
             final ColonyButtonsPanel buttons, final PanelColonyName colonyName,
-            final ColonyDialogCallback callback) {
+            final ColonyDialogCallback callback, final GameModelController game,
+            final KeyboardShortcuts shortcuts) {
         this.page = Preconditions.checkNotNull(page);
         this.colonyPanel = Preconditions.checkNotNull(colonyPanel);
         page.setStatusSource(Source.COLONY);
@@ -36,6 +43,19 @@ public class ScreenColony implements GameScreen {
         page.setToolbar(buttons.getContent());
         page.setTitle((javafx.scene.control.Label) colonyName.getContent());
         page.setContent(colonyPanel.getContent());
+        DetailNavigation.install(page.getContent(), shortcuts, direction -> {
+            if (game.isGameModelReady()) {
+                DetailNavigation
+                        .adjacent(
+                                game.getHumanPlayer().getColonies().stream()
+                                        .filter(Colony::isValid)
+                                        .sorted(Comparator
+                                                .comparingInt(Colony::getId))
+                                        .collect(Collectors.toList()),
+                                colonyPanel.getColony(), direction)
+                        .ifPresent(this::setColony);
+            }
+        });
         page.getContent().addEventFilter(
                 javafx.scene.input.KeyEvent.KEY_PRESSED, event -> {
                     if (event.getCode() == javafx.scene.input.KeyCode.ESCAPE) {

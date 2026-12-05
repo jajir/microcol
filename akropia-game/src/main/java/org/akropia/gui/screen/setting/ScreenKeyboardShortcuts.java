@@ -67,7 +67,7 @@ public final class ScreenKeyboardShortcuts implements JavaFxComponent {
             ShortcutText.contextGlobal, ShortcutText.contextSession,
             ShortcutText.contextMainMenu, ShortcutText.contextMap,
             ShortcutText.contextEurope, ShortcutText.contextColony,
-            ShortcutText.contextEditor };
+            ShortcutText.contextEditor, ShortcutText.contextDetail };
 
     private static final Logger LOGGER = LoggerFactory
             .getLogger(ScreenKeyboardShortcuts.class);

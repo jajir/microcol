@@ -6,6 +6,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.akropia.gui.shortcut.DetailNavigation;
+import org.akropia.gui.shortcut.KeyboardShortcuts;
 import org.akropia.gui.GoodsTypeName;
 import org.akropia.gui.UnitTypes;
 import org.akropia.gui.event.model.GameModelController;
@@ -127,7 +129,8 @@ public final class DialogTradeRouteCargo implements GameScreen {
             final GameModelController game, final EventBus eventBus,
             final InGamePage page, final ImageProvider images,
             final ViewUtil viewUtil,
-            final org.akropia.gui.screen.game.gamepanel.TradeRoutePlanning planning) {
+            final org.akropia.gui.screen.game.gamepanel.TradeRoutePlanning planning,
+            final KeyboardShortcuts shortcuts) {
         this.viewUtil = viewUtil;
         this.planning = planning;
         this.page = page;
@@ -178,6 +181,14 @@ public final class DialogTradeRouteCargo implements GameScreen {
         actions.setId("tradeRouteCargoActions");
         page.setToolbar(actions);
         page.setContent(root);
+        DetailNavigation.install(page.getContent(), shortcuts, direction -> {
+            if (model != null) {
+                DetailNavigation
+                        .adjacent(model.getTradeRoutes(player), selectedRoute,
+                                direction)
+                        .ifPresent(route -> chooseRoute(route.getId()));
+            }
+        });
         // Goods icons and cells explain themselves in the status bar.
         page.setStatusSource(Source.COLONY);
         page.getContent().lookupAll(".screen-scroll")

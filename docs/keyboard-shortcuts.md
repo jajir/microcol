@@ -74,11 +74,12 @@ Akce sdílejí kombinaci jen tehdy, když jejich kontexty nikdy neplatí součas
 | Kontext | Kdy platí | Překrývá |
 | --- | --- | --- |
 | Všude | každé okno a obrazovka | vše |
-| Uložené hry, nastavení a konec | hlavní okno mimo editor map; Načíst na každé takové obrazovce, Uložit na připravené mapě, Nastavení a Konec v hlavním menu a na připravené mapě | Všude, Hlavní menu, Mapa, Evropa, Kolonie |
+| Uložené hry, nastavení a konec | hlavní okno mimo editor map; Načíst na každé takové obrazovce, Uložit na připravené mapě, Nastavení a Konec v hlavním menu a na připravené mapě | Všude, Hlavní menu, Mapa, Evropa, Kolonie, Detail |
 | Hlavní menu | uvítací obrazovka | Všude, Uložené hry |
 | Mapa | hlavní mapa | Všude, Uložené hry |
 | Evropa | obrazovka evropského přístavu | Všude, Uložené hry |
-| Kolonie | obrazovka kolonie | Všude, Uložené hry |
+| Kolonie | obrazovka kolonie | Všude, Uložené hry, Detail |
+| Detail | detail vlastní kolonie nebo obchodní cesty | Všude, Uložené hry, Kolonie |
 | Editor map | vývojářský editor | Všude |
 
 Hlavní menu, mapa, Evropa a kolonie se nikdy nezobrazují současně, proto
@@ -150,6 +151,8 @@ jsou označeny.
 | `colony.tradeRoute` | Obchodní trasy kolonie | Kolonie | R | R | **nová** |
 | `colony.routeCargo` | Náklad obchodní trasy | Kolonie | C | C | **nová** |
 | `colony.treasure` | Poklad kolonie | Kolonie | T | T | **nová**; jen vlastní kolonie |
+| `detail.previous` | Předchozí detail | Detail | `[` | `[` | cyklicky podle seznamu |
+| `detail.next` | Další detail | Detail | `]` | `]` | cyklicky podle seznamu |
 | `editor.save` | Uložit upravenou mapu | Editor map | Ctrl+S | Meta+S | jedna výchozí kombinace |
 
 V editoru map (R-0435) dále pevně platí: Escape odchází přes ochranu neuložených změn; po kliknutí do mapy šipky posouvají vybrané pole a Enter či mezerník na ně použije zvolený nástroj. Tyto klávesy nejsou konfigurovatelné akce.
@@ -277,3 +280,23 @@ Rozhodnutí 8. listopadu 2026:
    (R v Evropě a přemapování), `TC_84_F75_framed_settings_test` TC_10–TC_14 (úpravy, zrušení a restart,
    čeština a úplné rozložení se snímky, textové pole s přemapovaným
    písmenem, selhání uložení) a `TC_191_F224_session_menu_test` TC_10.
+
+<a id="detail-navigation"></a>
+## Přepínání detailů kolonií a obchodních cest — 5. prosince 2026
+
+1. V otevřeném detailu klávesa `[` zobrazí předchozí položku a `]` další.
+   Oba konce seznamu na sebe navazují. Jediná položka, prázdný seznam nebo
+   aktuální položka, která už v seznamu není, zůstávají bez přepnutí.
+2. Kolonie používají stejné pořadí podle ID jako nabídka Kolonie a zahrnují
+   jen platné vlastní kolonie. Platí to i po otevření kolonie z mapy.
+   Obchodní cesty používají pořadí své nabídky a zachovají vybranou záložku;
+   dokončené úpravy zůstávají uložené stejně jako při výběru myší.
+3. Obě akce jsou společné pro obě obrazovky. Nastavení → Klávesové zkratky →
+   Detail kolonie / obchodní cesty dovoluje jejich změnu nebo odstranění.
+   Výchozí klávesy ve všech třech profilech jsou `Open Bracket` a `Close Bracket`.
+   Jde o klávesy JavaFX; u jiného rozložení lze zvolit vlastní kombinaci.
+4. Zpracování respektuje spotřebovanou událost, zaměřené textové pole a
+   aktuálně zobrazenou stránku. Psaní závorek do pole ani klávesy v modálním
+   dialogu nepřepínají podkladový detail. Escape zachovává dosavadní návrat.
+5. [Přejímka a testy](functional-tests.md#detail-navigation-2026-12-05)
+   rozlišují lokálně ověřené chování a úplnou regresi.

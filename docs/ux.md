@@ -2386,3 +2386,18 @@ nejde o novou uživatelskou studii.
    zachování návrhu, polohu navigace, developer mode a spuštění zvoleného světa.
    Skutečné výsledky jsou ve [funkční evidenci](functional-tests.md#new-game-gallery-2026-12-05);
    nejde o uživatelskou studii.
+
+<a id="detail-navigation"></a>
+## Přepínání detailů bez návratu do seznamu — 5. prosince 2026
+
+1. Hráč prohlížející vlastní kolonie nebo obchodní cesty může pokračovat
+   klávesami `[` a `]` v pořadí příslušného seznamu, včetně přechodu mezi
+   první a poslední položkou. Záhlaví a obsah ukazují nově vybranou položku.
+2. Zkratky jsou dostupné v nastavení pod společnými akcemi Předchozí detail
+   a Další detail. Při jediné položce se nic nezmění; psaní do pole a otevřený
+   modální dialog mají přednost. Escape se vrací dosavadní cestou.
+3. Přepnutí obchodní cesty zachová aktivní záložku a dokončené úpravy;
+   herní čas se neposouvá. Přesný kontrakt vlastní
+   [klávesové zkratky](keyboard-shortcuts.md#detail-navigation).
+   [Lokální testy](functional-tests.md#detail-navigation-2026-12-05)
+   nejsou hráčskou studií.

@@ -1868,3 +1868,15 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
    connectivity across fixed seeds, including diagonal connections, and
    `TerrainCoastColourTest` checks the lake colour against river water.
 2. Results are recorded in [functional evidence](functional-tests.md#generated-inland-lakes-2026-12-05).
+
+## UC-029/030/031/119: klávesové přepínání detailů — 5. prosince 2026
+
+1. `TC_119_F110_trade_route_edit_test.TC_10_brackets_cycle_colony_and_route_details_without_losing_edits`
+   pokrývá pořadí vlastních kolonií a obchodních cest, oba cyklické přechody,
+   psaní závorek v dialogu přejmenování a zachování dokončených úprav trasy.
+2. `TC_119_F110_trade_route_edit_test.TC_11_remapped_detail_keys_apply_to_both_screens`
+   mění obě akce přes nastavení a ověřuje nové i původní klávesy na obou
+   obrazovkách. `DetailNavigationTest` chrání prázdný a jednopoložkový seznam,
+   zaniklý výběr, platformní výchozí hodnoty a kontexty konfliktů.
+3. [Kontrakt ovládání](keyboard-shortcuts.md#detail-navigation),
+   [skutečné výsledky přejímky](functional-tests.md#detail-navigation-2026-12-05).

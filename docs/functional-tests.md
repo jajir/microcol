@@ -1,3 +1,59 @@
+<a id="detail-navigation-2026-12-05"></a>
+## Klávesové přepínání detailů — 5. prosince 2026
+
+1. UC-029/030/031/119: společné nastavitelné akce `detail.previous` a
+   `detail.next` přepínají vlastní kolonie a obchodní cesty podle jejich menu.
+   [Chování](keyboard-shortcuts.md#detail-navigation) a
+   [UX](ux.md#detail-navigation) jsou autoritativní pro ovládání.
+2. Nové scénáře TC119/10 a TC119/11 ověřují průchod a cyklické přechody,
+   ochranu textu v modálním dialogu, zachování změny zastávky a přemapování
+   přes nastavení pro obě obrazovky. JUnit `DetailNavigationTest` ověřuje
+   pořadí, hranice, chybějící výběr, profily a překryv kontextů.
+3. Lokální přejímka je dokončená: model/JUnit, cílená sada celých TC119,
+   TC117, TC168 a `PageVerificationContractTest` i pevná smoke/support sada
+   prošly. Finální výsledky jsou v bodech 7–10; neúspěšné mezikroky níže
+   zůstávají neúspěšné. Plná regrese, vzdálené CI a publikace nejsou součástí
+   tohoto úkolu.
+4. První modelový pokus `20261205T200751Z-8da7205f19a2`, PID 56055,
+   skončil po 160,697 s z limitu 600 s: 4 953 testů v 398 XML,
+   0 failures, 1 error, 0 skips. Nový test prázdného výběru zachytil
+   `NullPointerException` při hledání `null` v neměnném seznamu. Oprava
+   odmítá prázdný výběr před `indexOf`; původní neúspěch zůstává zachovaný
+   v `target/verification/run-tzve5fq3/`.
+5. Opravený zdroj prošel modelovou přejímkou `20261205T201002Z-a42f498ed0be`,
+   PID 56820: **4 953 testů v 398 XML, nula failures/errors/skips**, 161,047 s
+   z limitu 600 s. Před spuštěním čekal 29,549 s na společný zámek.
+   Reporty `target/verification/run-79xyu9yp/model/`; změněné zdroje, testy
+   a profily přesně odpovídají snapshotu tohoto běhu nad základem `5621fbd75`.
+6. První cílený UI pokus `20261205T201345Z-21b565634aa7`, PID 57192,
+   skončil po 44,833 s z limitu 1 500 s při kompilaci testů; UI scénáře
+   se nespustily. Nový TC119/10 volal neexistující `ColonyNameDialog.enter`
+   namísto `enterName`. Volání bylo opraveno, herní implementace se nemění.
+   Evidence zůstává v completion adresáři a `target/docker-ui/run-kEwp4z/`.
+7. Po opravě testového volání prošel modelový běh
+   `20261205T201553Z-1a0c22fd66a2`, PID 57337: **4 953 testů v 398 XML,
+   nula failures/errors/skips**, 158,282 s z limitu 600 s, bez čekání.
+   Reporty `target/verification/run-vqm110f_/model/`; kontrola všech
+   změněných spustitelných souborů potvrdila shodu se snapshotem.
+8. Cílená UI sada `20261205T201848Z-9891589bc61b`, PID 58099,
+   prošla za 553,213 s z limitu 1 500 s bez čekání: **23 testů ve 4 XML,
+   nula failures/errors/skips**. TC119: 10, TC117: 6, TC168: 4,
+   `PageVerificationContractTest`: 3. Reporty `target/docker-ui/run-laO2zQ/`.
+   Oba nové scénáře TC119/10 a TC119/11 prošly; zdroje, testy a profily
+   se od modelové přejímky nezměnily.
+9. Pevná smoke/support sada `20261205T202821Z-961b8a29a552`, PID 58831,
+   prošla za **291,411 s** včetně cleanup, pod přejímkovým limitem 420 s
+   (vnější watchdog 480 s), bez čekání: **23 testů ve 13 XML, nula
+   failures/errors/skips**. Reporty `target/verification/run-qg90c8x3/precommit/`.
+   Všechny měněné spustitelné soubory odpovídají ověřenému snapshotu.
+10. Sdílený Java formatter byl použit na všech deset změněných Java souborů;
+    opakovaný běh byl beze změny. Review zkontrolovalo vlastníky seznamů,
+    pořadí, kontexty konfliktů, ochranu textu, odpojování skrytých stránek
+    a zachování uložených změn trasy. Finální dokumentace prošla 14 testy
+    konzistence, auditem názvu a strict MkDocs; logy jsou v
+    `target/detail-navigation/`. Plná regrese ani vzdálené CI/publikace
+    nebyly spuštěné či kontrolované.
+
 <a id="trade-route-layout-2026-12-05"></a>
 ## Rozložení detailu obchodní cesty — 5. prosince 2026
 

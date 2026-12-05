@@ -23,6 +23,7 @@ public enum ShortcutText implements MessageKeyResource {
     contextMainMenu, contextMap, contextEditor, keySpace, keyEnter, keyTab,
     keyBackSpace, keyDelete, title, open, description, platform,
     platformWindows, platformLinux, platformMacos, unbound, change, remove,
-    capture, captureKeys, captureCanceled, conflict, conflictHint, conflictFree,
-    reset, cancel, save, saveFailed;
+    actionPreviousDetail, actionNextDetail, contextDetail, capture, captureKeys,
+    captureCanceled, conflict, conflictHint, conflictFree, reset, cancel, save,
+    saveFailed;
 }
