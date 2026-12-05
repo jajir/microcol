@@ -11,7 +11,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.GamePage;
 import org.akropia.page.WelcomePage;
-import org.akropia.model.game.po.RecoverySlot;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
 
@@ -103,13 +102,13 @@ public class TC_37_F29_calendar_boundaries_test extends AbstractAkropiaTest {
         // position or creating a decade point.
         WelcomePage.of(getContext()).loadGame();
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
         audit.deliverTurnStartedNotification(true, true);
-        audit.verifyRecoveryTurn(RecoverySlot.LATEST_TURN, 20);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryTurn("latest-turn.akropia", 20);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
     }
 
     @Test
@@ -118,13 +117,13 @@ public class TC_37_F29_calendar_boundaries_test extends AbstractAkropiaTest {
         // A resumed human turn leaves all recovery slots unchanged.
         WelcomePage.of(getContext()).loadGame();
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
         audit.deliverTurnStartedNotification(false, true);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
     }
 
     @Test
@@ -133,13 +132,13 @@ public class TC_37_F29_calendar_boundaries_test extends AbstractAkropiaTest {
         // A fresh computer turn leaves all recovery slots unchanged.
         WelcomePage.of(getContext()).loadGame();
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
         audit.deliverTurnStartedNotification(true, false);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
     }
 
     @Test
@@ -149,12 +148,12 @@ public class TC_37_F29_calendar_boundaries_test extends AbstractAkropiaTest {
         // A resumed computer turn leaves all recovery slots unchanged.
         WelcomePage.of(getContext()).loadGame();
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
         audit.deliverTurnStartedNotification(false, false);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
     }
 }

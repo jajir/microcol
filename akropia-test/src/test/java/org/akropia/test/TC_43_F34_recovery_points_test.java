@@ -8,7 +8,6 @@ import java.util.List;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.akropia.model.game.po.RecoverySlot;
 import org.akropia.page.DialogMessagePage;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.GamePage;
@@ -56,21 +55,19 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         game.nextTurnAndCloseDialogs();
         game.nextTurnAndCloseDialogs();
         audit.verifyCurrentTurn(21);
-        audit.verifyRecoveryTurn(RecoverySlot.LATEST_TURN, 21);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryTurn("latest-turn.akropia", 21);
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
         audit.verifyTurnSnapshots(19, 20, 21);
 
         // The saved turn is left without a prompt, so no Latest position is
         // written; the chooser shows actual dates.
         game.exitToMenu().verifyMainScreen();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         audit.rememberRecoveryBytes();
         audit.openRecoveryChooser();
-        audit.verifyRecoveryOption(RecoverySlot.LATEST_POSITION, false,
-                "Unavailable");
-        audit.verifyRecoveryOption(RecoverySlot.LATEST_TURN, true,
-                "1/4 Autumn");
-        audit.verifyRecoveryOption(RecoverySlot.PREVIOUS_DECADE, false,
+        audit.verifyRecoveryOption("autosave.akropia", false, "Unavailable");
+        audit.verifyRecoveryOption("latest-turn.akropia", true, "1/4 Autumn");
+        audit.verifyRecoveryOption("previous-decade.akropia", false,
                 "Not available");
         audit.cancelRecovery();
         audit.verifyRecoveryBytesUnchanged();
@@ -86,9 +83,9 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         GamePage.of(getContext()).exitToMenu().verifyMainScreen();
         audit.rememberRecoveryBytes();
         audit.openRecoveryChooser();
-        audit.chooseRecovery(RecoverySlot.LATEST_TURN);
+        audit.chooseRecovery("latest-turn.akropia");
         audit.verifyCurrentTurn(21);
-        audit.verifyLoadedRecoveryMatchesSlot(RecoverySlot.LATEST_TURN);
+        audit.verifyLoadedRecoveryMatchesSlot("latest-turn.akropia");
         audit.verifyRecoveryBytesUnchanged();
     }
 
@@ -104,17 +101,16 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
         audit.rememberPlaythrough();
         game.nextTurnAndCloseDialogs();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
         audit.verifyTurnSnapshots();
 
         // Menu exit of the unsaved turn saves it through the manual Save
         // dialog for one-click Continue; no Latest position is written.
         game.exitToMenu().verifyMainScreen();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         audit.openRecoveryChooser();
-        audit.verifyRecoveryOption(RecoverySlot.LATEST_TURN, false,
-                "Unavailable");
+        audit.verifyRecoveryOption("latest-turn.akropia", false, "Unavailable");
         audit.cancelRecovery();
         audit.continueGame();
         audit.verifyCurrentTurn(19);
@@ -124,7 +120,7 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         GamePage.of(getContext()).exitToMenu();
         audit.prepareCorruptTurnSnapshot();
         audit.openRecoveryChooser();
-        audit.verifyRecoveryOption(RecoverySlot.LATEST_TURN, true,
+        audit.verifyRecoveryOption("latest-turn.akropia", true,
                 "Unavailable or invalid saved-game details");
         audit.verifyLoadDisabled("Unavailable or invalid saved-game details");
         audit.verifyLoadPageOpen();
@@ -162,7 +158,7 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         audit.verifyCurrentTurn(19);
         audit.verifyCurrentPlayerIsHuman();
         audit.verifyActiveGameUnchangedAfterSaveFailure();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
 
         // The failed save keeps the progress unsaved: leaving still asks.
         saves.openMenu();
@@ -176,7 +172,7 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         saves.saveName("After the failure");
         WelcomePage.of(getContext()).verifyMainScreen();
         saves.verifySavedName("After the failure", 1);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         audit.continueGame();
         audit.verifyCurrentTurn(19);
     }
@@ -187,7 +183,7 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         // Change the language and inspect the autosave setting.
         final SettingPage setting = WelcomePage.of(getContext()).openSetting();
         setting.setCzechLanguage();
-        setting.verifyAutosaveLabel("Automaticky ukládat body obnovy tahů");
+        setting.verifyAutosaveLabel("Automaticky ukládat hru");
         setting.captureDialog("autosaveEnabled", "recovery-setting-czech.png");
 
         // Return to the menu and inspect the localized recovery chooser.
@@ -233,8 +229,8 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
 
         // Selecting a recovery point only shows its details.
         saves.openLoad();
-        audit.verifyRecoveryOption(RecoverySlot.LATEST_TURN, true, "1 · 6/3");
-        audit.selectRecovery(RecoverySlot.LATEST_TURN);
+        audit.verifyRecoveryOption("latest-turn.akropia", true, "1 · 6/3");
+        audit.selectRecovery("latest-turn.akropia");
         saves.verifyGameUnchanged();
         audit.verifyRecoveryBytesUnchanged();
 
@@ -287,9 +283,9 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         // Back returns to the menu without writing any recovery point.
         audit.cancelRecovery();
         welcome.verifyMainScreen();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
 
         // The Czech menu has the same order without Body obnovy.
         final SettingPage setting = welcome.openSetting();
@@ -308,9 +304,9 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         // Escape returns to the menu and still writes nothing.
         hosted.press(KeyCode.ESCAPE);
         welcome.verifyMainScreen();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
-        audit.verifyRecoveryAbsent(RecoverySlot.PREVIOUS_DECADE);
+        audit.verifyRecoveryAbsent("autosave.akropia");
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
+        audit.verifyRecoveryAbsent("previous-decade.akropia");
     }
 
     @Test
@@ -347,7 +343,7 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         // The saved turn is left without a prompt; Load lists the history
         // by filename with actual years.
         game.exitToMenu().verifyMainScreen();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         audit.openRecoveryChooser();
         audit.verifyTurnSnapshotOptions("1 · 2/5", "1 · 7/3", "1 · 1/4",
                 "1 · 2/4", "1 · 3/4", "1 · 4/4", "1 · 5/4", "1 · 6/4",
@@ -375,7 +371,7 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
 
         // Enabling it again resumes at the next turn start without backfill.
         GamePage.of(getContext()).exitToMenu().verifyMainScreen();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         final SettingPage on = WelcomePage.of(getContext()).openSetting();
         on.setAutosaveEnabled(true);
         on.goBack().verifyMainScreen();

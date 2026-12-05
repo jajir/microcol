@@ -13,7 +13,6 @@
     <entry key="all">Všechna uložení</entry>
     <entry key="manual">Ruční</entry>
     <entry key="quick">Rychlé uložení</entry>
-    <entry key="automatic">Body obnovy</entry>
     <entry key="empty">V tomto přehledu nejsou žádné uložené hry.</entry>
     <entry key="name">Název souboru uložení</entry>
     <entry key="invalidName">Použijte název souboru o délce 1–64 znaků bez / \ : * ? " &lt; &gt; | a řídicích znaků. Název nesmí končit tečkou ani být vyhrazený (CON, NUL).</entry>

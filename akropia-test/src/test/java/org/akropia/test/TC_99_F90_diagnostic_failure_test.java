@@ -6,7 +6,6 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.akropia.diagnostics.DiagnosticEvent;
-import org.akropia.model.game.po.RecoverySlot;
 import org.akropia.page.DialogMessagePage;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.GamePage;
@@ -67,7 +66,7 @@ public class TC_99_F90_diagnostic_failure_test extends AbstractAkropiaTest {
         // After restoring the save folder, Exit saves normally.
         audit.restoreSaveFolder();
         GamePage.of(getContext()).exitToMenu().verifyMainScreen();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         audit.continueGame();
         audit.verifyCurrentTurn(19);
     }
@@ -102,7 +101,7 @@ public class TC_99_F90_diagnostic_failure_test extends AbstractAkropiaTest {
         audit.unblockDiagnosticFolder();
         audit.restoreSaveFolder();
         GamePage.of(getContext()).exitToMenu().verifyMainScreen();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         audit.continueGame();
         audit.verifyCurrentTurn(19);
     }

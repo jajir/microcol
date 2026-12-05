@@ -21,8 +21,7 @@ import org.akropia.model.TurnPreparationException;
 import org.akropia.gui.event.model.GameModelController;
 import org.akropia.model.game.GameModel;
 import org.akropia.model.game.po.PersistingTool;
-import org.akropia.model.game.po.RecoveryCheckpointPolicy;
-import org.akropia.model.game.po.RecoverySlot;
+import org.akropia.model.game.po.AutosavePolicy;
 import org.akropia.model.game.po.SaveBaseline;
 import org.akropia.model.game.po.SaveSummaryPo;
 import org.akropia.model.game.po.SavedGames;
@@ -615,10 +614,8 @@ public class PersistingService {
     }
 
     public File continueFile() {
-        final String value = preferences.getGameInProgressSaveFile()
-                .orElse("true");
-        return "true".equals(value) ? persistingTool.getAutoSaveFile()
-                : new File(value);
+        final String value = preferences.getGameInProgressSaveFile().orElse("");
+        return new File(value);
     }
 
     /**
@@ -631,7 +628,7 @@ public class PersistingService {
             return;
         }
         checkpoint(gameModelController.getModel(),
-                RecoveryCheckpointPolicy.slotsForNewGame(
+                AutosavePolicy.shouldSaveNewGame(
                         gameModelController.isHumanTurnReady(),
                         preferences.isAutosaveEnabled()));
     }
@@ -643,12 +640,11 @@ public class PersistingService {
      * of the same boundary writes nothing. Called on the model thread.
      *
      * @param model required model whose turn is ready
-     * @param slots required recovery slots; none means no snapshot
+     * @param save  whether automatic saving is enabled for this boundary
      */
-    public synchronized void checkpoint(final Model model,
-            final List<RecoverySlot> slots) {
+    public synchronized void checkpoint(final Model model, final boolean save) {
         Preconditions.checkNotNull(model);
-        if (Preconditions.checkNotNull(slots).isEmpty()) {
+        if (!save) {
             return;
         }
         final GameModel game = gameModelController.getGameModel();

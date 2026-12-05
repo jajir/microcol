@@ -155,8 +155,9 @@ public final class SavedGamesView {
                 setText(null);
                 setGraphic(!empty && entry != null ? row : null);
                 if (entry != null && !empty) {
-                    filename.setText(entry.kind == Kind.MANUAL ? filename(entry)
-                            : texts.get(kindText(entry.kind)));
+                    filename.setText(filename(entry));
+                    filename.setVisible(entry.kind != Kind.AUTOMATIC);
+                    filename.setManaged(entry.kind != Kind.AUTOMATIC);
                     filename.setAccessibleText(entry.file.getName());
                     progress.setText(describeDate(entry.metadata == null ? null
                             : entry.metadata.getSummary()));
@@ -256,8 +257,7 @@ public final class SavedGamesView {
             warning.setMinHeight(Region.USE_PREF_SIZE);
             warning.visibleProperty().bind(Bindings.createBooleanBinding(
                     () -> name.getText().toLowerCase(java.util.Locale.ROOT)
-                            .matches(
-                                    "(autosave(?:-[0-9]+)?|quick|latest-turn|previous-decade)(\\.akropia)?"),
+                            .matches("(autosave-[0-9]+|quick)(\\.akropia)?"),
                     name.textProperty()));
             warning.managedProperty().bind(warning.visibleProperty());
             detail.getChildren().addAll(nameLabel, name, warning);
@@ -476,12 +476,6 @@ public final class SavedGamesView {
         }
     }
 
-    static SavedGameText kindText(final Kind kind) {
-        return kind == Kind.MANUAL ? SavedGameText.manual
-                : kind == Kind.QUICK ? SavedGameText.quick
-                        : SavedGameText.automatic;
-    }
-
     /**
      * @param texts  localized labels
      * @param millis real time of a save
@@ -565,18 +559,6 @@ public final class SavedGamesView {
     }
 
     private String displayName(final Entry entry) {
-        if (entry.kind == Kind.AUTOMATIC) {
-            switch (entry.file.getName()) {
-            case "autosave.akropia":
-                return texts.get(GameMenu.recoveryLatestPosition);
-            case "latest-turn.akropia":
-                return texts.get(GameMenu.recoveryLatestTurn);
-            case "previous-decade.akropia":
-                return texts.get(GameMenu.recoveryPreviousDecade);
-            default:
-                break;
-            }
-        }
         return entry.getName();
     }
 }

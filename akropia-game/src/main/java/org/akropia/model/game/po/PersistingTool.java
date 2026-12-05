@@ -80,16 +80,6 @@ public class PersistingTool {
         return out;
     }
 
-    public File getAutoSaveFile() {
-        return getRecoveryFile(RecoverySlot.LATEST_POSITION);
-    }
-
-    public File getRecoveryFile(final RecoverySlot slot) {
-        return getRootSaveDirectory().toPath()
-                .resolve(Preconditions.checkNotNull(slot).getFileName())
-                .toFile();
-    }
-
     /**
      * @return the file of the persistent top ten of scored results (R-0197),
      *         kept beside the saves and not among them

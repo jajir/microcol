@@ -23,7 +23,6 @@ import org.akropia.model.game.GameModel;
 import org.akropia.model.game.GameModelDao;
 import org.akropia.model.game.po.GameModelPoDao;
 import org.akropia.model.game.po.PersistingTool;
-import org.akropia.model.game.po.RecoverySlot;
 import org.akropia.model.game.po.SavedGames;
 
 import com.google.common.eventbus.EventBus;
@@ -99,7 +98,7 @@ class SaveStatePolicyTest {
     }
 
     private void checkpoint() {
-        service.checkpoint(game.getModel(), List.of(RecoverySlot.LATEST_TURN));
+        service.checkpoint(game.getModel(), true);
     }
 
     private List<File> snapshots() {
@@ -188,7 +187,8 @@ class SaveStatePolicyTest {
 
         verify(current).showRecoverySaveFailure();
         assertEquals(loaded.getAbsolutePath(), continueFile);
-        assertFalse(paths.getRecoveryFile(RecoverySlot.LATEST_TURN).exists());
+        assertFalse(paths.getRootSaveDirectory().toPath()
+                .resolve("latest-turn.akropia").toFile().exists());
         assertFalse(service.isProgressSaved());
     }
 
@@ -223,7 +223,9 @@ class SaveStatePolicyTest {
 
         assertTrue(service.saveModel(game.getModel()));
         assertTrue(service.isProgressSaved());
-        assertFalse(paths.getAutoSaveFile().exists(),
+        assertFalse(
+                paths.getRootSaveDirectory().toPath()
+                        .resolve("autosave.akropia").toFile().exists(),
                 "No recovery file replaces the chosen destination");
     }
 

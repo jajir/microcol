@@ -1,3 +1,16 @@
+## Odstranění starých bodů obnovy — 5. prosince 2026
+
+1. Automatické pozice v Uložit i Otevřít hru mají jen herní datum a čas
+   uložení; řádek „Recovery points / Body obnovy“ ani mezera po něm nezůstává.
+   Ručně pojmenované a rychlé pozice dál ukazují název souboru.
+2. Nastavení a chyby používají označení automatické ukládání. Staré sloty
+   poslední pozice, posledního tahu a desetiletí nemají zvláštní obsluhu.
+   Deset kruhových autosavů a jejich bezpečné hranice zápisu zůstávají.
+   Pokračovat používá uloženou cestu poslední úspěšné pozice.
+3. Existující soubory se nemažou ani nepřejmenovávají. Historické požadavky
+   a výsledky testů zůstávají historickým dokladem dřívějšího chování.
+   Ověření a stav přejímky uvádí [funkční evidence](functional-tests.md#removal-of-obsolete-recovery-slots-2026-12-05).
+
 ## Partie bez kampaní a misí — 26. listopadu 2026
 
 1. Vstup do uložených her má název Otevřít hru / Open Game. Přípravu nové
@@ -15,8 +28,9 @@
 
 ## Vizuální přehled uložených her — 21. listopadu 2026
 
-1. Řádek seznamu ukazuje stručný název bez přípony (automatické pozice mají
-   lokalizované označení), herní datum a čas uložení. Dlouhý název se v seznamu
+1. Řádek seznamu ukazuje stručný název bez přípony, herní datum a čas uložení.
+   Automatické pozice od 5. prosince 2026 ukazují pouze herní datum a čas
+   uložení, bez řádku typu a bez vyhrazeného prázdného místa. Dlouhý název se v seznamu
    zkrátí; úplný fyzický název souboru je nad vybraným náhledem a v přístupném
    popisu názvu. Výběr ani prohlížení soubor nemění. Toto nahrazuje dřívější
    pravidlo samotných plných názvů v řádcích a skrytého názvu detailu.

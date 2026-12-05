@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.akropia.model.Location;
 import org.akropia.model.Difficulty;
-import org.akropia.model.game.po.RecoverySlot;
 import org.akropia.page.DialogMessagePage;
 import org.akropia.page.HostedPanelPage;
 import org.akropia.page.SavedGamesPage;
@@ -124,7 +123,7 @@ public class TC_42_F34_load_recovery_test extends AbstractAkropiaTest {
 
         // Neither loading nor the rejected load wrote any recovery point.
         audit.verifyRecoveryBytesUnchanged();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         audit.verifyTurnSnapshots();
     }
 
@@ -146,7 +145,7 @@ public class TC_42_F34_load_recovery_test extends AbstractAkropiaTest {
         DialogMessagePage.of(getContext()).close();
         game.verifyGameInFront();
         audit.verifyCurrentPlayerIsHuman();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_TURN);
+        audit.verifyRecoveryAbsent("latest-turn.akropia");
 
         // Leaving says the starting world was never saved; Cancel stays.
         saves.rememberGame();
@@ -166,7 +165,7 @@ public class TC_42_F34_load_recovery_test extends AbstractAkropiaTest {
         saves.saveName("Starting world");
         WelcomePage.of(getContext()).verifyMainScreen();
         saves.verifySavedName("Starting world", 1);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         setup.verifySavedDifficulty(Difficulty.CONQUISTADOR);
         audit.continueGame();
         setup.verifyGameDifficulty(Difficulty.CONQUISTADOR, "Conquistador");
@@ -211,6 +210,6 @@ public class TC_42_F34_load_recovery_test extends AbstractAkropiaTest {
         audit.verifyCurrentTurn(18);
         saves.verifyLoadedSave("Older position");
         saves.verifySavedName("Before loading", 1);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
     }
 }

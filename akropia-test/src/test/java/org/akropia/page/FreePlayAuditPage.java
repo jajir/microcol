@@ -20,7 +20,6 @@ import org.akropia.model.PlaceEuropePier;
 import org.akropia.model.PlaceCargoSlot;
 import org.akropia.model.Unit;
 import org.akropia.model.Colony;
-import org.akropia.model.game.po.RecoverySlot;
 import org.akropia.model.game.po.PersistingTool;
 import org.akropia.model.unit.UnitFreeColonist;
 import org.testfx.util.WaitForAsyncUtils;
@@ -106,7 +105,8 @@ public final class FreePlayAuditPage extends AbstractScreen {
     public void verifyAutosaveExists(final boolean expected) {
         assertEquals(expected,
                 getContext().getClassFromGuice(PersistingTool.class)
-                        .getAutoSaveFile().exists());
+                        .getRootSaveDirectory().toPath()
+                        .resolve("autosave.akropia").toFile().exists());
     }
 
     public void deliverPreviousComputerTurnNotification() {
@@ -200,16 +200,17 @@ public final class FreePlayAuditPage extends AbstractScreen {
 
     private File corruptedTurnSnapshot;
 
-    private File recoveryFile(final RecoverySlot slot) {
-        if (slot == RecoverySlot.LATEST_TURN && corruptedTurnSnapshot != null) {
+    private File recoveryFile(final String slot) {
+        if ("latest-turn.akropia".equals(slot)
+                && corruptedTurnSnapshot != null) {
             return corruptedTurnSnapshot;
         }
         final List<File> snapshots = turnSnapshots();
-        if (slot == RecoverySlot.LATEST_TURN && !snapshots.isEmpty()) {
+        if ("latest-turn.akropia".equals(slot) && !snapshots.isEmpty()) {
             return snapshots.get(snapshots.size() - 1);
         }
         return getContext().getClassFromGuice(PersistingTool.class)
-                .getRecoveryFile(slot);
+                .getRootSaveDirectory().toPath().resolve(slot).toFile();
     }
 
     public void rememberRecoveryBytes() throws Exception {
@@ -217,7 +218,8 @@ public final class FreePlayAuditPage extends AbstractScreen {
         for (final File file : turnSnapshots()) {
             recoveryBytes.put(file, Files.readAllBytes(file.toPath()));
         }
-        for (final RecoverySlot slot : RecoverySlot.values()) {
+        for (final String slot : java.util.List.of("autosave.akropia",
+                "latest-turn.akropia", "previous-decade.akropia")) {
             final File file = recoveryFile(slot);
             if (file.isFile()) {
                 recoveryBytes.put(file, Files.readAllBytes(file.toPath()));
@@ -232,8 +234,8 @@ public final class FreePlayAuditPage extends AbstractScreen {
         }
     }
 
-    public void verifyRecoveryOption(final RecoverySlot slot,
-            final boolean available, final String date) {
+    public void verifyRecoveryOption(final String slot, final boolean available,
+            final String date) {
         final java.io.File file = recoveryFile(slot);
         final javafx.scene.control.ListView<org.akropia.model.game.po.SavedGames.Entry> list = savedList();
         final var entry = list.getItems().stream()
@@ -280,7 +282,7 @@ public final class FreePlayAuditPage extends AbstractScreen {
                 .queryAs(javafx.scene.control.ListView.class);
     }
 
-    public void chooseRecovery(final RecoverySlot slot) {
+    public void chooseRecovery(final String slot) {
         final java.io.File file = recoveryFile(slot);
         final var list = savedList();
         final var entry = list.getItems().stream()
@@ -291,7 +293,7 @@ public final class FreePlayAuditPage extends AbstractScreen {
     }
 
     /** Select a recovery point with the keyboard without loading it. */
-    public void selectRecovery(final RecoverySlot slot) {
+    public void selectRecovery(final String slot) {
         final java.io.File file = recoveryFile(slot);
         final var list = savedList();
         final int index = java.util.stream.IntStream
@@ -309,8 +311,7 @@ public final class FreePlayAuditPage extends AbstractScreen {
         clickOnButtonWithId("savedGamesCancel");
     }
 
-    public void verifyRecoveryTurn(final RecoverySlot slot,
-            final int expectedTurn) {
+    public void verifyRecoveryTurn(final String slot, final int expectedTurn) {
         final java.io.File file = recoveryFile(slot);
         final org.akropia.model.game.po.GameModelPo saved = new org.akropia.model.game.po.GameModelPoDao()
                 .loadPlayerGame(file);
@@ -318,7 +319,7 @@ public final class FreePlayAuditPage extends AbstractScreen {
                 saved.getModel().getCalendar().getNumberOfPlayedTurns());
     }
 
-    public void verifyLoadedRecoveryMatchesSlot(final RecoverySlot slot)
+    public void verifyLoadedRecoveryMatchesSlot(final String slot)
             throws Exception {
         final File source = recoveryFile(slot);
         final var files = new org.akropia.model.game.po.GameModelPoDao();
@@ -341,9 +342,10 @@ public final class FreePlayAuditPage extends AbstractScreen {
         }
     }
 
-    public void verifyRecoveryAbsent(final RecoverySlot slot) {
+    public void verifyRecoveryAbsent(final String slot) {
         assertFalse(getContext().getClassFromGuice(PersistingTool.class)
-                .getRecoveryFile(slot).exists());
+                .getRootSaveDirectory().toPath().resolve(slot).toFile()
+                .exists());
     }
 
     public void verifyCurrentTurn(final int expectedTurn) {
@@ -362,24 +364,24 @@ public final class FreePlayAuditPage extends AbstractScreen {
      * Keep the readable metadata of a recovery point but damage its game, so
      * the problem is found only when the point is loaded.
      */
-    public void corruptRecoveryGame(final RecoverySlot slot) throws Exception {
+    public void corruptRecoveryGame(final String slot) throws Exception {
         SavedGamesPage.replaceEntry(
                 getContext().getClassFromGuice(PersistingTool.class)
-                        .getRecoveryFile(slot),
+                        .getRootSaveDirectory().toPath().resolve(slot).toFile(),
                 "game.json",
                 "{".getBytes(java.nio.charset.StandardCharsets.UTF_8));
     }
 
     public void obstructLatestPositionSave() throws Exception {
         java.nio.file.Files.createDirectory(getContext()
-                .getClassFromGuice(PersistingTool.class)
-                .getRecoveryFile(RecoverySlot.LATEST_POSITION).toPath());
+                .getClassFromGuice(PersistingTool.class).getRootSaveDirectory()
+                .toPath().resolve("autosave.akropia").toFile().toPath());
     }
 
     public void removeLatestPositionObstruction() throws Exception {
         java.nio.file.Files.delete(getContext()
-                .getClassFromGuice(PersistingTool.class)
-                .getRecoveryFile(RecoverySlot.LATEST_POSITION).toPath());
+                .getClassFromGuice(PersistingTool.class).getRootSaveDirectory()
+                .toPath().resolve("autosave.akropia").toFile().toPath());
     }
 
     public void attemptExitToMenu() {
@@ -583,7 +585,8 @@ public final class FreePlayAuditPage extends AbstractScreen {
 
     public void prepareMalformedContinueWithoutGame() throws Exception {
         final File save = getContext().getClassFromGuice(PersistingTool.class)
-                .getAutoSaveFile();
+                .getRootSaveDirectory().toPath().resolve("autosave.akropia")
+                .toFile();
         Files.writeString(save.toPath(), "{");
         invalidSave = save;
         invalidSaveBytes = Files.readAllBytes(save.toPath());

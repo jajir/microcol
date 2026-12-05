@@ -107,11 +107,6 @@ public final class SavedGames {
 
     private Entry read(final File file) {
         Kind kind = Kind.MANUAL;
-        for (final RecoverySlot slot : RecoverySlot.values()) {
-            if (file.equals(paths.getRecoveryFile(slot))) {
-                kind = Kind.AUTOMATIC;
-            }
-        }
         if (file.toPath().equals(directory().resolve("quick.akropia"))) {
             kind = Kind.QUICK;
         }

@@ -13,7 +13,6 @@
     <entry key="all">All saves</entry>
     <entry key="manual">Manual</entry>
     <entry key="quick">Quick save</entry>
-    <entry key="automatic">Recovery points</entry>
     <entry key="empty">No saved games in this view.</entry>
     <entry key="name">Save file name</entry>
     <entry key="invalidName">Use a filename of 1–64 characters without / \ : * ? " &lt; &gt; | or control characters. Do not end with a dot or use a reserved name (CON, NUL).</entry>

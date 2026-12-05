@@ -82,8 +82,10 @@ class TurnHistoryTest {
                 .loadFromFile(saves.turnSnapshots().get(0), new EventBus());
         assertEquals("autosave-001.akropia",
                 snapshot(replay).getFile().getName());
-        for (final RecoverySlot slot : RecoverySlot.values()) {
-            assertFalse(paths.getRecoveryFile(slot).exists());
+        for (final String slot : java.util.List.of("autosave.akropia",
+                "latest-turn.akropia", "previous-decade.akropia")) {
+            assertFalse(paths.getRootSaveDirectory().toPath().resolve(slot)
+                    .toFile().exists());
         }
         assertTrue(saves.list().stream()
                 .allMatch(entry -> entry.kind == SavedGames.Kind.AUTOMATIC));

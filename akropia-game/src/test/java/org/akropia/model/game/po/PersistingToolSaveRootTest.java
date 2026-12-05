@@ -49,7 +49,7 @@ class PersistingToolSaveRootTest {
         final PersistingTool tool = new PersistingTool();
 
         assertThrows(AkropiaException.class, tool::getRootSaveDirectory);
-        assertThrows(AkropiaException.class, tool::getAutoSaveFile);
+        assertThrows(AkropiaException.class, tool::getSaveDirectory);
         assertEquals("not a directory", Files.readString(blocker));
     }
 
@@ -65,7 +65,8 @@ class PersistingToolSaveRootTest {
         final PersistingTool tool = new PersistingTool();
 
         tool.getRootSaveDirectory();
-        tool.getAutoSaveFile();
+        tool.getRootSaveDirectory().toPath().resolve("autosave.akropia")
+                .toFile();
         tool.getHallOfFameFile();
 
         assertEquals(before, contentOutsideSaveRoot());

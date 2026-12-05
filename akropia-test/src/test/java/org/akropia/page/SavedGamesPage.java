@@ -188,6 +188,10 @@ public final class SavedGamesPage extends AbstractScreen {
                 final javafx.scene.layout.VBox text = (javafx.scene.layout.VBox) cell
                         .lookup(".label").getParent();
                 assertEquals(3, text.getChildren().size());
+                assertEquals(entry.kind != SavedGames.Kind.AUTOMATIC,
+                        text.getChildren().get(0).isManaged());
+                assertEquals(entry.kind != SavedGames.Kind.AUTOMATIC,
+                        text.getChildren().get(0).isVisible());
                 assertFalse(
                         ((javafx.scene.control.Label) text.getChildren().get(1))
                                 .getText().isBlank());

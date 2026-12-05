@@ -2,7 +2,7 @@ package org.akropia.gui.util;
 
 import org.akropia.gui.dialog.PersistingService;
 import org.akropia.gui.preferences.GamePreferences;
-import org.akropia.model.game.po.RecoveryCheckpointPolicy;
+import org.akropia.model.game.po.AutosavePolicy;
 import org.akropia.model.event.TurnStartedEvent;
 
 import com.google.common.base.Preconditions;
@@ -30,9 +30,8 @@ public final class TurnStartedListener {
     @Subscribe
     private void onTurnStarted(final TurnStartedEvent event) {
         persistingService.checkpoint(event.getModel(),
-                RecoveryCheckpointPolicy.slotsForTurn(
-                        event.getModel().getCalendar(), event.isFreshStart(),
-                        event.getPlayer().isHuman(),
+                AutosavePolicy.shouldSaveTurn(event.getModel().getCalendar(),
+                        event.isFreshStart(), event.getPlayer().isHuman(),
                         gamePreferences.isAutosaveEnabled()));
     }
 

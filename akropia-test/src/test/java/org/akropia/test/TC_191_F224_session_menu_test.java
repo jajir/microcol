@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.akropia.model.Location;
-import org.akropia.model.game.po.RecoverySlot;
 import org.akropia.gui.shortcut.ShortcutAction;
 import org.akropia.page.ColonyScreen;
 import org.akropia.page.KeyboardShortcutsPage;
@@ -657,7 +656,7 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
         saves.chooseMenu("menuMain");
         saves.verifyLeaveConfirmation(false);
         WelcomePage.of(getContext()).verifyMainScreen();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
 
         // Continue opens the same save; a played turn makes leaving ask.
         final GamePage resumed = audit.continueGame();
@@ -690,7 +689,7 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
         saves.cancelBrowser();
         resumed.verifyGameInFront();
         saves.verifyGameUnchanged();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
 
         // A new named save completes the leave.
         saves.openMenu();
@@ -699,7 +698,7 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
         saves.saveName("Leaving 1509");
         WelcomePage.of(getContext()).verifyMainScreen();
         saves.verifySavedName("Leaving 1509", 1);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
 
         // Continue opens that save, which is left without a prompt.
         audit.continueGame();
@@ -743,7 +742,7 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
         saves.action("saveDiscard");
         WelcomePage.of(getContext()).verifyMainScreen();
         saves.verifySavedName("Leaving 1509", 1);
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
     }
 
     @Test
@@ -783,7 +782,7 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
         saves.cancelBrowser();
         saves.verifyWindowOpen();
         saves.verifyGameUnchanged();
-        audit.verifyRecoveryAbsent(RecoverySlot.LATEST_POSITION);
+        audit.verifyRecoveryAbsent("autosave.akropia");
         audit.removeManagedSavesObstruction();
         saves.verifySavedName("Cannot be written", 0);
     }

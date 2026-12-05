@@ -155,7 +155,8 @@ class GameplayStateTest {
 
         assertTrue(checked[0]);
         assertEquals(List.of(), saves.turnSnapshots());
-        assertFalse(paths.getRecoveryFile(RecoverySlot.LATEST_TURN).exists());
+        assertFalse(paths.getRootSaveDirectory().toPath()
+                .resolve("latest-turn.akropia").toFile().exists());
         game.stop();
     }
 }

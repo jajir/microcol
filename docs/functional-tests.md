@@ -21115,3 +21115,38 @@ and strict MkDocs passed. No remote CI or distribution publication was verified.
    within the 420-second acceptance budget. Changed executable sources, tests
    and graphics match the smoke snapshot. Local acceptance is complete;
    remote CI and distribution/website publication were not inspected.
+
+
+## Removal of obsolete recovery slots — 2026-12-05
+
+1. UC-113/114/119: automatic entries in both saved-game screens omit the
+   obsolete type/title row and its layout space. Manual and quick files retain
+   their filenames. English/Czech settings and failure messages describe
+   automatic saving. The ten-slot autosave ring, atomic writes and user files
+   remain intact. Historical recovery identities and their production policy
+   are removed; `AutosavePolicy` retains the existing safe-turn conditions.
+2. Based on `b40e16f957e33018e3fa4cd0d1dec15fc60a2405` plus this change:
+   model run `20261205T171138Z-ea4d9b346898`,
+   `target/verification/run-sqe1y_46`: **4,944 tests, zero failures, errors or
+   skips**, 158.835 seconds including supervisor cleanup. Compared changed
+   executable files with the captured source; no differences.
+3. Targeted Docker/Xvfb run `20261205T171440Z-c4b6a2030812`,
+   `target/docker-ui/run-E1eEHO`: **42 tests, zero failures, errors or skips**,
+   775.389 seconds. Selection: TC191 (18), TC43 (7), TC42 (5), TC37 (7),
+   TC99 (2), PageVerificationContractTest (3). Stable scenario IDs and restored
+   gameplay/file-integrity assertions are retained. `verifyFilenameList`
+   checks that automatic titles are both invisible and unmanaged.
+4. Inspected `save-borderless-autosave.png`: automatic row contains the game
+   date and save time with no title or reserved title space; named rows retain
+   their names. Inspected `recovery-chooser-czech.png`: the empty Czech load
+   page retains its guidance and disabled load action. These are Docker
+   screenshots, not native macOS or player-study evidence.
+5. Documentation checks: 14 passed; naming audit: zero unexplained old-name
+   occurrences; strict MkDocs passed. Logs: `target/remove-recovery/`.
+6. Fixed smoke/support run `20261205T172758Z-b6dae28ca693`,
+   `target/verification/run-3hxebqks`: **23 tests, zero failures, errors or
+   skips**. Total supervisor time 288.876 seconds, within the 420-second
+   acceptance budget; the verifier recorded 288.673 seconds. Changed
+   executable files match the smoke source snapshot. Shared Eclipse formatting
+   and diff review completed. Local acceptance passed; remote CI, Pages and
+   game-distribution publication were not inspected.
