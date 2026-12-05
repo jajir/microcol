@@ -1,0 +1,145 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@400;500&display=swap">
+<div id="akropia-intro-proposals">
+  <style>
+    #akropia-intro-proposals { color-scheme: light; }
+    #akropia-intro-proposals .scene { --paper: #fff9ec; --water: #659c9a; --sand: #c9c38b; --sun: #d7be78; --ink: #000000; color: var(--ink); background: var(--paper); font: 400 15px/1.65 'Playpen Sans', cursive; min-height: 640px; position: relative; isolation: isolate; overflow: hidden; }
+    #akropia-intro-proposals .scene * { box-sizing: border-box; }
+    #akropia-intro-proposals .scene h2 { font: 400 34px/1.3 'Playpen Sans', cursive; margin: 0; }
+    #akropia-intro-proposals .scene p { margin: 0; }
+    #akropia-intro-proposals .heading { display: grid; grid-template-columns: 110px 1fr 110px; align-items: center; padding: 27px 30px 18px; gap: 12px; }
+    #akropia-intro-proposals .heading h2 { text-align: center; }
+    #akropia-intro-proposals .scene button, #akropia-intro-proposals .scene select, #akropia-intro-proposals .scene input { font: inherit; color: var(--ink); background: var(--paper); }
+    #akropia-intro-proposals .scene button { min-height: 44px; border: 2px solid #000; border-radius: 3px 5px 3px 4px; padding: 6px 15px; }
+    #akropia-intro-proposals .scene .back { border: 0; background: transparent; padding: 7px 0; text-align: left; }
+    #akropia-intro-proposals .scene button:hover { background: #e9dfbc; }
+    #akropia-intro-proposals .sun { width: 70px; height: 70px; justify-self: end; }
+    #akropia-intro-proposals svg .pen { stroke: #000000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    #akropia-intro-proposals .work { width: min(520px, calc(100% - 48px)); margin: 12px auto 0; }
+    #akropia-intro-proposals .steps { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+    #akropia-intro-proposals .steps b { font-weight: 500; background: #e7dfb7; border-radius: 40% 45% 36% 44%; padding: 2px 10px; }
+    #akropia-intro-proposals .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 19px 24px; margin: 20px 0; }
+    #akropia-intro-proposals .field { display: flex; min-width: 0; flex-direction: column; gap: 6px; }
+    #akropia-intro-proposals .span { grid-column: 1 / -1; }
+    #akropia-intro-proposals .field select, #akropia-intro-proposals .field input { width: 100%; min-width: 0; height: 47px; border: 2px solid #000; border-radius: 4px 3px 5px 3px; padding: 6px 11px; }
+    #akropia-intro-proposals .scene details { margin: 14px 0; }
+    #akropia-intro-proposals .scene summary { min-height: 32px; }
+    #akropia-intro-proposals .scene details p { padding: 8px 0; }
+    #akropia-intro-proposals .actions { display: flex; justify-content: flex-end; margin-top: 24px; gap: 14px; align-items: center; }
+    #akropia-intro-proposals .shore { height: 76px; width: 100%; position: absolute; bottom: 0; left: 0; z-index: -1; }
+    #akropia-intro-proposals .coast { padding-bottom: 105px; }
+    #akropia-intro-proposals .side-scene { display: grid; grid-template-columns: minmax(0, 1fr) 25%; }
+    #akropia-intro-proposals .side-scene .heading { grid-template-columns: 94px 1fr 30px; padding-left: 24px; padding-right: 24px; }
+    #akropia-intro-proposals .side-scene .heading h2 { font-size: 30px; }
+    #akropia-intro-proposals .side-content { padding-bottom: 36px; }
+    #akropia-intro-proposals .seascape { background: var(--water); position: relative; min-height: 640px; }
+    #akropia-intro-proposals .seascape svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+    #akropia-intro-proposals .atlas { background: var(--water); padding: 24px 28px 30px; }
+    #akropia-intro-proposals .book { min-height: 586px; background: var(--paper); position: relative; display: grid; grid-template-columns: 30% minmax(0, 1fr); padding: 18px; }
+    #akropia-intro-proposals .book-frame { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none; }
+    #akropia-intro-proposals .book-left { padding: 5px 26px 20px 10px; display: flex; flex-direction: column; gap: 24px; }
+    #akropia-intro-proposals .book-left h2 { font-size: 28px; }
+    #akropia-intro-proposals .book-left svg { margin: 20px auto 0; max-width: 170px; width: 100%; height: 140px; }
+    #akropia-intro-proposals .book-right { padding: 12px 12px 12px 32px; }
+    #akropia-intro-proposals .book-right .work { width: 100%; margin-top: 0; }
+    #akropia-intro-proposals .book-right .fields { grid-template-columns: 1fr; gap: 14px; }
+    #akropia-intro-proposals .book-right .steps { margin-bottom: 20px; }
+    @media (max-width: 650px) {
+      #akropia-intro-proposals .scene { min-height: 670px; font-size: 14px; }
+      #akropia-intro-proposals .heading { padding: 22px 18px 16px; grid-template-columns: 78px 1fr 46px; gap: 6px; }
+      #akropia-intro-proposals .heading h2 { font-size: 25px; }
+      #akropia-intro-proposals .sun { width: 44px; height: 44px; }
+      #akropia-intro-proposals .work { width: calc(100% - 36px); }
+      #akropia-intro-proposals .fields { grid-template-columns: 1fr; gap: 14px; }
+      #akropia-intro-proposals .scene input, #akropia-intro-proposals .scene select { font-size: 16px; }
+      #akropia-intro-proposals .side-scene { grid-template-columns: minmax(0, 1fr) 32px; }
+      #akropia-intro-proposals .side-scene .heading { padding: 22px 18px 16px; grid-template-columns: 1fr; gap: 10px; }
+      #akropia-intro-proposals .side-scene .heading h2 { font-size: 25px; }
+      #akropia-intro-proposals .seascape { min-height: 670px; }
+      #akropia-intro-proposals .atlas { padding: 12px; }
+      #akropia-intro-proposals .book { display: block; min-height: 646px; padding: 18px; }
+      #akropia-intro-proposals .book-left { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 8px; padding: 0; }
+      #akropia-intro-proposals .book-left h2 { font-size: 25px; text-align: center; }
+      #akropia-intro-proposals .book-left p, #akropia-intro-proposals .book-left svg, #akropia-intro-proposals .book-frame .seam { display: none; }
+      #akropia-intro-proposals .book-right { padding: 22px 0 0; }
+      #akropia-intro-proposals .steps { gap: 7px; }
+    }
+  </style>
+  <div class="viz-carousel" aria-label="Tři návrhy navazujících obrazovek Akropia" data-previous-label="Předchozí návrh" data-next-label="Další návrh">
+    <section data-variant="Světlé pobřeží" aria-label="Světlé pobřeží">
+      <div class="scene coast" aria-label="Návrh Nové hry: světlé pobřeží">
+        <header class="heading"><button type="button" class="back cursor-interaction">← Menu</button><h2>Nová hra</h2><svg class="sun" viewBox="0 0 80 80" aria-hidden="true"><path class="pen" fill="#d7be78" d="M40 5 C59 4 70 13 73 35 C76 57 64 73 42 74 C20 74 7 64 6 44 C4 22 17 4 40 5Z"/></svg></header>
+        <div class="work">
+          <div class="steps" aria-label="Krok 1 ze 3"><b>1 Svět</b><span>→</span><span>2 Hráč</span><span>→</span><span>3 Cíle</span></div>
+          <p>Vyberte svět pro svou výpravu.</p>
+          <div class="fields">
+            <label class="field span">Mapa<select><option>Nové pobřeží</option>Vlastní mapa</option></select></label>
+            <label class="field">Velikost mapy<select><option>Malá · 90 × 60</option>Střední</option><option>Velká</option></select></label>
+            <label class="field">Rozložení pevniny<select><option>Velké ostrovy</option>Menší ostrovy</option></select></label>
+          </div>
+          <details><summary class="cursor-interaction">Semínko mapy</summary><label class="field">Semínko<input value="7ef3db4f-6719-457a" aria-label="Semínko mapy"></label></details>
+          <details><summary class="cursor-interaction">O začátku výpravy</summary><p>Výprava začíná kolem roku 1000 př. n. l. Rok 1 označuje její začátek.</p></details>
+          <div class="actions"><button type="button" class="cursor-interaction">Pokračovat →</button></div>
+        </div>
+        <svg class="shore" viewBox="0 0 1000 76" preserveAspectRatio="none" aria-hidden="true"><path fill="#659c9a" d="M0 5 Q35 1 70 5 T140 5 T210 5 T280 5 T350 5 T420 5 T490 5 T560 5 T630 5 T700 5 T770 5 T840 5 T910 5 T980 5 L1000 5 V76 H0Z"/><path class="pen" fill="none" d="M0 5 Q35 1 70 5 T140 5 T210 5 T280 5 T350 5 T420 5 T490 5 T560 5 T630 5 T700 5 T770 5 T840 5 T910 5 T980 5 L1000 5"/><path class="pen" fill="#c9c38b" d="M0 62 Q80 57 160 62 T320 62 T480 62 T640 62 T800 62 T960 62 L1000 62 V80 H0Z"/></svg>
+      </div>
+    </section>
+    <section data-variant="Moře po straně" aria-label="Moře po straně" hidden>
+      <div class="scene side-scene" aria-label="Návrh Nové hry: moře po straně">
+        <div class="side-content">
+          <header class="heading"><button type="button" class="back cursor-interaction">← Menu</button><h2>Nová hra</h2><span></span></header>
+          <div class="work">
+            <div class="steps" aria-label="Krok 1 ze 3"><b>1 Svět</b><span>→</span><span>2 Hráč</span><span>→</span><span>3 Cíle</span></div>
+            <p>Vyberte svět pro svou výpravu.</p>
+            <div class="fields">
+              <label class="field span">Mapa<select><option>Nové pobřeží</option><option>Vlastní mapa</option></select></label>
+              <label class="field">Velikost mapy<select><option>Malá · 90 × 60</option><option>Střední</option><option>Velká</option></select></label>
+              <label class="field">Rozložení pevniny<select><option>Velké ostrovy</option><option>Menší ostrovy</option></select></label>
+            </div>
+            <details><summary class="cursor-interaction">Semínko mapy</summary><label class="field">Semínko<input value="7ef3db4f-6719-457a" aria-label="Semínko mapy"></label></details>
+            <details><summary class="cursor-interaction">O začátku výpravy</summary><p>Výprava začíná kolem roku 1000 př. n. l. Rok 1 označuje její začátek.</p></details>
+            <div class="actions"><button type="button" class="cursor-interaction">Pokračovat →</button></div>
+          </div>
+        </div>
+        <aside class="seascape" aria-label="Dekorativní výhled na moře">
+          <svg viewBox="0 0 240 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#fff9ec" d="M0 0 H240 V175 H0Z"/><path class="pen" fill="#d7be78" d="M159 51 C180 49 192 62 193 81 C194 103 184 116 163 117 C141 120 126 109 126 88 C124 66 137 52 159 51Z"/><path class="pen" fill="none" d="M0 176 Q22 172 44 175 T88 175 T132 175 T176 175 T220 175 L240 175 M140 185 Q159 183 180 186 M146 198 L176 199 M151 211 L170 212 M155 224 L168 224"/><path class="pen" fill="#c9c38b" d="M0 609 Q30 604 60 609 T120 609 T180 609 T240 609 V640 H0Z"/><path class="pen" fill="#c5a374" d="M42 382 Q98 387 158 381 L144 405 Q100 413 57 404Z"/><path class="pen" fill="#fff9ec" d="M99 292 Q106 333 101 378 L151 376 Q139 338 99 292Z"/><path class="pen" fill="none" d="M98 289 L97 384 M36 420 Q72 417 101 421 M116 427 Q141 424 167 426"/></svg>
+        </aside>
+      </div>
+    </section>
+    <section data-variant="Atlas výpravy" aria-label="Atlas výpravy" hidden>
+      <div class="scene atlas" aria-label="Návrh Nové hry: otevřený atlas">
+        <div class="book">
+          <svg class="book-frame" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"><path class="pen" fill="none" d="M3 5 Q149 1 300 7 Q648 1 996 5 L997 596 Q650 591 300 598 Q152 593 4 596Z"/><path class="pen seam" fill="none" d="M300 8 Q296 180 300 302 T300 593"/></svg>
+          <div class="book-left">
+            <button type="button" class="back cursor-interaction">← Menu</button>
+            <h2>Nová hra</h2>
+            <p>Vaše výprava začíná volbou světa.</p>
+            <svg viewBox="0 0 170 140" aria-hidden="true"><path class="pen" fill="#d7be78" d="M109 15 C128 11 143 22 143 38 C143 54 130 62 114 60 C96 59 91 47 93 34 C94 23 99 18 109 15Z"/><path class="pen" fill="#659c9a" d="M4 83 Q32 79 60 83 T116 83 T166 83 L166 132 Q130 135 86 132 T4 132Z"/><path class="pen" fill="#c9c38b" d="M13 109 Q31 88 54 93 Q69 94 82 110 Q65 116 43 114Z M106 116 Q128 97 151 110 L158 120 Q132 125 106 116Z"/></svg>
+          </div>
+          <div class="book-right"><div class="work">
+            <div class="steps" aria-label="Krok 1 ze 3"><b>1 Svět</b><span>→</span><span>2 Hráč</span><span>→</span><span>3 Cíle</span></div>
+            <div class="fields">
+              <label class="field">Mapa<select><option>Nové pobřeží</option><option>Vlastní mapa</option></select></label>
+              <label class="field">Velikost mapy<select><option>Malá · 90 × 60</option><option>Střední</option><option>Velká</option></select></label>
+              <label class="field">Rozložení pevniny<select><option>Velké ostrovy</option><option>Menší ostrovy</option></select></label>
+            </div>
+            <details><summary class="cursor-interaction">Semínko mapy</summary><label class="field">Semínko<input value="7ef3db4f-6719-457a" aria-label="Semínko mapy"></label></details>
+            <details><summary class="cursor-interaction">O začátku výpravy</summary><p>Výprava začíná kolem roku 1000 př. n. l. Rok 1 označuje její začátek.</p></details>
+            <div class="actions"><button type="button" class="cursor-interaction">Pokračovat →</button></div>
+          </div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('akropia-intro-proposals');
+      if (globalThis.Tweak) {
+        root.querySelectorAll('.scene').forEach(scene => {
+          const state = { paper: '#fff9ec' };
+          const tweak = new Tweak({ container: scene, onChange: () => scene.style.setProperty('--paper', state.paper) });
+          tweak.addColorPicker(state, 'paper', { label: 'Světlá plocha', reference: '--paper' });
+        });
+      }
+    })();
+  </script>
+</div>

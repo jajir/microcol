@@ -1,0 +1,184 @@
+<div id="city-layout-study">
+  <div class="viz-carousel" aria-label="Možná rozložení města" data-previous-label="Předchozí návrh" data-next-label="Další návrh">
+    <section data-variant="Tři pracovní panely" aria-label="Tři pracovní panely"><div class="city-paper" data-layout="panels"></div></section>
+    <section data-variant="Mapa vlevo, správa vpravo" aria-label="Mapa vlevo, správa vpravo" hidden><div class="city-paper" data-layout="classic"></div></section>
+    <section data-variant="Škola přímo v budově" aria-label="Škola přímo v budově" hidden><div class="city-paper" data-layout="integrated"></div></section>
+    <section data-variant="Městská účetní kniha" aria-label="Městská účetní kniha" hidden><div class="city-paper" data-layout="ledger"></div></section>
+    <section data-variant="Okolí jako hlavní pohled" aria-label="Okolí jako hlavní pohled" hidden><div class="city-paper" data-layout="mapfirst"></div></section>
+    <section data-variant="Stálý dolní pás" aria-label="Stálý dolní pás" hidden><div class="city-paper" data-layout="bottom"></div></section>
+  </div>
+</div>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400&display=swap');
+#city-layout-study .city-paper { --paper:#fff9ec; --ink:#000000; --green:#d8dfb5; --olive:#536b35; --gap:14px; color-scheme:light; background:var(--paper); color:var(--ink); font:16px/1.35 Kalam,'Comic Sans MS',cursive; padding:20px; min-height:1120px; box-sizing:border-box; position:relative; }
+#city-layout-study .city-paper * { box-sizing:border-box; }
+#city-layout-study .city-paper header { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 22px; border-bottom:2px solid #000; padding:0 0 12px; margin-bottom:14px; }
+#city-layout-study .city-paper h2 { font:400 32px/1.2 Kalam,'Comic Sans MS',cursive; margin:0; }
+#city-layout-study .city-paper h3 { font:400 20px/1.25 Kalam,'Comic Sans MS',cursive; margin:0 0 10px; }
+#city-layout-study .city-paper h4 { font:400 17px/1.3 Kalam,'Comic Sans MS',cursive; margin:0 0 6px; }
+#city-layout-study .city-paper p { margin:5px 0; }
+#city-layout-study .city-paper .quiet { color:#62624e; }
+#city-layout-study .city-paper .positive { color:#3e642b; }
+#city-layout-study .city-paper .negative { color:#a03921; }
+#city-layout-study .city-paper .small { font-size:14px; }
+#city-layout-study .city-paper .city-content { display:grid; gap:var(--gap); align-items:start; }
+#city-layout-study .city-paper .zone { min-width:0; }
+#city-layout-study .city-paper .workbox { border:2px solid #000; border-radius:3px 7px 4px 6px / 5px 3px 7px 3px; padding:12px; background:var(--paper); }
+#city-layout-study .city-paper button, #city-layout-study .city-paper select { font:inherit; color:#000; background:var(--paper); border:2px solid #000; border-radius:4px 3px 6px 3px; padding:5px 10px; max-width:100%; }
+#city-layout-study .city-paper button:hover { background:#ece7cc; }
+#city-layout-study .city-paper button:focus-visible, #city-layout-study .city-paper select:focus-visible { outline:3px solid #536b35; outline-offset:3px; }
+#city-layout-study .city-paper button[aria-pressed="true"] { background:var(--green); }
+#city-layout-study .city-paper .buildings { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:10px; }
+#city-layout-study .city-paper .building { min-width:0; padding:6px 3px; }
+#city-layout-study .city-paper .building-name { min-height:40px; font-size:15px; }
+#city-layout-study .city-paper .building-slot { display:inline-block; width:12px; height:12px; border:2px solid #000; border-radius:45% 50% 48% 46%; margin-right:5px; }
+#city-layout-study .city-paper .occupied { background:#91a052; }
+#city-layout-study .city-paper .unbuilt { color:#6c6a59; }
+#city-layout-study .city-paper .goods { display:flex; flex-wrap:wrap; gap:8px 15px; padding:9px 0; border-top:2px solid #000; border-bottom:2px solid #000; }
+#city-layout-study .city-paper .good { min-width:66px; }
+#city-layout-study .city-paper .good span { display:block; font-size:14px; }
+#city-layout-study .city-paper .terrain { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+#city-layout-study .city-paper .terrain button { padding:5px 2px; min-height:54px; border-radius:4px 3px 5px 2px; background:#e7e9ca; font-size:14px; }
+#city-layout-study .city-paper .terrain button:nth-child(3n) { background:#d8e7e5; }
+#city-layout-study .city-paper .terrain button[aria-pressed="true"] { background:#d8dfb5; outline:2px solid #000; outline-offset:1px; }
+#city-layout-study .city-paper .terrain button span { display:block; }
+#city-layout-study .city-paper .terrain .town-tile { background:#ebd4ae; }
+#city-layout-study .city-paper .field-selection { min-height:44px; margin-top:9px; }
+#city-layout-study .city-paper .meter { height:17px; border:2px solid #000; border-radius:4px 3px 5px 2px; overflow:hidden; margin:7px 0; }
+#city-layout-study .city-paper .meter div { height:100%; background:#91a052; }
+#city-layout-study .city-paper .queue { margin:8px 0 10px; padding-left:23px; }
+#city-layout-study .city-paper .queue li { margin:3px 0; }
+#city-layout-study .city-paper .school-course { padding-bottom:9px; }
+#city-layout-study .city-paper .school-change { display:grid; gap:7px; }
+#city-layout-study .city-paper .school-change label { display:grid; gap:3px; }
+#city-layout-study .city-paper .port { padding-top:8px; border-top:2px solid #000; display:flex; gap:12px 25px; flex-wrap:wrap; }
+#city-layout-study .city-paper .catalog { margin-top:10px; display:grid; gap:6px; }
+#city-layout-study .city-paper [hidden] { display:none !important; }
+#city-layout-study .city-paper .hint { font-size:13px; color:#62624e; margin-top:12px; }
+#city-layout-study .city-paper .section-row { display:flex; justify-content:space-between; gap:10px; align-items:baseline; }
+#city-layout-study .city-paper[data-layout="panels"] .city-content { grid-template-columns:1fr 1.15fr 1fr; }
+#city-layout-study .city-paper[data-layout="panels"] .structures-zone,
+#city-layout-study .city-paper[data-layout="panels"] .goods-zone,
+#city-layout-study .city-paper[data-layout="panels"] .port-zone { grid-column:1 / -1; }
+#city-layout-study .city-paper[data-layout="classic"] .city-content { grid-template-columns:1fr 1.7fr 1.1fr; }
+#city-layout-study .city-paper[data-layout="classic"] .area-zone { grid-column:1; grid-row:1 / span 2; }
+#city-layout-study .city-paper[data-layout="classic"] .structures-zone { grid-column:2; grid-row:1 / span 2; }
+#city-layout-study .city-paper[data-layout="classic"] .buildings { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#city-layout-study .city-paper[data-layout="classic"] .construction-zone { grid-column:3; grid-row:1; }
+#city-layout-study .city-paper[data-layout="classic"] .school-zone { grid-column:3; grid-row:2; }
+#city-layout-study .city-paper[data-layout="classic"] .goods-zone,
+#city-layout-study .city-paper[data-layout="classic"] .port-zone { grid-column:1 / -1; }
+#city-layout-study .city-paper[data-layout="integrated"] .city-content { grid-template-columns:1fr 1.15fr 1.15fr; }
+#city-layout-study .city-paper[data-layout="integrated"] .structures-zone,
+#city-layout-study .city-paper[data-layout="integrated"] .goods-zone,
+#city-layout-study .city-paper[data-layout="integrated"] .port-zone { grid-column:1 / -1; }
+#city-layout-study .city-paper[data-layout="integrated"] .school-zone { grid-column:2; grid-row:1; }
+#city-layout-study .city-paper[data-layout="integrated"] .construction-zone { grid-column:3; grid-row:1; }
+#city-layout-study .city-paper[data-layout="integrated"] .area-zone { grid-column:1; grid-row:1; }
+#city-layout-study .city-paper[data-layout="ledger"] .city-content { grid-template-columns:1.25fr 1fr; }
+#city-layout-study .city-paper[data-layout="ledger"] .ledger-zone { grid-row:1 / span 2; }
+#city-layout-study .city-paper[data-layout="ledger"] .goods-zone,
+#city-layout-study .city-paper[data-layout="ledger"] .port-zone { grid-column:1 / -1; }
+#city-layout-study .city-paper .ledger { width:100%; border-collapse:collapse; font-size:15px; }
+#city-layout-study .city-paper .ledger th { font-weight:400; text-align:left; border-bottom:2px solid #000; }
+#city-layout-study .city-paper .ledger td, #city-layout-study .city-paper .ledger th { padding:8px 7px 8px 0; vertical-align:top; }
+#city-layout-study .city-paper .ledger td:last-child { color:#3e642b; }
+#city-layout-study .city-paper .ledger .group td { border-top:2px solid #000; color:#000; padding-top:12px; }
+#city-layout-study .city-paper[data-layout="mapfirst"] .city-content { grid-template-columns:1.35fr 1fr 1fr; }
+#city-layout-study .city-paper[data-layout="mapfirst"] .area-zone { grid-column:1; grid-row:1 / span 2; }
+#city-layout-study .city-paper[data-layout="mapfirst"] .structures-zone { grid-column:2 / -1; }
+#city-layout-study .city-paper[data-layout="mapfirst"] .buildings { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#city-layout-study .city-paper[data-layout="mapfirst"] .terrain button { min-height:92px; }
+#city-layout-study .city-paper[data-layout="mapfirst"] .goods-zone,
+#city-layout-study .city-paper[data-layout="mapfirst"] .port-zone { grid-column:1 / -1; }
+#city-layout-study .city-paper[data-layout="bottom"] .city-content { grid-template-columns:1fr 1.3fr 1.1fr; }
+#city-layout-study .city-paper[data-layout="bottom"] .structures-zone,
+#city-layout-study .city-paper[data-layout="bottom"] .goods-zone,
+#city-layout-study .city-paper[data-layout="bottom"] .port-zone { grid-column:1 / -1; }
+#city-layout-study .city-paper[data-layout="bottom"] .structures-zone { padding-bottom:35px; }
+#city-layout-study .city-paper[data-layout="bottom"] .area-zone,
+#city-layout-study .city-paper[data-layout="bottom"] .construction-zone,
+#city-layout-study .city-paper[data-layout="bottom"] .school-zone { border-top:2px solid #000; padding-top:12px; }
+#city-layout-study .city-paper[data-layout="bottom"] .terrain button { min-height:36px; }
+#city-layout-study .city-paper[data-layout="bottom"] .terrain button span:first-child { display:none; }
+#city-layout-study .city-paper[data-layout="bottom"] .workbox { border:0; padding:0; }
+#city-layout-study .city-paper[data-layout="bottom"] .queue { display:flex; flex-wrap:wrap; column-gap:25px; font-size:14px; }
+#city-layout-study .city-paper[data-layout="bottom"] .school-change { display:none; }
+@media(max-width:760px) {
+  #city-layout-study .city-paper { padding:14px; min-height:1650px; }
+  #city-layout-study .city-paper .city-content { grid-template-columns:1fr 1fr !important; }
+  #city-layout-study .city-paper .city-content > .zone { grid-column:auto !important; grid-row:auto !important; }
+  #city-layout-study .city-paper .city-content > .structures-zone,
+  #city-layout-study .city-paper .city-content > .goods-zone,
+  #city-layout-study .city-paper .city-content > .port-zone,
+  #city-layout-study .city-paper .city-content > .ledger-zone { grid-column:1 / -1 !important; }
+  #city-layout-study .city-paper .buildings { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+}
+@media(max-width:480px) {
+  #city-layout-study .city-paper { min-height:2400px; }
+  #city-layout-study .city-paper .city-content { grid-template-columns:1fr !important; }
+  #city-layout-study .city-paper .buildings { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+  #city-layout-study .city-paper button, #city-layout-study .city-paper select { min-height:44px; }
+}
+</style>
+<script>
+(() => {
+  const root = document.getElementById('city-layout-study');
+  const buildings = [
+    ['Agora','+1 poznání',1],['Kaple','+1 pochodeň',1],['Škola','1 učitel',1],['Tiskárna','Nepostaveno',0],
+    ['Tesařství','+3 kladiva',1],['Kovárna','Volná místa',1],['Zbrojnice','Nepostaveno',0],['Palisáda','Nepostaveno',0],
+    ['Vinařství','Volná místa',1],['Tkalcovna','+6 látky',1],['Lis na olej','Volná místa',1],['Hrnčířství','Volná místa',1],
+    ['Sklad','Základní',1],['Stáje','Nepostaveno',0],['Molo','Nepostaveno',0],['Celnice','Nepostaveno',0]
+  ];
+  const goods = [['Jídlo','60','+6'],['Olivy','0',''],['Hrozny','0',''],['Vlna','6','−3'],['Jíl','0',''],['Dřevo','18','+1'],['Ruda','0',''],['Stříbro','0',''],['Koně','0',''],['Olej','0',''],['Víno','0',''],['Látky','0','+6'],['Amfory','0',''],['Zboží','0',''],['Nástroje','60',''],['Zbraně','50',''],['Kladiva','18','+3'],['Pochodně','','+1'],['Poznání','','+1']];
+  const fields = [['Les','volno','Les · bez pracovníka'],['Pole','+4 jídla','Pole · zemědělec · +4 jídla / tah'],['Moře','volno','Moře · bez pracovníka'],['Louka','volno','Louka · bez pracovníka'],['Massalia','město','Střed města · automatická produkce'],['Moře','volno','Moře · bez pracovníka'],['Les','+4 dřeva','Les · dřevorubec · +4 dřeva / tah'],['Louka','volno','Louka · bez pracovníka'],['Pobřeží','volno','Pobřeží · bez pracovníka']];
+  function structures(integrated) {
+    const shown = integrated ? buildings.filter(b => !['Škola','Tesařství'].includes(b[0])) : buildings;
+    return `<section class="zone structures-zone"><h3>${integrated ? 'Ostatní budovy' : 'Budovy a pracovníci'}</h3><div class="buildings">${shown.map(b=>`<div class="building ${b[2]?'':'unbuilt'}"><div class="building-name">${b[0]}</div><div class="small ${b[1].startsWith('+')?'positive':''}">${b[1]}</div>${b[2]?`<span class="building-slot ${['Škola','Tesařství','Tkalcovna'].includes(b[0])?'occupied':''}"></span><span class="building-slot"></span><span class="building-slot"></span>`:''}</div>`).join('')}</div></section>`;
+  }
+  const goodsHTML = `<section class="zone goods-zone"><div class="goods" aria-label="Zásoby a změna za tah">${goods.map(g=>`<div class="good"><span>${g[0]}</span>${g[1]} <em class="${g[2].startsWith('−')?'negative':'positive'}">${g[2]}</em></div>`).join('')}</div></section>`;
+  const areaHTML = `<section class="zone area-zone"><div class="workbox"><h3>Okolí města</h3><div class="terrain" aria-label="Devět polí města">${fields.map((f,i)=>`<button type="button" class="cursor-interaction ${i===4?'town-tile':''}" data-field="${i}" aria-label="${f[2]}" aria-pressed="${i===1}"><span>${f[0]}</span><span>${f[1]}</span></button>`).join('')}</div><div class="field-selection small" aria-live="polite">${fields[1][2]}</div></div></section>`;
+  function construction(integrated) { return `<section class="zone construction-zone"><div class="workbox"><h3>${integrated?'Tesařství a stavba':'Stavba'}</h3><div class="section-row"><span>Pila</span><span>12 tahů</span></div><div class="meter" role="progressbar" aria-label="Práce na pile" aria-valuenow="18" aria-valuemin="0" aria-valuemax="52"><div style="width:34.615%"></div></div><p class="small">18 / 52 kladiv · <span class="positive">+3 / tah</span></p><p class="small quiet">Nástroje nejsou potřeba</p><ol class="queue"><li>Pila <span class="quiet">· právě teď</span></li><li>Sklad</li><li>Tkalcovna</li></ol><button type="button" class="cursor-interaction" data-catalog-toggle aria-expanded="false">Přidat projekt…</button><div class="catalog" hidden><button type="button" class="cursor-interaction" data-add="Molo">Molo · přidat do fronty</button><button type="button" class="cursor-interaction" data-add="Palisáda">Palisáda · přidat do fronty</button></div><p class="small queue-message" aria-live="polite"></p></div></section>`; }
+  function school(integrated) { return `<section class="zone school-zone"><div class="workbox"><h3>${integrated?'Škola a její výuka':'Škola'}</h3><div class="school-running"><div class="school-course"><p>Dřevorubec → žák #12</p><div class="meter" role="progressbar" aria-label="Průběh výuky" aria-valuenow="2" aria-valuemin="0" aria-valuemax="6"><div style="width:33.333%"></div></div><p class="small">Výuka 2 / 6 · probíhá</p></div><div class="school-change"><label class="small">Další volný učitel<select aria-label="Výběr žáka pro dalšího učitele"><option>Žádný žák</option><option>Žák #14</option><option>Žák #15</option></select></label></div><p class="small quiet school-message" aria-live="polite">2 neobsazená místa</p></div><p class="school-missing" hidden>Škola není postavená.</p></div></section>`; }
+  const portHTML = `<section class="zone port-zone"><div class="port"><span>Přístav · žádné lodě</span><span>Na břehu · žádné jednotky</span><span class="small quiet">Přetáhni cestující z lodi na břeh</span></div></section>`;
+  const ledgerHTML = `<section class="zone ledger-zone"><h3>Práce ve městě</h3><table class="ledger"><thead><tr><th>Místo</th><th>Pracovník</th><th>Výsledek / tah</th></tr></thead><tbody><tr class="group"><td colspan="3">Okolní pole</td></tr><tr><td>Severní pole</td><td>Zemědělec</td><td>+4 jídla</td></tr><tr><td>Jihozápadní les</td><td>Dřevorubec</td><td>+4 dřeva</td></tr><tr><td>Ostatní pole</td><td>Volná</td><td>—</td></tr><tr class="group"><td colspan="3">Budovy</td></tr><tr><td>Tesařství</td><td>Kolonista</td><td>+3 kladiva</td></tr><tr><td>Tkalcovna</td><td>Tkadlec</td><td>+6 látky</td></tr><tr><td>Agora</td><td>—</td><td>+1 poznání</td></tr><tr><td>Kaple</td><td>—</td><td>+1 pochodeň</td></tr><tr><td>Kovárna, lis, vinařství, hrnčířství</td><td>Volná místa</td><td>—</td></tr></tbody></table><p class="small quiet">Poloha je vyjádřená názvem pole; mapka zde ustupuje seznamu.</p></section>`;
+  for (const screen of root.querySelectorAll('.city-paper')) {
+    const layout = screen.dataset.layout;
+    const header = '<header><h2>Massalia</h2><span class="quiet">Správa města</span></header>';
+    let content;
+    if (layout==='ledger') content=ledgerHTML+construction(false)+school(false)+goodsHTML+portHTML;
+    else if (layout==='classic') content=areaHTML+structures(false)+construction(false)+school(false)+goodsHTML+portHTML;
+    else if (layout==='integrated') content=areaHTML+school(true)+construction(true)+structures(true)+goodsHTML+portHTML;
+    else if (layout==='mapfirst') content=areaHTML+structures(false)+construction(false)+school(false)+goodsHTML+portHTML;
+    else if (layout==='bottom') content=structures(false)+goodsHTML+portHTML+areaHTML+construction(false)+school(false);
+    else content=structures(false)+goodsHTML+areaHTML+construction(false)+school(false)+portHTML;
+    screen.innerHTML=header+`<div class="city-content">${content}</div><p class="hint">Náčrt rozložení · zjednodušené značky budov · modelové údaje školy a polí</p>`;
+    screen.querySelectorAll('[data-field]').forEach(button=>button.addEventListener('click',()=>{
+      screen.querySelectorAll('[data-field]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      screen.querySelector('.field-selection').textContent=fields[Number(button.dataset.field)][2];
+    }));
+    const toggle=screen.querySelector('[data-catalog-toggle]');
+    const catalog=screen.querySelector('.catalog');
+    toggle.addEventListener('click',()=>{catalog.hidden=!catalog.hidden;toggle.setAttribute('aria-expanded',String(!catalog.hidden));});
+    screen.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{
+      const item=document.createElement('li');item.textContent=button.dataset.add;screen.querySelector('.queue').append(item);
+      screen.querySelector('.queue-message').textContent=`${button.dataset.add} přidáno v náčrtu.`;
+      catalog.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();
+    }));
+    screen.addEventListener('keydown',event=>{if(event.key==='Escape'&&!catalog.hidden){catalog.hidden=true;toggle.setAttribute('aria-expanded','false');toggle.focus();}});
+    screen.querySelector('select').addEventListener('change',event=>{screen.querySelector('.school-message').textContent=event.target.value==='Žádný žák'?'2 neobsazená místa':`${event.target.value} · dále vybrat vyučované řemeslo`;});
+    const state={schoolBuilt:true,unbuilt:true};
+    const render=()=>{
+      screen.querySelector('.school-running').hidden=!state.schoolBuilt;
+      screen.querySelector('.school-missing').hidden=state.schoolBuilt;
+      screen.querySelectorAll('.unbuilt').forEach(b=>b.hidden=!state.unbuilt);
+    };
+    render();
+    if(globalThis.Tweak){
+      const tweak=new Tweak({container:screen,onChange:render});
+      tweak.addToggle(state,'schoolBuilt',{label:'Postavená škola'});
+      tweak.addToggle(state,'unbuilt',{label:'Ukázat nepostavené budovy'});
+    }
+  }
+})();
+</script>
