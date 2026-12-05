@@ -306,7 +306,7 @@
 <use href="#rolling-wave-0"/>
 </g></g>
 <g id="terrain-LAKE" transform="translate(540 0)">
-<rect width="45" height="45" fill="#80aeb5"/>
+<rect width="45" height="45" fill="#426F70"/>
 <g id="drawing-LAKE"><use href="#lake-ripples-50"/></g></g>
 <g id="terrain-HIGH_SEA" transform="translate(585 0)">
 <rect width="45" height="45" fill="#4c858b"/>

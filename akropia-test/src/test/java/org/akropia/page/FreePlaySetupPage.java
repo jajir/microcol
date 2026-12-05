@@ -287,6 +287,27 @@ public final class FreePlaySetupPage extends AbstractScreen {
         assertTrue(getButtonById("freePlayNext").isDisabled());
     }
 
+    public void verifyGeneratedLakes() {
+        final WorldMap map = getModel().getMap();
+        int lakes = 0;
+        for (int y = 1; y <= map.getMaxLocationY(); y++) {
+            for (int x = 1; x <= map.getMaxLocationX(); x++) {
+                final Location at = Location.of(x, y);
+                if (map.getTerrainTypeAt(at) == TerrainType.LAKE) {
+                    lakes++;
+                    for (final Location next : at.getNeighbors()) {
+                        if (map.isValid(next)) {
+                            final TerrainType type = map.getTerrainTypeAt(next);
+                            assertFalse(type == TerrainType.OCEAN
+                                    || type == TerrainType.HIGH_SEA);
+                        }
+                    }
+                }
+            }
+        }
+        assertTrue(lakes > 0);
+    }
+
     public void verifyGeneratedRiversAvoidCoastAndUplands() {
         final WorldMap map = getModel().getMap();
         final java.util.Set<Location> rivers = getModel().save().getMap()

@@ -1,5 +1,6 @@
 package org.akropia.model.generation;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
@@ -129,7 +130,44 @@ final class GeneratedWorldLayout {
         trees.removeAll(riverSquares);
         final Map<Location, ResourceOverlay> resources = GeneratedWorldResources
                 .assign(grid, trees, riverSquares, random);
+        classifyLakes();
         return toMap(trees, rivers, resources);
+    }
+
+    /** Water connected diagonally to the sea remains navigable ocean. */
+    private void classifyLakes() {
+        final Set<Location> ocean = new HashSet<>();
+        final ArrayDeque<Location> pending = new ArrayDeque<>();
+        for (int y = 1; y <= settings.getHeight(); y++) {
+            for (int x = 1; x <= settings.getWidth(); x++) {
+                final Location at = Location.of(x, y);
+                if ((x == 1 || y == 1 || x == settings.getWidth()
+                        || y == settings.getHeight()) && grid.isWater(at)
+                        && ocean.add(at)) {
+                    pending.add(at);
+                }
+            }
+        }
+        while (!pending.isEmpty()) {
+            final Location at = pending.remove();
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dx = -1; dx <= 1; dx++) {
+                    final Location next = Location.of(at.getX() + dx,
+                            at.getY() + dy);
+                    if (grid.isWater(next) && ocean.add(next)) {
+                        pending.add(next);
+                    }
+                }
+            }
+        }
+        for (int y = 1; y <= settings.getHeight(); y++) {
+            for (int x = 1; x <= settings.getWidth(); x++) {
+                final Location at = Location.of(x, y);
+                if (grid.isWater(at) && !ocean.contains(at)) {
+                    types.put(at, TerrainType.LAKE);
+                }
+            }
+        }
     }
 
     /**

@@ -37,6 +37,42 @@ import org.akropia.model.store.WorldMapPo;
 
 class GeneratedWorldTest {
 
+    @Test
+    void enclosed_water_is_lake_and_ocean_remains_connected_to_the_edge() {
+        int lakes = 0;
+        for (final int seed : SEEDS) {
+            final WorldMapPo map = generate(GeneratedClimate.TEMPERATE,
+                    GeneratedLandShare.MEDIUM, seed).getMap();
+            final GeneratedGrid grid = new GeneratedGrid(map.getTerrainMap(),
+                    map.getMaxX(), map.getMaxY());
+            final Set<Location> reached = new HashSet<>();
+            final Deque<Location> pending = new ArrayDeque<>();
+            pending.add(Location.of(1, 1));
+            reached.add(Location.of(1, 1));
+            while (!pending.isEmpty()) {
+                for (final Location next : pending.remove().getNeighbors()) {
+                    if (grid.isWater(next) && reached.add(next)) {
+                        pending.add(next);
+                    }
+                }
+            }
+            for (int y = 1; y <= map.getMaxY(); y++) {
+                for (int x = 1; x <= map.getMaxX(); x++) {
+                    final Location at = Location.of(x, y);
+                    if (grid.isWater(at)) {
+                        assertEquals(!reached.contains(at),
+                                grid.terrainAt(at) == TerrainType.LAKE,
+                                at.toString());
+                        if (grid.terrainAt(at) == TerrainType.LAKE) {
+                            lakes++;
+                        }
+                    }
+                }
+            }
+        }
+        assertTrue(lakes > 0);
+    }
+
     private static final int AREA = GeneratedWorld.WIDTH
             * GeneratedWorld.HEIGHT;
 

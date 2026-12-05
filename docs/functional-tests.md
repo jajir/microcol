@@ -21086,3 +21086,32 @@ and strict MkDocs passed. No remote CI or distribution publication was verified.
    Unrelated backlog edits and `output/` are excluded from this task's commit.
    This is local acceptance only: no new distribution, remote publication or
    full-regression success is claimed.
+
+## Generated inland lakes — 2026-12-05
+
+1. New generated maps classify enclosed water as lakes, including multi-tile
+   bodies; eight-direction connections preserve ocean passages. Lake backgrounds
+   match river water and keep the existing K3 animation.
+2. Final-source model/JUnit verification passed 4,944 tests with zero failures,
+   errors or skips. Evidence: `target/verification/run-6f63y505/summary.json`;
+   completion `20261205T164554Z-5d8db92301df` took 161.14 seconds after
+   112.99 seconds waiting for the local test lock. Changed model sources and
+   artwork match the checked snapshot.
+3. Shared Java formatting, repeatable SVG export (`terrain-fog --check`),
+   14 documentation consistency tests, the naming audit and strict MkDocs
+   passed. The exported atlas was visually inspected; runtime appearance
+   was also inspected in the saved Docker UI screenshot.
+4. Targeted Docker/Xvfb acceptance passed all 15 tests: six in
+   `TC_122_F113_generated_world_test`, six in
+   `TC_80_F72_terrain_identity_test`, and three in
+   `PageVerificationContractTest`, with zero failures, errors or skips.
+   Reports and screenshots: `target/docker-ui/run-7ZhE2A/`;
+   completion `20261205T165041Z-2add5da0ebfe`, 226.856 seconds.
+   This covers generated lakes, lake identity, navigation, fishing,
+   ripple animation, boundaries and Save/Continue.
+5. Fixed smoke/support selection passed 23 tests with zero failures,
+   errors or skips: `target/verification/run-c1feh_pm/summary.json`, completion
+   `20261205T165445Z-e814cc808ac1`. Total local elapsed time was 291.552 seconds,
+   within the 420-second acceptance budget. Changed executable sources, tests
+   and graphics match the smoke snapshot. Local acceptance is complete;
+   remote CI and distribution/website publication were not inspected.

@@ -13,6 +13,16 @@ import javafx.scene.image.Image;
 
 class TerrainCoastColourTest {
     @Test
+    void lake_background_matches_river_water() {
+        final ImageCache cache = new ImageCache(new StreamReader());
+        new ImageLoaderImpl(cache);
+        assertEquals(org.akropia.gui.util.PaintService.RIVER_COLOR,
+                cache.getImage(
+                        ImageLoaderTerrainSymbols.terrainKey(TerrainType.LAKE))
+                        .getPixelReader().getColor(0, 0));
+    }
+
+    @Test
     void a_mixed_coast_preserves_mask_and_matches_each_adjacent_land_colour() {
         final ImageCache cache = new ImageCache(new StreamReader());
         final ImageProvider images = new ImageProvider(cache,

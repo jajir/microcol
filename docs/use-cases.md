@@ -1839,3 +1839,12 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
    Přesný výběr a výsledky vede
    [funkční evidence](functional-tests.md#colony-field-panel-2026-12-04);
    chování vlastní [UX pravidla](ux.md#colony-field-panel-2026-12-04).
+
+### Generated inland lakes — 2026-12-05
+
+1. UC-001/002 and UC-007: `TC_122_F113_generated_world_test` checks that the
+   generated world contains lakes with no ocean neighbours; existing seed,
+   river and Save/Continue checks remain. `GeneratedWorldTest` checks water
+   connectivity across fixed seeds, including diagonal connections, and
+   `TerrainCoastColourTest` checks the lake colour against river water.
+2. Results are recorded in [functional evidence](functional-tests.md#generated-inland-lakes-2026-12-05).

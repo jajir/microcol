@@ -245,6 +245,12 @@ need the same transport as on ocean. Colonial fishing uses the ocean baseline
 of three food (the existing `GRAIN` representation), with the same dock or
 higher-tier prerequisite and subsequent modifiers. A lake is not a sea-lane
 exit to Europe. Water restrictions, including no forests or roads, apply.
+Generated-map correction (2026-12-05): new generated worlds classify water
+without an eight-direction water connection to the map edge as fresh-water
+lake. Bays and diagonal sea passages remain ocean. Lake water uses the river
+colour `#426F70` and retains the existing K3 ripple animation. Fishing and
+movement rules remain unchanged; existing player saves are not rewritten.
+
 Bundled-map correction (2026-10-26): lakes in the New free game templates are
 surrounded by land or other lake squares; none of their eight neighbours may
 be ocean or high sea. Enclosed water disconnected from the ocean is classified

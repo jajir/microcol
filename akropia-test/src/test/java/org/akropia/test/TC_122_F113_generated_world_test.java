@@ -71,6 +71,7 @@ public class TC_122_F113_generated_world_test extends AbstractAkropiaTest {
                 org.akropia.model.generation.GeneratedLandLayout.ARCHIPELAGO,
                 "Anna");
         setup.verifyGeneratedRiversAvoidCoastAndUplands();
+        setup.verifyGeneratedLakes();
         game.exitToMenu().verifyMainScreen();
         new FreePlayAuditPage(getContext()).continueGame();
         setup.verifyWizardWorld("Nový svět 2024!",
