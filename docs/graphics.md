@@ -1,3 +1,20 @@
+<a id="trade-route-paper-tabs-2026-12-05"></a>
+## Kartotékové záložky obchodní trasy — 5. prosince 2026
+
+1. Schválená první varianta používá otevřený spodní okraj aktivní záložky,
+   bez žlutého zvýraznění. Všechny plochy stránky mají papír `#FFF9EC`;
+   [ovládání a fokus](ux.md#trade-route-direct-editing) určuje UX dokumentace.
+2. `akropia-game/src/graphics/trade-route-tab-frame.svg` je skutečná vektorová
+   cesta bez bitmapy: jemně nepravidelné horní a boční kontury, černé pero
+   `#000000` šířky 2 jednotky na plátně 96 × 48. Export 2× dává PNG
+   192 × 96; CSS zobrazí 12px výřezy v 6 logických px. Spodní linku kreslí
+   TabPane, aktivní záložka ji překryje krémovou plochou.
+3. Opakovatelný export je součástí skupiny `controls` v manifestu:
+   `python3 scripts/graphics/export-graphics.py controls --install`, kontrola
+   stejným příkazem s `--check`. Uzavřený `trade-route-frame.svg` zůstává
+   rámečkem rozbalovacích sekcí. Skutečné výsledky a kontrolu zobrazení vede
+   [funkční evidence](functional-tests.md#trade-route-paper-tabs-2026-12-05).
+
 <a id="light-coast-2026-12-01"></a>
 
 ## Světlé pobřeží navazujících úvodních obrazovek — 1. prosince 2026

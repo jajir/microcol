@@ -1,3 +1,8 @@
+#tradeRouteCargoPage,
+#tradeRouteCargoPage .screen-scroll,
+#tradeRouteCargoPage .screen-scroll > .viewport {
+    -fx-background-color: #FFF9EC;
+}
 .trade-route-column {
     -fx-padding: 0;
     -fx-background-color: transparent;
@@ -38,50 +43,47 @@
 .trade-route-cell:focused { -fx-border-width: 3; }
 
 
-/* Tabs use the paper-button face with the black pen frame of this screen. */
+/* The selected paper tab opens into the page instead of looking like a button. */
 #tradeRouteTabs > .tab-header-area > .tab-header-background {
-    -fx-background-color: transparent;
+    -fx-background-color: #FFF9EC;
+    -fx-border-color: #000000;
+    -fx-border-width: 0 0 2 0;
     -fx-effect: null;
 }
 #tradeRouteTabs > .tab-header-area {
-    -fx-padding: 0 0 4 0;
+    -fx-padding: 0;
 }
 #tradeRouteTabs > .tab-header-area > .headers-region > .tab {
     -fx-background-color: #FFF9EC;
     -fx-background-insets: 2;
     -fx-background-radius: 3;
-    -fx-border-image-source: url("../images/trade-route-frame.png");
+    -fx-border-image-source: url("../images/trade-route-tab-frame.png");
     -fx-border-image-slice: 12;
     -fx-border-image-width: 6;
     -fx-border-image-repeat: stretch;
     -fx-padding: 8 20 8 20;
     -fx-effect: null;
 }
-#tradeRouteTabs > .tab-header-area > .headers-region > .tab:hover {
-    -fx-background-color: #E7E7D0;
-}
 #tradeRouteTabs > .tab-header-area > .headers-region > .tab:selected {
-    -fx-background-color: #F2D98C;
+    -fx-background-insets: 2 2 0 2;
 }
 #tradeRouteTabs > .tab-header-area > .headers-region > .tab .tab-label {
     -fx-font-family: "Playpen Sans";
-    -fx-font-size: 15;
+    -fx-font-size: 14;
     -fx-text-fill: #302D27;
+    -fx-font-weight: normal;
 }
-#tradeRouteTabs > .tab-header-area > .headers-region > .tab:selected .tab-label {
-    -fx-font-weight: bold;
-}
-/* Tab text stays unadorned, as on the shared buttons. */
+/* Keyboard focus uses an underline without changing the paper fill. */
 #tradeRouteTabs > .tab-header-area > .headers-region > .tab .focus-indicator {
     -fx-border-color: transparent;
     -fx-background-color: transparent;
 }
 #tradeRouteTabs:focused > .tab-header-area > .headers-region > .tab:selected .tab-label {
-    -fx-underline: false;
+    -fx-underline: true;
 }
 #tradeRouteTabs > .tab-content-area {
-    -fx-background-color: transparent;
-    -fx-padding: 6 0 0 0;
+    -fx-background-color: #FFF9EC;
+    -fx-padding: 12 0 0 0;
 }
 
 /* Collapsible sections share the flat paper face and black pen frame. */

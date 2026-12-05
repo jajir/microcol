@@ -491,6 +491,7 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         cargo.chooseRoute("Key Run");
         cargo.verifyTabs("Stations", "Carriers", "Goods");
         cargo.verifySelectedTab("Stations");
+        cargo.verifyPaperTabs("#FFF9EC");
         cargo.verifyRouteSummary("Sea (ship) route · 2 stops");
         cargo.verifyStopChoices("1. Home port", "2. Delft");
         cargo.verifyStationButtons(0, false, true, true);
@@ -501,8 +502,10 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         cargo.verifyStopChoices("1. Delft", "2. Home port");
         cargo.openNextTabWithKeyboard();
         cargo.verifySelectedTab("Carriers");
+        cargo.verifyPaperTabs("#FFF9EC");
         cargo.openNextTabWithKeyboard();
         cargo.verifySelectedTab("Goods");
+        cargo.verifyPaperTabs("#FFF9EC");
         cargo.verifyGoodsRows("1. Delft", "2. Home port");
 
         // Space cycles a focused cell like a click.

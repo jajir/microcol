@@ -1,3 +1,107 @@
+<a id="trade-route-paper-tabs-2026-12-05"></a>
+## Kartotékové záložky obchodní trasy — 5. prosince 2026
+
+1. Rozsah UC-029/030/116: sjednocený krémový papír a první schválená
+   kartotéková varianta bez žlutého zvýraznění. Vlastníkem vzhledu je
+   `TradeRouteCargo.css`; pravidla a zápis rozkazů se nemění.
+   [UX](ux.md#trade-route-direct-editing),
+   [SVG a export](graphics.md#trade-route-paper-tabs-2026-12-05).
+2. `TC_117_F108_trade_route_cargo_test.TC_06_tabs_keep_the_draft_and_work_with_the_keyboard`
+   nově kontroluje barvu stránky, posuvné plochy i všech záložek a vykreslený
+   spodní okraj při postupném výběru Stations, Carriers a Goods klávesnicí.
+   Stávající TC117/01/03/05 zachovávají anglické a české snímky, kontroly
+   řádků a matice v běžném i 1024 × 768 okně. Herní aserce se neoslabují.
+3. Přijatá cílená Docker/Xvfb sada: celé TC117, TC119, TC206 a
+   `PageVerificationContractTest`. Lokální přejímka je dokončená:
+   model/JUnit, cílené UI a pevná smoke/support sada prošly; finální
+   výsledky jsou v bodech 8, 16 a 17. Mezilehlé neúspěchy zůstávají níže.
+   Plná lokální regrese ani vzdálené CI/publikace nejsou součástí úkolu.
+4. Model/JUnit `20261205T154153Z-8015dff73c0b`, PID 80126, prošel za
+   161,012 s z limitu 600 s bez čekání na zámek: **4 942 testů v 396 XML,
+   nula failures/errors/skips**, `target/verification/run-9t6unq5i/model/`.
+   Základ `c6789c8cb08a6119fe3ab26700b25cc8808086c7`; všech šest změněných
+   souborů stylů, grafiky a testů odpovídá uchovanému snapshotu.
+5. Sdílený Java formatter byl použit na oba změněné testovací soubory.
+   Kontrola devíti exportů `controls` a všech sedm testů exportéru prošly;
+   SVG obsahuje pouze vektorovou cestu. Dokumentačních 14 testů, audit názvu
+   a strict MkDocs prošly; logy jsou v `target/trade-route-paper-tabs/`.
+6. První cílené UI `20261205T154504Z-d1a404e6179d`, PID 81803,
+   skončilo po 495,917 s z limitu 1 800 s: **18 testů, 0 failures,
+   1 error, 0 skips**, `target/docker-ui/run-nyjTzo/`. Nová kontrola
+   TC117/06 odhalila krémový spodní pixel neaktivní záložky; snímek
+   `trade-route-stations-default.png` potvrzuje, že byly otevřené všechny
+   tři záložky. Barva a gameplay kontroly ostatních scénářů prošly.
+   Původní neúspěšná evidence zůstává zachovaná.
+7. Oprava nechává společnou linku prosvítat pod neaktivními záložkami,
+   pouze aktivní ji překrývá. Test snímá celý vykreslený pás záložek včetně
+   podkladové linky. Upravený styl vyžaduje novou modelovou i cílenou UI
+   přejímku; předchozí modelový výsledek není finální přejímkou této opravy.
+   Kontrola finálních snímků a smoke zatím čekají.
+8. Modelová přejímka opravy `20261205T155443Z-d55113bb7e88`, PID 83052,
+   prošla za 157,331 s z limitu 600 s bez čekání na zámek:
+   **4 942 testů v 396 XML, nula failures/errors/skips**,
+   `target/verification/run-hkn8g9xy/model/`. Všech šest změněných souborů
+   stylů, grafiky a testů odpovídá tomuto snapshotu.
+9. Druhý cílený běh `20261205T155746Z-532430ea812c`, PID 84236,
+   skončil po 500,301 s z limitu 1 800 s: **18 testů, 0 failures,
+   1 error, 0 skips**, `target/docker-ui/run-b27SCr/`. Nové kontroly
+   papíru a linky prošly pro všechny tři záložky; snímky Stations,
+   Carriers a Goods potvrzují otevření pouze aktivní záložky, také v okně
+   1024 × 768. TC117/06 tentokrát selhal až při opětovné volbě trasy
+   (`#tradeRouteChoice-0` nenalezen po kliknutí na nabídku). Příčina tohoto
+   selhání ještě není uzavřena; první chyba rámečku se neopakovala.
+10. Izolovaná diagnostika TC117/06 `20261205T160816Z-80698afcc537`,
+    PID 90301, limit 600 s, přidává pouze záznam stavu nabídky a snímek
+    při selhání vyhledání. Do finálního zdroje tato diagnostika nepatří.
+11. Izolovaný běh skončil po 66,696 s z limitu 600 s stejnou chybou;
+    `target/docker-ui/run-4RQN7F/`. Nabídka po kliknutí měla `showing=false`,
+    fokus na tlačítku a platné souřadnice; snímek potvrzuje správně otevřenou
+    stránku a zavřenou nabídku. Následující diagnostika
+    `20261205T161000Z-533e9b3c30ab`, PID 91189, limit 600 s, zaznamenává
+    stav před kliknutím a nekliká znovu na již otevřenou nabídku.
+    Hypotéza opětovného zavření nabídky zatím není potvrzená.
+12. Běh `20261205T161000Z-533e9b3c30ab` selhal po 67,703 s z 600 s,
+    `target/docker-ui/run-9I4W2V/`: nabídka byla před oběma kliknutími zavřená.
+    Hypotéza druhého kliknutí byla vyvrácena a podmínka odstraněna.
+    Diagnostika `20261205T161149Z-5bb001fb0668`, PID 92266, limit 600 s,
+    porovnává souřadnice před a po dokončení CSS/layoutu po otevření stránky;
+    ověřuje, zda test nekliká podle staré geometrie před dalším JavaFX pulsem.
+13. Kontrola layoutu selhala po 67,994 s, souřadnice se nezměnily
+    (`target/docker-ui/run-FRvPZX/`). Následující diagnostika kliknutí
+    `20261205T161353Z-ed2733397cc0`, PID 92919, selhala po 68,655 s
+    z 600 s (`target/docker-ui/run-M6XPqw/`): virtuální displej měl
+    1600 × 1200, první kliknutí dorazilo do nabídky, druhé nikoli do scény.
+14. Příčinou byl nově přidaný přímý `header.snapshot`: při kontrole Goods
+    změnil rozměry kořenového panelu na preferovanou šířku, takže po návratu
+    ležela nabídka mimo skutečné okno. Kontrola nyní používá existující
+    `AbstractScreen.snapshotScene`, který zachovává rozměry scény, a čte
+    pixely linky ve scénových souřadnicích. Veškerá dočasná diagnostika
+    a neúčinné pokusné úpravy otevření nabídky byly odstraněny.
+15. Opravený TC117/06 a `PageVerificationContractTest` prošly v běhu
+    `20261205T161553Z-16b2b9764602`, PID 94194, za 74,282 s z 600 s:
+    **4 testy, nula failures/errors/skips**, `target/docker-ui/run-nebP3D/`.
+    Herní zdroj a grafika se od úspěšné modelové fáze nezměnily; změnil se
+    pouze snímací postup nové UI kontroly. Celá cílená sada se opakuje.
+16. Finální cílené Docker/Xvfb ověření `20261205T161739Z-09c6ebac9787`,
+    PID 94937, prošlo za 503,204 s z limitu 1 800 s bez čekání na zámek:
+    **18 testů ve 4 XML, nula failures/errors/skips** — TC117 (6),
+    TC119 (8), TC206 (1), PageVerificationContractTest (3).
+    Reporty a snímky: `target/docker-ui/run-KTAZaK/`. Vizuální kontrola
+    finálních snímků Stations, Carriers a Goods potvrzuje sjednocený papír,
+    chybějící žluté zvýraznění a otevřený okraj pouze vybrané záložky;
+    úzké okno zachovává přístup k dopravcům i posuvné matici zboží.
+    Smoke byl spuštěn jako `20261205T162616Z-69ed0d4b5015`, PID 97057,
+    dohled 480 s, přejímkový limit zůstává 420 s.
+17. Finální smoke/support `20261205T162616Z-69ed0d4b5015`, PID 97057,
+    prošel za 296,343 s včetně přípravy a úklidu, tedy pod limitem 420 s:
+    **23 testů ve 13 XML, nula failures/errors/skips**,
+    `target/verification/run-za1mepmy/precommit/`. Všech šest změněných
+    souborů stylů, grafiky a testů odpovídá finálnímu snapshotu. Revize
+    navazuje na `c6789c8cb08a6119fe3ab26700b25cc8808086c7`; kontrola diffu
+    zachovala původní hráčské aserce a mimo ověřovací metodu nemění Java kód.
+    Finální dokumentační kontrola zahrnuje 14 testů, audit názvu a strict
+    MkDocs. Jde o lokální přejímku, nikoli ověření plné regrese či publikace.
+
 <a id="colony-panel-order-2026-12-05"></a>
 
 ## Pořadí panelů města a obrázek pole — 5. prosince 2026

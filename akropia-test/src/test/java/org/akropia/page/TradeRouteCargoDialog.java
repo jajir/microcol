@@ -31,6 +31,8 @@ import javafx.scene.control.TabPane;
 import javafx.scene.control.TitledPane;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.Region;
+import javafx.scene.paint.Color;
 import javafx.stage.Screen;
 import javafx.stage.Window;
 
@@ -652,6 +654,45 @@ public final class TradeRouteCargoDialog extends AbstractScreen {
     public void verifySelectedTab(final String expected) {
         assertEquals(expected,
                 tabs().getSelectionModel().getSelectedItem().getText());
+    }
+
+    /**
+     * The selected tab opens into the same paper as the page, without tinting.
+     */
+    public void verifyPaperTabs(final String expectedBackground) {
+        getRobot().interact(() -> {
+            final Parent page = getNodeFinder().lookup("#tradeRouteCargoPage")
+                    .queryAs(Parent.class);
+            page.applyCss();
+            page.layout();
+            final Color paper = Color.web(expectedBackground);
+            for (final String selector : List.of("#tradeRouteCargoPage",
+                    ".screen-scroll", ".screen-scroll > .viewport",
+                    ".tab-header-background", ".tab-content-area")) {
+                final Region region = (Region) page.lookup(selector);
+                assertEquals(paper,
+                        region.getBackground().getFills().get(0).getFill(),
+                        selector + " must use the page paper");
+            }
+            final Region header = (Region) tabs().lookup(".tab-header-area");
+            final javafx.scene.image.WritableImage image = snapshotScene(
+                    page.getScene());
+            for (final Tab tab : tabs().getTabs()) {
+                final Region face = (Region) tabs().lookup("#" + tab.getId());
+                assertEquals(paper,
+                        face.getBackground().getFills().get(0).getFill(),
+                        tab.getText() + " must not be tinted");
+                final Bounds bounds = face
+                        .localToScene(face.getBoundsInLocal());
+                assertEquals(tab.isSelected() ? paper : Color.BLACK,
+                        image.getPixelReader().getColor(
+                                (int) bounds.getCenterX(),
+                                (int) header
+                                        .localToScene(header.getBoundsInLocal())
+                                        .getMaxY() - 1),
+                        tab.getText() + " must open only when selected");
+            }
+        });
     }
 
     /** @param expectedName route shown as chosen when the screen opened */
