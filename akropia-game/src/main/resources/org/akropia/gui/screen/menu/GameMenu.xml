@@ -26,6 +26,8 @@
 
 
     <entry key="setupTitle">New Game</entry>
+    <entry key="setupPreparedWorlds">Prepared worlds</entry>
+    <entry key="setupRandomWorld">Random world</entry>
     <entry key="setupMap">Map</entry>
     <entry key="setupMapOriginal">Original world</entry>
     <entry key="setupMapTwoIslands">Two islands</entry>
@@ -35,8 +37,6 @@
     <entry key="setupNationFrench">Phocaea</entry>
     <entry key="setupNationEnglish">Athens</entry>
     <entry key="setupNationSpanish">Miletus</entry>
-    <entry key="setupNationNote">This scenario is fixed to Corinth.</entry>
-    <entry key="setupNationReferenceNote">Choose the nation you will play.</entry>
     <entry key="setupPlayerName">Player name</entry>
     <entry key="setupNameError">Enter 1–64 characters without control characters.</entry>
     <entry key="setupStart">Start game</entry>

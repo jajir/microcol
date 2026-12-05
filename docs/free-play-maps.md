@@ -3,7 +3,8 @@
 ## Cíle a konec volné hry
 
 Dohoda z **16. listopadu 2026**: průvodce má kroky **Svět → Hráč → Cíle**.
-Svět vybírá mapu, její parametry a seed; Hráč jméno, národ a obtížnost.
+Svět vybírá připravenou mapu nebo parametry náhodného světa; Hráč jméno
+a obtížnost. Volba národa je dostupná jen v developer mode.
 Ve třetím kroku lze nezávisle zapnout následující cíle. Výchozí je pouze
 Nezávislost. Volba je součástí uložené partie a během hraní se nemění.
 
@@ -44,6 +45,34 @@ Nezávislost. Volba je součástí uložené partie a během hraní se nemění.
 Implementace a přejímka: změna je rozpracovaná; ověření bude zaznamenáno ve
 [funkční evidenci](functional-tests.md#free-play-objectives-2026-11-16).
 
+
+
+<a id="new-game-gallery-2026-12-05"></a>
+
+## Výběr světa a hráče — 5. prosince 2026
+
+1. První krok má kompaktní přepínač **Připravené světy / Náhodný svět**.
+   Výchozí je náhodný svět; pouze v této záložce se zadává velikost,
+   uspořádání pevniny a seed nebo se vylosuje nový seed.
+2. Připravené světy tvoří galerie pěti karet: **Původní svět**, **Dva ostrovy**,
+   **Soupeřova výprava**, **Výpravy čtyř národů** a **Severní Amerika**.
+   Karta ukazuje pobřeží konkrétní mapy, název a rozměry; vybraná karta má
+   zvýraznění a zatržítko. Parametry generátoru se zde nezobrazují.
+3. Původní seznam **Mapa** rozhodoval, zda se načte připravená šablona, pevná
+   geografie Severní Ameriky, nebo generátor nového světa. Galerie a přepínač
+   tuto volbu nahrazují; výpravy a herní pravidla jednotlivých map se nemění.
+4. Přepnutí záložky zachovává vybranou připravenou mapu i rozepsané parametry
+   náhodného světa. **Pokračovat** je v horní navigaci hned vpravo od **Zpět**;
+   na posledním kroku jej nahradí **Začít**. Návrat mezi kroky zachovává údaje,
+   návrat z prvního kroku opustí průvodce bez založení partie.
+5. Při novém otevření se předvyplní upravitelné řecké osobní jméno, například
+   Leonidas nebo Aspasia. Nejde o názvy měst z generátoru názvů kolonií.
+   Při návratu mezi kroky se jméno nepřegeneruje. Zůstává společné ověření
+   neprázdného jména do 64 Unicode znaků, bez řídicích znaků.
+6. Řádek **Národ** je viditelný jen při zapnutém runtime **developer mode**
+   v Nastavení; jinak je hráčem Korint. Připravené scénáře s pevně určeným
+   národem jej nadále nepovolují měnit. Vysvětlující řádek pod národem je odstraněn.
+7. Ověření a rozsah přejímky uvádí [funkční evidence](functional-tests.md#new-game-gallery-2026-12-05).
 
 ## Editor map
 

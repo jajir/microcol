@@ -2,11 +2,14 @@ package org.akropia.gui.screen.menu;
 
 import static org.akropia.gui.screen.AbstractScreenMenu.STYLE_SHEET_GAME_MENU;
 import java.util.List;
+import java.util.EnumMap;
+import java.util.Locale;
 import java.util.UUID;
 import org.akropia.gui.Loc;
 import org.akropia.gui.LocalizationHelper;
 import org.akropia.gui.dialog.ApplicationController;
 import org.akropia.gui.image.ButtonIcon;
+import org.akropia.gui.preferences.DeveloperMode;
 import org.akropia.gui.screen.AbstractScreenMenu;
 import org.akropia.gui.screen.GameScreen;
 import org.akropia.gui.screen.Screen;
@@ -34,31 +37,42 @@ import org.akropia.model.FreePlayGoal;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.ContentDisplay;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.FlowPane;
 import javafx.util.StringConverter;
 
 /**
- * Two-step setup; only a completed, validated world replaces the active game.
+ * Three-step setup; only a completed, validated world replaces the active game.
  */
 @Singleton
 public final class ScreenFreePlay extends AbstractScreenMenu
         implements GameScreen {
     static final String ID_MAP = "freePlayMap";
-    static final int GENERATED_INDEX = FreePlayMap.NORTH_AMERICA.ordinal();
-    private static final int NORTH_AMERICA_INDEX = GENERATED_INDEX + 1;
     private final MenuHolderPanel holder;
     private final ApplicationController applicationController;
     private final EventBus eventBus;
     private final I18n i18n;
     private final LocalizationHelper localizationHelper;
+    private final DeveloperMode developerMode;
     private final VBox form = new VBox(12);
     private final VBox world = new VBox(12);
     private final VBox player = new VBox(12);
     private final VBox generated = new VBox(12);
-    private final ChoiceBox<String> maps = new ChoiceBox<>();
+    private final ToggleButton preparedWorlds = ActionButtons
+            .toggle(ButtonIcon.FOLDER);
+    private final ToggleButton randomWorld = ActionButtons
+            .toggle(ButtonIcon.REPLACE);
+    private final FlowPane maps = new FlowPane(16, 16);
+    private final EnumMap<FreePlayMap, ToggleButton> mapChoices = new EnumMap<>(
+            FreePlayMap.class);
+    private FreePlayMap selectedMap = FreePlayMap.ORIGINAL;
     private final ChoiceBox<GeneratedMapSize> sizes = new ChoiceBox<>();
     private final ChoiceBox<GeneratedLandLayout> layouts = new ChoiceBox<>();
     private final ChoiceBox<Difficulty> difficulties = new ChoiceBox<>();
@@ -69,13 +83,12 @@ public final class ScreenFreePlay extends AbstractScreenMenu
     private final Label calendarIntro = new Label();
     private final Label summary = new Label();
     private final Label error = new Label();
-    private final Label nationNote = new Label();
+    private final HBox nationRow;
     private final Button next = ActionButtons.button(ButtonIcon.PLAY);
     private final Button start = ActionButtons.button(ButtonIcon.PLAY);
     private final Button back = ActionButtons.button(ButtonIcon.BACK);
     private final Button newSeed = ActionButtons.button(ButtonIcon.REPLACE);
     private final ProgressIndicator progress = new ProgressIndicator();
-    private final Label mapLabel = new Label();
     private final Label sizeLabel = new Label();
     private final Label layoutLabel = new Label();
     private final Label seedLabel = new Label();
@@ -95,17 +108,74 @@ public final class ScreenFreePlay extends AbstractScreenMenu
     @Inject
     public ScreenFreePlay(MenuHolderPanel holder,
             ApplicationController applicationController, EventBus eventBus,
-            I18n i18n, LocalizationHelper localizationHelper) {
+            I18n i18n, LocalizationHelper localizationHelper,
+            DeveloperMode developerMode) {
         this.holder = holder;
         this.applicationController = applicationController;
         this.eventBus = eventBus;
         this.i18n = i18n;
         this.localizationHelper = localizationHelper;
+        this.developerMode = developerMode;
         form.setId("freePlaySetup");
         form.getStyleClass().add("game-menu-inner");
         maps.setId(ID_MAP);
-        maps.getItems().setAll(mapNames(i18n));
-        maps.getSelectionModel().select(GENERATED_INDEX);
+        maps.setMaxWidth(832);
+        maps.setPrefWrapLength(832);
+        final ToggleGroup sources = new ToggleGroup();
+        preparedWorlds.setId("freePlayPreparedWorlds");
+        randomWorld.setId("freePlayRandomWorld");
+        for (ToggleButton source : List.of(preparedWorlds, randomWorld)) {
+            source.setToggleGroup(sources);
+            source.setOnAction(e -> {
+                source.setSelected(true);
+                updateNation();
+                refresh();
+            });
+        }
+        randomWorld.setSelected(true);
+        final ToggleGroup worlds = new ToggleGroup();
+        for (FreePlayMap map : FreePlayMap.values()) {
+            final ImageView preview = new ImageView(getClass().getResource(
+                    "/images/free-play/" + map.name().toLowerCase(Locale.ROOT)
+                            .replace('_', '-') + ".png")
+                    .toExternalForm());
+            preview.setFitWidth(240);
+            preview.setFitHeight(144);
+            preview.setId("freePlayPreview" + map.name());
+            final Label caption = new Label();
+            caption.setId("freePlayMapTitle" + map.name());
+            caption.setWrapText(true);
+            caption.setPrefWidth(200);
+            caption.setMinHeight(Region.USE_PREF_SIZE);
+            final Label size = new Label(
+                    map == FreePlayMap.NORTH_AMERICA ? "100 × 80" : "50 × 30");
+            size.getStyleClass().add("free-play-map-size");
+            final ToggleButton choice = ActionButtons
+                    .toggle(ButtonIcon.CONFIRM);
+            choice.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
+            caption.textProperty().bind(choice.textProperty());
+            choice.setId("freePlayMap" + map.name());
+            choice.setUserData(map);
+            choice.setToggleGroup(worlds);
+            choice.getStyleClass().add("free-play-map-card");
+            final javafx.scene.Node selected = choice.getGraphic();
+            selected.visibleProperty().bind(choice.selectedProperty());
+            final VBox labels = new VBox(caption, size);
+            labels.setPrefWidth(200);
+            labels.setMaxWidth(200);
+            final HBox description = new HBox(8, labels, selected);
+            description.setAlignment(Pos.CENTER_LEFT);
+            choice.setGraphic(new VBox(8, preview, description));
+            choice.setOnAction(e -> {
+                choice.setSelected(true);
+                selectedMap = map;
+                updateNation();
+                refresh();
+            });
+            mapChoices.put(map, choice);
+            maps.getChildren().add(choice);
+        }
+        mapChoices.get(selectedMap).setSelected(true);
         sizes.setId("freePlaySize");
         sizes.getItems().setAll(GeneratedMapSize.values());
         sizes.setValue(GeneratedMapSize.SMALL);
@@ -121,21 +191,23 @@ public final class ScreenFreePlay extends AbstractScreenMenu
                 row(seedLabel, new HBox(8, seed, newSeed)));
         calendarIntro.setId("expeditionCalendarIntro");
         calendarIntro.setWrapText(true);
-        world.getChildren().addAll(calendarIntro, row(mapLabel, maps),
-                generated);
+        calendarIntro.setMinHeight(Region.USE_PREF_SIZE);
+        world.setId("freePlayWorld");
+        world.getChildren().addAll(calendarIntro,
+                new HBox(preparedWorlds, randomWorld), maps, generated);
         difficulties.setId("freePlayDifficulty");
         difficulties.getItems().setAll(Difficulty.values());
         difficulties.setValue(Difficulty.CONQUISTADOR);
         nations.setId("freePlayNation");
         nations.getItems().setAll(nationNames());
         nations.getSelectionModel().selectFirst();
-        nationNote.setId("freePlayNationNote");
-        nationNote.setWrapText(true);
+        nationRow = row(nationLabel, nations);
+        nationRow.setId("freePlayNationRow");
         name.setId("freePlayPlayerName");
         summary.setId("freePlayGeneratedPreview");
         summary.setWrapText(true);
         player.getChildren().addAll(summary, row(difficultyLabel, difficulties),
-                row(nationLabel, nations), nationNote, row(nameLabel, name));
+                nationRow, row(nameLabel, name));
         error.setId("freePlayNameError");
         error.setWrapText(true);
         next.setId("freePlayNext");
@@ -168,14 +240,11 @@ public final class ScreenFreePlay extends AbstractScreenMenu
         finalSummary.setWrapText(true);
         objectives.getChildren().addAll(finalSummary, independence, congress,
                 domination, goalNote);
-        final HBox actions = new HBox(12, next, start);
+        final HBox actions = new HBox(12, back, next, start);
+        actions.setId("freePlayActions");
         actions.setAlignment(Pos.CENTER_RIGHT);
         form.getChildren().addAll(steps, world, player, objectives, error,
-                progress, actions);
-        maps.valueProperty().addListener((o, a, b) -> {
-            updateNation();
-            refresh();
-        });
+                progress);
         sizes.valueProperty().addListener((o, a, b) -> refresh());
         layouts.valueProperty().addListener((o, a, b) -> refresh());
         seed.textProperty().addListener((o, a, b) -> refresh());
@@ -186,9 +255,11 @@ public final class ScreenFreePlay extends AbstractScreenMenu
                 e.consume();
             }
         });
+        developerMode.enabledProperty()
+                .addListener((o, a, b) -> updateNation());
         updateLanguage(i18n);
         updateNation();
-        holder.showOnCoast(form, back);
+        holder.showOnCoast(form, actions);
         holder.getContent().getStyleClass().add("free-play-screen");
         holder.getContent().getStylesheets().add(STYLE_SHEET_GAME_MENU);
     }
@@ -220,6 +291,8 @@ public final class ScreenFreePlay extends AbstractScreenMenu
         starting = false;
         step = 0;
         seed.setText(randomSeed());
+        name.setText(Player.suggestDisplayName());
+        updateNation();
         refresh();
         holder.beforeShow();
     }
@@ -233,26 +306,17 @@ public final class ScreenFreePlay extends AbstractScreenMenu
     }
 
     private boolean isGenerated() {
-        return maps.getSelectionModel().getSelectedIndex() == GENERATED_INDEX;
-    }
-
-    private FreePlayMap selectedMap() {
-        final int index = maps.getSelectionModel().getSelectedIndex();
-        return index == NORTH_AMERICA_INDEX ? FreePlayMap.NORTH_AMERICA
-                : FreePlayMap.values()[Math.max(0,
-                        Math.min(index, GENERATED_INDEX - 1))];
+        return randomWorld.isSelected();
     }
 
     private void updateNation() {
         final boolean selectable = isGenerated()
-                || selectedMap().isNationSelectable();
+                || selectedMap.isNationSelectable();
+        show(nationRow, developerMode.isEnabled());
         nations.setDisable(!selectable);
-        if (!selectable) {
+        if (!selectable || !developerMode.isEnabled()) {
             nations.getSelectionModel().selectFirst();
         }
-        nationNote
-                .setText(i18n.get(selectable ? GameMenu.setupNationReferenceNote
-                        : GameMenu.setupNationNote));
     }
 
     private GeneratedWorldSettings settings() {
@@ -285,6 +349,7 @@ public final class ScreenFreePlay extends AbstractScreenMenu
         show(player, step == 1);
         show(objectives, step == 2);
         show(generated, isGenerated());
+        show(maps, !isGenerated());
         show(next, step < 2);
         show(start, step == 2);
         show(progress, starting);
@@ -293,7 +358,7 @@ public final class ScreenFreePlay extends AbstractScreenMenu
                         : GameMenu.setupGoalsStep));
         summary.setText(isGenerated() ? i18n.get(GameMenu.setupSummary,
                 sizeName(sizes.getValue()), layoutName(layouts.getValue()))
-                : maps.getValue());
+                : mapName(selectedMap));
         world.setDisable(starting);
         player.setDisable(starting);
         objectives.setDisable(starting);
@@ -336,7 +401,7 @@ public final class ScreenFreePlay extends AbstractScreenMenu
                 .getSelectionModel().getSelectedIndex()];
         final Difficulty difficulty = difficulties.getValue();
         if (!isGenerated()) {
-            applicationController.startNewFreeGame(selectedMap(), playerName,
+            applicationController.startNewFreeGame(selectedMap, playerName,
                     difficulty, nation, selectedGoals());
             return;
         }
@@ -384,13 +449,11 @@ public final class ScreenFreePlay extends AbstractScreenMenu
         error.setText(i18n.get(GameMenu.setupGeneratedFailed));
     }
 
-    static List<String> mapNames(I18n i18n) {
-        return List.of(i18n.get(GameMenu.setupMapOriginal),
-                i18n.get(GameMenu.setupMapTwoIslands),
-                i18n.get(GameMenu.setupMapRivalExpedition),
-                i18n.get(GameMenu.setupMapReference),
-                i18n.get(GameMenu.setupMapGenerated),
-                i18n.get(GameMenu.setupMapNorthAmerica));
+    private String mapName(FreePlayMap map) {
+        return i18n.get(new GameMenu[] { GameMenu.setupMapOriginal,
+                GameMenu.setupMapTwoIslands, GameMenu.setupMapRivalExpedition,
+                GameMenu.setupMapReference, GameMenu.setupMapNorthAmerica }[map
+                        .ordinal()]);
     }
 
     private List<String> nationNames() {
@@ -436,17 +499,19 @@ public final class ScreenFreePlay extends AbstractScreenMenu
     @Override
     public void updateLanguage(I18n language) {
         calendarIntro.setText(i18n.get(Loc.expeditionCalendarIntro));
-        final int mapIndex = maps.getSelectionModel().getSelectedIndex();
         final int nationIndex = nations.getSelectionModel().getSelectedIndex();
-        maps.getItems().setAll(mapNames(language));
-        maps.getSelectionModel().select(Math.max(0, mapIndex));
+        preparedWorlds.setText(language.get(GameMenu.setupPreparedWorlds));
+        randomWorld.setText(language.get(GameMenu.setupRandomWorld));
+        mapChoices.forEach((map, choice) -> {
+            choice.setText(mapName(map));
+            choice.setAccessibleText(mapName(map));
+        });
         nations.getItems().setAll(nationNames());
         nations.getSelectionModel().select(Math.max(0, nationIndex));
         independence.setText(language.get(GameMenu.setupGoalIndependence));
         congress.setText(language.get(GameMenu.setupGoalCongress));
         domination.setText(language.get(GameMenu.setupGoalDomination));
         holder.setTitle(language.get(GameMenu.setupTitle));
-        mapLabel.setText(language.get(GameMenu.setupMap));
         sizeLabel.setText(language.get(GameMenu.setupSize));
         layoutLabel.setText(language.get(GameMenu.setupLayout));
         seedLabel.setText(language.get(GameMenu.setupGeneratedSeed));

@@ -18,6 +18,15 @@ public class SettingPage extends AbstractMenuScreen {
         return WelcomePage.of(getContext());
     }
 
+    public void setDeveloperMode(final boolean enabled) {
+        final javafx.scene.control.CheckBox check = getNodeFinder()
+                .lookup("#settingDeveloperMode")
+                .queryAs(javafx.scene.control.CheckBox.class);
+        if (check.isSelected() != enabled) {
+            clickOnButtonWithId("settingDeveloperMode");
+        }
+    }
+
     /**
      * The settings screen replaces the menu after a short transition; the
      * language choices are ready only when the Czech radio button is shown.

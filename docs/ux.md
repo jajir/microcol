@@ -2367,3 +2367,22 @@ nejde o novou uživatelskou studii.
 2. Dokončené opevnění nebrání odchodu. Chybějící obyvatelé pozastavují rozestavěný projekt i placené dokončení; přehled uvádí požadovaný a současný počet. Původní projekt zůstává na čele fronty a zásoba práce se může dál zvyšovat.
 3. Odchod posledního obyvatele ponechá město otevřené pro návrat pracovníka. Až ukončení tahu vyvolá potvrzení se jmény prázdných měst a upozorněním na ztrátu budov, zásob a fronty. Zrušení dialogu zachová tah. Poradce odlišuje očekávanou ztrátu posledního obyvatele od potvrzeného zániku; hladomor neodstraňuje město ihned.
 4. Jde o implementaci a automatizovanou přejímku, nikoli nové pozorování hráčů. [Pravidla](gap-analysis.md#population-during-construction-and-empty-colonies-2026-11-21) a [průběžná evidence](functional-tests.md#colony-worker-drop-2026-11-21) jsou oddělené.
+
+<a id="new-game-gallery-2026-12-05"></a>
+
+## Galerie nové hry — 5. prosince 2026
+
+1. Hráč nejprve volí hotový svět nebo náhodný svět. Kompaktní přepínač odkryje
+   buď karty s náhledem a rozměry, nebo parametry generátoru; výchozí je generátor.
+   Karty se zalamují podle šířky obsahu a používají společné přepínací tlačítko,
+   klávesový fokus a viditelné označení výběru.
+2. **Zpět → Pokračovat / Začít** tvoří jedinou horní navigaci. Návrat zachovává
+   návrh; opuštění prvního kroku neotevře partii. Neplatné jméno nebo seed blokují
+   postup, průběh startu a případná chyba zůstávají viditelné v průvodci.
+3. Osobní jméno je předvyplněné a upravitelné. Běžný hráč nevidí vývojářskou
+   volbu národa ani její vysvětlující text. Přesná pravidla obsahuje
+   [výběr světa a hráče](free-play-maps.md#new-game-gallery-2026-12-05).
+4. Automatické scénáře kontrolují galerii při 1280 × 900 a 900 × 750,
+   zachování návrhu, polohu navigace, developer mode a spuštění zvoleného světa.
+   Skutečné výsledky jsou ve [funkční evidenci](functional-tests.md#new-game-gallery-2026-12-05);
+   nejde o uživatelskou studii.

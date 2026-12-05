@@ -26,6 +26,8 @@
 
 
     <entry key="setupTitle">Nová hra</entry>
+    <entry key="setupPreparedWorlds">Připravené světy</entry>
+    <entry key="setupRandomWorld">Náhodný svět</entry>
     <entry key="setupMap">Mapa</entry>
     <entry key="setupMapOriginal">Původní svět</entry>
     <entry key="setupMapTwoIslands">Dva ostrovy</entry>
@@ -35,8 +37,6 @@
     <entry key="setupNationFrench">Fókaia</entry>
     <entry key="setupNationEnglish">Athény</entry>
     <entry key="setupNationSpanish">Milét</entry>
-    <entry key="setupNationNote">V tomto scénáři hrajete za Korint.</entry>
-    <entry key="setupNationReferenceNote">Vyberte národ, za který budete hrát.</entry>
     <entry key="setupPlayerName">Jméno hráče</entry>
     <entry key="setupNameError">Zadejte 1–64 znaků bez řídicích znaků.</entry>
     <entry key="setupStart">Začít hru</entry>

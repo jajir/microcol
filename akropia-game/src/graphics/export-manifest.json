@@ -8,6 +8,25 @@
   "sourceRoot": "akropia-game/src/graphics",
   "runtimeRoot": "akropia-game/src/main/resources/images",
   "groups": {
+    "free-play-worlds": {
+      "family": "Prepared world coastline previews",
+      "outputs": [
+        {
+          "output": "free-play/*.png",
+          "source": "free-play/*.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            480,
+            288
+          ],
+          "transparent": false,
+          "consumer": "ScreenFreePlay",
+          "display": "240 x 144 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        }
+      ]
+    },
     "knowledge": {
       "family": "Knowledge historical illustrations",
       "outputs": [

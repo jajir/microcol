@@ -21150,3 +21150,78 @@ and strict MkDocs passed. No remote CI or distribution publication was verified.
    executable files match the smoke source snapshot. Shared Eclipse formatting
    and diff review completed. Local acceptance passed; remote CI, Pages and
    game-distribution publication were not inspected.
+
+<a id="new-game-gallery-2026-12-05"></a>
+
+## New game gallery and player setup — 2026-12-05
+
+1. Scope: UC-001/003/115; prepared-world gallery, generated-world parameters,
+   header navigation, editable Greek personal name and runtime developer-only
+   nation row. Behavior is documented in [free-play maps](free-play-maps.md#new-game-gallery-2026-12-05).
+2. New TC24/15 covers both world-source drafts, all five preview cards at
+   1280 × 900 and 900 × 750, header navigation and launching the chosen world.
+   TC24/16 covers developer-mode visibility, hidden default nation and the
+   personal name reaching the game. Existing TC24, TC122, TC198 and TC101
+   nation scenarios explicitly enable runtime developer mode in their fixture.
+3. `FreePlayMapArtworkTest` checks five terrain fingerprints, vector sources
+   and runtime image dimensions. `PlayerDisplayNameTest` checks that suggested
+   names pass shared validation without changing player identity.
+4. Initial model/JUnit run `20261205T181247Z-0ccf03ad844b` (PID 28105,
+   600-second limit, 161.104 seconds) retained 4,950 tests with one failure,
+   no errors or skips in `target/verification/run-avlylq3k/`.
+   `ButtonPresentationContractTest` rejected direct toggle-button construction.
+   The gallery now uses the shared factory and its confirmation icon.
+5. The first formatting invocation used JDK 21, while the installed JDT needs
+   JDK 25. Retry `20261205T181626Z-ea65e3c84f8c` was canceled after 31.066 seconds
+   to apply the shared formatter with its bundled JDK 25 before acceptance.
+   This canceled run is not passing evidence. Model/JUnit retry
+   `20261205T181703Z-e40d2b0d3e63` (PID 30019, 600-second limit) passed in
+   161.507 seconds: **4,950 tests, zero failures, errors or skips**, 397 XML
+   suites in `target/verification/run-68382tu8/model/`. Production and model-test
+   sources are unchanged since that snapshot; subsequent changes adapt only
+   TC21's page verification to expect two visible header actions.
+6. Targeted Docker/Xvfb run `20261205T182010Z-7fd23569f1c4` (PID 30903,
+   3,600-second limit) failed during test compilation after 44.479 seconds;
+   no UI scenario started. TC198/03 and TC34/02 still passed the removed nation
+   explanation to `verifySetupLanguage`. Both call sites were updated to verify
+   the translated Start action and the absence of the removed row.
+7. Retry `20261205T182214Z-f07e3b85317f` (PID 32031, 3,600-second limit)
+   completed after 144.123 seconds with **31 tests, 0 failures, 26 errors,
+   0 skips** in `target/docker-ui/run-3dV6EZ/`. TC21/17, TC34/02 and the three
+   source-contract checks passed. The other four classes accessed the Guice
+   injector in `@Start`, before asynchronous startup finished. Their developer
+   setting now runs in `@BeforeEach`, after the base fixture waits for startup.
+8. Retry `20261205T182550Z-1efad7b7d4f7` (PID 33852, 3,600-second limit)
+   passed in 1,046.437 seconds: **31 tests, zero failures, errors or skips**
+   across full TC24, TC122 and TC198, TC21/17, TC101/02, TC34/02 and
+   `PageVerificationContractTest`, in `target/docker-ui/run-xZ2kc5/`.
+   Screenshot review found a truncated long map title and calendar introduction
+   in the smaller window. Their preferred text height is now protected and TC24/15
+   compares each rendered caption and the introduction with the complete text.
+9. Final-layout model/JUnit run `20261205T184511Z-22bfcee886db` (PID 35540,
+   600-second limit) passed in 157.382 seconds: **4,950 tests, zero failures,
+   errors or skips**, 397 XML suites in `target/verification/run-cipjv7te/model/`.
+10. Focused layout run `20261205T184806Z-77e77870f7a9` (PID 35827,
+    900-second limit) passed in 95.995 seconds: **5 tests, zero failures, errors
+    or skips**, TC24/15, TC21/17 and `PageVerificationContractTest`, in
+    `target/docker-ui/run-edvde0/`. Reviewed gallery screenshots at 1280 × 900
+    and 900 × 750 show the complete reference-world caption and calendar text;
+    the smaller window scrolls the gallery while header navigation stays visible.
+    The random-world and regular-player screenshots show only their relevant fields.
+11. Remaining targeted run `20261205T185008Z-c49defd71b0a` (PID 36284,
+    3,600-second limit) passed in 1,008.621 seconds: **26 tests, zero failures,
+    errors or skips**, TC24 except TC15, full TC122 and TC198, TC101/02 and
+    TC34/02, in `target/docker-ui/run-kzPVph/`. Together with the five focused
+    checks this is **31 distinct passing tests** on the final sources, with no
+    duplicate scenario counted. All 2,608 game/test/tooling files checked against
+    the passing model snapshot match the working sources.
+12. Fixed smoke run `20261205T191709Z-7dda01108115` (PID 39999,
+    480-second supervisor limit) passed in **293.387 seconds**, including
+    preparation and cleanup, below the **420-second** acceptance budget;
+    lock wait was zero. Reports in `target/verification/run-6f070ep5/precommit/`
+    contain **23 tests, zero failures, errors or skips** across 13 XML suites.
+    All 2,608 checked game/test/tooling files match both the accepted model and
+    smoke snapshots. No full regression or distribution publication is claimed.
+13. The shared Eclipse formatter was applied to changed Java sources.
+   `python3 scripts/graphics/export-graphics.py free-play-worlds --check`
+   matched all five PNG exports using rsvg-convert 2.61.4 and Cairo 1.18.4.

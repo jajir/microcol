@@ -172,8 +172,7 @@ public class TC_34_F26_rival_first_colony_test extends AbstractAkropiaTest {
         // Reopening keeps the third choice and starts its real world.
         WelcomePage.of(getContext()).openFreePlaySetup();
         setup.verifySelectedMap(2, "Soupeřova výprava");
-        setup.verifySetupLanguage("Začít hru",
-                "V tomto scénáři hrajete za Korint.");
+        setup.verifySetupLanguage("Začít hru");
         setup.enterName("Jiří");
         setup.captureDialog("freePlaySetup", "rival-expedition-czech.png");
         setup.startWithEnter();

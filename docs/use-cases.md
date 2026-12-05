@@ -1,3 +1,13 @@
+## UC-001/003/115: galerie nové hry — 5. prosince 2026
+
+1. `TC_24_F15_free_play_setup_test/TC_15` ověřuje galerii pěti map, zalomení
+   karet, horní navigaci, zachování parametrů i jména a start vybraného světa.
+   `TC_16` ověřuje runtime developer mode a osobní jméno běžného hráče.
+2. TC24, TC122 a TC198 zachovávají kontrolu připravených výprav, generovaných
+   světů a Severní Ameriky. Stávající scénáře výběru jiného národa jej explicitně
+   zapínají v developer mode. Pravidla: [volná hra](free-play-maps.md#new-game-gallery-2026-12-05);
+   výsledky: [funkční evidence](functional-tests.md#new-game-gallery-2026-12-05).
+
 ## UC-031/033/114/119: pořadí panelů a obrázek pole — 5. prosince 2026
 
 1. `TC_195_F227_colony_layout_test` kontroluje výchozí pořadí okolí,

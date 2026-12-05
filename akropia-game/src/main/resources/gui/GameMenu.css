@@ -102,3 +102,17 @@
 }
 .free-play-screen .main-title { -fx-min-height: 0; }
 .free-play-screen .titled-content { -fx-min-height: 0; }
+
+.free-play-screen .free-play-map-card {
+    -fx-min-width: 264;
+    -fx-pref-width: 264;
+    -fx-max-width: 264;
+    -fx-min-height: 240;
+    -fx-pref-height: 240;
+    -fx-alignment: top-left;
+    -fx-padding: 10 12;
+}
+.free-play-screen .free-play-map-size {
+    -fx-font-size: 12;
+    -fx-text-fill: #625F52;
+}

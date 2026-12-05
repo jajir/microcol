@@ -33,6 +33,17 @@ public class TC_122_F113_generated_world_test extends AbstractAkropiaTest {
                 ".akropia", "autosave.akropia"));
         initialize(stage, getClass(), binder -> binder.bind(CursorService.class)
                 .toInstance(new CursorServiceNoOpp()));
+
+    }
+
+    @org.junit.jupiter.api.BeforeEach
+    void enableNationSelection() {
+        // Application startup is asynchronous; the base fixture waits for it.
+        getContext().getRobot()
+                .interact(() -> getContext()
+                        .getClassFromGuice(
+                                org.akropia.gui.preferences.DeveloperMode.class)
+                        .setEnabled(true));
     }
 
     @Test
@@ -51,7 +62,7 @@ public class TC_122_F113_generated_world_test extends AbstractAkropiaTest {
         setup.captureDialog("freePlaySetup", "wizard-world.png");
         setup.nextStep();
         setup.verifyWizardStep(true);
-        setup.verifyPlayerName("");
+        setup.verifySuggestedPlayerName();
         setup.verifyPreview("Medium · 120 × 80 · Archipelago");
         setup.enterName("Anna");
         setup.selectNation(org.akropia.model.EuropeanNation.ENGLISH);
@@ -157,7 +168,7 @@ public class TC_122_F113_generated_world_test extends AbstractAkropiaTest {
         settings.goBack();
         final FreePlaySetupPage setup = WelcomePage.of(getContext())
                 .openGeneratedWorldSetup();
-        setup.verifySelectedMap(4, "Vygenerované nové pobřeží");
+        setup.verifySelectedMap(4, "Náhodný svět");
         setup.enterSeed("");
         setup.verifySeedRejected("Zadejte seed o délce 1–64 znaků.");
         setup.enterSeed("svět");

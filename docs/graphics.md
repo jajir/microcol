@@ -2933,3 +2933,19 @@ přístupným názvem; po rozšíření se text obnoví. Stav ověření vede
    vytváří runtime atlas. Stávající animace K3 zůstává zachovaná.
 2. Změna platí pro jezerní terén na generovaných i pevných mapách.
    Oceán a jeho animace se nemění.
+
+## Náhledy připravených světů — 5. prosince 2026
+
+1. Galerie nové hry používá pět skutečných vektorových zdrojů v
+   `akropia-game/src/graphics/free-play/`. Obrysy vycházejí z terénu připravených
+   map, mají jemně nepravidelnou geometrii, černé pero šířky 2 logické pixely
+   a ploché barvy moře, pevniny a ledu. Neobsahují bitmapy, gradienty ani stínování.
+2. Skupina manifestu `free-play-worlds` definuje opakovatelný export:
+   `python3 scripts/graphics/export-graphics.py free-play-worlds --install`.
+   `--check` ověřuje shodu exportů. PNG mají 480 × 288 pixelů a galerie je zobrazuje
+   jako 240 × 144 logických pixelů, takže šířka pera zůstává stejná.
+3. SVG obsahují rozměry mapy a SHA-256 jejího terénu. `FreePlayMapArtworkTest`
+   je porovnává se skutečnými daty všech pěti světů a kontroluje rozměry PNG;
+   změna terénu vyžaduje upravit vektorový náhled i otisk a opakovat export.
+   Test sám neprokazuje vizuální správnost; zobrazení se kontroluje také na
+   snímcích Docker/Xvfb scénáře TC24/15.

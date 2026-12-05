@@ -29,6 +29,17 @@ public class TC_24_F15_free_play_setup_test extends AbstractAkropiaTest {
         Files.deleteIfExists(Path.of(System.getProperty("user.home"),
                 ".akropia", "autosave.akropia"));
         initialize(stage, getClass(), FIXTURE);
+
+    }
+
+    @org.junit.jupiter.api.BeforeEach
+    void enableNationSelection() {
+        // Application startup is asynchronous; the base fixture waits for it.
+        getContext().getRobot()
+                .interact(() -> getContext()
+                        .getClassFromGuice(
+                                org.akropia.gui.preferences.DeveloperMode.class)
+                        .setEnabled(true));
     }
 
     @Test
@@ -142,7 +153,7 @@ public class TC_24_F15_free_play_setup_test extends AbstractAkropiaTest {
     @Tag("local")
     void TC_06_czech_setup_explains_fixed_nation_and_can_be_cancelled()
             throws Exception {
-        // Czech players see the fixed nation and reversible setup.
+        // Czech players see localized setup without the retired nation note.
         final org.akropia.page.SettingPage settings = WelcomePage
                 .of(getContext()).openSetting();
         settings.setCzechLanguage();
@@ -150,8 +161,7 @@ public class TC_24_F15_free_play_setup_test extends AbstractAkropiaTest {
         final FreePlaySetupPage setup = WelcomePage.of(getContext())
                 .openFreePlaySetup();
         setup.selectMap(1);
-        setup.verifySetupLanguage("Začít hru",
-                "V tomto scénáři hrajete za Korint.");
+        setup.verifySetupLanguage("Začít hru");
         setup.verifyDifficultySelection(Difficulty.CONQUISTADOR, "Dobyvatel");
         setup.captureDialog("freePlaySetup", "free-play-czech.png");
         setup.escape().verifyMainScreen();
@@ -284,8 +294,7 @@ public class TC_24_F15_free_play_setup_test extends AbstractAkropiaTest {
         FreePlaySetupPage setup = settings.goBack().openFreePlaySetup();
         setup.selectMap(3);
         setup.verifySelectedMap(3, "Výpravy čtyř národů");
-        setup.verifySetupLanguage("Začít hru",
-                "Vyberte národ, za který budete hrát.");
+        setup.verifySetupLanguage("Začít hru");
         setup.verifyNationSelection(EuropeanNation.DUTCH, true);
         setup.selectDifficulty(Difficulty.DISCOVERER);
         setup.enterName("Česká výprava");
@@ -522,5 +531,85 @@ public class TC_24_F15_free_play_setup_test extends AbstractAkropiaTest {
         // blank.
         setup.openObjectives();
         setup.verifyEnabledObjectives(java.util.List.of());
+    }
+
+    @Test
+    @Tag("local")
+    void TC_15_gallery_and_random_world_preserve_the_player_draft()
+            throws Exception {
+        // A regular player sees a generated world and a usable suggested name.
+        WelcomePage welcome = WelcomePage.of(getContext());
+        welcome.resizeWindow(1280, 900);
+        final org.akropia.page.SettingPage settings = welcome.openSetting();
+        settings.setDeveloperMode(false);
+        welcome = settings.goBack();
+        final FreePlaySetupPage setup = welcome.openGeneratedWorldSetup();
+        setup.verifyWizardStep(false);
+        setup.verifyNavigationPair("freePlayNext");
+        setup.verifySuggestedPlayerName();
+        setup.selectSize(org.akropia.model.generation.GeneratedMapSize.MEDIUM);
+        setup.selectLayout(
+                org.akropia.model.generation.GeneratedLandLayout.ARCHIPELAGO);
+        setup.enterSeed("gallery draft");
+        setup.captureDialog("freePlayBack", "new-game-random-world.png");
+
+        // Choosing a prepared world hides generator controls and the nation
+        // row.
+        setup.selectMap(1);
+        setup.verifyNationVisible(false);
+        setup.verifyNavigationPair("freePlayNext");
+        setup.enterName("Leonidas");
+        setup.captureDialog("freePlayBack", "new-game-player.png");
+        setup.worldStep();
+        setup.verifyGallery(org.akropia.model.game.FreePlayMap.TWO_ISLANDS);
+        setup.captureDialog("freePlayBack", "new-game-world-gallery.png");
+
+        // Narrower layouts wrap cards; switching world type keeps both drafts.
+        welcome.resizeWindow(900, 750);
+        setup.verifyGallery(org.akropia.model.game.FreePlayMap.TWO_ISLANDS);
+        setup.verifyNavigationPair("freePlayNext");
+        setup.captureDialog("freePlayBack", "new-game-world-gallery-small.png");
+        setup.selectMap(4);
+        setup.verifyPlayerName("Leonidas");
+        setup.worldStep();
+        setup.verifyWorldDraft(
+                org.akropia.model.generation.GeneratedMapSize.MEDIUM,
+                org.akropia.model.generation.GeneratedLandLayout.ARCHIPELAGO,
+                "gallery draft");
+        setup.selectMap(1);
+        setup.verifyPlayerName("Leonidas");
+
+        // The selected prepared map and editable personal name reach the game.
+        setup.objectivesStep();
+        setup.verifyNavigationPair("freePlayStart");
+        setup.start();
+        setup.verifyWorld(135, 13, "Leonidas");
+    }
+
+    @Test
+    @Tag("local")
+    void TC_16_nation_choice_follows_the_runtime_developer_setting()
+            throws Exception {
+        // Developer mode exposes the existing nation selection.
+        final FreePlaySetupPage setup = WelcomePage.of(getContext())
+                .openFreePlaySetup();
+        setup.selectMap(3);
+        setup.verifyNationVisible(true);
+        setup.selectNation(EuropeanNation.FRENCH);
+        setup.verifyNationSelection(EuropeanNation.FRENCH, true);
+        setup.captureDialog("freePlayBack", "new-game-developer-player.png");
+
+        // Disabling it removes the whole row and resets a hidden custom nation.
+        final org.akropia.page.SettingPage settings = setup.back()
+                .openSetting();
+        settings.setDeveloperMode(false);
+        settings.goBack().openGeneratedWorldSetup();
+        setup.nextStep();
+        setup.verifyNationVisible(false);
+        setup.verifyNationSelection(EuropeanNation.DUTCH, true);
+        setup.verifySuggestedPlayerName();
+        setup.enterName("Aspasia");
+        setup.start();
+        setup.verifyReferenceExpedition(EuropeanNation.DUTCH, "Aspasia", 500);
     }
 }

@@ -37,6 +37,18 @@ import com.google.common.base.Preconditions;
  */
 public abstract class Player {
 
+    private static final List<String> SUGGESTED_NAMES = List.of("Leonidas",
+            "Alexandros", "Nikias", "Themistokles", "Perikles", "Damon",
+            "Lysandros", "Miltiades", "Dion", "Aristides", "Kleon", "Demetrios",
+            "Aspasia", "Thais", "Kallisto", "Damaris", "Hypatia", "Phaedra",
+            "Eirene", "Chloe", "Daphne", "Thalia", "Melina", "Helena");
+
+    /** A valid, editable personal name for a new expedition. */
+    public static String suggestDisplayName() {
+        return SUGGESTED_NAMES.get(java.util.concurrent.ThreadLocalRandom
+                .current().nextInt(SUGGESTED_NAMES.size()));
+    }
+
     /** Independence must be declared before spring of this year. */
 
     /** Exact national and local support percentage needed for the revolt. */

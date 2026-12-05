@@ -63,6 +63,17 @@ public class TC_198_F15_north_america_world_test extends AbstractAkropiaTest {
         Files.deleteIfExists(Path.of(System.getProperty("user.home"),
                 ".akropia", "autosave.akropia"));
         initialize(stage, getClass(), FIXTURE);
+
+    }
+
+    @org.junit.jupiter.api.BeforeEach
+    void enableNationSelection() {
+        // Application startup is asynchronous; the base fixture waits for it.
+        getContext().getRobot()
+                .interact(() -> getContext()
+                        .getClassFromGuice(
+                                org.akropia.gui.preferences.DeveloperMode.class)
+                        .setEnabled(true));
     }
 
     @Test
@@ -188,8 +199,7 @@ public class TC_198_F15_north_america_world_test extends AbstractAkropiaTest {
         FreePlaySetupPage setup = settings.goBack().openFreePlaySetup();
         setup.selectMap(NORTH_AMERICA_MAP);
         setup.verifySelectedMap(NORTH_AMERICA_MAP, "Severní Amerika");
-        setup.verifySetupLanguage("Začít hru",
-                "Vyberte národ, za který budete hrát.");
+        setup.verifySetupLanguage("Začít hru");
         setup.verifyNationSelection(EuropeanNation.DUTCH, true);
         setup.captureDialog("freePlaySetup",
                 "r0221-north-america-setup-czech.png");

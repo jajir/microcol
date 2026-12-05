@@ -4,6 +4,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.akropia.gui.event.model.GameModelController;
 import org.akropia.model.Difficulty;
+import org.akropia.model.game.FreePlayMap;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.layout.FlowPane;
 import org.akropia.model.EuropeanNation;
 import org.akropia.model.Location;
 import org.akropia.model.Player;
@@ -22,16 +25,21 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 
 public final class FreePlaySetupPage extends AbstractScreen {
-    /** Four small bundled maps, the generated world and North America. */
-    private static final int MAP_CHOICES = 6;
-
     public FreePlaySetupPage(final TestContext context) {
         super(context);
     }
 
     public int selectedMapIndex() {
-        return getNodeFinder().lookup("#freePlayMap").queryAs(ChoiceBox.class)
-                .getSelectionModel().getSelectedIndex();
+        if (getNodeFinder().lookup("#freePlayRandomWorld")
+                .queryAs(ToggleButton.class).isSelected())
+            return 4;
+        for (FreePlayMap map : FreePlayMap.values()) {
+            if (getNodeFinder().lookup("#freePlayMap" + map.name())
+                    .queryAs(ToggleButton.class).isSelected()) {
+                return map == FreePlayMap.NORTH_AMERICA ? 5 : map.ordinal();
+            }
+        }
+        throw new IllegalStateException("No prepared map selected");
     }
 
     public String playerNameText() {
@@ -41,21 +49,26 @@ public final class FreePlaySetupPage extends AbstractScreen {
 
     public void selectMap(final int index) {
         worldStep();
-        select("freePlayMap", index);
+        if (index == 4) {
+            clickOnButtonWithId("freePlayRandomWorld");
+        } else {
+            clickOnButtonWithId("freePlayPreparedWorlds");
+            final FreePlayMap map = index == 5 ? FreePlayMap.NORTH_AMERICA
+                    : FreePlayMap.values()[index];
+            clickOnButtonWithId("freePlayMap" + map.name());
+        }
         nextStep();
     }
 
     public void worldStep() {
-        for (int step = 0; step < 2 && !getNodeFinder().lookup("#freePlayMap")
-                .queryAs(ChoiceBox.class).getParent().getParent()
-                .isVisible(); step++) {
+        for (int step = 0; step < 2 && !getNodeFinder().lookup("#freePlayWorld")
+                .query().isVisible(); step++) {
             clickOnButtonWithId("freePlayBack");
         }
     }
 
     public void nextStep() {
-        if (getNodeFinder().lookup("#freePlayMap").queryAs(ChoiceBox.class)
-                .getParent().getParent().isVisible()) {
+        if (getNodeFinder().lookup("#freePlayWorld").query().isVisible()) {
             clickOnButtonWithId("freePlayNext");
         }
     }
@@ -112,13 +125,95 @@ public final class FreePlaySetupPage extends AbstractScreen {
                 .queryAs(TextField.class).getText());
     }
 
+    public void verifySuggestedPlayerName() {
+        final String name = playerNameText();
+        assertFalse(name.isBlank());
+        assertEquals(name, Player.normalizeDisplayName(name));
+        assertNotEquals("Player", name);
+        assertNotEquals("Massalia", name);
+    }
+
+    public void verifyNationVisible(final boolean visible) {
+        final javafx.scene.Node row = getNodeFinder()
+                .lookup("#freePlayNationRow").query();
+        assertEquals(visible, row.isVisible());
+        assertEquals(visible, row.isManaged());
+        verifyNationNoteRemoved();
+    }
+
+    public void verifyNavigationPair(final String forwardId) {
+        final javafx.scene.Node back = getNodeFinder().lookup("#freePlayBack")
+                .query();
+        final javafx.scene.Node forward = getNodeFinder()
+                .lookup("#" + forwardId).query();
+        final javafx.geometry.Bounds left = back
+                .localToScene(back.getBoundsInLocal());
+        final javafx.geometry.Bounds right = forward
+                .localToScene(forward.getBoundsInLocal());
+        assertSame(back.getParent(), forward.getParent());
+        assertEquals("freePlayActions", back.getParent().getId());
+        assertTrue(left.getMaxX() < right.getMinX());
+        assertEquals(left.getMinY(), right.getMinY(), 2);
+        assertTrue(right.getMaxX() <= forward.getScene().getWidth());
+        assertTrue(right.getMinY() >= 0);
+    }
+
+    public void verifyGallery(final FreePlayMap selected) {
+        final FlowPane gallery = getNodeFinder().lookup("#freePlayMap")
+                .queryAs(FlowPane.class);
+        assertTrue(gallery.isVisible());
+        assertTrue(gallery.isManaged());
+        assertEquals(5, gallery.getChildren().size());
+        for (FreePlayMap map : FreePlayMap.values()) {
+            final ToggleButton button = getNodeFinder()
+                    .lookup("#freePlayMap" + map.name())
+                    .queryAs(ToggleButton.class);
+            final javafx.scene.image.ImageView preview = getNodeFinder()
+                    .lookup("#freePlayPreview" + map.name())
+                    .queryAs(javafx.scene.image.ImageView.class);
+            assertEquals(map == selected, button.isSelected());
+            assertFalse(preview.getImage().isError());
+            assertEquals(480, preview.getImage().getWidth());
+            assertEquals(288, preview.getImage().getHeight());
+            assertEquals(240, preview.getFitWidth());
+            assertEquals(144, preview.getFitHeight());
+            assertFalse(button.getAccessibleText().isBlank());
+            final javafx.scene.control.Label title = getNodeFinder()
+                    .lookup("#freePlayMapTitle" + map.name())
+                    .queryAs(javafx.scene.control.Label.class);
+            assertEquals(button.getText(),
+                    ((javafx.scene.text.Text) title.lookup(".text")).getText());
+            final javafx.geometry.Bounds bounds = button
+                    .localToScene(button.getBoundsInLocal());
+            assertTrue(bounds.getMinX() >= 0);
+            assertTrue(bounds.getMaxX() <= button.getScene().getWidth());
+        }
+        final javafx.scene.control.Label intro = getNodeFinder()
+                .lookup("#expeditionCalendarIntro")
+                .queryAs(javafx.scene.control.Label.class);
+        assertEquals(intro.getText(),
+                ((javafx.scene.text.Text) intro.lookup(".text")).getText());
+        verifyGeneratedControlsHidden();
+    }
+
+    public void verifyWorldDraft(
+            final org.akropia.model.generation.GeneratedMapSize size,
+            final org.akropia.model.generation.GeneratedLandLayout layout,
+            final String seed) {
+        assertEquals(size, getNodeFinder().lookup("#freePlaySize")
+                .queryAs(ChoiceBox.class).getValue());
+        assertEquals(layout, getNodeFinder().lookup("#freePlayLayout")
+                .queryAs(ChoiceBox.class).getValue());
+        verifySeed(seed);
+    }
+
     public void verifyWizardChoices() {
         assertEquals(4, getNodeFinder().lookup("#freePlaySize")
                 .queryAs(ChoiceBox.class).getItems().size());
         assertEquals(3, getNodeFinder().lookup("#freePlayLayout")
                 .queryAs(ChoiceBox.class).getItems().size());
         assertFalse(seedText().isBlank());
-        verifySelectedMap(4, "Generated new coast");
+        verifySelectedMap(4, "Random world");
     }
 
     public void verifyWizardWorld(final String seed,
@@ -402,7 +497,7 @@ public final class FreePlaySetupPage extends AbstractScreen {
     public void verifyDefaultFormStyle() {
         TextField input = getNodeFinder().lookup("#freePlayPlayerName")
                 .queryAs(TextField.class);
-        ChoiceBox<?> choice = getNodeFinder().lookup("#freePlayNation")
+        ChoiceBox<?> choice = getNodeFinder().lookup("#freePlayDifficulty")
                 .queryAs(ChoiceBox.class);
         assertFalse(input.getBorder().getImages().isEmpty());
         assertFalse(choice.getBorder().getImages().isEmpty());
@@ -472,14 +567,11 @@ public final class FreePlaySetupPage extends AbstractScreen {
 
     public void verifySetup(final int expectedMapIndex) {
         assertTrue(isCssIdVisible("freePlaySetup"));
-        final ChoiceBox<?> map = getNodeFinder().lookup("#freePlayMap")
-                .queryAs(ChoiceBox.class);
-        assertEquals(MAP_CHOICES, map.getItems().size());
+        assertEquals(5, getNodeFinder().lookup("#freePlayMap")
+                .queryAs(FlowPane.class).getChildren().size());
         verifyGeneratedControlsHidden();
-        assertEquals(expectedMapIndex,
-                map.getSelectionModel().getSelectedIndex());
-        assertEquals("This scenario is fixed to Corinth.",
-                getLabeledById("freePlayNationNote").getText());
+        assertEquals(expectedMapIndex, selectedMapIndex());
+        verifyNationNoteRemoved();
         verifyNationSelection(EuropeanNation.DUTCH, false);
     }
 
@@ -495,18 +587,23 @@ public final class FreePlaySetupPage extends AbstractScreen {
 
     public void verifySelectedMap(final int expectedIndex,
             final String expectedName) {
-        final ChoiceBox<?> map = getNodeFinder().lookup("#freePlayMap")
-                .queryAs(ChoiceBox.class);
-        assertEquals(MAP_CHOICES, map.getItems().size());
-        assertEquals(expectedIndex, map.getSelectionModel().getSelectedIndex());
-        assertEquals(expectedName, map.getSelectionModel().getSelectedItem());
+        assertEquals(expectedIndex, selectedMapIndex());
+        final String id = expectedIndex == 4 ? "freePlayRandomWorld"
+                : "freePlayMap"
+                        + (expectedIndex == 5 ? FreePlayMap.NORTH_AMERICA
+                                : FreePlayMap.values()[expectedIndex]).name();
+        assertEquals(expectedName, getNodeFinder().lookup("#" + id)
+                .queryAs(ToggleButton.class).getText());
     }
 
-    public void verifySetupLanguage(final String expectedStart,
-            final String expectedNote) {
+    public void verifySetupLanguage(final String expectedStart) {
         assertEquals(expectedStart, getButtonById("freePlayStart").getText());
-        assertEquals(expectedNote,
-                getLabeledById("freePlayNationNote").getText());
+        verifyNationNoteRemoved();
+    }
+
+    public void verifyNationNoteRemoved() {
+        assertTrue(getNodeFinder().lookup("#freePlayNationNote").tryQuery()
+                .isEmpty());
     }
 
     public void verifyNameAccepted(final boolean expected) {

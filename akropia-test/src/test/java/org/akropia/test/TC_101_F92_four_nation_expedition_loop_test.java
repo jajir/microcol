@@ -195,6 +195,17 @@ public class TC_101_F92_four_nation_expedition_loop_test
             binder.bind(RivalPlayerFactory.class)
                     .toInstance(PassiveRivalPlayer::new);
         });
+
+    }
+
+    @org.junit.jupiter.api.BeforeEach
+    void enableNationSelection() {
+        // Application startup is asynchronous; the base fixture waits for it.
+        getContext().getRobot()
+                .interact(() -> getContext()
+                        .getClassFromGuice(
+                                org.akropia.gui.preferences.DeveloperMode.class)
+                        .setEnabled(true));
     }
 
     @Test

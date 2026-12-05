@@ -126,6 +126,11 @@ public final class HostedPanelPage extends AbstractScreen {
     /** The light page keeps one existing return control in its header. */
     public void verifyMenuHosted(final String title, final String backId,
             final String back) {
+        verifyMenuHosted(title, backId, back, 1);
+    }
+
+    public void verifyMenuHosted(final String title, final String backId,
+            final String back, final int visibleActions) {
         WaitForAsyncUtils.waitForFxEvents();
         getRobot().interact(() -> {
             final Scene scene = scene();
@@ -156,9 +161,10 @@ public final class HostedPanelPage extends AbstractScreen {
             assertEquals(back, button.getText());
             assertEquals(back, ((Text) button.lookup(".text")).getText(),
                     "Return label must not be truncated");
-            assertEquals(1,
-                    scene.getRoot().lookupAll(".coast-actions .button").size(),
-                    "The header reuses exactly one return button");
+            assertEquals(visibleActions,
+                    scene.getRoot().lookupAll(".coast-actions .button").stream()
+                            .filter(Node::isVisible).count(),
+                    "The header shows the expected navigation actions");
             final Bounds returnBounds = button
                     .localToScene(button.getBoundsInLocal());
             assertTrue(returnBounds.getMinY() >= 0

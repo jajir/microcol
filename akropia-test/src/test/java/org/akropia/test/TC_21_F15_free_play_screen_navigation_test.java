@@ -63,19 +63,19 @@ public class TC_21_F15_free_play_screen_navigation_test
         // Every wizard step keeps the single existing Back button in the
         // header.
         final FreePlaySetupPage setup = welcome.openGeneratedWorldSetup();
-        hosted.verifyMenuHosted("New Game", "freePlayBack", "Back");
+        hosted.verifyMenuHosted("New Game", "freePlayBack", "Back", 2);
         hosted.verifyPanelFocusBackground();
         setup.verifyWizardStep(false);
         hosted.captureDialog("freePlayBack", "light-coast-world-small.png");
         setup.nextStep();
-        hosted.verifyMenuHosted("New Game", "freePlayBack", "Back");
+        hosted.verifyMenuHosted("New Game", "freePlayBack", "Back", 2);
         hosted.verifyPanelFocusBackground();
         setup.verifyWizardStep(true);
         hosted.captureDialog("freePlayBack", "light-coast-player-small.png");
         hosted.press(KeyCode.ESCAPE);
         setup.verifyWizardStep(false);
         welcome.resizeWindow(1600, 900);
-        hosted.verifyMenuHosted("New Game", "freePlayBack", "Back");
+        hosted.verifyMenuHosted("New Game", "freePlayBack", "Back", 2);
         hosted.verifyPanelFocusBackground();
         hosted.captureDialog("freePlayBack", "light-coast-world-wide.png");
         hosted.press(KeyCode.ESCAPE);

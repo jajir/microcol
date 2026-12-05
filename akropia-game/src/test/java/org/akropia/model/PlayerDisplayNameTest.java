@@ -12,6 +12,17 @@ import org.akropia.model.store.PlayerPo;
 class PlayerDisplayNameTest {
     private final Model model = mock(Model.class);
 
+    @Test
+    void suggestedPersonalNameCanBeStoredWithoutChangingIdentity() {
+        final Player player = player();
+        for (int attempt = 0; attempt < 100; attempt++) {
+            final String name = Player.suggestDisplayName();
+            player.setDisplayName(name);
+            assertEquals(name, player.getDisplayName());
+            assertEquals("Dutch", player.getName());
+        }
+    }
+
     private Player player() {
         when(model.getDifficulty()).thenReturn(Difficulty.CONQUISTADOR);
         return new PlayerHuman("Dutch", false, 2108, model, false,

@@ -412,9 +412,7 @@ public class WelcomePage extends AbstractMenuScreen {
         } else {
             setup.nextStep();
         }
-        if (setup.playerNameText().isEmpty()) {
-            setup.enterName("Player");
-        }
+        setup.enterName("Player");
         return setup;
     }
 
