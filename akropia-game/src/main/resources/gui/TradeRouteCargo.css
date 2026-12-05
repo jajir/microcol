@@ -16,6 +16,7 @@
     -fx-border-color: #000000;
     -fx-border-width: 0 0 2 0;
 }
+#tradeRouteStationRows .trade-route-row { -fx-border-width: 0; }
 .trade-route-station-name {
     -fx-min-width: 150;
     -fx-font-weight: bold;
@@ -51,7 +52,7 @@
     -fx-effect: null;
 }
 #tradeRouteTabs > .tab-header-area {
-    -fx-padding: 0;
+    -fx-padding: 0 0 0 12;
 }
 #tradeRouteTabs > .tab-header-area > .headers-region > .tab {
     -fx-background-color: #FFF9EC;
@@ -72,14 +73,17 @@
     -fx-font-size: 14;
     -fx-text-fill: #302D27;
     -fx-font-weight: normal;
+    -fx-underline: false;
 }
-/* Keyboard focus uses an underline without changing the paper fill. */
+/* Keyboard focus outlines the tab label without underlining its text. */
 #tradeRouteTabs > .tab-header-area > .headers-region > .tab .focus-indicator {
     -fx-border-color: transparent;
     -fx-background-color: transparent;
 }
-#tradeRouteTabs:focused > .tab-header-area > .headers-region > .tab:selected .tab-label {
-    -fx-underline: true;
+#tradeRouteTabs:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: #000000;
+    -fx-border-width: 1;
+    -fx-border-style: dotted;
 }
 #tradeRouteTabs > .tab-content-area {
     -fx-background-color: #FFF9EC;
@@ -121,8 +125,4 @@
     -fx-text-fill: #302D27;
     -fx-underline: false;
     -fx-padding: 0;
-}
-#tradeRouteDeleteSeparator .line {
-    -fx-border-color: #000000;
-    -fx-border-width: 2 0 0 0;
 }

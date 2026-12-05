@@ -677,11 +677,32 @@ public final class TradeRouteCargoDialog extends AbstractScreen {
             final Region header = (Region) tabs().lookup(".tab-header-area");
             final javafx.scene.image.WritableImage image = snapshotScene(
                     page.getScene());
+            final Bounds headerBounds = sceneBounds(header);
+            final Region first = (Region) tabs().lookup("#" + STATIONS_TAB);
+            assertTrue(
+                    sceneBounds(first).getMinX() >= headerBounds.getMinX() + 10,
+                    "Tabs must leave a short baseline on the left");
+            assertEquals(Color.BLACK,
+                    image.getPixelReader().getColor(
+                            (int) headerBounds.getMinX() + 6,
+                            (int) headerBounds.getMaxY() - 1));
             for (final Tab tab : tabs().getTabs()) {
                 final Region face = (Region) tabs().lookup("#" + tab.getId());
                 assertEquals(paper,
                         face.getBackground().getFills().get(0).getFill(),
                         tab.getText() + " must not be tinted");
+                assertFalse(
+                        ((javafx.scene.control.Label) face.lookup(".tab-label"))
+                                .isUnderline(),
+                        "Tab text must not be underlined");
+                if (tabs().isFocused() && tab.isSelected()) {
+                    final Region focus = (Region) face
+                            .lookup(".focus-indicator");
+                    assertEquals(Color.BLACK, focus.getBorder().getStrokes()
+                            .get(0).getTopStroke());
+                    assertTrue(focus.getBorder().getStrokes().get(0).getWidths()
+                            .getTop() > 0);
+                }
                 final Bounds bounds = face
                         .localToScene(face.getBoundsInLocal());
                 assertEquals(tab.isSelected() ? paper : Color.BLACK,
@@ -727,8 +748,10 @@ public final class TradeRouteCargoDialog extends AbstractScreen {
         final Button back = getButtonById("tradeRouteCargoClose");
         final Parent actions = getNodeFinder().lookup("#tradeRouteCargoActions")
                 .queryAs(Parent.class);
-        assertEquals(List.of(menu, back), actions.getChildrenUnmodifiable(),
-                "Header actions must be the route menu, then Back");
+        final Button delete = getButtonById("tradeRouteDelete");
+        assertEquals(List.of(menu, delete, back),
+                actions.getChildrenUnmodifiable(),
+                "Header actions must be the route menu, Delete, then Back");
         assertTrue(title.getParent() == actions.getParent(),
                 "Heading and actions must share the header row");
         final Bounds titleBounds = sceneBounds(title);
@@ -739,8 +762,13 @@ public final class TradeRouteCargoDialog extends AbstractScreen {
                 "The heading must be on the left: " + titleBounds);
         assertTrue(titleBounds.getMaxX() <= menuBounds.getMinX(),
                 "The heading overlaps the route menu");
-        assertTrue(menuBounds.getMaxX() <= backBounds.getMinX(),
-                "The route menu overlaps Back");
+        final Bounds deleteBounds = sceneBounds(delete);
+        assertTrue(menuBounds.getMaxX() <= deleteBounds.getMinX(),
+                "The route menu overlaps Delete");
+        assertTrue(deleteBounds.getMaxX() <= backBounds.getMinX(),
+                "Delete overlaps Back");
+        assertTrue(deleteBounds.getWidth() >= delete.prefWidth(-1) - 1,
+                "Delete must keep its full width");
         assertTrue(menuBounds.getWidth() >= menu.minWidth(-1) - 1,
                 "The route menu is cut below its minimum");
         assertTrue(backBounds.getWidth() >= back.prefWidth(-1) - 1,
@@ -1022,10 +1050,18 @@ public final class TradeRouteCargoDialog extends AbstractScreen {
         assertTrue(getNodeFinder().lookup("#tradeRouteAddStationButton")
                 .tryQuery().isEmpty());
         layout();
-        assertTrue(sceneBounds(getButtonById("tradeRouteDelete"))
-                .getMinY() > sceneBounds(getNodeFinder()
-                        .lookup("#tradeRouteDeleteSeparator").query())
-                        .getMaxY());
+        assertTrue(getNodeFinder().lookup("#tradeRouteDeleteSeparator")
+                .tryQuery().isEmpty());
+        final Parent rows = getNodeFinder().lookup("#tradeRouteStationRows")
+                .queryAs(Parent.class);
+        for (final Node row : rows.getChildrenUnmodifiable()) {
+            for (final javafx.scene.layout.BorderStroke stroke : ((Region) row)
+                    .getBorder().getStrokes()) {
+                assertEquals(0, stroke.getWidths().getBottom(),
+                        "Stations must not have horizontal dividers");
+            }
+        }
+        verifyHeaderLayout();
     }
 
     /** @param expected unit IDs of the carrier rows, in order */

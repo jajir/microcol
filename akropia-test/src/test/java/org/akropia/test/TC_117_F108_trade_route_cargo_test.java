@@ -506,6 +506,8 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         cargo.openNextTabWithKeyboard();
         cargo.verifySelectedTab("Goods");
         cargo.verifyPaperTabs("#FFF9EC");
+        cargo.captureDialog("tradeRouteCargoPage",
+                "trade-route-tabs-focus.png");
         cargo.verifyGoodsRows("1. Delft", "2. Home port");
 
         // Space cycles a focused cell like a click.

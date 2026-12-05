@@ -354,7 +354,9 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         cargo.verifyHold(GALLEON_ID, 1, Goods.of(GoodsType.WOOL, 60));
         cargo.verifyGold(10000);
 
-        // Delete opens a modal dialog naming the carrier it would release.
+        // Delete is available from every tab and still requires confirmation.
+        cargo.openGoodsTab();
+        cargo.verifyHeaderLayout();
         cargo.verifyDeleteButtonText("Delete traderoute");
         cargo.askToDeleteRoute();
         cargo.verifyDeleteButtonText("Delete traderoute");
@@ -369,9 +371,11 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         // goods and the player's gold, and another carrier is not touched.
         cargo.cancelDeleteRoute();
         cargo.verifyRouteStored("Atlantic run", true);
+        cargo.openCarriersTab();
         cargo.askToDeleteRoute();
         cargo.closeWithEscape();
         cargo.verifyRouteStored("Atlantic run", true);
+        cargo.openStationsTab();
         cargo.askToDeleteRoute();
         cargo.confirmDeleteRoute();
         cargo.verifyMessage(

@@ -1,3 +1,37 @@
+<a id="trade-route-layout-2026-12-05"></a>
+## Rozložení detailu obchodní cesty — 5. prosince 2026
+
+1. UC-029/030/116: odsazení záložek 12 px, text bez podtržení,
+   tečkovaný fokus, odstranění čar mezi zastávkami a přesun mazání mezi
+   výběr trasy a Back. Potvrzení mazání a herní pravidla se nemění.
+2. Cílená sada: celé `TC_117_F108_trade_route_cargo_test`,
+   `TC_119_F110_trade_route_edit_test`, `TC_206_F222_trade_route_distinct_stations_test`
+   a `PageVerificationContractTest`. Rozšířené kontroly zachovávají herní
+   aserce a ověřují mazání ze všech záložek i horní lištu při 1024 × 768.
+3. Model/JUnit `20261205T193729Z-1330068ff4d7`, supervisor PID 46859:
+   **4 950 testů v 397 XML, nula failures/errors/skips**, 160,435 s z limitu
+   600 s; čekání na zámek 0 s. Reporty `target/verification/run-pze9uqtk/model/`.
+   Všech pět změněných souborů implementace/stylů/testů odpovídá uloženému
+   snapshotu nad základem `d8daa3c2c0b5974a881807804a32649d14e36b4b`.
+4. Cílené Docker/Xvfb UI `20261205T194146Z-f4670b03402b`, PID 47242:
+   **18 testů ve 4 XML, nula failures/errors/skips**, 497,297 s z limitu
+   1 200 s; čekání na zámek 0 s. TC117: 6, TC119: 8, TC206: 1,
+   `PageVerificationContractTest`: 3. Reporty `target/docker-ui/run-TS12Qy/`.
+   Kontrola snímků `trade-route-header-long-name.png` (1024 × 768)
+   a `trade-route-tabs-focus.png` v jeho `akropia-test/warehouse-qa/` potvrdila
+   pořadí výběr/mazání/Back, levou linku před záložkami, nepodtržené texty,
+   tečkovaný fokus a zastávky bez oddělovacích čar.
+5. Pevná smoke/support sada `20261205T195120Z-0bcad19ef8e0`, PID 48294:
+   **23 testů ve 13 XML, nula failures/errors/skips**, 287,513 s včetně
+   cleanup, pod přejímkovým limitem 420 s (vnější watchdog 480 s).
+   Čekání na zámek 0 s; reporty `target/verification/run-6fclymap/precommit/`.
+   Všech pět změněných souborů implementace/stylů/testů odpovídá snapshotu.
+6. Lokální přejímka je dokončená. Sdílený Java formatter zachoval přesné
+   tokeny a prošel kontrolou idempotence; diff byl zkontrolován. Finální
+   dokumentace prošla 14 testy konzistence, auditem názvu a strict MkDocs;
+   logy `target/trade-route-layout/`. Plná regrese, vzdálené CI a publikace
+   nebyly spouštěné ani kontrolované.
+
 <a id="trade-route-paper-tabs-2026-12-05"></a>
 ## Kartotékové záložky obchodní trasy — 5. prosince 2026
 

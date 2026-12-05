@@ -52,7 +52,6 @@ import javafx.scene.control.TabPane;
 import javafx.scene.control.ComboBox;
 import javafx.util.StringConverter;
 import org.akropia.gui.util.ViewUtil;
-import javafx.scene.control.Separator;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.FlowPane;
 import org.akropia.gui.Tile;
@@ -147,6 +146,10 @@ public final class DialogTradeRouteCargo implements GameScreen {
         close.setMinWidth(Region.USE_PREF_SIZE);
         close.setCancelButton(true);
         close.setOnAction(event -> close());
+        deleteRoute.setId("tradeRouteDelete");
+        deleteRoute.getStyleClass().add("toolbar-action");
+        deleteRoute.setMinWidth(Region.USE_PREF_SIZE);
+        deleteRoute.setOnAction(event -> deleteRoute());
         routeSummary.setId("tradeRouteCargoSummary");
         routeSummary.setWrapText(true);
 
@@ -171,7 +174,7 @@ public final class DialogTradeRouteCargo implements GameScreen {
         final VBox root = new VBox(12, routeSummary, tabs, message);
         root.setId("tradeRouteCargoDialog");
         page.setTitle(caption);
-        final HBox actions = new HBox(3, routeMenu, close);
+        final HBox actions = new HBox(3, routeMenu, deleteRoute, close);
         actions.setId("tradeRouteCargoActions");
         page.setToolbar(actions);
         page.setContent(root);
@@ -199,16 +202,11 @@ public final class DialogTradeRouteCargo implements GameScreen {
         stationStatus.setId("tradeRouteStationStatus");
         stationStatus.setWrapText(true);
         stationStatus.setMaxWidth(740);
-        deleteRoute.setId("tradeRouteDelete");
-        deleteRoute.setOnAction(event -> deleteRoute());
         deleteInfo.setId("tradeRouteDeleteInfo");
         deleteInfo.setWrapText(true);
         deleteInfo.setMaxWidth(740);
-        final Separator deleteSeparator = new Separator();
-        deleteSeparator.setId("tradeRouteDeleteSeparator");
         final VBox stations = new TabBody(10, stationsRule, stationRows,
-                addStationBox, stationStatus, deleteSeparator, deleteRoute,
-                deleteInfo);
+                addStationBox, stationStatus, deleteInfo);
         stations.setId("tradeRouteStopsColumn");
         stations.getStyleClass().add("trade-route-column");
         return stations;

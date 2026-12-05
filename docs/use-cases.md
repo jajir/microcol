@@ -1,3 +1,13 @@
+## Detail obchodní cesty — úprava rozložení 5. prosince 2026
+
+1. UC-029/030/116: záložky mají levé odsazení a text bez podtržení,
+   zastávky nemají vodorovné oddělení a mazání je dostupné v horní liště
+   ze všech záložek. Potvrzení i zrušení mazání zachovávají stávající pravidla.
+   TC117/06 ověřuje linku, text a fokus; TC119/03 mazání ze všech záložek,
+   TC119/08 horní lištu při 1024 × 768 a TC206 akce i chybějící oddělovače.
+   [Chování](ux.md#trade-route-direct-editing),
+   [výsledky přejímky](functional-tests.md#trade-route-layout-2026-12-05).
+
 ## UC-001/003/115: galerie nové hry — 5. prosince 2026
 
 1. `TC_24_F15_free_play_setup_test/TC_15` ověřuje galerii pěti map, zalomení
