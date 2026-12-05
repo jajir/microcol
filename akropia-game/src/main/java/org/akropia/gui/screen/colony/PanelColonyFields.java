@@ -188,10 +188,7 @@ public final class PanelColonyFields implements JavaFxComponent {
                 event -> {
                     Platform.runLater(this::revealProduction);
                 });
-        final HBox worker = new HBox(8, preview, workerName);
-        worker.setAlignment(Pos.CENTER_LEFT);
-        worker.setMinHeight(Region.USE_PREF_SIZE);
-        HBox.setHgrow(workerName, Priority.ALWAYS);
+        workerName.setMinHeight(Region.USE_PREF_SIZE);
         final Region headerSpace = new Region();
         HBox.setHgrow(headerSpace, Priority.ALWAYS);
         final HBox columns = new HBox(8, productHeader, headerSpace,
@@ -205,7 +202,8 @@ public final class PanelColonyFields implements JavaFxComponent {
         production.setOnMouseMoved(production.getOnMouseEntered());
         production.setOnMouseExited(event -> eventBus
                 .post(new StatusBarMessageEvent(Source.COLONY)));
-        final VBox detail = new VBox(6, detailTitle, tileName, tileInfo, yield);
+        final VBox detail = new VBox(6, detailTitle, preview, tileName,
+                tileInfo, yield);
         detail.getStyleClass().add("tile-detail");
         final ScrollPane tileScroll = new ScrollPane(detail);
         tileScroll.setId("colony-field-detail-scroll");
@@ -258,8 +256,8 @@ public final class PanelColonyFields implements JavaFxComponent {
         productionScroll.setMinHeight(0);
         productionScroll.getStyleClass().add("colony-summary-scroll");
         VBox.setVgrow(productionScroll, Priority.ALWAYS);
-        final VBox right = new VBox(6, unitsTitle, units, worker, workerState,
-                productionScroll);
+        final VBox right = new VBox(6, unitsTitle, units, workerName,
+                workerState, productionScroll);
         right.setId("colony-field-right");
         right.setMinSize(320, 420);
         right.setPrefSize(320, 420);
@@ -281,10 +279,6 @@ public final class PanelColonyFields implements JavaFxComponent {
         mainPanel.setId("colony-fields-panel");
         mainPanel.getChildren().addAll(left, right);
         mainPanel.getStyleClass().add("colony-fields");
-    }
-
-    void focusMap() {
-        canvas.requestFocus();
     }
 
     private Optional<Unit> fieldWorker(final ColonyField field) {

@@ -1,13 +1,20 @@
 <a id="colony-field-panel-2026-12-04"></a>
+<a id="colony-panel-order-2026-12-05"></a>
 
-## Okolí města a výběr jednotky — 4. prosince 2026
+## Okolí města a výběr jednotky — 4.–5. prosince 2026
 
 1. Hráč potřebuje současně vidět okolí města, stav vybraného pole a člověka,
    kterému nastavuje produkci. Okolí je trvale otevřený blok se dvěma sloupci:
-   vlevo mapka 3 × 3 a pod ní terén, úpravy a aktuální výnos za tah; vpravo
+   vlevo mapka 3 × 3 a pod ní obrázek vybraného pole, jeho název, terén,
+   úpravy a aktuální výnos za tah; vpravo
    seznam vlastních přítomných jednotek, vybraná jednotka a výrobní volby.
    Levý sloupec má 220 × 420 a pravý 320 × 420 logických pixelů. Delší údaje,
    seznam jednotek a výrobní volby se posouvají uvnitř svých oblastí.
+   Nadpis okolí je prostý text stejného stylu jako nadpis výstavby.
+   Výchozí pořadí pod zásobami je okolí, přístav s jednotkami mimo město,
+   výstavba, škola. Přehledy mají šířku nejvýše 928 logických pixelů:
+   v dostatečně širokém okně jsou okolí a přístav v první řadě,
+   výstavba se školou ve druhé. Užší okno zachovává zalamování.
 2. Pokud pole ještě nebylo vybráno, panel vybírá střed a ukazuje jeho
    automatickou produkci.
    Střed nemá běžného pracovníka ani přepínače produkce. Ostatní jednotky,
@@ -37,6 +44,8 @@
 7. Jde o schválené rozložení a implementaci, nikoli hráčskou studii.
    Stav přejímky a použité scénáře vede
    [funkční evidence](functional-tests.md#colony-field-panel-2026-12-04).
+   Přeskupení panelů, textový nadpis a přesun obrázku pole mají
+   [navazující evidenci](functional-tests.md#colony-panel-order-2026-12-05).
 
 <a id="fixed-colony-panels-2026-12-03"></a>
 

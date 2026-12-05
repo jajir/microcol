@@ -31,8 +31,10 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
                 .openColonyAt(Location.of(24, 16), "New Amsterdam");
         final ColonyLayoutPage layout = new ColonyLayoutPage(getContext());
         new GameBarWidthPage(getContext()).resizeContent(1440, 1000);
-        layout.openSection("area");
+        town.showSurroundingArea();
+        layout.verifyAreaHeading();
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
+        layout.verifyFixedFieldLayout(220, 320, 420, 104);
         layout.verifyLayout("New Amsterdam", 7);
         layout.verifyCompactBuildings(46, 22, 32, 12);
         layout.verifyBuildingLevel("id_warehouse",
@@ -100,10 +102,18 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         // The warehouse remains reachable at the original window width.
         new GameBarWidthPage(getContext()).resizeContent(1000, 925);
         layout.verifyCompactBuildings(46, 22, 32, 12);
-        layout.openSection("area");
+        town.showSurroundingArea();
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
         layout.selectTile(0, 1);
         layout.verifyTileClickKeepsScroll();
+        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        // Every terrain detail remains readable through local scrolling.
+        for (final String detail : java.util.List.of("colony-field-preview",
+                "colony-field-name", "colony-field-info",
+                "colony-field-yield")) {
+            layout.showFieldDetail(detail);
+            layout.verifyFieldDetailVisible(detail);
+        }
         new InGameLayoutPage(getContext())
                 .saveEvidence("r0362-production-small.png");
         layout.revealProductionChoices();
@@ -147,8 +157,10 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
                 .openColonyAt(Location.of(26, 16), "Delft");
         new GameBarWidthPage(getContext()).resizeContent(1440, 1000);
         final ColonyLayoutPage layout = new ColonyLayoutPage(getContext());
-        layout.openSection("area");
+        town.showSurroundingArea();
+        layout.verifyAreaHeading();
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
+        layout.verifyFixedFieldLayout(220, 320, 420, 104);
         layout.verifyLayout("Delft", 0);
         layout.verifyConditionalActions(true, false);
         layout.verifyActionNames(true, "Vývoz", "Zpět do hry");
@@ -184,6 +196,16 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
                 .saveEvidence("r0371-colony-czech-upgrades.png");
         new GameBarWidthPage(getContext()).resizeContent(1000, 925);
         layout.verifyCompactBuildings(46, 22, 32, 12);
+        // The translated terrain facts stay reachable below the preview.
+        layout.selectTile(0, 1);
+        layout.verifyMapFocused();
+        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        for (final String detail : java.util.List.of("colony-field-preview",
+                "colony-field-name", "colony-field-info",
+                "colony-field-yield")) {
+            layout.showFieldDetail(detail);
+            layout.verifyFieldDetailVisible(detail);
+        }
         new InGameLayoutPage(getContext())
                 .saveEvidence("r0371-colony-czech-small.png");
 
@@ -326,9 +348,9 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyOverviewSectionsVisible();
         jobs.rememberWorld();
         layout.verifySimplifiedCards();
-        layout.verifySectionOrder("colony-card-area",
-                "colony-card-construction", "colony-card-school",
-                "colony-cargo-depot");
+        layout.verifySectionOrder("colony-card-area", "colony-cargo-depot",
+                "colony-card-construction", "colony-card-school");
+        layout.verifyOverviewRows();
         jobs.verifyWorldUnchanged();
 
         // Both summaries remain visible and keep their size at smaller widths.
@@ -341,6 +363,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         new InGameLayoutPage(getContext())
                 .saveEvidence("colony-fixed-summaries-narrow.png");
         new GameBarWidthPage(getContext()).resizeContent(1440, 1000);
+        layout.verifyOverviewRows();
         final ConstructionPage construction = new ConstructionPage(
                 getContext());
         construction.open();
@@ -367,7 +390,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         final GamePage game = town.closeWithEscape();
         town.verifyClosed();
         game.openColonyWithKeyboard(0, "New Amsterdam");
-        layout.openSection("area");
+        town.showSurroundingArea();
         layout.verifyDetail("colony-field-name");
         layout.verifyOverviewSectionsVisible();
         jobs.verifyWorldUnchanged();

@@ -99,12 +99,7 @@ public class ColonyScreen extends AbstractScreen {
     }
 
     public void showSurroundingArea() {
-        final Button toggle = getButtonById("colony-section-area");
-        if (!toggle.getPseudoClassStates()
-                .contains(javafx.css.PseudoClass.getPseudoClass("selected"))) {
-            clickOnButtonWithId("colony-section-area");
-            WaitForAsyncUtils.waitForFxEvents();
-        }
+        revealGameContent(getNodeFinder().lookup("#colony-field-map").query());
     }
 
     public void showWarehouse() {

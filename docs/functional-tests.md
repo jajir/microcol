@@ -1,3 +1,51 @@
+<a id="colony-panel-order-2026-12-05"></a>
+
+## Pořadí panelů města a obrázek pole — 5. prosince 2026
+
+1. UC-031/033/114/119: první řadu pod zásobami tvoří okolí a přístav
+   s jednotkami mimo město, další výstavba a škola. Nadpis okolí je text
+   a náhled vybraného pole je vlevo nad jeho údaji.
+   [UX pravidla](ux.md#colony-panel-order-2026-12-05) popisují rozložení.
+2. První modelový pokus `20261205T151415Z-8771eaa6392f`, PID 69352,
+   skončil v přípravě po 0,239 s z limitu 600 s: dotaz `docker ps` se
+   nepřipojil k chybějícímu socketu Dockeru. Testovací příkaz se nespustil.
+   Evidence zůstává v `~/Library/Logs/Akropia/completions/` pod ID běhu.
+   Spuštění stávajícího Docker Desktop a následný `docker info` prošly;
+   druhý dotaz trval 0,621 s a vrátil server 29.8.2.
+3. Opakovaná modelová přejímka `20261205T151505Z-f61330229dae`, PID 69475,
+   prošla za 161,317 s z limitu 600 s. `target/verification/run-6k4ijnae/`:
+   **4 942 testů v 396 XML, 0 failures/errors/skips**, Docker/Linux,
+   základ `f17beb02388b31df5d0d6a8045dda5e841d63f6c`. Oba změněné herní
+   soubory se shodují s ověřeným snapshotem; herní pravidla se nemění.
+4. Cílená selekce: všech 9 TC195; TC39/01+08; TC201/01; TC202/01+04;
+   TC109/01+02+03; TC02/`TC_02_embark_disembark`;
+   TC01/`TC_01_embark_disembark`; TC05/`TC_05_moving_goods`;
+   3 kontroly `PageVerificationContractTest`. Kontroluje obě řady,
+   prostý lokalizovaný nadpis, pořadí obrázku a úplnou čitelnost detailů
+   v obou posuvných oblastech, výrobu, rybolov, klávesnici, práci na sdíleném
+   poli, nalodění a přesun nákladu včetně Ctrl. Běh
+   `20261205T151901Z-4ed104983d55`, PID 70939, prošel za 408,948 s
+   z limitu 1 800 s. `target/docker-ui/run-H5GAXR/`: **23 kontrol v 9 XML,
+   0 failures/errors/skips**. Všech pět změněných Java souborů zůstalo
+   během běhu stejné; kontrola uložených SHA-256 prošla.
+5. Vizuální kontrola snímků z tohoto běhu `colony-fields-worker.png`,
+   `r0371-colony-english.png`, `r0371-colony-czech-small.png` a
+   `colony-fixed-summaries.png` potvrzuje obrázek nad údaji vlevo,
+   textový nadpis a přístav vedle okolí; výstavba se školou jsou pod nimi.
+   České údaje jsou čitelné i v okně 1 000 × 925. Zachované lokální
+   posouvání umožňuje odhalit celý detail a všechny výrobní volby;
+   nejde o hráčskou studii.
+6. Smoke/support `20261205T152633Z-342f2df1813d`, PID 71739, prošel
+   za 292,655 s včetně přípravy a úklidu z celkového limitu 420 s
+   (vnější watchdog 480 s). `target/verification/run-8x3ccvxz/`:
+   **23 kontrol v 13 XML, 0 failures/errors/skips**. Všech pět změněných
+   Java souborů se shoduje s jeho snapshotem.
+7. Sdílený Java formatter byl použit na všech pět změněných Java souborů;
+   kontrola zachování tokenů a opakovaného formátování prošla. Všech
+   14 kontrol dokumentace, audit názvu s nulovým nevysvětleným výskytem
+   a striktní MkDocs prošly. Jde o lokální přejímku: plná regrese,
+   vzdálené CI a publikace nové herní distribuce se neověřovaly.
+
 <a id="colony-field-panel-2026-12-04"></a>
 
 ## Pevné okolí města a přítomné jednotky — 4. prosince 2026

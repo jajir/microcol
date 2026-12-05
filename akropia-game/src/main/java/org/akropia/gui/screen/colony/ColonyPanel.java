@@ -129,16 +129,17 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         dockDetail.getStyleClass().add("colony-harbor");
         overview.setId("colony-overviews");
         overview.setRowValignment(javafx.geometry.VPos.TOP);
+        overview.setMaxWidth(600 + 8 + 320);
         detail.setId("colony-detail");
         detail.getStyleClass().add("colony-detail");
         detail.getChildren().add(colonyFields.getContent());
         politics.setId("colony-politics");
         addSection("area", detail);
-        addSection("construction", construction.getContent());
-        addSection("school", schoolSummary);
         overview.getChildren().add(dockDetail);
         dockDetail.setMinWidth(320);
         dockDetail.setPrefWidth(320);
+        addSection("construction", construction.getContent());
+        addSection("school", schoolSummary);
         final VBox stock = new VBox(2, goodsTitle, goods.getContent());
         stock.getStyleClass().add("colony-stock");
         mainPanel = new VBox(10, politics, colonyStructures.getContent(), stock,
@@ -237,45 +238,37 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
     }
 
     private void addSection(final String key, final Region body) {
-        final ButtonIcon icon = java.util.Map.of("area", ButtonIcon.LAND,
-                "construction", ButtonIcon.LABOR, "cargo", ButtonIcon.CARGO,
-                "people", ButtonIcon.WAIT, "school", ButtonIcon.EDUCATION)
-                .get(key);
-        final Button title = ActionButtons.button(icon);
-        title.setId("colony-section-" + key);
-        title.setMaxWidth(Double.MAX_VALUE);
-        title.setMinWidth(0);
-        title.setWrapText(true);
-        title.setOnAction(event -> {
-            if ("construction".equals(key)) {
-                activeQueue = queue.get();
-                try {
-                    activeQueue.showColony();
-                } finally {
-                    activeQueue = null;
-                    repaint();
-                }
-            } else if ("school".equals(key)) {
-                education.get().showFor(colony);
-                repaint();
-            } else {
-                colonyFields.focusMap();
-            }
-        });
-        sections.put(key, title);
-        final HBox header = new HBox(title);
+        final Label heading = new Label();
+        heading.setId("colony-title-" + key);
+        heading.setWrapText(true);
+        heading.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(heading, Priority.ALWAYS);
+        final HBox header = new HBox(8, heading);
         header.setMinHeight(Region.USE_PREF_SIZE);
-        HBox.setHgrow(title, Priority.ALWAYS);
         final VBox card = new VBox(5, header, body);
         if (!"area".equals(key)) {
-            final Label heading = new Label();
-            heading.setId("colony-title-" + key);
-            heading.setWrapText(true);
-            heading.setMaxWidth(Double.MAX_VALUE);
-            HBox.setHgrow(heading, Priority.ALWAYS);
-            HBox.setHgrow(title, Priority.NEVER);
-            header.getChildren().add(0, heading);
-            header.setSpacing(8);
+            final Button title = ActionButtons
+                    .button("construction".equals(key) ? ButtonIcon.LABOR
+                            : ButtonIcon.EDUCATION);
+            title.setId("colony-section-" + key);
+            title.setMinWidth(0);
+            title.setWrapText(true);
+            title.setOnAction(event -> {
+                if ("construction".equals(key)) {
+                    activeQueue = queue.get();
+                    try {
+                        activeQueue.showColony();
+                    } finally {
+                        activeQueue = null;
+                        repaint();
+                    }
+                } else {
+                    education.get().showFor(colony);
+                    repaint();
+                }
+            });
+            sections.put(key, title);
+            header.getChildren().add(title);
             if (!"construction".equals(key)) {
                 final ScrollPane scroll = new ScrollPane(body);
                 scroll.setId("colony-scroll-" + key);
@@ -296,8 +289,6 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
             card.setMinWidth(600);
             card.setPrefWidth(600);
             card.setMaxWidth(600);
-            title.pseudoClassStateChanged(
-                    javafx.css.PseudoClass.getPseudoClass("selected"), true);
         }
         header.setOnDragDetected(event -> {
             final javafx.scene.input.ClipboardContent clipboard = new javafx.scene.input.ClipboardContent();
@@ -371,7 +362,8 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
     public void updateLanguage(final I18n i18n) {
         panelDock.updateLanguage(i18n);
         goodsTitle.setText(i18n.get(ColonyMsg.stockSection));
-        sections.get("area").setText(i18n.get(ColonyMsg.overviewArea));
+        ((Label) overview.lookup("#colony-title-area"))
+                .setText(i18n.get(ColonyMsg.overviewArea));
         sections.get("construction").setText(i18n.get(
                 org.akropia.gui.screen.colony.buildingqueue.ConstructionText.plan));
 

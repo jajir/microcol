@@ -1,3 +1,14 @@
+## UC-031/033/114/119: pořadí panelů a obrázek pole — 5. prosince 2026
+
+1. `TC_195_F227_colony_layout_test` kontroluje výchozí pořadí okolí,
+   přístavu, výstavby a školy, první dvě řady v širokém okně a zachované
+   ovládání v malém okně. Nadpis okolí je text; výběr pole zůstává na mapce.
+2. Náhled vybraného pole je vlevo pod mapkou a nad jeho údaji, včetně
+   automaticky vybraného středu. Výběr jednotek a produkce zůstává vpravo.
+   Scénáře zachovávají kontrolu výroby, klávesnice, přesunů a zrušení.
+3. Rozložení vlastní [UX pravidla](ux.md#colony-panel-order-2026-12-05),
+   výsledky [testová evidence](functional-tests.md#colony-panel-order-2026-12-05).
+
 ## UC-031/033/042/043/114/119: pevné přehledy školy a výstavby — 3. prosince 2026
 
 1. `TC_195_F227_colony_layout_test/TC_06` kontroluje současnou viditelnost
