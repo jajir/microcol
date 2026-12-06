@@ -1,3 +1,34 @@
+<a id="unit-row-id-2026-12-06"></a>
+## Řádky pracovníků bez interního ID — 6. prosince 2026
+
+1. V seznamu vlastních jednotek na políčku v detailu města se nezobrazuje
+   interní `#ID`. Jméno, typ a označení pracující jednotky zůstávají stejné;
+   výběr jednotky nadále používá její interní identitu. Generování jmen se nemění.
+2. TC195/09 ověřuje přesný text řádku pracující i nepracující jednotky
+   včetně jména a typu bez ID. Původní kontroly výběru, práce, výnosů,
+   posouvání seznamu a rozložení zůstávají zachované.
+3. Model/JUnit `20261206T063453Z-cc7e7b2ccab8` (PID 4625, limit 600 s)
+   prošel za 164,503 s bez čekání: **4 958 testů ve 399 XML, nula
+   failures/errors/skips**, `target/verification/run-kwk172h5/model/`.
+   Změněné zdroje odpovídají manifestu; základ je
+   `c425d30beae1109a533c04e910bb57269eed723e`.
+4. Cílená sada celého TC195 a `PageVerificationContractTest`
+   `20261206T063759Z-6a18eb9da675` (PID 5568, limit 1 200 s)
+   prošla za 185,462 s bez čekání: **12 testů ve 2 XML, nula
+   failures/errors/skips**, `target/docker-ui/run-C10DDp/`.
+   Ověřené zdroje zůstaly beze změny.
+5. Pevná smoke/support sada `20261206T064127Z-eeb65156db05` (PID 6996,
+   celkový limit 420 s včetně úklidu, vnější supervisor 480 s) prošla za
+   **298,669 s**, bez čekání: **24 testů ve 14 XML, nula failures/errors/skips**,
+   `target/verification/run-dn_v4ev5/precommit/`. Výběr je úplný a změněné
+   zdroje odpovídají manifestu. Lokální přejímka je dokončená.
+6. Review potvrdilo omezení změny na text řádku; interní identita a výběr
+   jednotek zůstávají zachované. Sdílený Java formatter byl použit na všech
+   třech změněných Java souborech, opakování bylo beze změny. Dokumentace
+   prošla 14 testy konzistence, auditem názvu a strict MkDocs;
+   logy jsou v `target/unit-row-id/`.
+   Plná regrese a publikace nejsou součástí tohoto úkolu.
+
 <a id="knowledge-help-layout-2026-12-06"></a>
 
 ## Nápověda Poznání — 6. prosince 2026

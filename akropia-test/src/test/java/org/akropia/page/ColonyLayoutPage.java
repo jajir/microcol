@@ -1017,6 +1017,14 @@ public final class ColonyLayoutPage extends AbstractScreen {
         });
     }
 
+    public void verifyFieldUnitLabel(final int unitId,
+            final String expectedTypeAndWork) {
+        assertEquals(
+                getModel().getUnitById(unitId).getName().orElseThrow() + " · "
+                        + expectedTypeAndWork,
+                getLabeledById("colony-field-unit-" + unitId).getText());
+    }
+
     public void verifyFieldUnitsScrollable() {
         getRobot().interact(() -> {
             final ListView<?> units = getNodeFinder()

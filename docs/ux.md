@@ -48,7 +48,7 @@
    Střed nemá běžného pracovníka ani přepínače produkce. Ostatní jednotky,
    které stojí na městském poli, lze prohlížet, ale jejich výběr nemění práci.
 3. Kliknutí na okolní pole nebo výběr šipkami předvolí jeho pracovníka.
-   Seznam identifikuje vlastní přítomné jednotky stávajícím číslem a typem;
+   Seznam identifikuje vlastní přítomné jednotky jménem a typem bez interního ID;
    pracovníka navíc označuje. Jednotky uvnitř budov a cestující v nákladu
    nepatří mezi jednotky stojící na poli. Pole, které využívá jiná kolonie,
    místo nabídky práce vysvětlí svou nedostupnost.

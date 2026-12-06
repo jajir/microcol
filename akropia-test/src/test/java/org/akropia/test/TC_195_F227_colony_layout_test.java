@@ -550,6 +550,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.selectTile(0, 1);
         layout.verifyFieldUnits(0, 200, 201, 202, 203, 204, 205, 206, 207);
         layout.verifySelectedFieldUnit(0, "Working here");
+        layout.verifyFieldUnitLabel(0, "Free Colonist · worker");
         layout.verifyOutput(GoodsType.LUMBER, 2);
         layout.verifyFieldYield(
                 org.akropia.model.Goods.of(GoodsType.LUMBER, 2));
@@ -559,6 +560,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         // A different colonist has no production controls and keeps every job.
         layout.selectFieldUnit(207);
         layout.verifySelectedFieldUnit(207, "Not working on this square");
+        layout.verifyFieldUnitLabel(207, "Free Colonist");
         layout.verifyNoProductionChoices();
         layout.verifyFieldYield(
                 org.akropia.model.Goods.of(GoodsType.LUMBER, 2));

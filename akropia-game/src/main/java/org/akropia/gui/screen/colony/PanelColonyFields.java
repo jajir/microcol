@@ -233,11 +233,9 @@ public final class PanelColonyFields implements JavaFxComponent {
                 setId(empty || unit == null ? null
                         : "colony-field-unit-" + unit.getId());
                 setText(empty || unit == null ? null
-                        : UnitTypes.label(i18n, unit) + " #" + unit.getId()
-                                + (unit == workingUnit
-                                        ? " · " + i18n
-                                                .get(ColonyMsg.fieldWorkerMark)
-                                        : ""));
+                        : UnitTypes.label(i18n, unit) + (unit == workingUnit
+                                ? " · " + i18n.get(ColonyMsg.fieldWorkerMark)
+                                : ""));
                 setWrapText(true);
             }
         });
