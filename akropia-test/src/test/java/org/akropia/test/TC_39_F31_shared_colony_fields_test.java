@@ -67,6 +67,7 @@ public class TC_39_F31_shared_colony_fields_test extends AbstractAkropiaTest {
     void TC_02_invalid_load_preserves_the_menu_and_file() throws Exception {
         // Start and leave a real game so Continue is available.
         final GamePage game = WelcomePage.of(getContext()).loadGame();
+        new org.akropia.page.SavedGamesPage(getContext()).quickSave();
         game.exitToMenu();
         final org.akropia.page.FreePlayAuditPage audit = new org.akropia.page.FreePlayAuditPage(
                 getContext());

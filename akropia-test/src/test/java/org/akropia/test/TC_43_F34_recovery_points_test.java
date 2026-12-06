@@ -268,13 +268,14 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         final WelcomePage welcome = WelcomePage.of(getContext());
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
         final HostedPanelPage hosted = new HostedPanelPage(getContext());
-        welcome.verifyMenuEntries(List.of("Continue", "Open Game", "New Game",
-                "Setting", "Quit Akropia"));
+        welcome.verifyMenuEntries(
+                List.of("New Game", "Setting", "Quit Akropia"));
+        welcome.verifyContinueAvailable(false);
+        welcome.verifyLoadAvailable(false);
 
-        // Tab to Load game and open it with Space; all save types are shown.
-        welcome.tabToMenuButton("buttonLoad");
-        welcome.verifyMenuButtonFocused("buttonLoad");
-        hosted.press(KeyCode.SPACE);
+        // The empty menu hides Load; Settings still offers its shortcut.
+        final SettingPage setting = welcome.openSetting();
+        hosted.pressShortcut(KeyCode.O);
         audit.verifyLoadPageOpen();
 
         // The empty catalogue explains itself without a filter.
@@ -282,17 +283,18 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
 
         // Back returns to the menu without writing any recovery point.
         audit.cancelRecovery();
-        welcome.verifyMainScreen();
+        setting.goBack().verifyMainScreen();
         audit.verifyRecoveryAbsent("autosave.akropia");
         audit.verifyRecoveryAbsent("latest-turn.akropia");
         audit.verifyRecoveryAbsent("previous-decade.akropia");
 
         // The Czech menu has the same order without Body obnovy.
-        final SettingPage setting = welcome.openSetting();
+        welcome.openSetting();
         setting.setCzechLanguage();
         setting.goBack().verifyMainScreen();
-        welcome.verifyMenuEntries(List.of("Pokračovat", "Otevřít hru",
-                "Nová hra", "Nastavení", "Ukončit hru"));
+        welcome.verifyMenuEntries(
+                List.of("Nová hra", "Nastavení", "Ukončit hru"));
+        welcome.openSetting();
 
         // The platform shortcut opens Load game with the Czech recovery
         // filter.
@@ -301,9 +303,9 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         hosted.verifyEmptyListExplained(
                 "V tomto přehledu nejsou žádné uložené hry.");
 
-        // Escape returns to the menu and still writes nothing.
+        // Escape returns to Settings; Back reaches the menu without writing.
         hosted.press(KeyCode.ESCAPE);
-        welcome.verifyMainScreen();
+        setting.goBack().verifyMainScreen();
         audit.verifyRecoveryAbsent("autosave.akropia");
         audit.verifyRecoveryAbsent("latest-turn.akropia");
         audit.verifyRecoveryAbsent("previous-decade.akropia");

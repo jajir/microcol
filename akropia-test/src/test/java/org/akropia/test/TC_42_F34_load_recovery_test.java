@@ -69,6 +69,7 @@ public class TC_42_F34_load_recovery_test extends AbstractAkropiaTest {
             throws Exception {
         // Keep a real game in memory while selecting malformed data.
         GamePage game = WelcomePage.of(getContext()).loadGame();
+        new org.akropia.page.SavedGamesPage(getContext()).quickSave();
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
         audit.prepareMalformedLoadFile("{");
         audit.attemptInvalidSavedGameWhilePlaying();

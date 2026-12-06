@@ -44,12 +44,10 @@ public class TC_21_F15_free_play_screen_navigation_test
         hosted.verifyMenuHosted("Settings", "buttonBack", "Back");
         hosted.verifyPanelFocusBackground();
         hosted.captureDialog("buttonBack", "light-coast-settings-wide.png");
-        settings.goBack().verifyMainScreen();
-
         // Load uses the same header and keeps its list usable in a small
         // window.
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
-        audit.openLoadWithoutSelection();
+        hosted.pressShortcut(KeyCode.O);
         hosted.verifyMenuHosted("Load game", "savedGamesCancel", "Back");
         hosted.verifyPanelFocusBackground();
         hosted.captureDialog("savedGamesCancel", "light-coast-load-wide.png");
@@ -59,6 +57,7 @@ public class TC_21_F15_free_play_screen_navigation_test
         hosted.verifyScrollBarFollowsOverflow();
         hosted.captureDialog("savedGamesCancel", "light-coast-load-small.png");
         audit.closeLoadPage();
+        settings.goBack().verifyMainScreen();
 
         // Every wizard step keeps the single existing Back button in the
         // header.
@@ -334,6 +333,7 @@ public class TC_21_F15_free_play_screen_navigation_test
     void TC_07_cancelled_load_preserves_recovery_save() throws Exception {
         // Preserve a playable position through the ordinary menu save path.
         GamePage game = WelcomePage.of(getContext()).loadGame();
+        new org.akropia.page.SavedGamesPage(getContext()).quickSave();
         game.exitToMenu().verifyMainScreen();
         FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
         byte[] saved = audit.readAutosave();

@@ -77,6 +77,10 @@ public final class ScreenMenu extends AbstractScreenMenu implements GameScreen {
         buttonsPanelView.updateLanguage(i18n);
     }
 
+    public boolean isLoadAvailable() {
+        return !buttonsPanelView.getButtonLoad().isDisabled();
+    }
+
     @Override
     public void beforeShow() {
         buttonsPanelPresenter.refresh();

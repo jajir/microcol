@@ -309,7 +309,9 @@ public final class MainPanelPresenter {
                     || persistingService.isBusy() || saveShortcutPending;
             final SessionShortcut.Action action = SessionShortcut.resolve(
                     shortcuts, event, blocked,
-                    shownScreen != null && shownScreen != screenEditor,
+                    shownScreen != null && shownScreen != screenEditor
+                            && (shownScreen != screenMenu
+                                    || screenMenu.isLoadAvailable()),
                     shownScreen == screenGame
                             && gameModelController.isHumanTurnReady());
             if (action == SessionShortcut.Action.LOAD) {

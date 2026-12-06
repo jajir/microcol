@@ -97,6 +97,30 @@ class SaveStatePolicyTest {
                 preferences, Runnable::run);
     }
 
+    @Test
+    void menuLoadAvailabilityTracksCatalogueFiles() throws Exception {
+        assertFalse(service.hasSavedGames());
+        final Path folder = paths.getSaveDirectory().toPath();
+        Files.writeString(folder.resolve("notes.txt"), "not a save");
+        Files.createDirectory(folder.resolve("folder.akropia"));
+        assertFalse(service.hasSavedGames());
+        final Path save = folder.resolve("broken.akropia");
+        Files.writeString(save, "broken save remains visible for diagnosis");
+        assertTrue(service.hasSavedGames());
+        Files.delete(save);
+        assertFalse(service.hasSavedGames());
+    }
+
+    @Test
+    void unavailableSaveFolderKeepsLoadReachableWithoutOpeningADialog()
+            throws Exception {
+        final Path folder = paths.getSaveDirectory().toPath();
+        Files.delete(folder);
+        Files.writeString(folder, "obstruction");
+        assertTrue(service.hasSavedGames());
+        verify(current, never()).showSaveFolderUnavailable();
+    }
+
     private void checkpoint() {
         service.checkpoint(game.getModel(), true);
     }

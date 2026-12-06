@@ -35,6 +35,46 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
 
     @Test
     @Tag("local")
+    void TC_21_menu_updates_available_saves_without_empty_button_rows()
+            throws Exception {
+        final WelcomePage welcome = WelcomePage.of(getContext());
+        final GamePage game = welcome.loadGame();
+        final SavedGamesPage saves = new SavedGamesPage(getContext());
+        final HostedPanelPage hosted = new HostedPanelPage(getContext());
+        // A named save and quick save make both menu actions available.
+        saves.openSave();
+        saves.saveName("Menu availability");
+        saves.quickSave();
+        game.exitToMenu();
+        welcome.verifyContinueAvailable(true);
+        welcome.verifyLoadAvailable(true);
+        welcome.verifyOpeningControls(false, false);
+        welcome.tabToMenuButton("buttonLoad");
+        welcome.verifyMenuButtonFocused("buttonLoad");
+        hosted.press(KeyCode.SPACE);
+        new FreePlayAuditPage(getContext()).verifyLoadPageOpen();
+        saves.cancelBrowser();
+        // An externally removed Continue target hides only Continue on return.
+        welcome.deleteContinueFile();
+        welcome.openSetting().goBack();
+        welcome.verifyContinueAvailable(false);
+        welcome.verifyLoadAvailable(true);
+        welcome.verifyOpeningControls(false, false);
+        // Removing the final save also removes Load and its shortcut.
+        saves.deleteBehindList("Menu availability");
+        welcome.openSetting().goBack();
+        welcome.verifyContinueAvailable(false);
+        welcome.verifyLoadAvailable(false);
+        welcome.verifyOpeningControls(false, false);
+        welcome.verifyDemoVisible();
+        hosted.pressShortcut(KeyCode.O);
+        welcome.pressKeys(KeyCode.C);
+        welcome.verifyMainScreen();
+        hosted.captureDialog("buttonStartFreeGame", "menu-without-saves.png");
+    }
+
+    @Test
+    @Tag("local")
     void TC_20_demo_loop_preserves_the_resumed_game() throws Exception {
         // Open a real session, then leave it behind the main menu preview.
         GamePage game = WelcomePage.of(getContext()).loadGame();
@@ -418,7 +458,9 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
         hosted.verifyMapViewUnchanged();
         saves.verifyGameUnchanged();
 
-        // From the main menu, Load and its Back stay in the menu sea.
+        // A catalogue save makes Load available from the main menu.
+        // Load and its Back stay in the menu sea.
+        saves.quickSave();
         game.exitToMenu().verifyMainScreen();
         hosted.pressShortcut(KeyCode.O);
         hosted.verifyMenuHosted("Load game", "savedGamesCancel", "Back");
@@ -838,6 +880,9 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
         // A fresh profile has no Continue target; C leaves the menu unchanged.
         final WelcomePage welcome = WelcomePage.of(getContext());
         welcome.verifyContinueAvailable(false);
+        welcome.verifyLoadAvailable(false);
+        new HostedPanelPage(getContext()).pressShortcut(KeyCode.O);
+        welcome.verifyMainScreen();
         welcome.pressKeys(KeyCode.C);
         welcome.verifyMainScreen();
         final SettingPage settings = welcome.openSetting();
@@ -859,6 +904,7 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
         saves.chooseMenu("menuMain");
         welcome.verifyMainScreen();
         welcome.verifyContinueAvailable(true);
+        welcome.verifyLoadAvailable(true);
 
         // Settings owns C; Continue cannot activate behind another page.
         final SettingPage menuSettings = welcome.openSetting();
@@ -895,6 +941,7 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
         welcome.pressKeys(KeyCode.C);
         czech.goBack();
         welcome.verifyContinueAvailable(true);
+        welcome.verifyLoadAvailable(true);
         welcome.pressKeys(KeyCode.C);
         GamePage.of(getContext()).verifyGameInFront();
         saves.verifyRestoredGame();
@@ -904,6 +951,9 @@ public class TC_191_F224_session_menu_test extends AbstractAkropiaTest {
     @Tag("local")
     void TC_10_configured_load_shortcut_renames_menus_and_replaces_the_old_key()
             throws Exception {
+        final GamePage savedGame = WelcomePage.of(getContext()).loadGame();
+        new SavedGamesPage(getContext()).quickSave();
+        savedGame.exitToMenu();
         // Change Load to the platform shortcut with L in Settings.
         final SettingPage setting = WelcomePage.of(getContext()).openSetting();
         final KeyboardShortcutsPage shortcuts = new KeyboardShortcutsPage(

@@ -135,7 +135,9 @@ public class WelcomePage extends AbstractMenuScreen {
     public void verifyOpeningControls(final boolean czech,
             final boolean iconsOnly) {
         getRobot().interact(() -> {
-            final List<String> ids = MENU_IDS;
+            final List<String> ids = MENU_IDS.stream()
+                    .filter(id -> getButtonById(id).isVisible())
+                    .collect(java.util.stream.Collectors.toList());
             // Load names the platform shortcut: Command on macOS, Ctrl
             // elsewhere.
             final String load = isMacPlatform() ? " (⌘O)" : " (Ctrl+O)";
@@ -160,8 +162,10 @@ public class WelcomePage extends AbstractMenuScreen {
                 // column layout and has its own verification.
                 final Button button = menuButton(column, i);
                 assertEquals(ids.get(i), button.getId());
-                assertEquals(labels.get(i), button.getText());
-                assertEquals(labels.get(i), button.getAccessibleText());
+                final int originalIndex = MENU_IDS.indexOf(ids.get(i));
+                assertEquals(labels.get(originalIndex), button.getText());
+                assertEquals(labels.get(originalIndex),
+                        button.getAccessibleText());
                 assertNull(button.getTooltip());
                 assertEquals("Playpen Sans Regular",
                         button.getFont().getName());
@@ -173,8 +177,8 @@ public class WelcomePage extends AbstractMenuScreen {
                 final ImageView icon = (ImageView) button.getGraphic();
                 assertEquals(32, icon.getFitWidth(), 0.01);
                 assertEquals(32, icon.getFitHeight(), 0.01);
-                assertEquals(columns.get(i) * 96, icon.getViewport().getMinX(),
-                        0.01);
+                assertEquals(columns.get(originalIndex) * 96,
+                        icon.getViewport().getMinX(), 0.01);
                 assertEquals(
                         iconsOnly ? ContentDisplay.GRAPHIC_ONLY
                                 : ContentDisplay.LEFT,
@@ -231,13 +235,13 @@ public class WelcomePage extends AbstractMenuScreen {
         getRobot().interact(() -> {
             final VBox column = getNodeFinder().lookup(".game-menu-inner")
                     .queryAs(VBox.class);
-            assertEquals(MENU_IDS.size(), menuEntries(column).size());
-            for (int i = 0; i < MENU_IDS.size(); i++) {
+            assertEquals(labels.size(), menuEntries(column).size());
+            for (int i = 0; i < labels.size(); i++) {
                 final Button button = menuButton(column, i);
-                assertEquals(MENU_IDS.get(i), button.getId());
+
                 assertEquals(
                         labels.get(i) + (ButtonsPanelView.BUTTON_LOAD_ID
-                                .equals(MENU_IDS.get(i)) ? load : ""),
+                                .equals(button.getId()) ? load : ""),
                         button.getText());
             }
             assertTrue(getNodeFinder().lookup("#buttonRecovery").queryAll()
@@ -278,7 +282,25 @@ public class WelcomePage extends AbstractMenuScreen {
     }
 
     public void verifyContinueAvailable(final boolean expected) {
-        assertEquals(expected, !getButtonById("buttonContinue").isDisabled());
+        verifyMenuGameButton("buttonContinue", expected);
+    }
+
+    public void deleteContinueFile() throws java.io.IOException {
+        java.nio.file.Files.delete(getContext()
+                .getClassFromGuice(
+                        org.akropia.gui.dialog.PersistingService.class)
+                .continueFile().toPath());
+    }
+
+    public void verifyLoadAvailable(final boolean expected) {
+        verifyMenuGameButton("buttonLoad", expected);
+    }
+
+    private void verifyMenuGameButton(final String id, final boolean expected) {
+        final Button button = getButtonById(id);
+        assertEquals(expected, !button.isDisabled());
+        assertEquals(expected, button.isVisible());
+        assertEquals(expected, button.isManaged());
     }
 
     public void pressKeys(final KeyCode... keys) {
@@ -330,7 +352,8 @@ public class WelcomePage extends AbstractMenuScreen {
                     + 0.5);
             assertTrue(captionBounds.getMaxY() <= frameBounds.getMaxY() - 12
                     + 0.5);
-            Button first = getRobot().lookup("#buttonContinue").queryButton();
+            Button first = menuButton(getNodeFinder().lookup(".game-menu-inner")
+                    .queryAs(VBox.class), 0);
             Bounds firstBounds = first.localToScene(first.getBoundsInLocal());
             Label title = getRobot().lookup(".welcome-screen .main-title")
                     .queryAs(Label.class);
@@ -343,7 +366,7 @@ public class WelcomePage extends AbstractMenuScreen {
             assertEquals(left, titleBounds.getMinX(), 0.5);
             assertEquals(javafx.geometry.Pos.CENTER_LEFT, title.getAlignment());
             assertEquals(firstBounds.getMinY(), frameBounds.getMinY(), 0.5,
-                    "Preview frame starts at the top of Continue");
+                    "Preview frame starts at the first visible button");
             Button editor = getRobot().lookup("#buttonMapEditor").queryButton();
             if (editor.isVisible()) {
                 Bounds editorBounds = editor
@@ -358,10 +381,12 @@ public class WelcomePage extends AbstractMenuScreen {
             assertTrue(frameBounds.getMaxX() <= demo.getScene().getWidth());
             assertTrue(frameBounds.getMaxY() <= demo.getScene().getHeight());
             Button load = getRobot().lookup("#buttonLoad").queryButton();
-            assertTrue(load.getWidth() >= load.prefWidth(-1) - 1,
-                    "Load button width " + load.getWidth() + " / "
-                            + load.prefWidth(-1));
-            assertEquals(ContentDisplay.LEFT, load.getContentDisplay());
+            if (load.isVisible()) {
+                assertTrue(load.getWidth() >= load.prefWidth(-1) - 1,
+                        "Load button width " + load.getWidth() + " / "
+                                + load.prefWidth(-1));
+                assertEquals(ContentDisplay.LEFT, load.getContentDisplay());
+            }
         });
     }
 
@@ -385,9 +410,12 @@ public class WelcomePage extends AbstractMenuScreen {
     }
 
     public GamePage loadGame() {
-        clickOnButtonWithId(ButtonsPanelView.BUTTON_LOAD_ID);
-        // Fixture setup uses the existing player-save loader; the load page
-        // itself now offers only the catalogue, covered by SavedGamesPage.
+        // Fixture setup uses the importer even when a fresh menu has no Load
+        // entry. Player catalogue navigation is covered by SavedGamesPage.
+        getRobot().interact(() -> getContext()
+                .getClassFromGuice(
+                        org.akropia.gui.dialog.PersistingService.class)
+                .browse(false));
         javafx.application.Platform
                 .runLater(() -> org.akropia.gui.dialog.SavedGameFixtureLoader
                         .load(getContext().getClassFromGuice(

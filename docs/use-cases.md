@@ -1911,3 +1911,13 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
    zaniklý výběr, platformní výchozí hodnoty a kontexty konfliktů.
 3. [Kontrakt ovládání](keyboard-shortcuts.md#detail-navigation),
    [skutečné výsledky přejímky](functional-tests.md#detail-navigation-2026-12-05).
+
+
+## UC-114/115: dostupnost uložených her v menu — 6. prosince 2026
+
+1. Prázdný profil skrývá Otevřít hru i Pokračovat; po uložení se dostupné
+   akce vracejí, po odstranění souborů mizí bez mezer a neaktivují je zkratky.
+   [Pravidla](save-load-navigation.md#menu-save-availability) platí pro úvodní stránku.
+2. `TC_191_F224_session_menu_test` TC09/10/21 ověřují dostupnost, klávesnici
+   a změnu katalogu; TC83/01 a TC21/13/14/17 kontrolují rozložení a navigaci.
+   Skutečné výsledky vlastní [funkční evidence](functional-tests.md#menu-save-availability-2026-12-06).

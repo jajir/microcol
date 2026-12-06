@@ -340,11 +340,13 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         // The embedded Load page uses the same shortcut as the menu.
         final org.akropia.page.SavedGamesPage saved = new org.akropia.page.SavedGamesPage(
                 getContext());
-        saved.action("buttonLoad");
+        welcome.openSetting();
+        new org.akropia.page.HostedPanelPage(getContext())
+                .pressShortcut(KeyCode.O);
         developer.pressF3();
         developer.verifyState(false);
         saved.cancelBrowser();
-        welcome.verifyMainScreen();
+        settings.goBack().verifyMainScreen();
         final GamePage game = welcome.loadGame();
         game.waitWhileMoving();
         // Compare each F3 press after navigation has set the focused tile.

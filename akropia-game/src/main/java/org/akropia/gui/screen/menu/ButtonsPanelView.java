@@ -95,6 +95,11 @@ public final class ButtonsPanelView
                 ShortcutAction.class);
         commands.put(ShortcutAction.NEW_FREE_GAME, () -> buttonStartFreeGame);
         ShortcutButtons.install(buttonsBox, shortcuts, commands);
+        buttonContinue.visibleProperty()
+                .bind(buttonContinue.disableProperty().not());
+        buttonContinue.managedProperty().bind(buttonContinue.visibleProperty());
+        buttonLoad.visibleProperty().bind(buttonLoad.disableProperty().not());
+        buttonLoad.managedProperty().bind(buttonLoad.visibleProperty());
         buttonContinue.setId(BUTTON_CONTINUE_ID);
         buttonLoad.setId(BUTTON_LOAD_ID);
         buttonStartFreeGame.setId(BUTTON_START_FREE_GAME_ID);
@@ -174,6 +179,10 @@ public final class ButtonsPanelView
 
     void setContinueEnabled(final boolean isEnabled) {
         buttonContinue.setDisable(!isEnabled);
+    }
+
+    void setLoadEnabled(final boolean isEnabled) {
+        buttonLoad.setDisable(!isEnabled);
     }
 
     void setFreeGameEnabled(final boolean isEnabled) {

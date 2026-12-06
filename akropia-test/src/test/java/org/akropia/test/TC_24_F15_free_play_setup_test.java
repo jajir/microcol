@@ -197,7 +197,9 @@ public class TC_24_F15_free_play_setup_test extends AbstractAkropiaTest {
     @Tag("local")
     void TC_08_invalid_difficulty_preserves_game_and_save() throws Exception {
         // Establish a valid continuation before choosing an invalid file.
-        WelcomePage.of(getContext()).loadGame().exitToMenu();
+        final GamePage savedGame = WelcomePage.of(getContext()).loadGame();
+        new org.akropia.page.SavedGamesPage(getContext()).quickSave();
+        savedGame.exitToMenu();
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
         final byte[] continuation = audit.readAutosave();
 

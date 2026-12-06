@@ -392,6 +392,15 @@ public class PersistingService {
                 + SavedGamesView.formatTime(texts, entry.modified);
     }
 
+    public boolean hasSavedGames() {
+        try {
+            return !savedGames.list().isEmpty();
+        } catch (AkropiaException unavailable) {
+            // Keep the browser reachable so it can explain a folder error.
+            return true;
+        }
+    }
+
     /**
      * @return current saved games, or <code>null</code> after reporting an
      *         unavailable save folder

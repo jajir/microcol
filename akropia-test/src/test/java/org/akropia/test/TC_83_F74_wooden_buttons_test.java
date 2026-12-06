@@ -34,6 +34,8 @@ public class TC_83_F74_wooden_buttons_test extends AbstractAkropiaTest {
         // toolbar style, preserving existing menu actions.
         final PaperButtonsPage page = new PaperButtonsPage(getContext());
         final WelcomePage welcome = WelcomePage.of(getContext());
+        welcome.verifyContinueAvailable(false);
+        welcome.verifyLoadAvailable(false);
         welcome.resizeWindow(1000, 800);
         welcome.verifyOpeningControls(false, false);
         welcome.verifyMenuPalette();

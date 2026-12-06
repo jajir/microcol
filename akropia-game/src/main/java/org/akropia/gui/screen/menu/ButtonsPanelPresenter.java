@@ -82,6 +82,7 @@ public final class ButtonsPanelPresenter {
         view.setContinueEnabled(
                 gamePreferences.getGameInProgressSaveFile().isPresent()
                         && persistingService.continueFile().isFile());
+        view.setLoadEnabled(persistingService.hasSavedGames());
         view.setFreeGameEnabled(true);
     }
 

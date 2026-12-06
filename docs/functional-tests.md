@@ -21495,3 +21495,40 @@ and strict MkDocs passed. No remote CI or distribution publication was verified.
 7. Final targeted retry `20261206T072624Z-51a459592955` (PID 18885, timeout 1,200 s) passed **17 checks** in three fresh XML reports, zero failures/errors/skips, after 203.610 s with no lock wait or cleanup errors. Report: `target/docker-ui/run-bHM0vJ`. Selection remains all 13 TC39 scenarios, TC195/08 and three page-contract checks. The model-tested game source is unchanged.
 8. Fixed smoke `20261206T073011Z-3f14a0cbb2e2` (PID 19622, outer timeout 480 s) passed **24 checks** in 14 fresh XML reports, zero failures/errors/skips. Total supervised execution including cleanup was **296.280 s**, within the unchanged **420-second acceptance budget**, with no lock wait or cleanup errors. Report: `target/verification/run-7fe8g3ce`. Selection: TC02/06/07/12/21/23/83/84 plus EnvironmentTest, PageVerificationContractTest, ContextMenuStyleTest, ModalCancellationTest, SimpleOperationsTest and UnitNameFixtureTest, as fixed by `verify.sh --smoke`. All six changed Java files match the tested source snapshot.
 9. Final review checked the center-only dispatch, reuse of the existing outside-unit handler, unchanged field targets and model preconditions, cancellation, visible free-unit count and test verification-method contract. Shared Eclipse formatting passed exact-token and idempotence checks on the six changed Java files. Documentation acceptance passed 14 consistency tests, a clean naming audit and strict MkDocs; logs are in `target/town-center-drop/`. No full local regression, remote CI inspection or distribution-publication verification was requested or performed. The unrelated untracked `work/` directory is excluded from this change.
+
+
+<a id="menu-save-availability-2026-12-06"></a>
+
+## Dostupnost uložených her v úvodním menu — 6. prosince 2026
+
+1. UC-114/115: `TC_191_F224_session_menu_test` TC09/10/21 pokrývají prázdný
+   profil, obě dostupné akce, chybějící cíl Pokračovat se zbývající uloženou
+   hrou, odstranění posledního souboru, fokus, zkratky a mezery v rozložení.
+   `SaveStatePolicyTest` kontroluje katalog, ignorování jiných souborů
+   a adresářů i nedostupnou složku bez dialogu při obnově menu.
+2. TC83/01 zachovává vzhled, jazyky a malé okno; TC21/07/13/14/17,
+   TC43/06, TC84/07 a související testy načítání zachovávají existující
+   navigaci a odmítnutí neplatných dat. Příprava fixture používá dosavadní
+   importer nezávisle na dostupnosti tlačítka v prázdném profilu.
+3. Model/JUnit `run-hlu3dmnw`: **4 972 testů, 0 selhání, chyb a vynechání**,
+   160,164 s včetně přípravy. Kopie změněných Java zdrojů odpovídá kandidátu
+   založenému na `ecf0dcdaf`. Dokončené formátování sdíleným profilem,
+   14 kontrol dokumentace, audit názvu a strict MkDocs prošly.
+4. První cílený běh `run-YyhZKT` skončil za 355,534 s: 18 kontrol,
+   0 selhání, 1 chyba, 0 vynechání. TC191/03 očekával načítání z menu bez
+   souboru v katalogu; příprava nyní nejprve uloží rychlou pozici. Původní
+   neúspěšný výsledek zůstává zachovaný. Herní zdroje ani modelové testy se
+   nezměnily, proto modelová přejímka zůstává použitelná.
+5. Opakování stejného cíleného výběru `run-CkfE8e` prošlo: **18 kontrol
+   (15 UI scénářů a 3 kontroly kontraktu), 0 selhání, chyb a vynechání**,
+   358,796 s včetně přípravy. Výběr: TC191/03/04/09/10/21,
+   TC21/07/13/14/17, TC24/08, TC39/02, TC42/02, TC43/06, TC83/01,
+   TC84/07 a `PageVerificationContractTest`. Snímek `menu-without-saves.png`
+   potvrzuje první akci Nová hra a chybějící prázdné řádky.
+6. Pevná smoke/support sada `run-xpk9iklu` prošla: **24 kontrol,
+   0 selhání, chyb a vynechání**, 290,534 s včetně přípravy a úklidu
+   (limit 420 s). Kopie všech změněných Java zdrojů odpovídá přijatému kandidátu.
+   Evidence běhů a kontrolní součty jsou v `target/menu-save-availability/`;
+   finální dokumentační kontrola zahrnuje 14 testů, audit názvu a strict MkDocs.
+   Lokální přejímka je dokončená; plná regrese, vzdálené CI a publikace nebyly
+   spuštěny ani ověřovány.

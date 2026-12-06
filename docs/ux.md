@@ -160,7 +160,10 @@
 
 1. Hlavní menu nabízí Pokračovat, Otevřít hru (Open Game), Nová hra (New Game),
    Nastavení a ukončení. Editor map zůstává vývojářskou volbou. Dostupnost
-   Pokračovat nadále závisí na existující pozici.
+   Pokračovat nadále závisí na existující pozici. Od 6. prosince 2026 se
+   nedostupné Pokračovat a Otevřít hru úplně skrývají bez prázdných řádků;
+   nový hráč má jako první akci Novou hru. Návrat po uložení či odstranění
+   souboru nabídku obnoví podle [pravidel dostupnosti](save-load-navigation.md#menu-save-availability).
 2. Obsah je vystředěný v šířce nejvýše 1440 logických pixelů včetně bočních
    okrajů 16 px. Vlevo je neinteraktivní ukázka, 24 px za ní vpravo menu.
    Nadpis je zarovnaný k levé hraně náhledu a horní hrana rámečku ukázky k horní

@@ -427,6 +427,20 @@ mimo deset automatických slotů. Nová
 
 ## 4. Načíst a pokračovat
 
+<a id="menu-save-availability"></a>
+
+**Úvodní nabídka — 6. prosince 2026:** Otevřít hru se zobrazuje pouze,
+pokud katalog `~/.akropia/saves/` obsahuje alespoň jeden přímý soubor
+`.akropia` (včetně rychlého a automatického uložení). Poškozený soubor
+zůstává v katalogu dostupný pro vysvětlení chyby; nedostupná složka rovněž
+ponechá vstup do načítání, kde se chyba oznámí. Pokračovat se zobrazuje,
+pokud uložená cesta poslední úspěšně uložené či načtené pozice stále ukazuje
+na soubor. Kontrola při načtení nadále ověřuje celý archiv.
+Skrytá tlačítka nezabírají místo ani nepřijímají fokus; jejich zkratky jsou
+na úvodní stránce neaktivní. Dostupnost se obnovuje při každém návratu do menu.
+Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uvádí
+[funkční evidence](functional-tests.md#menu-save-availability-2026-12-06).
+
 ![Načítání](diagrams/save-load/load.svg)
 
 [Zdroj PlantUML](diagrams/save-load/load.puml)
