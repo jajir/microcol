@@ -796,15 +796,46 @@ public class ColonyScreen extends AbstractScreen {
             final org.akropia.model.Direction target, final boolean cancel,
             final Runnable beforeDrop, final Runnable whileHovering)
             throws InterruptedException {
-        final ColonyField source = colony.getColonyFields().stream().filter(
-                field -> field.getUnit().map(Unit::getId).orElse(-1) == unitId)
-                .findFirst().orElseThrow();
+        showSurroundingArea();
+        dragFieldWorkerTo(unitId,
+                findPlaceOfField(colony.getColonyFieldInDirection(target)),
+                cancel, beforeDrop, whileHovering);
+    }
+
+    public void moveFieldWorkerToTownCenter(final int unitId,
+            final boolean cancel) throws InterruptedException {
         showSurroundingArea();
         final javafx.scene.Node canvas = getNodeFinder()
                 .lookup("#colony-field-map").query();
+        final javafx.geometry.Bounds bounds = canvas.getBoundsInLocal();
+        dragFieldWorkerTo(unitId, canvas.localToScreen(bounds.getWidth() / 2,
+                bounds.getHeight() / 2), cancel, () -> {
+                }, () -> {
+                });
+    }
+
+    public void verifyFieldWorkerReturnedToTown(final int unitId,
+            final org.akropia.model.Direction originalField) {
+        final Unit unit = getModel().getUnitById(unitId);
+        assertTrue(unit.isAtPlaceLocation());
+        assertTrue(unit.getWorkingColony().isEmpty());
+        assertEquals(colony.getLocation(), unit.getLocation());
+        assertTrue(colony.getUnitsOutSideColony().contains(unit));
+        assertTrue(colony.getColonyFieldInDirection(originalField).getUnit()
+                .isEmpty());
+        assertTrue(getNodeFinder().lookup("#colonyUnit-" + unitId).query()
+                .isVisible());
+    }
+
+    private void dragFieldWorkerTo(final int unitId, final Point2D destination,
+            final boolean cancel, final Runnable beforeDrop,
+            final Runnable whileHovering) throws InterruptedException {
+        final ColonyField source = colony.getColonyFields().stream().filter(
+                field -> field.getUnit().map(Unit::getId).orElse(-1) == unitId)
+                .findFirst().orElseThrow();
+        final javafx.scene.Node canvas = getNodeFinder()
+                .lookup("#colony-field-map").query();
         final Point2D start = findPlaceOfField(source);
-        final Point2D destination = findPlaceOfField(
-                colony.getColonyFieldInDirection(target));
         final CountDownLatch positioned = new CountDownLatch(1);
         final CountDownLatch pressed = new CountDownLatch(1);
         final CountDownLatch started = new CountDownLatch(1);

@@ -91,6 +91,8 @@ public final class PanelColonyFields implements JavaFxComponent {
 
     private final ClickableArea clickableArea = new ClickableArea();
 
+    private final PanelOutsideColony outsideColony;
+
     private final ContextMenu contextMenu;
 
     private final PaintService paintService;
@@ -130,7 +132,9 @@ public final class PanelColonyFields implements JavaFxComponent {
             final GameModelController gameModelController,
             final PaintService paintService, final EventBus eventBus,
             final I18n i18n, final FontService fontService,
-            final NativeLandGuard nativeLand, final DialogMessage dropMessage) {
+            final NativeLandGuard nativeLand, final DialogMessage dropMessage,
+            final PanelOutsideColony outsideColony) {
+        this.outsideColony = Preconditions.checkNotNull(outsideColony);
         this.dropMessage = Preconditions.checkNotNull(dropMessage);
         this.nativeLand = Preconditions.checkNotNull(nativeLand);
         this.i18n = Preconditions.checkNotNull(i18n);
@@ -352,6 +356,11 @@ public final class PanelColonyFields implements JavaFxComponent {
 
     private void onDragOver(final DragEvent event) {
         clearMovementDropHint();
+        if (clickableArea
+                .isColonyCenter(fieldPoint(event.getX(), event.getY()))) {
+            outsideColony.onDragOver(event);
+            return;
+        }
         final Optional<Unit> unit = ClipboardEval
                 .make(gameModelController.getModel(), event.getDragboard())
                 .getUnit();
@@ -381,6 +390,11 @@ public final class PanelColonyFields implements JavaFxComponent {
 
     private void onDragDropped(final DragEvent event) {
         clearMovementDropHint();
+        if (clickableArea
+                .isColonyCenter(fieldPoint(event.getX(), event.getY()))) {
+            outsideColony.onDragDropped(event);
+            return;
+        }
         event.setDropCompleted(false);
         final Optional<Unit> unit = ClipboardEval
                 .make(gameModelController.getModel(), event.getDragboard())

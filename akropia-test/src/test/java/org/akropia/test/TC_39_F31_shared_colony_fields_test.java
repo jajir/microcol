@@ -330,7 +330,7 @@ public class TC_39_F31_shared_colony_fields_test extends AbstractAkropiaTest {
         colony.verifyWorldUnchanged();
         colony.verifyFieldWorker(0, Location.of(24, 15), 4);
 
-        // The same explanation precedes any last-resident abandonment question.
+        // The outside area still rejects a return without movement.
         colony.moveFieldWorkerOutside(0);
         colony.verifyRejectedWorkerDrop(
                 "The worker does not have enough movement points for this move.");
@@ -338,6 +338,14 @@ public class TC_39_F31_shared_colony_fields_test extends AbstractAkropiaTest {
         colony.verifyWorkerDropDialogVisible(false);
         colony.verifyWorldUnchanged();
         colony.verifyFieldWorker(0, Location.of(24, 15), 4);
+        // The map's town center explains the same rejection without mutation.
+        colony.moveFieldWorkerToTownCenter(0, false);
+        colony.verifyRejectedWorkerDrop(
+                "The worker does not have enough movement points for this move.");
+        org.akropia.page.DialogMessagePage.of(getContext()).close();
+        colony.verifyWorldUnchanged();
+        colony.verifyFieldWorker(0, Location.of(24, 15), 4);
+        colony.verifyWorkerMovementThirds(0, 0);
     }
 
     @Test
@@ -357,4 +365,29 @@ public class TC_39_F31_shared_colony_fields_test extends AbstractAkropiaTest {
         colony.verifyColonyPresent("New Amsterdam", true);
     }
 
+    @Test
+    @Tag("local")
+    void TC_13_town_center_returns_worker_and_cancel_preserves_work()
+            throws Exception {
+        // Open the colony with its sole resident working the western field.
+        final ColonyScreen colony = WelcomePage.of(getContext()).loadGame()
+                .openColonyAt(Location.of(24, 16), "New Amsterdam");
+        colony.verifyWorkerMovementThirds(0, 3);
+        colony.verifyNumberOfUnitsAtPier(1);
+        colony.rememberWorld();
+
+        // Cancel over the town: no movement, work or stock changes.
+        colony.moveFieldWorkerToTownCenter(0, true);
+        colony.verifyWorkerDropDialogVisible(false);
+        colony.verifyWorldUnchanged();
+        colony.verifyFieldWorker(0, Location.of(23, 16), 4);
+
+        // Release over the town: return as a free unit and pay the road cost.
+        colony.moveFieldWorkerToTownCenter(0, false);
+        colony.verifyFieldWorkerReturnedToTown(0, Direction.west);
+        colony.verifyWorkerMovementThirds(0, 2);
+        colony.verifyNumberOfUnitsAtPier(2);
+        colony.verifyColonyPresent("New Amsterdam", true);
+        colony.verifyWarehouseGoods(Goods.of(GoodsType.GRAIN, 100));
+    }
 }

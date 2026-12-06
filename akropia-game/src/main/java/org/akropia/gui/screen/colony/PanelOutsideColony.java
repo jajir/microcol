@@ -77,7 +77,7 @@ final class PanelOutsideColony implements JavaFxComponent {
         });
     }
 
-    private void onDragOver(final DragEvent event) {
+    void onDragOver(final DragEvent event) {
         if (isItUnit(event.getDragboard())) {
             event.acceptTransferModes(TransferMode.MOVE);
             event.consume();
@@ -91,7 +91,7 @@ final class PanelOutsideColony implements JavaFxComponent {
                 .getUnit().isPresent();
     }
 
-    private void onDragDropped(final DragEvent event) {
+    void onDragDropped(final DragEvent event) {
         logger.debug("Object was dropped on panel outside colony.");
         final Optional<Unit> oUnit = ClipboardEval
                 .make(gameModelController.getModel(), event.getDragboard())

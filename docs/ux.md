@@ -2165,6 +2165,17 @@ Lokální ověření R-0409 dne 2026-11-04 zahrnulo EN/CS, B v nabídce i na map
 
 ## Odmítnuté přetažení pracovníka bez pohybu — 2026-11-10
 
+Doplnění schválené 6. prosince 2026: políčko s městem uprostřed mapky
+okolí je také cílem pro návrat pracovníka mezi volné jednotky. Přetažení
+z pracovního pole na město používá stejný přesun jako oblast volných
+jednotek: ukončí práci, zaplatí modelovou cenu pohybu a zobrazí jednotku
+u města. Nejde o přidělení práce na střed; jeho automatická produkce se
+nemění. Escape během tažení ponechá původní stav. Nedostatek pohybu po
+puštění vysvětlí dialog s OK/Esc a zachová práci i zásoby. Odchod posledního
+obyvatele zachová prázdnou kolonii podle stávajících pravidel.
+[Ověření](functional-tests.md#colony-town-center-drop-2026-12-06).
+
+
 Doplnění schválené 21. listopadu 2026: v kolonii lze pracovníka přímo
 přetáhnout z pracovního pole na jiné pracoviště nebo do okolí města, pokud
 model dovolí cíl i cenu přesunu. Před tímto přetažením není nutné samostatně

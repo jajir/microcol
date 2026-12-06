@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.akropia.gui.Point;
 import org.akropia.model.Direction;
 import org.akropia.model.Location;
@@ -37,6 +38,15 @@ public class ClickableAreaTest {
                 arguments(Point.of(15, 105), Optional.of(Direction.southWest)),
                 arguments(Point.of(105, 105), Optional.of(Direction.southEast)),
                 arguments(Point.of(60, 105), Optional.of(Direction.south)));
+    }
+
+    @ParameterizedTest
+    @CsvSource({ "44,60,false", "45,60,true", "60,45,true", "60,60,true",
+            "89,89,true", "90,60,true", "60,90,true", "91,60,false",
+            "60,91,false", "60,44,false", "-1,-1,false", "136,136,false" })
+    void townCenterIsSeparateFromWorkingFields(final int x, final int y,
+            final boolean expected) {
+        assertEquals(expected, clickableArea.isColonyCenter(Point.of(x, y)));
     }
 
     @ParameterizedTest(name = "{index}: location = {0}, isVisible= {1}")

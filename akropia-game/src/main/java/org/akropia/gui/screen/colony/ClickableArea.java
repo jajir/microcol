@@ -33,6 +33,10 @@ final class ClickableArea {
         areas.put(colonyFieldTile, loc);
     }
 
+    boolean isColonyCenter(final Point point) {
+        return ColonyFieldTile.ofLocation(Location.CENTER).isIn(point);
+    }
+
     Optional<Direction> getDirection(final Point point) {
         return areas.entrySet().stream()
                 .filter(entry -> entry.getKey().isIn(point))

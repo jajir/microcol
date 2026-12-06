@@ -1,3 +1,12 @@
+## UC-032/038: návrat pracovníka přetažením na město — 6. prosince 2026
+
+1. Pracovníka z okolního pole lze přetáhnout na střed mapky kolonie a vrátit
+   mezi volné jednotky. Přesun používá stávající pravidla pohybu; zrušení
+   tažení a odmítnutí bez pohybu ponechají původní práci. Prázdné město zůstává.
+2. `TC_39_F31_shared_colony_fields_test/TC_11/13` ověřuje odmítnutí,
+   zrušení i úspěšný návrat. [Průchod hráče](ux.md#odmitnute-pretazeni-pracovnika-bez-pohybu-2026-11-10),
+   [přejímka](functional-tests.md#colony-town-center-drop-2026-12-06).
+
 ## UC-114: čitelná nápověda Poznání — 6. prosince 2026
 
 1. Čtení tématu Poznání vysvětluje sovy a postup získání, uvádí společná
