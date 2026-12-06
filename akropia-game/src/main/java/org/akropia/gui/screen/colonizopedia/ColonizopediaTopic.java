@@ -79,6 +79,18 @@ public enum ColonizopediaTopic {
 
     private boolean referenceMatches(final I18n i18n, final String needle) {
         if (this == KNOWLEDGE) {
+            if (Arrays.stream(new Colonizopedia[] {
+                    Colonizopedia.knowledgeStepsTitle,
+                    Colonizopedia.knowledgeSteps, Colonizopedia.knowledgeCancel,
+                    Colonizopedia.knowledgeRulesTitle,
+                    Colonizopedia.knowledgeRules, Colonizopedia.knowledgePrice,
+                    Colonizopedia.knowledgeIllustrations,
+                    Colonizopedia.knowledgeOverview,
+                    Colonizopedia.knowledgeEffect,
+                    Colonizopedia.knowledgeHistory })
+                    .anyMatch(key -> fold(i18n.get(key)).contains(needle))) {
+                return true;
+            }
             return Arrays.stream(org.akropia.model.Founder.values()).anyMatch(
                     founder -> fold(org.akropia.gui.screen.congress.CongressText
                             .name(i18n, founder)).contains(needle)

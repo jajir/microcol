@@ -1,3 +1,16 @@
+## Menší historické ilustrace v nápovědě — 6. prosince 2026
+
+1. `akropia-game/src/graphics/knowledge-small/` obsahuje 24 skutečných
+   vektorových předloh pro 25 položek poznání. Vycházejí z velkých kreseb;
+   husté nápisy a drobné architektonické linky jsou zjednodušené. Obrys
+   je černý (#000000), 2 logické px při zobrazení 160 × 120, výplně ploché.
+2. Skupina manifestu `knowledge-small` exportuje PNG 320 × 240 do
+   `images/knowledge-small/`. Používá je pouze `KnowledgeReference.createHelpView`;
+   karty Poznání zachovávají dosavadní velké ilustrace.
+3. Opakovatelný export a jeho ověření popisuje [stránka poznání](knowledge.md).
+   Výsledek ve hře a přejímka patří do
+   [funkční evidence](functional-tests.md#knowledge-help-layout-2026-12-06).
+
 <a id="trade-route-paper-tabs-2026-12-05"></a>
 ## Kartotékové záložky obchodní trasy — 5. prosince 2026
 

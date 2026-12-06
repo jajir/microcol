@@ -85,9 +85,19 @@ public class TC_100_F91_colonizopedia_test extends AbstractAkropiaTest {
         help.verifyTopicTitles("Knowledge and historical references");
         help.verifyReferenceRows(25);
         help.verifyKnowledgeReferences();
+        help.verifyKnowledgeIntroduction("How to acquire knowledge",
+                "Shared rules", "the first costs 100 owls");
         help.captureDialog("colonizopediaPage", "knowledge-help-en.png");
+        // The new instructions remain searchable and readable in a smaller
+        // window.
+        help.typeSearch("difficulty factor");
+        help.verifyTopicTitles("Knowledge and historical references");
+        new MainScreenLayoutPage(getContext()).resize(1024, 768);
+        help.verifyKnowledgeReferences();
+        help.captureDialog("colonizopediaPage", "knowledge-help-small-en.png");
         help.scrollReferenceToEnd();
         help.verifyBodyScrolledToEnd();
+        help.captureDialog("colonizopediaPage", "knowledge-help-end-en.png");
         help.closeWithOk();
         help.verifyGameStateUnchanged(before);
     }
@@ -290,7 +300,14 @@ public class TC_100_F91_colonizopedia_test extends AbstractAkropiaTest {
         help.typeSearch("miltiad");
         help.verifyTopicTitles("Poznání a historické předlohy");
         help.verifyKnowledgeReferences();
+        help.verifyKnowledgeIntroduction("Jak získat poznání",
+                "Společná pravidla", "první poznání 100 sov");
         help.captureDialog("colonizopediaPage", "knowledge-help-cs.png");
+        help.typeSearch("koeficientu obtiznosti");
+        help.verifyTopicTitles("Poznání a historické předlohy");
+        new MainScreenLayoutPage(getContext()).resize(1024, 768);
+        help.verifyKnowledgeReferences();
+        help.captureDialog("colonizopediaPage", "knowledge-help-small-cs.png");
 
         // The no-results message and the scoring text are in Czech too.
         help.typeSearch("zzzz");

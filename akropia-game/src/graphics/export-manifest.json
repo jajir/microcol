@@ -991,6 +991,347 @@
           "stroke": "not applicable, historical raster"
         }
       ]
+    },
+    "knowledge-small": {
+      "family": "Compact Knowledge help illustrations",
+      "outputs": [
+        {
+          "output": "knowledge-small/treasury.png",
+          "source": "knowledge-small/treasury.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/helmet.png",
+          "source": "knowledge-small/helmet.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/miltiades.png",
+          "source": "knowledge-small/miltiades.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/wreath.png",
+          "source": "knowledge-small/wreath.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/stamp.png",
+          "source": "knowledge-small/stamp.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/water-clock.png",
+          "source": "knowledge-small/water-clock.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/democracy.png",
+          "source": "knowledge-small/democracy.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/treaty.png",
+          "source": "knowledge-small/treaty.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/tribute.png",
+          "source": "knowledge-small/tribute.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/debt.png",
+          "source": "knowledge-small/debt.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/boundary.png",
+          "source": "knowledge-small/boundary.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/oath.png",
+          "source": "knowledge-small/oath.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/citizenship.png",
+          "source": "knowledge-small/citizenship.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/freedom.png",
+          "source": "knowledge-small/freedom.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/hymns.png",
+          "source": "knowledge-small/hymns.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/antikythera.png",
+          "source": "knowledge-small/antikythera.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/kyrenia.png",
+          "source": "knowledge-small/kyrenia.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/walls.png",
+          "source": "knowledge-small/walls.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/omphalos.png",
+          "source": "knowledge-small/omphalos.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/clay.png",
+          "source": "knowledge-small/clay.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/kiln.png",
+          "source": "knowledge-small/kiln.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/trireme.png",
+          "source": "knowledge-small/trireme.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/torch.png",
+          "source": "knowledge-small/torch.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-small/nike.png",
+          "source": "knowledge-small/nike.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            320,
+            240
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeReference.createHelpView",
+          "display": "160 x 120 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        }
+      ]
     }
   }
 }

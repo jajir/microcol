@@ -1,3 +1,16 @@
+## Nápověda Poznání — 6. prosince 2026
+
+1. Hráč nejprve zjistí, co jsou sovy, kde vznikají a jak potvrdit získání
+   poznání. Pod postupem jsou jediné společné podmínky a vysvětlení ceny.
+2. Katalog odděluje název a účinek poznání od historické inspirace.
+   Menší ilustrace má popisek památky; názvy a nadpisy mají zřetelnou
+   velikostní hierarchii. Článek má omezenou šířku, text se zalamuje.
+3. Hledání zahrnuje nové instrukce. Návrat i Escape zachovávají hru.
+   Jde o uživatelem schválený návrh první ukázkové stránky, nikoli
+   hráčskou studii ani realizaci ostatních návrhů nápovědy.
+4. Obsah a zdroje vlastní [Poznání](knowledge.md); skutečnou přejímku
+   vede [funkční evidence](functional-tests.md#knowledge-help-layout-2026-12-06).
+
 ## Rozpoznání pojmenované jednotky — 6. prosince 2026
 
 1. Hráč potřebuje poznat téhož pracovníka nebo loď po přesunu, výuce a načtení.

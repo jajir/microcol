@@ -50,7 +50,7 @@ final class ColonizopediaTables {
         final GridPane table = new GridPane();
         table.setId("colonizopediaReference");
         final ColumnConstraints nameColumn = new ColumnConstraints();
-        nameColumn.setPrefWidth(topic == ColonizopediaTopic.KNOWLEDGE ? 264
+        nameColumn.setPrefWidth(topic == ColonizopediaTopic.KNOWLEDGE ? 176
                 : topic == ColonizopediaTopic.IDENTITIES ? 128 : 160);
         nameColumn.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         nameColumn.setMaxWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
@@ -58,24 +58,41 @@ final class ColonizopediaTables {
         detailColumn.setHgrow(Priority.ALWAYS);
         detailColumn.setMinWidth(0);
         table.getColumnConstraints().addAll(nameColumn, detailColumn);
-        table.add(cell(topic.getTitle(i18n)), 0, 0);
-        table.add(cell(i18n.get(Colonizopedia.properties)), 1, 0);
+        if (topic != ColonizopediaTopic.KNOWLEDGE) {
+            table.add(cell(topic.getTitle(i18n)), 0, 0);
+            table.add(cell(i18n.get(Colonizopedia.properties)), 1, 0);
+        }
         int row = 1;
         if (topic == ColonizopediaTopic.KNOWLEDGE) {
             for (final org.akropia.model.Founder founder : org.akropia.model.Founder
                     .values()) {
                 final org.akropia.gui.screen.congress.KnowledgeReference reference = org.akropia.gui.screen.congress.KnowledgeReference
                         .of(founder);
-                final ImageView picture = reference.createView(240);
+                final ImageView picture = reference.createHelpView();
                 picture.setAccessibleText(reference.getArtifact(i18n));
-                table.add(cell("", picture), 0, row);
-                final VBox details = cell(CongressText.name(i18n, founder)
-                        + "\n" + CongressText.effect(i18n, founder) + "\n"
-                        + CongressText.rules(i18n, founder) + "\n\n"
-                        + i18n.get(CongressText.requirements) + "\n\n"
-                        + i18n.get(CongressText.history) + ": "
-                        + reference.getArtifact(i18n) + "\n"
-                        + reference.getHistory(i18n));
+                final VBox illustration = cell(reference.getArtifact(i18n),
+                        picture);
+                illustration.getStyleClass().add("knowledge-illustration");
+                table.add(illustration, 0, row);
+                final VBox details = new VBox(6);
+                details.setPadding(new Insets(8));
+                details.getChildren().addAll(
+                        knowledgeLabel(CongressText.name(i18n, founder),
+                                "knowledge-name"),
+                        knowledgeLabel(i18n.get(Colonizopedia.knowledgeEffect),
+                                "knowledge-caption"),
+                        knowledgeLabel(CongressText.effect(i18n, founder),
+                                "knowledge-effect"));
+                final String rules = CongressText.rules(i18n, founder);
+                if (!rules.isEmpty()) {
+                    details.getChildren()
+                            .add(knowledgeLabel(rules, "knowledge-rule"));
+                }
+                details.getChildren().addAll(
+                        knowledgeLabel(i18n.get(Colonizopedia.knowledgeHistory),
+                                "knowledge-history-title"),
+                        knowledgeLabel(reference.getHistory(i18n),
+                                "knowledge-history"));
                 details.setId("knowledgeDetails-" + founder.name());
                 details.getChildren()
                         .add(readingLink(i18n.get(CongressText.wiki),
@@ -364,6 +381,36 @@ final class ColonizopediaTables {
                 + (resource == ResourceOverlay.NONE ? ""
                         : " — " + names.getResourceOverlayName(resource)));
         return canvas;
+    }
+
+    VBox knowledgeIntroduction() {
+        final VBox introduction = new VBox(8,
+                knowledgeLabel(i18n.get(Colonizopedia.knowledgeStepsTitle),
+                        "knowledge-section-title"),
+                knowledgeLabel(i18n.get(Colonizopedia.knowledgeSteps),
+                        "knowledge-steps"),
+                knowledgeLabel(i18n.get(Colonizopedia.knowledgeCancel),
+                        "knowledge-rule"),
+                knowledgeLabel(i18n.get(Colonizopedia.knowledgeRulesTitle),
+                        "knowledge-section-title"),
+                knowledgeLabel(i18n.get(Colonizopedia.knowledgeRules),
+                        "knowledge-rule"),
+                knowledgeLabel(i18n.get(Colonizopedia.knowledgePrice),
+                        "knowledge-rule"),
+                knowledgeLabel(i18n.get(Colonizopedia.knowledgeIllustrations),
+                        "knowledge-rule"),
+                knowledgeLabel(i18n.get(Colonizopedia.knowledgeOverview),
+                        "knowledge-section-title"));
+        introduction.setId("knowledgeIntroduction");
+        return introduction;
+    }
+
+    private Label knowledgeLabel(final String text, final String style) {
+        final Label label = new Label(text);
+        label.setWrapText(true);
+        label.setMaxWidth(Double.MAX_VALUE);
+        label.getStyleClass().add(style);
+        return label;
     }
 
     private VBox cell(final String text, final Node... illustrations) {

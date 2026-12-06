@@ -156,5 +156,21 @@ Zrušením před potvrzením zůstane hra beze změny.</entry>
 <entry key="identity10">Skythové — Severní Černomoří a step; kontakty pobřežních měst s komunitami ve vnitrozemí.</entry>
 <entry key="identity11">Arabové — Arabské a přilehlé pouštní oblasti; oázy, karavanní spojení a přístup k vodě.</entry>
   <entry key="topic_knowledge_title">Poznání a historické předlohy</entry>
-  <entry key="topic_knowledge_body">V agoře vytváříte sovy. V okně Poznání vyberte nabízené poznání a potvrďte jeho získání. Pět oblastí nabízí vždy nejvýše jedno dosud nezískané poznání; nabídka zůstává do získání stejná. Pod každým bonusem najdete podmínky, pravidla a skutečnou historickou předlohu. Obrázky jsou výtvarné interpretace, ne přesné archeologické kopie.</entry>
+  <entry key="topic_knowledge_body">Sovy jsou body poznání. Pracovníci je vytvářejí v agoře a sovy se sčítají za celou vaši civilizaci. Za sovy získáváte poznání a jejich herní výhody.</entry>
+  <entry key="knowledgeStepsTitle">Jak získat poznání</entry>
+  <entry key="knowledgeSteps">1. Otevřete kolonii a přidělte pracovníka do agory.
+2. Shromažďujte sovy vyrobené každý tah.
+3. Otevřete Poznání a vyberte některou z nabídek.
+4. Zkontrolujte účinek a cenu, pak potvrďte získání.</entry>
+  <entry key="knowledgeCancel">Samotný výběr sovy nespotřebuje. Zrušení nebo Escape zavře nabídku bez získání poznání.</entry>
+  <entry key="knowledgeRulesTitle">Společná pravidla</entry>
+  <entry key="knowledgeRules">Potřebujete svou první kolonii, aktuální nabídku, dostatek sov a svůj tah. Každá z pěti oblastí nabízí nejvýše jedno nezískané poznání. Nabídka se mění až po získání.
+Každé poznání získáte jednou. Účinky platí pro celou civilizaci a jednorázové odměny se neopakují. Přebytečné sovy zůstávají. Žádné předchozí poznání se nevyžaduje.</entry>
+  <entry key="knowledgePrice">Cena roste s počtem získaných poznání. Při koeficientu obtížnosti 1 stojí první poznání 100 sov, druhé 200 a třetí 300.
+Přesná cena: zaokrouhlení nahoru (100 × (počet získaných poznání + 1) × koeficient obtížnosti).
+Koeficienty obtížnosti: Objevitel 0,75; Průzkumník 0,90; Dobyvatel 1; Guvernér 1,15; Místokrál 1,30.</entry>
+  <entry key="knowledgeIllustrations">Ilustrace ukazují historické inspirace účinků. Nepředstavují nové budovy ani jednotky a nejsou přesnými archeologickými kopiemi.</entry>
+  <entry key="knowledgeOverview">Přehled poznání</entry>
+  <entry key="knowledgeEffect">Účinek ve hře</entry>
+  <entry key="knowledgeHistory">Historická inspirace</entry>
 </properties>

@@ -250,6 +250,13 @@ public final class ScreenColonizopedia implements GameScreen {
         topicTitle.setVisible(topic != null);
         topicTitle.setManaged(topic != null);
         bodyContent.getChildren().setAll(topicTitle, body);
+        final boolean knowledge = topic == ColonizopediaTopic.KNOWLEDGE;
+        bodyContent.getStyleClass().remove("knowledge-article");
+        bodyContent.setMaxWidth(knowledge ? 960 : Double.MAX_VALUE);
+        if (knowledge) {
+            bodyContent.getStyleClass().add("knowledge-article");
+            bodyContent.getChildren().add(tables.knowledgeIntroduction());
+        }
         if (topic == ColonizopediaTopic.KNOWLEDGE
                 || topic == ColonizopediaTopic.IDENTITIES
                 || topic == ColonizopediaTopic.TERRAIN

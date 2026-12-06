@@ -99,6 +99,19 @@ public enum KnowledgeReference {
         return i18n.get(CongressText.valueOf("history" + name()));
     }
 
+    /**
+     * Compact vector export keeps a two-pixel pen at its native display size.
+     */
+    public ImageView createHelpView() {
+        final ImageView view = new ImageView(new Image(KnowledgeReference.class
+                .getResource("/images/knowledge-small/" + artwork + ".png")
+                .toExternalForm()));
+        view.setFitWidth(160);
+        view.setPreserveRatio(true);
+        view.setId("knowledgeImage-" + name());
+        return view;
+    }
+
     public ImageView createView(final double width) {
         final ImageView view = new ImageView(new Image(KnowledgeReference.class
                 .getResource("/images/knowledge/" + artwork + ".png")

@@ -1,3 +1,13 @@
+## UC-114: čitelná nápověda Poznání — 6. prosince 2026
+
+1. Čtení tématu Poznání vysvětluje sovy a postup získání, uvádí společná
+   pravidla jednou a odděluje herní účinky od historie u všech 25 položek.
+   Hledání pokrývá nový text; návrat nemění partii.
+2. `TC_100_F91_colonizopedia_test` ověřuje českou i anglickou verzi,
+   menší i větší okno, obrázky, odkazy, nové nadpisy a hledání.
+   `TC_56_F47_congress_test` zachovává otevření tématu přímo z Poznání
+   a kontrolu nezměněných sov. [Přejímka](functional-tests.md#knowledge-help-layout-2026-12-06).
+
 ## UC-022/114: vlastní jména jednotek — 6. prosince 2026
 
 1. UC-022 a UC-114 doplňují trvalé jméno lodě nebo kolonisty. Typ a schopnosti

@@ -1,5 +1,27 @@
 # Poznání, agora a historické předlohy
 
+## Čitelnější stránka poznání — 6. prosince 2026
+
+1. Nápověda začíná vysvětlením sov a agory, postupem získání poznání
+   a společnými pravidly včetně ceny, příkladu a koeficientů obtížnosti.
+   Tyto podmínky se uvádějí jednou před katalogem, nikoli u každé položky.
+2. Každé z 25 poznání zachovává herní název, účinek, případné vlastní
+   podmínky a oba odkazy. Nadpisy oddělují **Účinek ve hře** od
+   **Historické inspirace**; popisek pod obrázkem pojmenuje památku.
+   Výslovný úvod vysvětluje, že ilustrace nepřidávají nové budovy ani jednotky.
+3. Čeština i angličtina mají stejnou strukturu. Hledání zahrnuje také nový
+   postup a společná pravidla. Čtení, hledání ani návrat nemění stav hry.
+   Ostatní témata a pravidla získávání poznání se touto úpravou nemění.
+4. Nápověda používá samostatné menší vektorové předlohy
+   `akropia-game/src/graphics/knowledge-small/`: 160 × 120 logických px,
+   PNG exporty 320 × 240. Husté nápisy a drobné stavební detaily jsou
+   zjednodušené, černý obrys zůstává široký 2 logické px. Velké předlohy
+   a obrázky na kartách Poznání zůstávají zachované.
+5. Export a kontrola: `python3 scripts/graphics/export-graphics.py knowledge-small --install`
+   a tentýž příkaz s `--check`. Manifest obsahuje samostatnou skupinu
+   `knowledge-small`. Skutečné výsledky přejímky vlastní
+   [funkční evidence](functional-tests.md#knowledge-help-layout-2026-12-06).
+
 ## Herní pravidla
 
 Dohoda a implementace z 17. listopadu 2026 nahrazují hráčské pojmy Kongres,
@@ -105,8 +127,9 @@ prokázaná technickým exportem.
    Miltiadova přilba vojenské zásluhy. Vazby jsou symbolické.
 4. Export: `python3 scripts/graphics/export-graphics.py knowledge --install`.
    Kontrola shody: stejný příkaz s `--check`. PNG 480 × 360 jsou odvozené
-   exporty pro displeje s vyšší hustotou. Herní nápověda je zobrazuje v šířce
-   240 logických px; karty přizpůsobují velikost dostupnému místu.
+   exporty pro displeje s vyšší hustotou. Původní nápověda je zobrazovala v šířce
+   240 logických px; od 6. prosince používá menší variantu popsanou výše.
+   Karty přizpůsobují velikost dostupnému místu.
 5. Ověření nákupu, bonusů a nápovědy je vedeno v
    [aktuální funkční evidenci](functional-tests.md#knowledge-2026-11-17).
    Starší výsledky zůstávají historickou evidencí původních pravidel.

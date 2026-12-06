@@ -1,3 +1,38 @@
+<a id="knowledge-help-layout-2026-12-06"></a>
+
+## Nápověda Poznání — 6. prosince 2026
+
+1. Rozsah UC-114: společný postup a podmínky jednou nad katalogem,
+   oddělené herní účinky a historie, popisky památek, menší vektorové
+   ilustrace a zachované hledání, odkazy i stav partie v EN/CS.
+2. Cílená přejímka: `TC_100_F91_colonizopedia_test`,
+   `TC_56_F47_congress_test`, `PageVerificationContractTest`.
+   První třída zahrnuje 1440 × 900 a 1024 × 768 pro obě jazykové verze.
+3. Export `knowledge-small --install` a jeho `--check` prošly pro všech
+   24 předloh. Java zdroje používají společný profil Eclipse.
+4. Modelová fáze `20261206T061151Z-3caabe010884` (PID 96539, limit 600 s)
+   prošla po finálním formátování: 4 958 testů, 0 failures/errors/skips.
+   Čekání na zámek 123,384 s, běh runneru 161,275 s; evidence:
+   `target/verification/run-qmgb5nlw/summary.json`. Předchozí běh
+   `20261206T061111Z-558a505a80ce` také prošel 4 958 testy; pro přijetí
+   používáme druhý běh odpovídající formátovaným zdrojům.
+5. Cílené UI `20261206T061559Z-8243270dd9a2` (PID 98739, limit 1 200 s)
+   prošlo: TC100 **12**, TC56 **3**, PageVerificationContractTest **3**,
+   celkem **18 testů, 0 failures/errors/skips**. Čekání na zámek 35,873 s,
+   běh runneru 249,971 s. Čerstvé XML a snímky jsou v
+   `target/docker-ui/run-MIidcu/akropia-test/`.
+6. Ruční kontrola uložených Docker snímků EN/CS v 1440 × 900 a
+   1024 × 768 potvrdila zalamování textu a dostupné posouvání; koncový
+   snímek katalogu ověřil menší kresbu, popisek, samostatné nadpisy a odkazy.
+   Nejde o nativní macOS test ani pozorování skutečného hráče.
+7. Smoke `20261206T062137Z-1a9e212124fb` (PID 99727, watchdog 480 s,
+   přejímací limit 420 s) prošel: **24 testů, 0 failures/errors/skips**,
+   bez čekání na zámek, celkem 294,290 s včetně přípravy a úklidu.
+   Evidence: `target/verification/run-8gasxfkp/summary.json`.
+   Všech 59 změněných zdrojových a datových souborů hry a testů odpovídá
+   ověřenému snapshotu; po přejímce se doplňuje pouze dokumentace.
+   Tento zápis neprokazuje plnou regresi ani publikaci distribuce.
+
 <a id="unit-personal-names-2026-12-06"></a>
 ## Vlastní jména jednotek — 6. prosince 2026
 

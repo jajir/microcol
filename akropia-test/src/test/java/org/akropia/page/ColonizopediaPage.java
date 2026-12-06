@@ -255,8 +255,20 @@ public final class ColonizopediaPage extends AbstractScreen {
         WaitForAsyncUtils.asyncFx(() -> {
             final GridPane table = getNodeFinder()
                     .lookup("#colonizopediaReference").queryAs(GridPane.class);
-            assertEquals((expectedRows + 1) * 2, table.getChildren().size(),
-                    "Every reference row has an image/name and properties cell");
+            assertEquals(expectedRows,
+                    table.getChildren().stream()
+                            .mapToInt(node -> GridPane.getRowIndex(node) == null
+                                    ? 0
+                                    : GridPane.getRowIndex(node))
+                            .max().orElse(0));
+            for (int row = 1; row <= expectedRows; row++) {
+                final int index = row;
+                assertEquals(2, table.getChildren().stream()
+                        .filter(node -> Integer.valueOf(index)
+                                .equals(GridPane.getRowIndex(node)))
+                        .count(),
+                        "Every reference row has an illustration and details");
+            }
             for (final Node node : table.getChildren()) {
                 if (node instanceof Region) {
                     assertTrue(
@@ -844,6 +856,26 @@ public final class ColonizopediaPage extends AbstractScreen {
         return getContext().getClassFromGuice(I18n.class);
     }
 
+    public void verifyKnowledgeIntroduction(final String stepsTitle,
+            final String rulesTitle, final String priceExample) {
+        getRobot().interact(() -> {
+            final VBox introduction = getNodeFinder()
+                    .lookup("#knowledgeIntroduction").queryAs(VBox.class);
+            final String text = introduction.getChildren().stream()
+                    .filter(Labeled.class::isInstance).map(Labeled.class::cast)
+                    .map(Labeled::getText).collect(Collectors.joining("\n"));
+            assertTrue(text.contains(stepsTitle));
+            assertTrue(text.contains(rulesTitle));
+            assertTrue(text.contains(priceExample));
+            assertEquals(1, introduction.getChildren().stream()
+                    .filter(Labeled.class::isInstance).map(Labeled.class::cast)
+                    .filter(label -> label.getText().contains("100 ×"))
+                    .count());
+            assertTrue(introduction.lookupAll(".knowledge-section-title")
+                    .size() >= 3);
+        });
+    }
+
     public void verifyKnowledgeReferences() {
         getRobot().interact(() -> {
             for (final org.akropia.model.Founder founder : org.akropia.model.Founder
@@ -852,7 +884,10 @@ public final class ColonizopediaPage extends AbstractScreen {
                         .lookup("#knowledgeImage-" + founder.name())
                         .queryAs(ImageView.class);
                 assertFalse(image.getImage().isError());
-                assertEquals(240, image.getFitWidth());
+                assertEquals(160, image.getFitWidth());
+                assertEquals(320, image.getImage().getWidth());
+                assertTrue(
+                        image.getImage().getUrl().contains("knowledge-small/"));
                 final javafx.scene.layout.VBox detail = getNodeFinder()
                         .lookup("#knowledgeDetails-" + founder.name())
                         .queryAs(javafx.scene.layout.VBox.class);
@@ -863,8 +898,27 @@ public final class ColonizopediaPage extends AbstractScreen {
                 assertTrue(text
                         .contains(org.akropia.gui.screen.congress.CongressText
                                 .effect(getI18n(), founder)));
-                assertTrue(text.contains("100"),
-                        "Each row explains the acquisition cost");
+                assertFalse(text.contains("100 ×"),
+                        "Shared price is not repeated in each row");
+                assertNotNull(detail.lookup(".knowledge-caption"));
+                assertNotNull(detail.lookup(".knowledge-history-title"));
+                assertTrue(
+                        ((Labeled) detail.lookup(".knowledge-name")).getFont()
+                                .getSize() > ((Labeled) detail
+                                        .lookup(".knowledge-effect")).getFont()
+                                        .getSize());
+                final String caption = ((VBox) image.getParent()).getChildren()
+                        .stream().filter(Labeled.class::isInstance)
+                        .map(Labeled.class::cast).map(Labeled::getText)
+                        .collect(Collectors.joining());
+                assertEquals(org.akropia.gui.screen.congress.KnowledgeReference
+                        .of(founder).getArtifact(getI18n()), caption);
+                final javafx.scene.control.Hyperlink source = getNodeFinder()
+                        .lookup("#knowledgeSource-" + founder.name())
+                        .queryAs(javafx.scene.control.Hyperlink.class);
+                assertEquals(org.akropia.gui.screen.congress.KnowledgeReference
+                        .of(founder).getSource(), source.getUserData());
+                assertNotNull(source.getOnAction());
                 final javafx.scene.control.Hyperlink link = getNodeFinder()
                         .lookup("#knowledgeWiki-" + founder.name())
                         .queryAs(javafx.scene.control.Hyperlink.class);
