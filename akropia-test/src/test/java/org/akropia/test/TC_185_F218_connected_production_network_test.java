@@ -161,8 +161,8 @@ public class TC_185_F218_connected_production_network_test
         route.verifyOpenedFor("Delft");
         route.enterName("Ore Line");
         route.chooseKind(TradeRouteKind.LAND);
-        route.chooseStop(0, NEW_AMSTERDAM_STOP);
-        route.chooseStop(1, DELFT_STOP);
+        route.chooseStartColony("New Amsterdam");
+        route.chooseStop(0, DELFT_STOP);
         route.create();
         route.verifyStoredRoute("Ore Line", TradeRouteKind.LAND,
                 "New Amsterdam", "Delft");
@@ -388,8 +388,8 @@ public class TC_185_F218_connected_production_network_test
         route.open();
         route.enterName("Ore Line");
         route.chooseKind(TradeRouteKind.LAND);
-        route.chooseStop(0, NEW_AMSTERDAM_STOP);
-        route.chooseStop(1, DELFT_STOP);
+        route.chooseStartColony("New Amsterdam");
+        route.chooseStop(0, DELFT_STOP);
         route.create();
         cargo.open();
         cargo.chooseRoute("Ore Line");

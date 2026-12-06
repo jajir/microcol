@@ -41,8 +41,8 @@ public class TC_208_F239_trade_route_full_warehouse_test
     private static final int SPARE_SHIP_ID = 6;
     private static final TradeRouteStop DELFT = TradeRouteStop.ofColony(1);
     private static final TradeRouteStop EUROPE = TradeRouteStop.europe();
-    private static final int EUROPE_STOP = 0;
-    private static final int DELFT_STOP = 1;
+    private static final int EUROPE_STOP = 1;
+    private static final int DELFT_STOP = 0;
 
     @Start
     private void start(final Stage stage) throws Exception {
@@ -60,8 +60,8 @@ public class TC_208_F239_trade_route_full_warehouse_test
         route.open();
         route.enterName("Ore Hold");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.chooseStop(0, EUROPE);
-        route.chooseStop(1, DELFT);
         route.create();
 
         // Delft unloads the ore and loads tools and weapons; the route waits

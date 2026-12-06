@@ -3,7 +3,7 @@
 <properties>
   <entry key="open">Trade route…</entry>
   <entry key="title">Trade route from %s</entry>
-  <entry key="rule">Name the route, choose land or sea transport, then pick reachable stops in order; another row appears after each choice. Land routes use colonies only; sea routes need a coastal port and may include Home port. Creating a route moves no unit and transfers no goods.</entry>
+  <entry key="rule">Choose land or sea transport, name the route, then choose its stops in order, starting with a colony. Changing transport clears all stops but keeps the name. Sea routes use coastal ports and may include Home port. Creating a route moves no unit and transfers no goods.</entry>
   <entry key="nameLabel">Route name</entry>
   <entry key="kindLabel">Transport</entry>
   <entry key="land">Land (wagon)</entry>

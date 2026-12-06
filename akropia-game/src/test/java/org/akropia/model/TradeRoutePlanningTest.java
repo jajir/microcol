@@ -182,6 +182,43 @@ class TradeRoutePlanningTest {
     }
 
     @Test
+    void homePortRouteDoesNotRequireTheUnrelatedDefaultArrivalSquare() {
+        final Model original = load(fixture(po -> {
+        }).getModel());
+        final Location defaultArrival = original.getHighSea()
+                .getDefaultArrivalLocation().orElseThrow();
+        final Model model = load(
+                fixture(po -> hideFromDutch(po, defaultArrival)).getModel());
+        final Player owner = dutch(model);
+        final TradeRouteStop port = TradeRouteStop.ofColony(DELFT);
+        final TradeRouteStop home = TradeRouteStop.europe();
+        assertFalse(owner.isVisible(defaultArrival));
+        assertTrue(model.getTradeRouteStopOptions(owner, TradeRouteKind.SEA,
+                DELFT, List.of()).contains(home));
+        assertTrue(model.getTradeRouteStopOptions(owner, TradeRouteKind.SEA,
+                DELFT, List.of(home)).contains(port));
+        assertTrue(model.getTradeRouteProblem(owner, "Home lane",
+                TradeRouteKind.SEA, DELFT, List.of(port, home)).isEmpty());
+        final TradeRoute route = model.createTradeRoute(owner, "Home lane",
+                TradeRouteKind.SEA, DELFT, List.of(port, home));
+        assertEquals(List.of(port, home), route.getStops());
+        final TradeRoutePreview preview = model.getTradeRoutePreview(owner,
+                route);
+        assertEquals(2, preview.getLegs().size());
+        for (final TradeRoutePreview.Leg leg : preview.getLegs()) {
+            assertFalse(leg.getPaths().isEmpty());
+            for (final TradeRoutePreview.LegPath path : leg.getPaths()) {
+                assertFalse(path.getSquares().contains(defaultArrival));
+                assertTrue(
+                        path.getSquares().stream().allMatch(owner::isVisible));
+            }
+        }
+        final Model restored = load(model.save());
+        assertEquals(List.of(port, home),
+                restored.getTradeRoutes(dutch(restored)).get(0).getStops());
+    }
+
+    @Test
     void longerCheaperRoadIsShownAndTheAssignedWagonWalksIt() {
         final Model model = load(
                 fixture(TradeRoutePlanningTest::colonistToWagon).getModel());

@@ -1,3 +1,45 @@
+## Trade route creation — 2026-12-06
+
+1. Scope: UC-029 creation order, clearing all stops on transport changes,
+   first colony in the stored order, and Home port availability/preview without
+   requiring the unrelated default arrival square. Existing ship navigation and
+   cargo outcomes remain covered by their functional neighborhood.
+2. Final-source model/JUnit acceptance passed **4,978 tests**, zero failures,
+   errors or skips, in **159.263 s** including runner preparation/cleanup
+   (600 s watchdog). Reports: `target/verification/run-r9ikdr86/summary.json`;
+   completion `20261206T095243Z-28a1e3ca87ab`. The earlier source also passed
+   4,978 tests (`run-8x1873v5`, completion `20261206T094920Z-eb6f1a9f6ee8`).
+3. Initial targeted Docker/Xvfb run `target/docker-ui/run-Vwp6PZ`
+   (completion `20261206T095548Z-d3a7bb9469fd`) completed **39 tests** in
+   **1,055.316 s** with **3 failures**, zero errors/skips. It remains failed:
+   TC116/09 expected the status without “are”; TC117/02 and /05 still addressed
+   Home port at its former index. Only those test expectations were corrected;
+   gameplay source and page helpers were unchanged.
+4. The unchanged TC118 (5), TC119 (10), TC185 (2), TC206 (1), TC207 (1),
+   TC208 (1) and TC209 (1) reports retain **21 passing tests**, zero
+   failures/errors/skips. The complete TC116 (9), TC117 (6) and
+   `PageVerificationContractTest` (3) rerun passed **18 tests**, zero
+   failures/errors/skips, in **400.436 s** (1,800 s watchdog):
+   `target/docker-ui/run-bkZyoP`, completion `20261206T101420Z-1b05b0efc364`.
+   Together these reports accept **39 distinct targeted tests**; the earlier
+   failed run is not relabeled. The final model result remains applicable.
+5. Docker captures `trade-route-new-sea.png` and `trade-route-editor-czech.png`
+   in that run were visually inspected: transport precedes the name, colony is
+   station 1, Home port is station 2, and text/actions fit in both languages.
+6. Fixed smoke/support acceptance passed **24 tests**, zero failures, errors
+   or skips, in **286.001 s** including preparation/cleanup, within the
+   **420 s** acceptance budget (480 s runner watchdog). Reports:
+   `target/verification/run-_efmayti/summary.json`; completion
+   `20261206T102212Z-59f29fbd8765`. Its manifest and command record the exact
+   fixed selection; all 15 changed Java/resource/test files match its source
+   snapshot. Final game/model files also match the accepted model snapshot.
+7. Shared Eclipse formatting was applied to every changed Java file. Final
+   documentation consistency tests, name audit and strict MkDocs passed;
+   logs are under `target/trade-route-creation/`. Local acceptance covers the
+   scoped source based on `d2383afe856e8ae38c4961a6a268482da5ffdb7f`.
+   No full local regression, remote CI inspection or distribution publication
+   verification was performed.
+
 <a id="worker-labels-2026-12-06"></a>
 ## Jména pracovníků v celém rozhraní — 6. prosince 2026
 

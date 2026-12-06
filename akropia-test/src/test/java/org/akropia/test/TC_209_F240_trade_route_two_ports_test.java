@@ -62,14 +62,13 @@ public class TC_209_F240_trade_route_two_ports_test
         // planner's bar.
         planner.open();
         planner.newRoute();
-        route.chooseStartColony("Delft");
         route.enterName("Bay Run");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.chooseStop(0, NEW_AMSTERDAM);
-        route.chooseStop(1, DELFT);
         route.create();
-        route.verifyStoredRoute("Bay Run", TradeRouteKind.SEA, "New Amsterdam",
-                "Delft");
+        route.verifyStoredRoute("Bay Run", TradeRouteKind.SEA, "Delft",
+                "New Amsterdam");
 
         // Without a carrier the sea route still shows only sea paths.
         planner.chooseRoute("Bay Run");

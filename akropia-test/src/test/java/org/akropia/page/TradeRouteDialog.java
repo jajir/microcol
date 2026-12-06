@@ -13,6 +13,7 @@ import org.testfx.util.WaitForAsyncUtils;
 
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
+import javafx.scene.control.RadioButton;
 import javafx.scene.input.KeyCode;
 
 /**
@@ -38,11 +39,7 @@ public final class TradeRouteDialog extends AbstractScreen {
     }
 
     public void chooseKind(final TradeRouteKind kind) {
-        getRobot().clickOn(kindBox()).push(KeyCode.HOME);
-        if (kind == TradeRouteKind.SEA) {
-            getRobot().push(KeyCode.DOWN);
-        }
-        getRobot().push(KeyCode.ENTER);
+        getRobot().clickOn(kindButton(kind));
         WaitForAsyncUtils.waitForFxEvents();
     }
 
@@ -103,8 +100,11 @@ public final class TradeRouteDialog extends AbstractScreen {
         return getNodeFinder().lookup("#tradeRouteStartColony").queryComboBox();
     }
 
-    private ComboBox<TradeRouteKind> kindBox() {
-        return getNodeFinder().lookup("#tradeRouteKind").queryComboBox();
+    private RadioButton kindButton(final TradeRouteKind kind) {
+        return getNodeFinder()
+                .lookup(kind == TradeRouteKind.SEA ? "#tradeRouteSea"
+                        : "#tradeRouteLand")
+                .queryAs(RadioButton.class);
     }
 
     private ComboBox<TradeRouteStop> stopBox(final int row) {
@@ -123,8 +123,9 @@ public final class TradeRouteDialog extends AbstractScreen {
     }
 
     public void verifyOpenedFor(final String colonyName) {
-        assertEquals("Trade route from " + colonyName,
+        assertEquals("New trade route",
                 getLabeledById("tradeRouteTitle").getText());
+        assertEquals(colonyName, startBox().getValue().getName());
     }
 
     public void verifyTitle(final String expected) {
@@ -144,7 +145,7 @@ public final class TradeRouteDialog extends AbstractScreen {
     }
 
     public void verifyKind(final TradeRouteKind expected) {
-        assertEquals(expected, kindBox().getValue());
+        assertTrue(kindButton(expected).isSelected());
     }
 
     /**
@@ -154,7 +155,8 @@ public final class TradeRouteDialog extends AbstractScreen {
     public void verifyStartColony(final String expectedChosen,
             final String... expectedOffered) {
         assertTrue(startBox().isVisible());
-        assertEquals(expectedChosen, startBox().getValue().getName());
+        assertEquals(expectedChosen, startBox().getValue() == null ? null
+                : startBox().getValue().getName());
         assertEquals(List.of(expectedOffered), startBox().getItems().stream()
                 .map(Colony::getName).collect(Collectors.toList()));
     }
@@ -164,12 +166,41 @@ public final class TradeRouteDialog extends AbstractScreen {
                 .map(this::label).collect(Collectors.toList()));
     }
 
-    /** A reopened editor starts a new draft with no stop chosen. */
+    /** A reopened editor clears the name and all subsequent stops. */
     public void verifyNoStopsChosen() {
-        for (int row = 0; row < 4; row++) {
-            assertNull(stopBox(row).getValue(), "stop row " + row);
-        }
+        verifyEmptySubsequentStops();
         assertEquals("", name().getText());
+    }
+
+    private void verifyEmptySubsequentStops() {
+        for (final javafx.scene.Node node : getNodeFinder()
+                .lookup(node -> node.getId() != null
+                        && node.getId().matches("tradeRouteStop[0-9]+"))
+                .queryAll()) {
+            assertNull(((ComboBox<?>) node).getValue());
+        }
+    }
+
+    public void verifyDraftCleared(final String expectedName) {
+        assertNull(startBox().getValue());
+        verifyEmptySubsequentStops();
+        assertEquals(expectedName, name().getText());
+        verifyCreateEnabled(false);
+    }
+
+    public void verifyStopChosen(final int row, final TradeRouteStop expected) {
+        assertEquals(expected, stopBox(row).getValue());
+    }
+
+    public void verifyFormOrder() {
+        final RadioButton sea = kindButton(TradeRouteKind.SEA);
+        assertTrue(sea.localToScene(sea.getBoundsInLocal()).getMaxY() < name()
+                .localToScene(name().getBoundsInLocal()).getMinY());
+        assertTrue(name().localToScene(name().getBoundsInLocal())
+                .getMaxY() < startBox()
+                        .localToScene(startBox().getBoundsInLocal()).getMinY());
+        assertEquals("Stop 1", startBox().getAccessibleText());
+        assertEquals("Stop 2", stopBox(0).getAccessibleText());
     }
 
     public void verifyMessage(final String expected) {

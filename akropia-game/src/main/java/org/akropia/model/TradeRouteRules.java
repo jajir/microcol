@@ -3,6 +3,7 @@ package org.akropia.model;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -41,7 +42,9 @@ final class TradeRouteRules {
                         && (from.isEurope() || to.isEurope())) {
             return false;
         }
-        final Optional<Location> start = originOf(owner, kind, from);
+        final Optional<Location> start = from.isEurope()
+                ? homePortReturnOrigin(owner, to)
+                : colonySquare(owner, kind, from);
         if (start.isEmpty()) {
             return false;
         }
@@ -53,19 +56,23 @@ final class TradeRouteRules {
                 && reaches(owner, kind, start.get(), goal.get()::equals);
     }
 
-    /** Colony square, or the arrival square for a leg leaving Europe. */
-    private Optional<Location> originOf(final Player owner,
-            final TradeRouteKind kind, final TradeRouteStop from) {
-        if (from.isEurope()) {
-            return model.getHighSea().getDefaultArrivalLocation();
+    /** A route without a carrier can return along its port's known sea lane. */
+    Optional<Location> homePortReturnOrigin(final Player owner,
+            final TradeRouteStop port) {
+        final Optional<Location> colony = colonySquare(owner,
+                TradeRouteKind.SEA, port);
+        if (colony.isEmpty() || !owner.isVisible(colony.get())) {
+            return Optional.empty();
         }
-        return colonySquare(owner, kind, from);
+        final List<Location> path = new PathFinder(
+                MovementProfile.of(model, UnitType.GALLEON, owner), true,
+                owner::isVisible)
+                .findNearest(colony.get(), this::isDepartureSquare);
+        return path == null || path.isEmpty() ? Optional.empty()
+                : Optional.of(path.get(path.size() - 1));
     }
 
-    /**
-     * Owned colony square; a sea route also needs the colony to be a coastal
-     * port of the owner. The route preview uses the same test.
-     */
+    /** Owned colony square; a sea route also needs an owned coastal port. */
     Optional<Location> colonySquare(final Player owner,
             final TradeRouteKind kind, final TradeRouteStop stop) {
         return model.getColonyById(stop.getColonyId())

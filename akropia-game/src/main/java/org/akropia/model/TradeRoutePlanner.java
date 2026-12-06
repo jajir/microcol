@@ -160,7 +160,8 @@ final class TradeRoutePlanner {
     private Optional<TradeRoutePreview.LegPath> path(final Player owner,
             final Transport transport, final TradeRouteStop from,
             final TradeRouteStop to, final UnitWithCargo carrier) {
-        final Optional<Location> start = from.isEurope() ? returnOrigin(carrier)
+        final Optional<Location> start = from.isEurope()
+                ? returnOrigin(carrier, owner, to)
                 : rules.colonySquare(owner, transport.kind, from);
         if (start.isEmpty() || !owner.isVisible(start.get())) {
             return Optional.empty();
@@ -193,13 +194,14 @@ final class TradeRoutePlanner {
     }
 
     /**
-     * The assigned ship's real return square, or the default arrival square for
-     * a route without a ship.
+     * The assigned ship's real return square, or a known lane of the
+     * destination port for a route without a ship.
      */
-    private Optional<Location> returnOrigin(final UnitWithCargo carrier) {
+    private Optional<Location> returnOrigin(final UnitWithCargo carrier,
+            final Player owner, final TradeRouteStop to) {
         if (carrier instanceof Ship) {
             return navigator.returnOrigin((Ship) carrier);
         }
-        return model.getHighSea().getDefaultArrivalLocation();
+        return rules.homePortReturnOrigin(owner, to);
     }
 }

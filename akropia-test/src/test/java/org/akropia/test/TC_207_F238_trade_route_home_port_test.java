@@ -38,8 +38,8 @@ public class TC_207_F238_trade_route_home_port_test
     private static final int GALLEON_ID = 3;
     private static final TradeRouteStop DELFT = TradeRouteStop.ofColony(1);
     private static final TradeRouteStop EUROPE = TradeRouteStop.europe();
-    private static final int EUROPE_STOP = 0;
-    private static final int DELFT_STOP = 1;
+    private static final int EUROPE_STOP = 1;
+    private static final int DELFT_STOP = 0;
 
     @Start
     private void start(final Stage stage) throws Exception {
@@ -57,8 +57,8 @@ public class TC_207_F238_trade_route_home_port_test
         route.open();
         route.enterName("Arms Run");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.chooseStop(0, EUROPE);
-        route.chooseStop(1, DELFT);
         route.create();
 
         // At the home port the ore is sold and weapons are bought; the

@@ -1921,3 +1921,17 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
 2. `TC_191_F224_session_menu_test` TC09/10/21 ověřují dostupnost, klávesnici
    a změnu katalogu; TC83/01 a TC21/13/14/17 kontrolují rozložení a navigaci.
    Skutečné výsledky vlastní [funkční evidence](functional-tests.md#menu-save-availability-2026-12-06).
+
+
+## Založení obchodní trasy — 6. prosince 2026
+
+1. UC-029: `TC_116_F107_trade_route_creation_test.TC_09_transport_change_clears_all_stations_but_keeps_the_name`
+   ověřuje pořadí radio buttons → název → zastávky, filtrování prvního přístavu,
+   vymazání celé trasy v obou směrech změny dopravy, zachování názvu a vytvoření
+   dvouzastávkové trasy kolonie–Home port s dosažitelným mapovým náhledem.
+2. Stávající TC116 zachovává validaci názvu, zrušení, uložení/Continue,
+   češtinu a více než čtyři zastávky. TC117–119 a TC185/207–209 používají
+   explicitní pořadí nového formuláře a zachovávají kontrolu nákladu,
+   přiřazení a průjezdu. `TradeRoutePlanningTest` pokrývá neprozkoumaný výchozí
+   příjezdový bod mimo dostupnou trasu. [Výsledky](functional-tests.md#trade-route-creation-2026-12-06)
+   nerozšiřují tvrzení o plné regresi.

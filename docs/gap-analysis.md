@@ -367,6 +367,19 @@ See [local acceptance evidence](functional-tests.md#depot-empty-states-and-plow-
 
 ### Automated trade routes
 
+Creation refinement agreed **2026-12-06**: transport radio buttons precede the
+name and ordered stops; the first stop is the selected owned colony. Changing
+transport clears every staged stop, including that colony, and retains the name.
+The saved order is the displayed order. A colony–Home port cycle needs only those
+two stops. For a route without a carrier, Home port return availability and its
+map preview use a known departure lane reachable from the destination coastal
+port, not an unrelated default map arrival square. The actual assigned ship
+continues to use its recorded departure square (or its existing default when it
+has never departed); this change does not teleport ships or bypass exploration,
+movement, ownership or port checks. See [creation UX](ux.md#planovani-obchodnich-tras)
+and [local evidence](functional-tests.md#trade-route-creation-2026-12-06).
+
+
 **Agreed 2026-12-02 — ordinary starting stop:** creating a route includes the starting colony in the ordinary stop list, once if already explicitly selected. There is no separate saved origin or hidden approach leg. Reordering, cargo policies, replacement and removal treat this stop like every other stop. Preview and carrier travel follow the same saved cycle. Map selection and hover hit only the rendered stroke (including its outline); a single click shows the route in the right panel, and a double-click opens its editor. Overlap cycling applies only where strokes overlap.
 
 

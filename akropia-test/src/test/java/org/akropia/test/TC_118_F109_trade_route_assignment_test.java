@@ -83,8 +83,8 @@ public class TC_118_F109_trade_route_assignment_test
         route.open();
         route.enterName("Ore Cart");
         route.chooseKind(TradeRouteKind.LAND);
-        route.chooseStop(0, DELFT);
-        route.chooseStop(1, NEW_AMSTERDAM);
+        route.chooseStartColony("Delft");
+        route.chooseStop(0, NEW_AMSTERDAM);
         route.create();
         route.verifyStoredRoute("Ore Cart", TradeRouteKind.LAND, "Delft",
                 "New Amsterdam");
@@ -252,8 +252,8 @@ public class TC_118_F109_trade_route_assignment_test
         route.open();
         route.enterName("Unused Cart");
         route.chooseKind(TradeRouteKind.LAND);
-        route.chooseStop(0, DELFT);
-        route.chooseStop(1, NEW_AMSTERDAM);
+        route.chooseStartColony("Delft");
+        route.chooseStop(0, NEW_AMSTERDAM);
         route.create();
 
         // Everything is chosen, but the player closes the dialog.
@@ -289,8 +289,8 @@ public class TC_118_F109_trade_route_assignment_test
         route.open();
         route.enterName("Povozová cesta");
         route.chooseKind(TradeRouteKind.LAND);
-        route.chooseStop(0, DELFT);
-        route.chooseStop(1, NEW_AMSTERDAM);
+        route.chooseStartColony("Delft");
+        route.chooseStop(0, NEW_AMSTERDAM);
         route.create();
 
         // The waiting wagon and its reason are readable in Czech.
@@ -345,8 +345,8 @@ public class TC_118_F109_trade_route_assignment_test
         // A second route over the same towns, created from the bar.
         planner.newRoute();
         route.enterName("Ore Cart");
-        route.chooseStop(0, DELFT);
-        route.chooseStop(1, NEW_AMSTERDAM);
+        route.chooseStartColony("Delft");
+        route.chooseStop(0, NEW_AMSTERDAM);
         route.create();
         route.verifyStoredRoute("Ore Cart", TradeRouteKind.LAND, "Delft",
                 "New Amsterdam");

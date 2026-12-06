@@ -27,16 +27,16 @@ import javafx.css.PseudoClass;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 
 /**
- * Editor for one new trade route from an owned colony. Opened from a colony it
- * starts there; opened from the map planner the player also chooses the
- * starting colony. Every choice comes from the model; the dialog only stages it
- * and reports the model's first refusal.
+ * Stages a new route with transport, name and ordered stops. The first stop is
+ * an owned colony; model validation remains authoritative.
  */
 public final class DialogTradeRoute extends AbstractMessageWindow {
 
@@ -45,20 +45,21 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
      * further row appears whenever every row is chosen and another legal stop
      * remains.
      */
-    private static final int STOP_ROWS = 4;
+    private static final int STOP_ROWS = 1;
 
     private final GameModelController game;
     private final I18n i18n;
     private final Label caption = new Label();
     private final Label existing = new Label();
     private final Label message = new Label();
-    private final Label start = new Label();
     private final Label startPickLabel = new Label();
-    /** Starting colony, offered only when the editor opens from the map. */
+    /** First stop in the route, always an owned colony. */
     private final ComboBox<Colony> startBox = new ComboBox<>();
     private final HBox startPick;
     private final TextField name = new TextField();
-    private final ComboBox<TradeRouteKind> kind = new ComboBox<>();
+    private final ToggleGroup kind = new ToggleGroup();
+    private final RadioButton sea = new RadioButton();
+    private final RadioButton land = new RadioButton();
     private final List<ComboBox<TradeRouteStop>> stops = new ArrayList<>();
     private final Button create = ActionButtons.button(ButtonIcon.ADD);
     private final Button cancel = ActionButtons.button(ButtonIcon.CANCEL);
@@ -85,7 +86,6 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         caption.setWrapText(true);
         rule.setWrapText(true);
         rule.setMaxWidth(480);
-        start.setId("tradeRouteStart");
         existing.setId("tradeRouteExisting");
         existing.setWrapText(true);
         existing.setMaxWidth(480);
@@ -98,27 +98,27 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         name.textProperty().addListener((observable, previous, current) -> {
             validate();
         });
-        kind.setId("tradeRouteKind");
-        kind.getItems().setAll(TradeRouteKind.values());
-        kind.setConverter(new StringConverter<TradeRouteKind>() {
-            @Override
-            public String toString(final TradeRouteKind value) {
-                return value == null ? ""
-                        : i18n.get(value == TradeRouteKind.LAND
-                                ? TradeRouteText.land
-                                : TradeRouteText.sea);
-            }
-
-            @Override
-            public TradeRouteKind fromString(final String value) {
-                throw new UnsupportedOperationException();
-            }
-        });
-        kind.setOnAction(event -> {
-            if (!refreshing) {
-                refreshStops();
-            }
-        });
+        sea.setId("tradeRouteSea");
+        land.setId("tradeRouteLand");
+        sea.setToggleGroup(kind);
+        land.setToggleGroup(kind);
+        kind.selectedToggleProperty()
+                .addListener((observable, previous, current) -> {
+                    if (!refreshing) {
+                        refreshing = true;
+                        try {
+                            startBox.setValue(null);
+                            colony = null;
+                            refreshStartOptions();
+                            for (final ComboBox<TradeRouteStop> box : stops) {
+                                box.setValue(null);
+                            }
+                        } finally {
+                            refreshing = false;
+                        }
+                        refreshStops();
+                    }
+                });
         startBox.setId("tradeRouteStartColony");
         startPickLabel.setLabelFor(startBox);
         startBox.setConverter(new StringConverter<Colony>() {
@@ -139,14 +139,14 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
             }
         });
         startPick = new HBox(12, startPickLabel, startBox);
-        startPick.managedProperty().bind(startPick.visibleProperty());
-        start.managedProperty().bind(start.visibleProperty());
-        final VBox root = new VBox(10, caption, rule, start, startPick,
-                existing, nameLabel, name, kindLabel, kind);
+        final HBox transport = new HBox(12, sea, land);
+        transport.setId("tradeRouteKind");
+        final VBox root = new VBox(10, caption, rule, kindLabel, transport,
+                nameLabel, name, startPick);
         for (int index = 0; index < STOP_ROWS; index++) {
             addStopRow();
         }
-        root.getChildren().add(stopRows);
+        root.getChildren().addAll(stopRows, existing);
         cancel.setId("tradeRouteCancel");
         cancel.setCancelButton(true);
         cancel.setOnAction(event -> close());
@@ -165,15 +165,13 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         final Label label = new Label();
         stopLabels.add(label);
         if (model != null) {
-            final String text = i18n.get(TradeRouteText.stopLabel, index + 1);
+            final String text = i18n.get(TradeRouteText.stopLabel, index + 2);
             label.setText(text);
             stops.get(index).setAccessibleText(text);
         }
-        stopRows.getChildren().add(new HBox(12, label, stops.get(index)));
-        // A grown list keeps the dialog large enough for its last row.
-        if (getScene() != null && getScene().getWindow() != null) {
-            getScene().getWindow().sizeToScene();
-        }
+        final HBox row = new HBox(12, label, stops.get(index));
+        row.managedProperty().bind(row.visibleProperty());
+        stopRows.getChildren().add(row);
     }
 
     private ComboBox<TradeRouteStop> makeStopBox(final int index) {
@@ -212,12 +210,14 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         nameLabel.setText(i18n.get(TradeRouteText.nameLabel));
         name.setAccessibleText(nameLabel.getText());
         kindLabel.setText(i18n.get(TradeRouteText.kindLabel));
+        sea.setText(i18n.get(TradeRouteText.sea));
+        land.setText(i18n.get(TradeRouteText.land));
         cancel.setText(i18n.get(TradeRouteText.cancel));
         create.setText(i18n.get(TradeRouteText.create));
-        startPickLabel.setText(i18n.get(TradeRouteText.startPickLabel));
+        startPickLabel.setText(i18n.get(TradeRouteText.stopLabel, 1));
         startBox.setAccessibleText(startPickLabel.getText());
         for (int index = 0; index < stops.size(); index++) {
-            final String text = i18n.get(TradeRouteText.stopLabel, index + 1);
+            final String text = i18n.get(TradeRouteText.stopLabel, index + 2);
             stopLabels.get(index).setText(text);
             stops.get(index).setAccessibleText(text);
         }
@@ -233,13 +233,9 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         this.model = game.getModel();
         this.player = game.getHumanPlayer();
         translate();
-        setTitle(i18n.get(TradeRouteText.title, start.getName()));
-        caption.setText(i18n.get(TradeRouteText.title, start.getName()));
-        this.start
-                .setText(i18n.get(TradeRouteText.startLabel, start.getName()));
-        this.start.setVisible(true);
-        startPick.setVisible(false);
-        open(start, false);
+        setTitle(i18n.get(TradeRouteText.newTitle));
+        caption.setText(i18n.get(TradeRouteText.newTitle));
+        open(start);
     }
 
     /**
@@ -254,17 +250,8 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         translate();
         setTitle(i18n.get(TradeRouteText.newTitle));
         caption.setText(i18n.get(TradeRouteText.newTitle));
-        this.start.setVisible(false);
-        startPick.setVisible(true);
         final List<Colony> owned = model.getColonies(player);
-        refreshing = true;
-        try {
-            startBox.getItems().setAll(owned);
-            startBox.setValue(owned.isEmpty() ? null : owned.get(0));
-        } finally {
-            refreshing = false;
-        }
-        open(startBox.getValue(), true);
+        open(owned.isEmpty() ? null : owned.get(0));
     }
 
     /**
@@ -275,7 +262,7 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         return Optional.ofNullable(created);
     }
 
-    private void open(final Colony first, final boolean pickStart) {
+    private void open(final Colony first) {
         this.colony = first;
         this.created = null;
         final List<TradeRoute> routes = model.getTradeRoutes(player);
@@ -288,7 +275,9 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         refreshing = true;
         try {
             name.setText("");
-            kind.setValue(TradeRouteKind.LAND);
+            land.setSelected(true);
+            refreshStartOptions();
+            startBox.setValue(first);
             while (stops.size() > STOP_ROWS) {
                 stops.remove(stops.size() - 1);
                 stopLabels.remove(stopLabels.size() - 1);
@@ -303,14 +292,19 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
             refreshing = false;
         }
         refreshStops();
-        Platform.runLater(() -> {
-            if (pickStart) {
-                startBox.requestFocus();
-            } else {
-                name.requestFocus();
-            }
-        });
+        Platform.runLater(() -> land.requestFocus());
         showAndWait();
+    }
+
+    private TradeRouteKind selectedKind() {
+        return sea.isSelected() ? TradeRouteKind.SEA : TradeRouteKind.LAND;
+    }
+
+    private void refreshStartOptions() {
+        startBox.getItems().setAll(model.getColonies(player).stream()
+                .filter(value -> selectedKind() == TradeRouteKind.LAND || model
+                        .isOwnedCoastalPort(player, value.getLocation()))
+                .collect(Collectors.toList()));
     }
 
     /**
@@ -321,8 +315,10 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         refreshing = true;
         try {
             final List<TradeRouteStop> chain = new ArrayList<>();
-            boolean open = true;
-            for (final ComboBox<TradeRouteStop> box : stops) {
+            boolean open = colony != null;
+            for (int index = 0; index < stops.size(); index++) {
+                final ComboBox<TradeRouteStop> box = stops.get(index);
+                stopRows.getChildren().get(index).setVisible(open);
                 if (!open) {
                     box.getItems().clear();
                     box.setValue(null);
@@ -331,8 +327,8 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
                 }
                 final TradeRouteStop previous = box.getValue();
                 final List<TradeRouteStop> options = colony == null ? List.of()
-                        : model.getTradeRouteStopOptions(player,
-                                kind.getValue(), colony.getId(), chain);
+                        : model.getTradeRouteStopOptions(player, selectedKind(),
+                                colony.getId(), chain);
                 box.getItems().setAll(options);
                 box.setValue(options.contains(previous) ? previous : null);
                 box.setDisable(false);
@@ -344,22 +340,26 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
             }
             // Every row is chosen: offer one more while a legal stop remains.
             if (open && colony != null
-                    && !model.getTradeRouteStopOptions(player, kind.getValue(),
+                    && !model.getTradeRouteStopOptions(player, selectedKind(),
                             colony.getId(), chain).isEmpty()) {
                 addStopRow();
                 final ComboBox<TradeRouteStop> next = stops
                         .get(stops.size() - 1);
                 next.getItems().setAll(model.getTradeRouteStopOptions(player,
-                        kind.getValue(), colony.getId(), chain));
+                        selectedKind(), colony.getId(), chain));
             }
         } finally {
             refreshing = false;
         }
         validate();
+        getScene().getWindow().sizeToScene();
     }
 
     private List<TradeRouteStop> chosenChain() {
         final List<TradeRouteStop> chain = new ArrayList<>();
+        if (colony != null) {
+            chain.add(TradeRouteStop.ofColony(colony.getId()));
+        }
         for (final ComboBox<TradeRouteStop> box : stops) {
             if (box.getValue() == null) {
                 break;
@@ -370,18 +370,23 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
     }
 
     private boolean validate() {
-        if (model == null || player == null || kind.getValue() == null) {
+        if (model == null || player == null) {
             return false;
         }
         if (colony == null) {
-            // Opened from the map without any owned colony to start from.
-            message.setText(i18n.get(TradeRouteText.noStartColony));
+            // A transport change leaves the first station unselected.
+            message.setText(
+                    startBox.getItems().isEmpty()
+                            ? i18n.get(selectedKind() == TradeRouteKind.SEA
+                                    ? TradeRouteText.startNotPort
+                                    : TradeRouteText.noStartColony)
+                            : "");
             create.setDisable(true);
             return false;
         }
         final Optional<TradeRouteProblem> problem = model.getTradeRouteProblem(
-                player, name.getText(), kind.getValue(), colony.getId(),
-                chosenChain());
+                player, name.getText(), selectedKind(), colony.getId(),
+                stops.get(0).getValue() == null ? List.of() : chosenChain());
         // An empty stop list is simply not finished yet; no error is shown.
         final Optional<TradeRouteProblem> shown = problem
                 .filter(value -> value != TradeRouteProblem.STOP_COUNT);
@@ -427,7 +432,7 @@ public final class DialogTradeRoute extends AbstractMessageWindow {
         }
         try {
             created = model.createTradeRoute(player, name.getText(),
-                    kind.getValue(), colony.getId(), chosenChain());
+                    selectedKind(), colony.getId(), chosenChain());
         } catch (IllegalArgumentException | IllegalStateException exception) {
             // Another change may have made a stop or name stale; nothing was
             // stored, so the staged choices are rebuilt from the model.

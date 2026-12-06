@@ -3,7 +3,7 @@
 <properties>
   <entry key="open">Obchodní trasa…</entry>
   <entry key="title">Obchodní trasa z kolonie %s</entry>
-  <entry key="rule">Pojmenujte trasu, zvolte pozemní nebo námořní dopravu a vyberte dosažitelné zastávky v pořadí; po každé volbě přibude další řádek. Pozemní trasa jen mezi koloniemi; námořní trasa potřebuje přístav u moře a může zahrnovat Domovský přístav. Vytvoření trasy nepřesune žádnou jednotku a nepřevede žádné zboží.</entry>
+  <entry key="rule">Vyberte pozemní nebo námořní dopravu, pojmenujte trasu a vyberte zastávky v pořadí, počínaje kolonií. Změna dopravy smaže všechny zastávky, ale zachová název. Námořní trasy používají pobřežní přístavy a mohou zahrnovat Domovský přístav. Vytvoření trasy nepřesune jednotku ani zboží.</entry>
   <entry key="nameLabel">Název trasy</entry>
   <entry key="kindLabel">Doprava</entry>
   <entry key="land">Pozemní (vůz)</entry>

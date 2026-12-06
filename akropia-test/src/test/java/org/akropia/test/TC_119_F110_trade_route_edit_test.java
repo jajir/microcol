@@ -574,8 +574,8 @@ public class TC_119_F110_trade_route_edit_test extends AbstractAkropiaTest {
         // 64-character limit.
         route.open();
         route.enterName(LONG_ROUTE_NAME);
-        route.chooseStop(0, TradeRouteStop.ofColony(DELFT_ID));
-        route.chooseStop(1, TradeRouteStop.ofColony(NEW_AMSTERDAM_ID));
+        route.chooseStartColony("Delft");
+        route.chooseStop(0, TradeRouteStop.ofColony(NEW_AMSTERDAM_ID));
         route.create();
         route.verifyDialogClosed();
 

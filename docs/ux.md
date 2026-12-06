@@ -787,6 +787,19 @@ Esc v detailu otevřeném z mapového plánovače vrací mapu obchodních tras s
 2. Nabídka zpřístupní Evropu a vlastní přístavy. Zrušení nic nezmění; po potvrzení loď zobrazuje cíl a umožní změnu či zrušení rozkazu. Výsledek nebo nemožnost pokračovat vysvětlí jednorázová zpráva Turn reportu se jménem lodi, cílem a případným důvodem. [Pravidla plavby](gap-analysis.md#r-0396-ship-destinations) vlastní model. Implementaci a cílené ověření zachycuje [evidence R-0396/R-0398](functional-tests.md#r-0396-and-r-0398-destinations-and-end-turn-warnings-2026-11-02); nejde o nové pozorování hráčů.
 
 ## Plánování obchodních tras
+Pořadí zakládání trasy dohodnuté **6. prosince 2026** je: přepínače
+**Námořní / Pozemní**, název a číslovaný seznam zastávek. První zastávkou je
+vlastní kolonie; při otevření z kolonie se předvybere tato kolonie, z mapy
+první vlastní kolonie. Další prázdný řádek se ukáže po výběru předchozího.
+Námořní volba nabízí jako první zastávku jen vlastní pobřežní přístavy,
+pozemní neobsahuje Home port. Změna druhu dopravy smaže všechny zastávky
+včetně první, ale zachová název. Opětovné kliknutí na již zvolený druh
+rozpracované zastávky nemaže. Uložené pořadí odpovídá zobrazenému seznamu;
+pro okruh kolonie → Home port → kolonie stačí dvě zastávky.
+Vytvořit lze až platnou trasu; zrušení ani výběr neposouvají jednotky nebo
+zboží. [Pravidla dostupnosti](gap-analysis.md#automated-trade-routes)
+a [ověření](functional-tests.md#trade-route-creation-2026-12-06).
+
 
 Výchozí město je od zadání z **2. prosince 2026** běžnou zastávkou ve stejném seznamu jako ostatní. Nová trasa mezi dvěma městy obsahuje obě města. Editor, pravý panel, mapa i dopravce používají tento společný cyklus; původní město lze běžně přesunout, upravit nebo odebrat. Nemá zvláštní označení ani skrytou přístupovou cestu.
 

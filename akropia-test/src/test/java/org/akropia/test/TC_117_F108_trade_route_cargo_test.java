@@ -44,7 +44,8 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
     private static final TradeRouteStop DELFT = TradeRouteStop.ofColony(1);
     private static final TradeRouteStop EUROPE = TradeRouteStop.europe();
     /** Index of the Delft stop in the Europe, Delft route. */
-    private static final int DELFT_STOP = 1;
+    private static final int DELFT_STOP = 0;
+    private static final int EUROPE_STOP = 1;
 
     @Start
     private void start(final Stage stage) throws Exception {
@@ -64,11 +65,11 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         route.open();
         route.enterName("Oil Run");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.chooseStop(0, EUROPE);
-        route.chooseStop(1, DELFT);
         route.create();
-        route.verifyStoredRoute("Oil Run", TradeRouteKind.SEA, "Home port",
-                "Delft");
+        route.verifyStoredRoute("Oil Run", TradeRouteKind.SEA, "Delft",
+                "Home port");
 
         // Choose the Delft stop; the galleon in port is the only carrier.
         final TradeRouteCargoDialog cargo = new TradeRouteCargoDialog(
@@ -155,8 +156,8 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         route.open();
         route.enterName("Coast Run");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.chooseStop(0, EUROPE);
-        route.chooseStop(1, DELFT);
         route.create();
 
         final TradeRouteCargoDialog cargo = new TradeRouteCargoDialog(
@@ -171,7 +172,7 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
                 List.of("Food", "Olives", "Grapes", "Wool", "Clay", "Lumber",
                         "Ore", "Silver", "Horse", "Olive oil", "Wine", "Cloth",
                         "Amphorae", "Goods", "Tools", "Weapons"));
-        cargo.verifyGoodsRows("1. Home port", "2. Delft");
+        cargo.verifyGoodsRows("1. Delft", "2. Home port");
 
         // One cell cycles empty, load, unload and empty again.
         cargo.verifyCell(DELFT_STOP, GoodsType.ORE, "", "Delft, Ore: ignore");
@@ -195,10 +196,11 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         cargo.verifyUnloadOrder(seven.toArray(new GoodsType[0]));
         cargo.verifyLoadOrder(nine.toArray(new GoodsType[0]));
         // At Home port the same signs mean buying and selling.
-        cargo.clickCell(0, GoodsType.WEAPONS);
-        cargo.verifyCell(0, GoodsType.WEAPONS, "+", "Home port, Weapons: buy");
+        cargo.clickCell(EUROPE_STOP, GoodsType.WEAPONS);
+        cargo.verifyCell(EUROPE_STOP, GoodsType.WEAPONS, "+",
+                "Home port, Weapons: buy");
         cargo.verifyStoredCargo("Coast Run", DELFT_STOP, seven, nine);
-        cargo.verifyStoredCargo("Coast Run", 0, List.of(),
+        cargo.verifyStoredCargo("Coast Run", EUROPE_STOP, List.of(),
                 List.of(GoodsType.WEAPONS));
 
         // Leaving keeps the final edit without another confirmation.
@@ -223,8 +225,8 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         route.open();
         route.enterName("Olejová cesta");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.chooseStop(0, EUROPE);
-        route.chooseStop(1, DELFT);
         route.create();
 
         final TradeRouteCargoDialog cargo = new TradeRouteCargoDialog(
@@ -281,14 +283,13 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         // A sea route from Delft to Europe and back, created from the bar.
         planner.open();
         planner.newRoute();
-        route.chooseStartColony("Delft");
         route.enterName("Oil Run");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.chooseStop(0, EUROPE);
-        route.chooseStop(1, DELFT);
         route.create();
-        route.verifyStoredRoute("Oil Run", TradeRouteKind.SEA, "Home port",
-                "Delft");
+        route.verifyStoredRoute("Oil Run", TradeRouteKind.SEA, "Delft",
+                "Home port");
 
         // Without a carrier only a ship can reach Europe, so each leg shows
         // its sea path; Europe is drawn out on the high sea.
@@ -310,8 +311,8 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         cargo.addUnload(GoodsType.ORE);
         cargo.close();
         cargo.verifyDialogClosed();
-        planner.verifyStops("1. Home port — unload: nothing; load: nothing\n"
-                + "2. Delft — unload: Ore; load: nothing");
+        planner.verifyStops("1. Delft — unload: Ore; load: nothing\n"
+                + "2. Home port — unload: nothing; load: nothing");
 
         // Saved goods and the assigned galleon appear in the panel.
         planner.editSelected();
@@ -327,8 +328,8 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         cargo.verifyCarrierRow(GALLEON_ID, "Galleon #3", "\u2192 Delft",
                 "On the way.");
         cargo.close();
-        planner.verifyStops("1. Home port — unload: nothing; load: nothing\n"
-                + "2. Delft — unload: Ore; load: nothing");
+        planner.verifyStops("1. Delft — unload: Ore; load: nothing\n"
+                + "2. Home port — unload: nothing; load: nothing");
         planner.verifyCarriers("Carriers: Galleon #3");
         planner.verifyPreviewNote(
                 "Paths are shown for Galleon #3. Other carriers of the route use their own movement costs.");
@@ -351,8 +352,8 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         planner.open();
         planner.chooseRoute("Oil Run");
         planner.verifyCarriers("Carriers: Galleon #3");
-        planner.verifyStops("1. Home port — unload: nothing; load: nothing\n"
-                + "2. Delft — unload: Ore; load: nothing");
+        planner.verifyStops("1. Delft — unload: Ore; load: nothing\n"
+                + "2. Home port — unload: nothing; load: nothing");
         planner.close();
         planner.verifyPlannerShown(false);
     }
@@ -367,8 +368,8 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         route.open();
         route.enterName("Horse Run");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.chooseStop(0, EUROPE);
-        route.chooseStop(1, DELFT);
         route.create();
 
         // Delft unloads the ore and loads horses; the route waits at stops.
@@ -467,7 +468,7 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         game = colony.close();
         game.nextTurnAndCloseDialogs();
         cargo.verifyNotPaused(GALLEON_ID);
-        cargo.verifyAssignment(GALLEON_ID, "Horse Run", 0, false);
+        cargo.verifyAssignment(GALLEON_ID, "Horse Run", EUROPE_STOP, false);
         cargo.verifyWarehouse(DELFT_ID, Goods.of(GoodsType.ORE, 60));
     }
 
@@ -481,8 +482,8 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         route.open();
         route.enterName("Key Run");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.chooseStop(0, EUROPE);
-        route.chooseStop(1, DELFT);
         route.create();
 
         final TradeRouteCargoDialog cargo = new TradeRouteCargoDialog(
@@ -493,12 +494,14 @@ public class TC_117_F108_trade_route_cargo_test extends AbstractAkropiaTest {
         cargo.verifySelectedTab("Stations");
         cargo.verifyPaperTabs("#FFF9EC");
         cargo.verifyRouteSummary("Sea (ship) route · 2 stops");
-        cargo.verifyStopChoices("1. Home port", "2. Delft");
+        cargo.verifyStopChoices("1. Delft", "2. Home port");
         cargo.verifyStationButtons(0, false, true, true);
         cargo.verifyStationButtons(1, true, false, true);
 
         // A staged order change survives switching tabs, also by keyboard.
         cargo.moveStationUpWithKeyboard(1);
+        cargo.verifyStopChoices("1. Home port", "2. Delft");
+        cargo.moveStationDown(0);
         cargo.verifyStopChoices("1. Delft", "2. Home port");
         cargo.openNextTabWithKeyboard();
         cargo.verifySelectedTab("Carriers");

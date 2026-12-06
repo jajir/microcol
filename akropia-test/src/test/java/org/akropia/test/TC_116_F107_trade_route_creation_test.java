@@ -64,15 +64,14 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         route.verifyNameAppearance(true);
         route.chooseStop(0, DELFT);
         route.verifyStopOptions(1, "New Amsterdam");
-        route.chooseStop(1, NEW_AMSTERDAM);
         route.verifyCreateEnabled(true);
         route.verifyNameAppearance(false);
         route.captureDialog("tradeRouteDialog", "trade-route-editor.png");
         route.verifyStoredRoutes(0);
         route.create();
         route.verifyDialogClosed();
-        route.verifyStoredRoute("Wagon Road", TradeRouteKind.LAND, "Delft",
-                "New Amsterdam");
+        route.verifyStoredRoute("Wagon Road", TradeRouteKind.LAND,
+                "New Amsterdam", "Delft");
         colony.verifyWarehouseGoods(Goods.of(GoodsType.GRAIN, 100));
 
         // Cancel after staging changes nothing.
@@ -90,8 +89,8 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         colony = game.openColonyAt(Location.of(24, 16), "New Amsterdam");
         route.open();
         route.verifyExistingRoutes("Your routes: Wagon Road");
-        route.verifyStoredRoute("Wagon Road", TradeRouteKind.LAND, "Delft",
-                "New Amsterdam");
+        route.verifyStoredRoute("Wagon Road", TradeRouteKind.LAND,
+                "New Amsterdam", "Delft");
         route.cancel();
         colony.close();
     }
@@ -109,12 +108,15 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         // With a valid name, inland New Amsterdam cannot start a sea route.
         route.enterName("Sea Trial");
         route.chooseKind(TradeRouteKind.SEA);
-        route.verifyMessage("A sea route must start at a coastal port.");
+        route.verifyDraftCleared("Sea Trial");
+        route.verifyStartColony(null, "Delft");
         route.verifyCreateEnabled(false);
 
         // Back on land the route is only unfinished; Europe is never offered
         // to a wagon. A blank name is then the first problem.
         route.chooseKind(TradeRouteKind.LAND);
+        route.verifyDraftCleared("Sea Trial");
+        route.chooseStartColony("New Amsterdam");
         route.verifyMessage("");
         route.verifyStopOptions(0, "Delft");
         route.enterName("");
@@ -138,6 +140,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         route.open();
         route.verifyOpenedFor("Delft");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
         route.verifyStopOptions(0, "Home port");
         route.enterName("Ocean Run");
         route.chooseStop(0, EUROPE);
@@ -148,8 +151,8 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         route.verifyCreateEnabled(true);
         route.create();
         route.verifyDialogClosed();
-        route.verifyStoredRoute("Ocean Run", TradeRouteKind.SEA, "Home port",
-                "Delft", "Home port");
+        route.verifyStoredRoute("Ocean Run", TradeRouteKind.SEA, "Delft",
+                "Home port", "Delft", "Home port");
         colony.close();
     }
 
@@ -164,7 +167,6 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         route.open();
         route.enterName("Silver Road");
         route.chooseStop(0, DELFT);
-        route.chooseStop(1, NEW_AMSTERDAM);
         route.create();
         route.verifyStoredRoutes(1);
 
@@ -210,12 +212,14 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         final TradeRouteDialog route = new TradeRouteDialog(getContext());
         route.captureDialog("colonyName", "trade-route-colony-czech.png");
         route.open();
-        route.verifyTitle("Obchodní trasa z kolonie New Amsterdam");
+        route.verifyTitle("Nová obchodní trasa");
         route.verifyMessage("Zadejte název trasy.");
         route.enterName("Mořská cesta");
         route.chooseKind(TradeRouteKind.SEA);
-        route.verifyMessage("Námořní trasa musí začínat v přístavu u moře.");
+        route.verifyDraftCleared("Mořská cesta");
+        route.verifyStartColony(null, "Delft");
         route.chooseKind(TradeRouteKind.LAND);
+        route.chooseStartColony("New Amsterdam");
         route.chooseStop(0, DELFT);
         route.verifyCreateEnabled(true);
         route.captureDialog("tradeRouteDialog", "trade-route-editor-czech.png");
@@ -438,6 +442,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         route.verifyOpenedFor("Delft");
         route.enterName("Long Ocean Run");
         route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
 
         // After four chosen stops a fifth row appears with the legal next
         // stop; the former four-stop limit is gone.
@@ -451,7 +456,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         route.verifyCreateEnabled(true);
         route.create();
         route.verifyDialogClosed();
-        route.verifyStoredRoute("Long Ocean Run", TradeRouteKind.SEA,
+        route.verifyStoredRoute("Long Ocean Run", TradeRouteKind.SEA, "Delft",
                 "Home port", "Delft", "Home port", "Delft", "Home port");
         colony.close();
     }
@@ -479,6 +484,47 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         planner.resizeWindow(1800, 1000);
         planner.verifyToggleSharesContentEdge(true);
         planner.captureScreen("map-wide-content-edge.png");
+    }
+
+    @Test
+    @Tag("local")
+    void TC_09_transport_change_clears_all_stations_but_keeps_the_name()
+            throws Exception {
+        WelcomePage.of(getContext()).loadGame();
+        final TradeRoutePlanningPage planner = new TradeRoutePlanningPage(
+                getContext());
+        final TradeRouteDialog route = new TradeRouteDialog(getContext());
+        // Transport comes first, then name, then the single ordered station
+        // list.
+        planner.open();
+        planner.newRoute();
+        route.verifyFormOrder();
+        route.enterName("Home lane");
+        route.chooseStop(0, DELFT);
+        route.chooseKind(TradeRouteKind.SEA);
+        route.verifyDraftCleared("Home lane");
+        route.verifyStartColony(null, "Delft");
+        route.chooseStartColony("Delft");
+        route.chooseStop(0, EUROPE);
+        route.verifyCreateEnabled(true);
+        // Re-selecting the same transport preserves the draft.
+        route.chooseKind(TradeRouteKind.SEA);
+        route.verifyStartColony("Delft", "Delft");
+        route.verifyStopChosen(0, EUROPE);
+        // Switching back also clears the first colony and Home port.
+        route.chooseKind(TradeRouteKind.LAND);
+        route.verifyDraftCleared("Home lane");
+        route.verifyStartColony(null, "New Amsterdam", "Delft");
+        route.chooseKind(TradeRouteKind.SEA);
+        route.chooseStartColony("Delft");
+        route.chooseStop(0, EUROPE);
+        route.captureDialog("tradeRouteDialog", "trade-route-new-sea.png");
+        route.create();
+        route.verifyDialogClosed();
+        route.verifyStoredRoute("Home lane", TradeRouteKind.SEA, "Delft",
+                "Home port");
+        planner.chooseRoute("Home lane");
+        planner.verifyPathStatus("Paths: all stops are reachable.");
     }
 
 }
