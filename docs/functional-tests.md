@@ -1,3 +1,34 @@
+<a id="trade-route-tab-labels-2026-12-06"></a>
+## Názvy záložek bez rámečku — 6. prosince 2026
+
+1. UC-029: názvy Stations / Carriers / Goods zůstávají bez rámečku,
+   podtržení či další dekorace i při zaměření klávesnicí. Vnější kreslený
+   obrys záložek a otevřená spodní hrana výběru se nemění.
+2. `TC_117_F108_trade_route_cargo_test` / TC_06 ověřuje vzhled při
+   přepínání klávesnicí, zachování změn a ovládání buňky zboží mezerníkem.
+   `verifyPaperTabs` nově vyžaduje průhledný vnitřní obrys s nulovou šířkou.
+   Původní kontroly papíru, vnějšího obrysu a herních výsledků zůstávají.
+3. Model/JUnit `20261206T065442Z-9144ddeb5864` (PID 11204, limit 600 s)
+   prošel za 157,905 s bez čekání: **4 958 testů ve 399 XML, nula
+   failures/errors/skips**, `target/verification/run-yxvavdo8/model/`.
+   Základ je `9e71a97269d1cbebbcbb3ad6a2029c2a6972bcea`; oba změněné
+   soubory CSS/Java odpovídají ověřenému snímku zdrojů.
+4. Celý TC117 a `PageVerificationContractTest` v Docker/Xvfb prošly:
+   **9 testů ve 2 XML, nula failures/errors/skips**, běh
+   `20261206T065744Z-ac067066871c` (PID 11845, limit 1 200 s),
+   246,626 s bez čekání. Reporty jsou v `target/docker-ui/run-XYC1jm/`.
+   Vizuální kontrola `akropia-test/warehouse-qa/trade-route-tabs-focus.png`
+   potvrdila čistý název Goods a zachovaný vnější obrys aktivní záložky.
+5. Pevná smoke/support sada `20261206T070210Z-5c226be0c838`
+   (PID 13719) prošla za 292,677 s včetně přípravy a úklidu, bez čekání,
+   v rozpočtu 420 s (watchdog 480 s). **24 testů ve 14 XML, nula
+   failures/errors/skips**, `target/verification/run-m2sj34u4/precommit/`.
+   Oba změněné soubory CSS/Java stále odpovídají ověřenému snímku.
+6. Java test byl naformátován sdíleným Eclipse profilem. Všech 14
+   dokumentačních kontrol, audit názvu a strict MkDocs prošly; logy jsou
+   v `target/tab-label-frame/`. Místní přejímka je dokončená.
+   Vzdálená regrese a publikace nebyly součástí tohoto ověření.
+
 <a id="unit-row-id-2026-12-06"></a>
 ## Řádky pracovníků bez interního ID — 6. prosince 2026
 

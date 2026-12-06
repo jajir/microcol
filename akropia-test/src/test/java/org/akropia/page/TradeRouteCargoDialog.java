@@ -698,10 +698,10 @@ public final class TradeRouteCargoDialog extends AbstractScreen {
                 if (tabs().isFocused() && tab.isSelected()) {
                     final Region focus = (Region) face
                             .lookup(".focus-indicator");
-                    assertEquals(Color.BLACK, focus.getBorder().getStrokes()
-                            .get(0).getTopStroke());
-                    assertTrue(focus.getBorder().getStrokes().get(0).getWidths()
-                            .getTop() > 0);
+                    assertEquals(Color.TRANSPARENT, focus.getBorder()
+                            .getStrokes().get(0).getTopStroke());
+                    assertEquals(0, focus.getBorder().getStrokes().get(0)
+                            .getWidths().getTop());
                 }
                 final Bounds bounds = face
                         .localToScene(face.getBoundsInLocal());
