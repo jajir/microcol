@@ -1,3 +1,16 @@
+<a id="menu-focus-2026-12-06"></a>
+## Neutrální fokus úvodního menu — 6. prosince 2026
+
+1. Po otevření úvodního menu ani po návratu z jiné stránky není tlačítko
+   barevně zvýrazněné jen proto, že má klávesový fokus. Platí to i pro
+   Pokračovat, je-li dostupné, a vývojářský vstup do editoru map.
+2. Najetí myši mění podklad tlačítka; po odjetí se vrátí běžná barva.
+   Zpětná vazba stisku zůstává. Tab, aktivace klávesnicí a zkratky fungují
+   dál, ale samotný fokus zde nemá viditelné označení. Jde o výslovně
+   schválenou výjimku pro úvodní menu, nikoli změnu ostatních obrazovek.
+3. Automatizované ověření a jeho omezení vlastní
+   [funkční evidence](functional-tests.md#menu-focus-2026-12-06).
+
 ## Nápověda Poznání — 6. prosince 2026
 
 1. Hráč nejprve zjistí, co jsou sovy, kde vznikají a jak potvrdit získání

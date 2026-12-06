@@ -40,6 +40,11 @@ public class TC_83_F74_wooden_buttons_test extends AbstractAkropiaTest {
         welcome.verifyOpeningControls(false, false);
         welcome.verifyMenuPalette();
         welcome.verifyCompactScenery(100, 86, 224);
+        // Initial keyboard focus has the same face as the idle menu buttons.
+        page.hover("menu-demo-frame");
+        page.verifyFill("buttonStartFreeGame", "#FFF9EC", false);
+        page.verifyFill("buttonSetting", "#FFF9EC", false);
+        page.verifyFill("buttonExit", "#FFF9EC", false);
         page.captureDialog("buttonSetting", "R-0308-menu-english.png");
 
         // Changing window size preserves the column and continuous background.
@@ -52,12 +57,21 @@ public class TC_83_F74_wooden_buttons_test extends AbstractAkropiaTest {
         // Keyboard activation still opens Settings; Czech labels fit on return.
         page.focus("buttonSetting");
         page.verifyFocused("buttonSetting");
+        page.verifyFill("buttonSetting", "#FFF9EC", false);
+        page.hover("buttonSetting");
+        page.verifyFill("buttonSetting", "#E7E7D0", false);
+        page.hover("menu-demo-frame");
+        page.verifyFill("buttonSetting", "#FFF9EC", false);
         page.press(KeyCode.SPACE);
         final org.akropia.page.SettingPage settings = org.akropia.page.SettingPage
                 .of(getContext());
         settings.verifyLanguageOptionsShown();
         settings.setCzechLanguage();
         settings.goBack().verifyMainScreen();
+        // Returning to the menu does not leave a focused button highlighted.
+        page.hover("menu-demo-frame");
+        page.focus("buttonSetting");
+        page.verifyFill("buttonSetting", "#FFF9EC", false);
         welcome.resizeWindow(1000, 700);
         welcome.verifyCompactScenery(100, 86, 224);
         welcome.verifyOpeningControls(true, false);

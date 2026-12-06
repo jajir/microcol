@@ -1,3 +1,35 @@
+<a id="menu-focus-2026-12-06"></a>
+## Neutrální fokus úvodního menu — 6. prosince 2026
+
+1. UC-114/115/119: `TC_83_F74_wooden_buttons_test/TC_01` kontroluje běžný
+   podklad prvního menu, fokus Nastavení, hover a návrat po odjetí myši,
+   aktivaci klávesnicí a návrat z Nastavení. Zachovává kontroly jazyků,
+   velikostí okna, ikon, popisků a navigace.
+2. `TC_191_F224_session_menu_test/TC_21` kontroluje dostupné Pokračovat:
+   neutrální fokus, hover, stisk, zrušení stisku odtažením myši a návrat
+   běžného podkladu. Tab a Space nadále otevírají načítání. Stávající
+   kontroly dostupnosti uložených her a rozložení zůstávají zachované.
+3. Chování vlastní [UX](ux.md#menu-focus-2026-12-06). Model/JUnit prošel:
+   **4 978 testů ve 400 reportech, 0 selhání, chyb a vynechání**, 176,276 s
+   včetně přípravy a úklidu (limit 600 s). Reporty:
+   `target/verification/run-kzk1nfgl/`; completion
+   `20261206T103646Z-86867f5dc85c`, PID 66110. Změněné CSS a oba Java
+   scénáře se shodují se zdrojovou kopií běhu založenou na `2218d85ca`.
+4. Cílené Docker/Xvfb ověření výše uvedených dvou metod a
+   `PageVerificationContractTest` prošlo: **5 kontrol ve 3 reportech,
+   0 selhání, chyb a vynechání**, 94,639 s (limit 1 200 s). Reporty:
+   `target/docker-ui/run-Kqaomh/`; completion
+   `20261206T104000Z-73f7af168145`, PID 66417. Ruční kontrola exportovaného
+   `R-0308-menu-czech-small.png` potvrzuje neutrální Nastavení s fokusem
+   po návratu; nejde o nativní desktopovou zkoušku ani hráčskou studii.
+5. Pevná smoke/support sada prošla: **24 testů ve 14 reportech,
+   0 selhání, chyb a vynechání**, 301,315 s včetně přípravy a úklidu,
+   v rozpočtu 420 s. Reporty: `target/verification/run-nmaa99m8/`;
+   completion `20261206T104153Z-8386c4947728`, PID 66640. Změněné CSS
+   a oba Java scénáře odpovídají ověřené kopii. Sdílený Java formatter
+   byl použit na oba změněné scénáře. Vzdálená CI ani publikace se
+   v tomto úkolu neověřují.
+
 ## Trade route creation — 2026-12-06
 
 1. Scope: UC-029 creation order, clearing all stops on transport changes,

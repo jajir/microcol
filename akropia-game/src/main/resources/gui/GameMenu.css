@@ -42,6 +42,16 @@
 .welcome-screen .game-menu-inner > .button {
     -fx-alignment: center-left;
 }
+/* Opening-menu focus stays neutral while hover and press feedback remain. */
+.welcome-screen .game-menu-inner > .button:focused {
+    -fx-background-color: #FFF9EC;
+}
+.welcome-screen .game-menu-inner > .button:hover {
+    -fx-background-color: #E7E7D0;
+}
+.welcome-screen .game-menu-inner > .button:armed {
+    -fx-background-color: #DCDCC5;
+}
 
 #menu-demo-frame {
     -fx-background-color: #FFF9EC;
