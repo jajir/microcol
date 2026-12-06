@@ -32,7 +32,11 @@ public final class EducationPage extends AbstractScreen {
             String teacher = getLabeledById("schoolTeacherName-" + index)
                     .getText();
             assertTrue(teacher.contains(index == 1 ? "Teacher needed"
-                    : index == 0 ? "#200" : "#201"), teacher);
+                    : org.akropia.gui.UnitTypes.label(
+                            getContext().getClassFromGuice(
+                                    org.akropia.i18n.I18n.class),
+                            getModel().getUnitById(index == 0 ? 200 : 201))),
+                    teacher);
             assertEquals(activeRows.contains(index), !getNodeFinder()
                     .lookup("#schoolProgress-" + index).queryAll().isEmpty());
             if (activeRows.contains(index)) {

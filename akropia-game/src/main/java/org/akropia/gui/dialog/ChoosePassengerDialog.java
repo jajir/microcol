@@ -85,8 +85,9 @@ public final class ChoosePassengerDialog extends AbstractMessageWindow {
             cb.setId("passenger-choice-" + unit.getId());
 
             int slotIndex = unit.getPlaceCargoSlot().getCargoSlot().getIndex();
-            cb.setText(i18n.get(Dialog.passenger_hold, slotIndex + 1,
-                    localizationHelper.getUnitName(unit.getType())));
+            localizationHelper.bindText(cb.textProperty(),
+                    () -> i18n.get(Dialog.passenger_hold, slotIndex + 1,
+                            localizationHelper.getUnitName(unit)));
 
             ImageView icon = new ImageView(imageProvider.getUnitImage(unit));
             cb.setGraphic(icon);

@@ -18,9 +18,13 @@ import com.google.inject.Inject;
  */
 public final class TeProcessorNativeConquest extends AbstractTeProcessor
         implements Function<TurnEvent, TeItemSimple> {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+
     @Inject
-    TeProcessorNativeConquest(I18n i18n) {
+    TeProcessorNativeConquest(I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(i18n);
+        this.unitLabels = unitLabels;
     }
 
     public TeItemSimple apply(TurnEvent event) {
@@ -35,11 +39,11 @@ public final class TeProcessorNativeConquest extends AbstractTeProcessor
         if (event instanceof TurnEventNativeConquestLoss) {
             final TurnEventNativeConquestLoss loss = (TurnEventNativeConquestLoss) event;
             return new TeItemSimple(
-                    getI18n().get(loss.isPupil()
-                            ? Loc.nativeConquestLossPupil
-                            : Loc.nativeConquestLossMissionary,
-                            getI18n().get(
-                                    UnitTypes.getUnitName(loss.getUnitType())),
+                    getI18n().get(
+                            loss.isPupil() ? Loc.nativeConquestLossPupil
+                                    : Loc.nativeConquestLossMissionary,
+                            unitLabels.getUnitName(loss.getUnitName(),
+                                    loss.getUnitType(), loss.getUnitId()),
                             getI18n().get(StatusBarMessageService
                                     .nationLabel(loss.getNation()))),
                     loss.getLocation()).withUnitIcon(loss.getUnitType());

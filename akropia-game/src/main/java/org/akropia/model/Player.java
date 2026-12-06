@@ -1613,10 +1613,11 @@ public abstract class Player {
                 return;
             }
             if (!declaredIndependence) {
-                model.addUnitInEurope(UnitType.FRIGATE, this);
+                final Unit arriving = model.addUnitInEurope(UnitType.FRIGATE,
+                        this);
                 congress.markJonesDelivered();
-                model.getTurnEventStore()
-                        .add(TurnEventProvider.getNewUnitInEurope(this));
+                model.getTurnEventStore().add(
+                        TurnEventProvider.getNewUnitInEurope(this, arriving));
             } else {
                 model.deliverJonesFrigateAtCoastalColony(this)
                         .ifPresent(unit -> congress.markJonesDelivered());
@@ -1646,10 +1647,10 @@ public abstract class Player {
 
     private void settleEarnedChoice(final int slot, final int threshold) {
         final UnitType type = recruitment.getCandidateType(slot);
-        addImmigrantInEurope(type);
+        final Unit arriving = addImmigrantInEurope(type);
         recruitment.settleEarned(slot, threshold, isBrewster());
         model.getTurnEventStore()
-                .add(TurnEventProvider.getNewUnitInEurope(this));
+                .add(TurnEventProvider.getNewUnitInEurope(this, arriving));
     }
 
     private boolean isBrewster() {

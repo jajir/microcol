@@ -31,6 +31,8 @@ import javafx.scene.layout.VBox;
  * Colony-local indoor work and the independent clear-specialty confirmation.
  */
 public final class ColonyWorkMenu {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+
     private final EventBus events;
     private final ColonyDialogCallback callback;
     private final GameModelController controller;
@@ -43,7 +45,9 @@ public final class ColonyWorkMenu {
     public ColonyWorkMenu(final EventBus events,
             final ColonyDialogCallback callback,
             final GameModelController controller, final ImageProvider images,
-            final I18n i18n, final ViewUtil view, final DialogMessage message) {
+            final I18n i18n, final ViewUtil view, final DialogMessage message,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
+        this.unitLabels = unitLabels;
         this.events = events;
         this.callback = callback;
         this.controller = controller;
@@ -186,9 +190,8 @@ public final class ColonyWorkMenu {
         }
 
         private void refresh(final boolean changed) {
-            detail.setText(i18n.get(ColonyMsg.clearSummary,
-                    i18n.get(UnitTypes.getUnitName(worker.getType())),
-                    worker.getId(),
+            unitLabels.bindText(detail.textProperty(), () -> i18n.get(
+                    ColonyMsg.clearSummary, unitLabels.getUnitName(worker),
                     i18n.get(UnitTypes.getUnitName(UnitType.COLONIST))));
             final java.util.Optional<org.akropia.model.ClearSpecialtyProblem> reason = sameContext()
                     ? colony.getClearSpecialtyProblem(worker)

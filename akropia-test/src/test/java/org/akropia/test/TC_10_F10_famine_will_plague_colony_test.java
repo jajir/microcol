@@ -61,8 +61,8 @@ public class TC_10_F10_famine_will_plague_colony_test
         final Optional<ScreenTurnReport> lossReport = gamePage.nextTurn();
         gamePage.verifyTurnReportPresent(lossReport);
         lossReport.get().verifyFamineLossCount(1);
-        lossReport.get().verifyThatAtLeastOneEventMessageContains(
-                "Famine in colony Delft killed one Free Colonist.");
+        lossReport.get().verifyFamineWorkerIdentity("Delft",
+                org.akropia.model.UnitType.COLONIST);
         lossReport.get().close();
         colonyAfterWarning.verifyColonyPresent("Delft", true);
 

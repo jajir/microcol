@@ -43,6 +43,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
 final class StatisticsPanel implements GameScreen {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     private final static String KEY_RELATIONS = "relations";
     private final EuropeanRelationsPanel relations;
@@ -124,14 +125,16 @@ final class StatisticsPanel implements GameScreen {
             final LocalizationHelper localization,
             final LaborNavigator laborNavigator,
             final ColonyAdvisorNavigator colonyAdvisorNavigator,
-            final FleetNavigator fleetNavigator) {
+            final FleetNavigator fleetNavigator,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
+        this.unitLabels = unitLabels;
         this.gameModelController = Preconditions
                 .checkNotNull(gameModelController);
         this.i18n = Preconditions.checkNotNull(i18n);
         this.eventBus = Preconditions.checkNotNull(eventBus);
 
         relations = new EuropeanRelationsPanel(gameModelController, viewUtil,
-                i18n);
+                i18n, unitLabels);
         relationsButton.setId("relationsTab");
         relationsButton.getStyleClass().add("relations-tab");
         relationsButton.setToggleGroup(toggleGroup);

@@ -394,6 +394,8 @@ public class TC_18_F01_plow_field_test extends AbstractAkropiaTest {
         PlowFixture.prepare(getContext(), testFileName,
                 "plow-f01-report.akropia", 100, "CULTIVATOR", NEAR_LOCATION);
         SettingPage settings = WelcomePage.of(getContext()).openSetting();
+        new org.akropia.page.DeveloperModePage(getContext())
+                .setModeInSettings(false);
         settings.setCzechLanguage();
         GamePage gamePage = settings.goBack().loadGame();
         final PlowPage plow = new PlowPage(getContext());
@@ -419,6 +421,17 @@ public class TC_18_F01_plow_field_test extends AbstractAkropiaTest {
         Optional<ScreenTurnReport> report = gamePage.nextTurn();
         plow.verifyCompletionReported(report, NEAR_LOCATION, 0,
                 CZECH_COMPLETION_NOTICE, 1);
+        // A worker keeps name and occupation while F3 adds or removes only the
+        // diagnostic ID.
+        final int workerId = getModel().getUnitsAt(NEAR_LOCATION).get(0)
+                .getId();
+        report.get().verifyUnitIdentity(workerId, false);
+        final org.akropia.page.DeveloperModePage developer = new org.akropia.page.DeveloperModePage(
+                getContext());
+        developer.pressF3();
+        report.get().verifyUnitIdentity(workerId, true);
+        developer.pressF3();
+        report.get().verifyUnitIdentity(workerId, false);
         report.get().captureDialog("closeButtonId",
                 "plow-completion-report-czech.png");
         plow.closeReport(report);

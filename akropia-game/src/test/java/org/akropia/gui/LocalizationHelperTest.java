@@ -37,4 +37,33 @@ public class LocalizationHelperTest {
         }
     }
 
+    @Test
+    void identitiesKeepUnicodeAndAddIdOnlyInDeveloperMode() {
+        final I18n i18n = mock(I18n.class);
+        when(i18n.get(UnitTypes.COLONIST_name)).thenReturn("Free Colonist");
+        final org.akropia.gui.preferences.DeveloperMode mode = developerMode();
+        final LocalizationHelper labels = new LocalizationHelper(i18n, mode);
+        final org.akropia.model.Unit unit = mock(org.akropia.model.Unit.class);
+        when(unit.getName()).thenReturn(java.util.Optional.of("Nikías 𐀀"));
+        when(unit.getType()).thenReturn(org.akropia.model.UnitType.COLONIST);
+        when(unit.getId()).thenReturn(7);
+        final javafx.beans.property.StringProperty displayed = new javafx.beans.property.SimpleStringProperty();
+        labels.bindUnitName(displayed, unit);
+        assertEquals("Nikías 𐀀 · Free Colonist", labels.getUnitName(unit));
+        assertEquals(labels.getUnitName(unit), displayed.get());
+        mode.setEnabled(true);
+        assertEquals("Nikías 𐀀 · Free Colonist #7", labels.getUnitName(unit));
+        assertEquals(labels.getUnitName(unit), displayed.get());
+        mode.setEnabled(false);
+        assertEquals("Nikías 𐀀 · Free Colonist", labels.getUnitName(unit));
+        assertEquals(labels.getUnitName(unit), displayed.get());
+    }
+
+    private static org.akropia.gui.preferences.DeveloperMode developerMode() {
+        final org.akropia.gui.preferences.SettingService settings = org.mockito.Mockito
+                .mock(org.akropia.gui.preferences.SettingService.class);
+        org.mockito.Mockito.when(settings.load())
+                .thenReturn(new org.akropia.gui.preferences.Setting());
+        return new org.akropia.gui.preferences.DeveloperMode(settings);
+    }
 }

@@ -63,16 +63,14 @@ public class GamePage extends AbstractScreen {
     public void moveMouseAtLocation(final Location location) {
         verifyThatTileIsVisible(location);
         hoverTile(location);
-        verifyThatStatusBarContains(String.valueOf(location.getX()));
-        verifyThatStatusBarContains(String.valueOf(location.getY()));
+        verifyHoveredTile(location);
     }
 
     public void dragMouseAtLocation(final Location location) throws Exception {
         verifyThatTileIsVisible(location);
         dragToLocation(location);
         waitWhileMoving();
-        verifyThatStatusBarContains(String.valueOf(location.getX()));
-        verifyThatStatusBarContains(String.valueOf(location.getY()));
+        verifyHoveredTile(location);
     }
 
     public void dragMouseAtLocationWithFeedback(final Location location,
@@ -186,8 +184,9 @@ public class GamePage extends AbstractScreen {
             final String type) {
         assertEquals(name,
                 getModel().getUnitById(unitId).getName().orElseThrow());
-        assertEquals(name, getLabeledById("unitName-" + unitId).getText());
-        assertEquals(type,
+        assertEquals(expectedUnitLabel(unitId, type),
+                getLabeledById("unitName-" + unitId).getText());
+        assertEquals(expectedUnitLabel(unitId, type),
                 getNodeFinder().lookup("#unitPanel-" + unitId + " .unitType")
                         .queryLabeled().getText());
     }
@@ -304,6 +303,22 @@ public class GamePage extends AbstractScreen {
         dragMouseAtLocation(location);
         if (isCssIdVisible("buttonOk")) {
             clickOnButtonWithId("buttonOk");
+        }
+    }
+
+    public void verifyHoveredTile(final Location location) {
+        if (getContext()
+                .getClassFromGuice(
+                        org.akropia.gui.preferences.DeveloperMode.class)
+                .isEnabled()) {
+            verifyThatStatusBarContains("x=" + location.getX());
+            verifyThatStatusBarContains("y=" + location.getY());
+        } else {
+            final var hover = getContext().getClassFromGuice(
+                    org.akropia.gui.screen.game.gamepanel.MouseOverTileManager.class);
+            assertEquals(java.util.Optional.of(location),
+                    hover.getMouseOverTile(),
+                    "The pointer must be over the requested map tile");
         }
     }
 
@@ -739,8 +754,7 @@ public class GamePage extends AbstractScreen {
     }
 
     public GamePage verifyMapRemainsVisibleAt(final Location colonyLocation) {
-        verifyThatStatusBarContains(String.valueOf(colonyLocation.getX()));
-        verifyThatStatusBarContains(String.valueOf(colonyLocation.getY()));
+        verifyHoveredTile(colonyLocation);
         return this;
     }
 

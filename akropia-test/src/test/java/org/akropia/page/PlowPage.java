@@ -169,7 +169,7 @@ public final class PlowPage extends AbstractScreen {
      * @param report        report that opened after the turn, if any
      * @param location      square of the completing unit and the new field
      * @param index         index of that unit on the square
-     * @param expectedText  localized text following the unit number
+     * @param expectedText  localized text following the worker identity
      * @param expectedCount how many such notices are listed
      */
     public void verifyCompletionReported(
@@ -178,7 +178,8 @@ public final class PlowPage extends AbstractScreen {
             final int expectedCount) {
         assertTrue(report.isPresent(), "The completion must be reported");
         report.get().verifyEventMessageCount(
-                "#" + unitAt(location, index).getId() + " " + expectedText,
+                expectedUnitLabel(unitAt(location, index).getId()) + " "
+                        + expectedText,
                 expectedCount);
     }
 

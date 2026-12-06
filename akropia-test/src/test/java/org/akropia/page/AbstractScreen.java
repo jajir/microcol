@@ -40,6 +40,24 @@ public abstract class AbstractScreen {
         return context;
     }
 
+    protected String expectedUnitLabel(final int unitId,
+            final String profession) {
+        final org.akropia.model.Unit unit = getModel().getUnitById(unitId);
+        final boolean development = context
+                .getClassFromGuice(
+                        org.akropia.gui.preferences.DeveloperMode.class)
+                .isEnabled();
+        return unit.getName().map(name -> name + " · ").orElse("") + profession
+                + (development ? " #" + unitId : "");
+    }
+
+    protected String expectedUnitLabel(final int unitId) {
+        final org.akropia.i18n.I18n i18n = context
+                .getClassFromGuice(org.akropia.i18n.I18n.class);
+        return expectedUnitLabel(unitId, i18n.get(org.akropia.gui.UnitTypes
+                .getUnitName(getModel().getUnitById(unitId).getType())));
+    }
+
     protected AkropiaApplication getAkropia() {
         return context.getAkropia();
     }

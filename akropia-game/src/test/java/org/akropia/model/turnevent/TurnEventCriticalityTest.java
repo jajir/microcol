@@ -30,7 +30,8 @@ public class TurnEventCriticalityTest {
         assertFalse(TurnEventCriticality
                 .isCritical(new TurnEventShipComeToHighSeas(PLAYER_NAME)));
         assertFalse(TurnEventCriticality
-                .isCritical(new TurnEventNewUnitInEurope(PLAYER_NAME)));
+                .isCritical(new TurnEventNewUnitInEurope(PLAYER_NAME, "Nikias",
+                        org.akropia.model.UnitType.COLONIST, 7)));
     }
 
     @Test

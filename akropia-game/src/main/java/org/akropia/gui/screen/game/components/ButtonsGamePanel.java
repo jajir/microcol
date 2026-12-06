@@ -70,6 +70,7 @@ import java.util.Map;
 @Singleton
 public class ButtonsGamePanel extends AbstractButtonsPanel
         implements UpdatableLanguage {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     private final static Logger LOGGER = LoggerFactory
             .getLogger(ButtonsGamePanel.class);
@@ -223,9 +224,11 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
             final TradeRoutePlanning tradeRoutePlanning,
             final org.akropia.gui.util.ViewUtil routeView,
             final org.akropia.gui.event.model.GameModelController routeGame,
-            final KeyboardShortcuts shortcuts) {
+            final KeyboardShortcuts shortcuts,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
 
         super(imageProvider, eventBus, Source.GAME, i18n);
+        this.unitLabels = unitLabels;
         currentI18n = i18n;
         this.shortcuts = shortcuts;
         toolbarImages = imageProvider;
@@ -668,16 +671,18 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
             final org.akropia.model.Model model,
             final org.akropia.model.Colony workColony) {
         colonyActions = workColony != null;
-        unitContextTitle.setText(
-                currentI18n.get(UnitTypes.getUnitName(selected.getType())));
+        unitLabels.bindText(unitContextTitle.textProperty(),
+                () -> unitLabels.getUnitName(selected));
         unitChoices.setText(currentI18n.get(Buttons.chooseUnit));
         unitChoices.getItems().clear();
         unitChoices.setVisible(units.size() > 1);
         for (int i = 0; i < units.size(); i++) {
             final Unit unit = units.get(i);
-            final RadioMenuItem choice = new RadioMenuItem(
-                    currentI18n.get(UnitTypes.getUnitName(unit.getType()))
-                            + " (" + (i + 1) + ")");
+            final int choiceNumber = i + 1;
+            final RadioMenuItem choice = new RadioMenuItem();
+            unitLabels.bindText(choice.textProperty(),
+                    () -> unitLabels.getUnitName(unit) + " (" + choiceNumber
+                            + ")");
             choice.setId("selectUnit-" + unit.getId());
             choice.setSelected(unit.equals(selected));
             choice.setOnAction(event -> selectUnit.accept(unit));

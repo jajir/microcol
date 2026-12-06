@@ -41,7 +41,7 @@ public class TC_09_F09_famine_destroy_colony_test extends AbstractAkropiaTest {
         gamePage.verifyTurnReportPresent(report);
         report.get().verifyFamineLossCount(1);
         report.get().verifyThatAtLeastOneEventMessageContains(
-                "Famine in colony Delft killed one");
+                "Famine in colony Delft killed ");
         report.get().verifyThatAtLeastOneEventMessageContains("Final stocks:");
         report.get().close();
 

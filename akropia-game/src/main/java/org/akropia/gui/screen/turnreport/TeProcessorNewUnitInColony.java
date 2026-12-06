@@ -13,25 +13,27 @@ import com.google.inject.Inject;
  */
 public class TeProcessorNewUnitInColony extends AbstractTeProcessor
         implements Function<TurnEvent, TeItemSimple> {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     @Inject
-    TeProcessorNewUnitInColony(final I18n i18n) {
+    TeProcessorNewUnitInColony(final I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(i18n);
+        this.unitLabels = unitLabels;
     }
 
     @Override
     public TeItemSimple apply(final TurnEvent turnEvent) {
         if (turnEvent instanceof TurnEventNewUnitInColony) {
             final TurnEventNewUnitInColony te = (TurnEventNewUnitInColony) turnEvent;
-            return new TeItemColony(getMessage(te.getColonyName()),
-                    te.getColonyId())
-                    .withUnitIcon(org.akropia.model.UnitType.COLONIST);
+            return new TeItemColony(
+                    getI18n().get(TurnEvents.newUnitIsInColony,
+                            te.getColonyName(),
+                            unitLabels.getUnitName(te.getUnitName(),
+                                    te.getUnitType(), te.getUnitId())),
+                    te.getColonyId()).withUnitIcon(te.getUnitType());
         }
         return null;
-    }
-
-    private String getMessage(final String colonyName) {
-        return getI18n().get(TurnEvents.newUnitIsInColony, colonyName);
     }
 
 }

@@ -38,8 +38,7 @@ public class StatusBarMessageServiceTest {
 
     private DeveloperMode developerMode;
 
-    private final LocalizationHelper localizationHelper = new LocalizationHelper(
-            i18n);
+    private LocalizationHelper localizationHelper;
 
     private final Player player = mock(Player.class);
 
@@ -316,8 +315,27 @@ public class StatusBarMessageServiceTest {
         when(settings.load())
                 .thenReturn(new org.akropia.gui.preferences.Setting());
         developerMode = new DeveloperMode(settings);
+        localizationHelper = new LocalizationHelper(i18n, developerMode);
         service = new StatusBarMessageService(i18n, developerMode,
                 localizationHelper);
+    }
+
+    @Test
+    void visibleNamedWorkersUseTheirIdentityAndHideDiagnosticIds() {
+        when(player.isVisible(where)).thenReturn(true);
+        when(player.isCurrentlyVisible(where)).thenReturn(true);
+        when(unit1.getType()).thenReturn(UnitType.COLONIST);
+        when(unit1.getName()).thenReturn(Optional.of("Nikias"));
+        when(unit1.getId()).thenReturn(7);
+        developerMode.setEnabled(false);
+        final String normal = service.getStatusMessage(where, player,
+                TerrainType.GRASSLAND, List.of(unit1), Optional.empty());
+        assertTrue(normal.contains("Nikias · svobodný kolonista"), normal);
+        assertFalse(normal.contains("#"), normal);
+        developerMode.setEnabled(true);
+        final String debug = service.getStatusMessage(where, player,
+                TerrainType.GRASSLAND, List.of(unit1), Optional.empty());
+        assertTrue(debug.contains("Nikias · svobodný kolonista #7"), debug);
     }
 
     @AfterEach

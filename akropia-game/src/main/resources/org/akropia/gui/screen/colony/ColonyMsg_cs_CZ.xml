@@ -78,7 +78,7 @@
     <entry key="fieldMissingDock">Před přidělením rybolovu postavte dok.</entry>
     <entry key="jobOwlContribution">Příspěvek pracovníka před bonusy kolonie: %s %s za tah</entry>
     <entry key="clearOpen">Zrušit specializaci…</entry>
-    <entry key="clearSummary">Zrušit specializaci? %s (jednotka %s) se stane: %s. Stejná osoba si ponechá identitu, vybavení, vojenskou hodnost i současnou práci. Odbornost a postup výcviku se ztratí.</entry>
+    <entry key="clearSummary">Zrušit specializaci? %s se stane: %s. Stejná osoba si ponechá identitu, vybavení, vojenskou hodnost i současnou práci. Odbornost a postup výcviku se ztratí.</entry>
     <entry key="clearConfirm">Zrušit specializaci</entry>
     <entry key="clearChanged">Kolonista se změnil. Specializace nebyla zrušena. Zrušte dialog, nebo si přečtěte tuto zprávu a zkuste to znovu.</entry>
     <entry key="clearUNAVAILABLE">Tento kolonista nyní není v této kolonii dostupný ve vašem tahu.</entry>

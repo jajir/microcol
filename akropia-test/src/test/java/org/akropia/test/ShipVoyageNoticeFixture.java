@@ -66,7 +66,8 @@ final class ShipVoyageNoticeFixture {
         model.addTurnEvent(new org.akropia.model.turnevent.TurnEventGoTo(
                 colony.getOwner().getName(),
                 org.akropia.model.turnevent.TurnEventGoTo.Kind.ARRIVED, 3,
-                UnitType.MERCHANTMAN, colony.getName())
+                UnitType.MERCHANTMAN, colony.getName(),
+                model.getUnitById(3).getName().orElseThrow())
                 .destination(colony.getId(), false));
         model.addTurnEvent(new org.akropia.model.turnevent.TurnEventShipRepair(
                 colony.getOwner().getName(),

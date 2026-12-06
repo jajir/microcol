@@ -12,15 +12,22 @@ import org.akropia.model.turnevent.TurnEventLostCityRumor;
  */
 public final class TeProcessorLostCityRumor extends AbstractTeProcessor
         implements Function<TurnEvent, TeItemSimple> {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+
     @Inject
-    TeProcessorLostCityRumor(I18n i18n) {
+    TeProcessorLostCityRumor(I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(i18n);
+        this.unitLabels = unitLabels;
     }
 
     @Override
     public TeItemSimple apply(TurnEvent event) {
         if (event instanceof TurnEventLostCityRumor) {
-            return new TeItemSimple(text((TurnEventLostCityRumor) event));
+            final TurnEventLostCityRumor rumor = (TurnEventLostCityRumor) event;
+            return new TeItemSimple(unitLabels.getUnitName(rumor.getUnitName(),
+                    rumor.getUnitType(), rumor.getUnitId()) + ": "
+                    + text(rumor));
         }
         return null;
     }

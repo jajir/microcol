@@ -269,10 +269,10 @@
 	<entry key="nativeTeachingLine">A %s learns %s after %d owner updates. Meanwhile the colonist stays with the local peoples and cannot move, work or fight.</entry>
 	<entry key="nativeTeachingConfirm">Start learning</entry>
 	<entry key="nativeTeachingBack">Back</entry>
-	<entry key="nativeTeachingDone">A colonist learned %s from the local peoples.</entry>
-	<entry key="nativeTeachingHostility">The local peoples turned hostile, so the colonist left without learning %s.</entry>
-	<entry key="nativeConvertJoined">A native convert joined your colony as an unassigned colonist.</entry>
-	<entry key="nativeConvertReturned">A native convert returned to the local people after eight turns without work.</entry>
+	<entry key="nativeTeachingDone">%s: A colonist learned %s from the local peoples.</entry>
+	<entry key="nativeTeachingHostility">%s: The local peoples turned hostile, so the colonist left without learning %s.</entry>
+	<entry key="nativeConvertJoined">%s: A native convert joined your colony as an unassigned colonist.</entry>
+	<entry key="nativeConvertReturned">%s: A native convert returned to the local people after eight turns without work.</entry>
 	<entry key="nativeConvertFreed">The charter freed your existing native converts; they now work as ordinary colonists.</entry>
 	<entry key="nativeTeachingProgress">Learning %s here: %d of %d owner updates.</entry>
 	<entry key="nativeTeachingStop">Stop learning</entry>

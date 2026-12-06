@@ -17,10 +17,13 @@ import com.google.inject.Inject;
  */
 public class TeProcessorFaminePlagueColony extends AbstractTeProcessor
         implements Function<TurnEvent, TeItemSimple> {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     @Inject
-    TeProcessorFaminePlagueColony(final I18n i18n) {
+    TeProcessorFaminePlagueColony(final I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(i18n);
+        this.unitLabels = unitLabels;
     }
 
     @Override
@@ -31,21 +34,26 @@ public class TeProcessorFaminePlagueColony extends AbstractTeProcessor
                 return new TeItemSimple(
                         getI18n().get(TurnEvents.faminePlagueColonyDestroyed,
                                 te.getColonyName(),
-                                getI18n().get(
-                                        UnitTypes.getUnitName(te.getVictim()))))
+                                unitLabels.getUnitName(te.getUnitName(),
+                                        te.getVictim(), te.getVictimId())))
                         .withColonyIcon();
             }
-            return new TeItemColony(getI18n().get(TurnEvents.faminePlagueColony,
-                    te.getColonyName(),
-                    getI18n().get(UnitTypes.getUnitName(te.getVictim())),
-                    te.getStocks().stream().filter(
-                            goods -> goods.isNotZero() || goods.getType()
-                                    .equals(org.akropia.model.GoodsType.GRAIN))
-                            .map(goods -> getI18n()
-                                    .get(GoodsTypeName.getNameForGoodsType(
-                                            goods.getType()))
-                                    + ": " + goods.getAmount())
-                            .collect(Collectors.joining(", "))),
+            return new TeItemColony(
+                    getI18n().get(TurnEvents.faminePlagueColony,
+                            te.getColonyName(),
+                            unitLabels.getUnitName(
+                                    te.getUnitName(), te.getVictim(),
+                                    te.getVictimId()),
+                            te.getStocks().stream().filter(goods -> goods
+                                    .isNotZero()
+                                    || goods.getType().equals(
+                                            org.akropia.model.GoodsType.GRAIN))
+                                    .map(goods -> getI18n()
+                                            .get(GoodsTypeName
+                                                    .getNameForGoodsType(
+                                                            goods.getType()))
+                                            + ": " + goods.getAmount())
+                                    .collect(Collectors.joining(", "))),
                     te.getColonyId());
         }
         return null;

@@ -7982,10 +7982,12 @@ public class Model {
             final int unitId = unit.getId();
             if (!releaseCourseUnit(unit, at)) {
                 final NativeConquestResult.Loss loss = new NativeConquestResult.Loss(
-                        unitId, type, unitOwner.getName(), pupil);
+                        unitId, type, unitOwner.getName(), pupil,
+                        unit.getName().orElseThrow());
                 losses.add(loss);
                 getTurnEventStore().add(TurnEventProvider.getNativeConquestLoss(
-                        unitOwner, settlement, unitId, type, pupil));
+                        unitOwner, settlement, unitId, type, pupil,
+                        unit.getName().orElseThrow()));
             }
         }
         rehomeNativeBraves(settlement);
@@ -8171,7 +8173,7 @@ public class Model {
                     settlement.cancelTeaching();
                     addTurnEvent(TurnEventProvider.getNativeTeaching(owner,
                             TurnEventNativeTeaching.Kind.CANCELLED_HOSTILITY,
-                            settlement.getTeachableSkill()));
+                            settlement.getTeachableSkill(), pupil));
                 } else {
                     settlement.addTeachingUpdate();
                     if (settlement
@@ -8183,7 +8185,7 @@ public class Model {
                         settlement.completeTeaching();
                         addTurnEvent(TurnEventProvider.getNativeTeaching(owner,
                                 TurnEventNativeTeaching.Kind.COMPLETED,
-                                settlement.getTeachableSkill()));
+                                settlement.getTeachableSkill(), pupil));
                     }
                 }
             }
@@ -8479,7 +8481,7 @@ public class Model {
                                 destination.get());
                         ((UnitFreeColonist) unit).becomeNativeConvert(nation);
                         addTurnEvent(TurnEventProvider.getNativeConvert(owner,
-                                TurnEventNativeConvert.Kind.ACQUIRED));
+                                TurnEventNativeConvert.Kind.ACQUIRED, unit));
                     }
                 });
     }
@@ -8820,7 +8822,7 @@ public class Model {
         }
         converts.forEach(UnitFreeColonist::releaseNativeConvert);
         addTurnEvent(TurnEventProvider.getNativeConvert(owner,
-                TurnEventNativeConvert.Kind.FREED));
+                TurnEventNativeConvert.Kind.FREED, null));
     }
 
     /**
@@ -8877,7 +8879,7 @@ public class Model {
             ((UnitFreeColonist) convert)
                     .becomeNativeConvert(settlement.getNation());
             addTurnEvent(TurnEventProvider.getNativeConvert(owner,
-                    TurnEventNativeConvert.Kind.ACQUIRED));
+                    TurnEventNativeConvert.Kind.ACQUIRED, convert));
         }
     }
 
@@ -9361,10 +9363,11 @@ public class Model {
             return;
         }
         map.removeLostCityRumor(at);
+        Unit reportedUnit = explorer;
         if (outcome == LostCityRumorRules.Outcome.GOLD) {
             owner.setGold(owner.getGold() + gold);
         } else if (outcome == LostCityRumorRules.Outcome.RECRUIT) {
-            addFreeColonistAt(owner, at);
+            reportedUnit = addFreeColonistAt(owner, at);
         } else if (outcome == LostCityRumorRules.Outcome.EXPLORER_LOST) {
             // A lost explorer keeps no go-to order and no square.
             ((AbstractUnit) explorer).discardGoToOrder();
@@ -9375,7 +9378,8 @@ public class Model {
                     .burial(nativeRelations.nextOutcomeId(), nation));
         }
         getTurnEventStore().add(TurnEventProvider.getLostCityRumor(owner,
-                outcome, explorer.getId(), gold, nation, outcome != drawn));
+                outcome, explorer.getId(), gold, nation, outcome != drawn,
+                reportedUnit));
     }
 
     /**
@@ -9453,8 +9457,8 @@ public class Model {
     /**
      * Recruit: one free colonist on the explored square, owned by the owner.
      */
-    private void addFreeColonistAt(final Player owner, final Location at) {
-        unitStorage.createUnit(
+    private Unit addFreeColonistAt(final Player owner, final Location at) {
+        return unitStorage.createUnit(
                 unit -> new Cargo(unit, UnitType.COLONIST.getCargoCapacity()),
                 this,
                 unit -> new PlaceLocation(unit, at,

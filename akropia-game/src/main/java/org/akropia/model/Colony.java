@@ -1429,8 +1429,8 @@ public class Colony {
      */
     private void produceNewColonist() {
         final Unit newUnit = model.addUnitOutSideColony(this);
-        model.getTurnEventStore()
-                .add(TurnEventProvider.getNewUnitInColony(getOwner(), this));
+        model.getTurnEventStore().add(TurnEventProvider
+                .getNewUnitInColony(getOwner(), this, newUnit));
         model.fireNewUnitWasBorn(newUnit);
     }
 

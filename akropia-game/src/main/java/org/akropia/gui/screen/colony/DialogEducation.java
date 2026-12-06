@@ -19,6 +19,8 @@ import javafx.util.StringConverter;
 
 /** Preview model-approved teaching choices before assigning a resident. */
 public final class DialogEducation extends AbstractMessageWindow {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+
     private final I18n i18n;
     private final GameModelController game;
     private final EventBus events;
@@ -44,8 +46,10 @@ public final class DialogEducation extends AbstractMessageWindow {
 
     @Inject
     public DialogEducation(ViewUtil view, I18n i18n, GameModelController game,
-            EventBus events, org.akropia.gui.image.ImageProvider images) {
+            EventBus events, org.akropia.gui.image.ImageProvider images,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(view, i18n);
+        this.unitLabels = unitLabels;
         this.i18n = i18n;
         this.game = game;
         this.events = events;
@@ -79,6 +83,10 @@ public final class DialogEducation extends AbstractMessageWindow {
                 throw new UnsupportedOperationException();
             }
         };
+        teachers.setCellFactory(list -> unitCell());
+        teachers.setButtonCell(unitCell());
+        students.setCellFactory(list -> unitCell());
+        students.setButtonCell(unitCell());
         teachers.setConverter(names);
         students.setConverter(names);
         skills.setConverter(new StringConverter<EducationOption>() {
@@ -93,7 +101,13 @@ public final class DialogEducation extends AbstractMessageWindow {
         courses.setCellFactory(list -> new ListCell<EducationCourse>() {
             protected void updateItem(EducationCourse course, boolean empty) {
                 super.updateItem(course, empty);
-                setText(empty || course == null ? null : courseText(course));
+                textProperty().unbind();
+                if (empty || course == null) {
+                    setText(null);
+                } else {
+                    unitLabels.bindText(textProperty(),
+                            () -> courseText(course));
+                }
                 setWrapText(true);
             }
         });
@@ -145,26 +159,43 @@ public final class DialogEducation extends AbstractMessageWindow {
     }
 
     SchoolPanel summary(final Colony selected) {
-        return new SchoolPanel(selected, i18n);
+        return new SchoolPanel(selected, i18n, unitLabels, game.getModel());
     }
 
     private String typeName(UnitType type) {
         return i18n.get(UnitTypes.getUnitName(type));
     }
 
+    private ListCell<Unit> unitCell() {
+        return new ListCell<Unit>() {
+            @Override
+            protected void updateItem(final Unit unit, final boolean empty) {
+                super.updateItem(unit, empty);
+                textProperty().unbind();
+                if (empty || unit == null) {
+                    setText(null);
+                } else {
+                    unitLabels.bindText(textProperty(), () -> unitName(unit));
+                }
+            }
+        };
+    }
+
     private String unitName(Unit unit) {
-        return "#" + unit.getId() + " — " + typeName(unit.getType())
-                + (unit instanceof UnitFreeColonist
-                        && ((UnitFreeColonist) unit).isVeteran()
-                                ? " (" + i18n.get(EducationText.veteran) + ")"
-                                : "");
+        return unitLabels.getUnitName(unit) + (unit instanceof UnitFreeColonist
+                && ((UnitFreeColonist) unit).isVeteran()
+                        ? " (" + i18n.get(EducationText.veteran) + ")"
+                        : "");
     }
 
     private String courseText(EducationCourse course) {
         return i18n.get(EducationText.course,
-                course.getTeacherId() == null ? "—" : course.getTeacherId(),
-                course.getStudentId(), typeName(course.getSkill()),
-                course.getCompletedUpdates(), course.getRequiredUpdates(),
+                course.getTeacherId() == null ? "—"
+                        : unitName(
+                                boundModel.getUnitById(course.getTeacherId())),
+                unitName(boundModel.getUnitById(course.getStudentId())),
+                typeName(course.getSkill()), course.getCompletedUpdates(),
+                course.getRequiredUpdates(),
                 i18n.get(course.isPaused() ? EducationText.paused
                         : EducationText.active));
     }

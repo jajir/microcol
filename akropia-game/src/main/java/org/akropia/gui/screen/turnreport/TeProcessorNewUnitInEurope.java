@@ -13,23 +13,25 @@ import com.google.inject.Inject;
  */
 public class TeProcessorNewUnitInEurope extends AbstractTeProcessor
         implements Function<TurnEvent, TeItemSimple> {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     @Inject
-    TeProcessorNewUnitInEurope(final I18n i18n) {
+    TeProcessorNewUnitInEurope(final I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(i18n);
+        this.unitLabels = unitLabels;
     }
 
     @Override
     public TeItemSimple apply(final TurnEvent turnEvent) {
         if (turnEvent instanceof TurnEventNewUnitInEurope) {
-            return new TeItemEurope(getMessage())
-                    .withUnitIcon(org.akropia.model.UnitType.COLONIST);
+            final TurnEventNewUnitInEurope unit = (TurnEventNewUnitInEurope) turnEvent;
+            return new TeItemEurope(getI18n().get(TurnEvents.newUnitIsInEurope,
+                    unitLabels.getUnitName(unit.getUnitName(),
+                            unit.getUnitType(), unit.getUnitId())))
+                    .withUnitIcon(unit.getUnitType());
         }
         return null;
-    }
-
-    private String getMessage() {
-        return getI18n().get(TurnEvents.newUnitIsInEurope);
     }
 
 }

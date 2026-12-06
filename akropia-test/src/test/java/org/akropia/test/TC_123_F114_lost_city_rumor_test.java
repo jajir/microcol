@@ -294,7 +294,11 @@ public class TC_123_F114_lost_city_rumor_test extends AbstractAkropiaTest {
         final Fixture fixture = LostCityRumorFixture.create("recruit",
                 Outcome.RECRUIT);
         loadTarget = fixture.getFile();
-        GamePage game = WelcomePage.of(getContext()).loadGame();
+        final org.akropia.page.SettingPage settings = WelcomePage
+                .of(getContext()).openSetting();
+        new org.akropia.page.DeveloperModePage(getContext())
+                .setModeInSettings(false);
+        GamePage game = settings.goBack().loadGame();
         final LostCityRumorPage rumor = new LostCityRumorPage(getContext());
         game.panToTile(START);
         rumor.verifyUnitsAt(RUMOR, 0);
@@ -305,6 +309,10 @@ public class TC_123_F114_lost_city_rumor_test extends AbstractAkropiaTest {
                 .dragMouseAtLocationAndOpenReport(RUMOR);
         report.verifyThatAtLeastOneEventMessageContains(
                 "A lost colonist joined the expedition");
+        final int recruitId = getModel().getUnitsAt(RUMOR).stream()
+                .filter(unit -> unit.getId() != SCOUT).findFirst().orElseThrow()
+                .getId();
+        report.verifyUnitIdentity(recruitId, false);
         report.close();
         game.waitWhileMoving();
         rumor.verifyScoutAt(SCOUT, RUMOR);
@@ -316,6 +324,9 @@ public class TC_123_F114_lost_city_rumor_test extends AbstractAkropiaTest {
         game = new FreePlayAuditPage(getContext()).continueGame();
         rumor.verifyUnitsAt(RUMOR, 2);
         rumor.verifyRumorMarker(RUMOR, false);
+        final ScreenTurnReport restored = game.openTurnReport();
+        restored.verifyUnitIdentity(recruitId, false);
+        restored.close();
     }
 
     @Test

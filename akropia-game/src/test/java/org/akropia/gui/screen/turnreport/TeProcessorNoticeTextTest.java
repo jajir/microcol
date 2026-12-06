@@ -35,6 +35,9 @@ class TeProcessorNoticeTextTest {
         final TurnEventPo po = new TurnEventPo();
         po.setType("TurnEventFieldPlowed");
         po.setPlayerName("Dutch");
+        po.setUnitName("Nikias");
+        po.setSubjectUnitType(UnitType.COLONIST);
+        po.setSubjectUnitId(138);
         po.setFieldPlowedUnitId(138);
         po.setFieldPlowedUnitType(UnitType.COLONIST);
         po.setFieldPlowedX(66);
@@ -42,7 +45,9 @@ class TeProcessorNoticeTextTest {
         final TurnEvent event = org.akropia.model.turnevent.TurnEventFieldPlowed
                 .tryLoad(po);
         for (Locale locale : new Locale[] { Locale.ROOT, CZECH }) {
-            final TeItemSimple item = new TeProcessorFieldPlowed(i18n(locale))
+            final TeItemSimple item = new TeProcessorFieldPlowed(i18n(locale),
+                    new org.akropia.gui.LocalizationHelper(i18n(locale),
+                            developerMode()))
                     .apply(event);
             assertEquals(at, item.getLocation().orElseThrow());
             assertTrue(item.getMessage().contains("66, 17"));
@@ -67,6 +72,9 @@ class TeProcessorNoticeTextTest {
         final TurnEventPo po = new TurnEventPo();
         po.setType(type);
         po.setPlayerName("Dutch");
+        po.setUnitName("Nikias");
+        po.setSubjectUnitType(UnitType.COLONIST);
+        po.setSubjectUnitId(138);
         po.setColonyId(7);
         po.setColonyName("Delft");
         return po;
@@ -171,6 +179,9 @@ class TeProcessorNoticeTextTest {
         final TurnEventPo po = new TurnEventPo();
         po.setType(TurnEventTradeRouteTransfer.class.getSimpleName());
         po.setPlayerName("Dutch");
+        po.setUnitName("Nikias");
+        po.setSubjectUnitType(UnitType.COLONIST);
+        po.setSubjectUnitId(138);
         po.setTradeRouteId(2);
         po.setTradeRouteName("Oil Run");
         po.setTradeRouteCarrierId(3);
@@ -241,14 +252,18 @@ class TeProcessorNoticeTextTest {
         final TurnEvent birth = TurnEventNewUnitInColony.tryLoad(po);
 
         final TeItemSimple english = new TeProcessorNewUnitInColony(
-                i18n(Locale.ROOT)).apply(birth);
-        assertEquals("There is a new unit in colony Delft.",
+                i18n(Locale.ROOT), new org.akropia.gui.LocalizationHelper(
+                        i18n(Locale.ROOT), developerMode()))
+                .apply(birth);
+        assertEquals("Colony Delft: Nikias · Free Colonist has arrived.",
                 english.getMessage());
         verifyOpensColony(english);
 
-        final TeItemSimple czech = new TeProcessorNewUnitInColony(i18n(CZECH))
+        final TeItemSimple czech = new TeProcessorNewUnitInColony(i18n(CZECH),
+                new org.akropia.gui.LocalizationHelper(i18n(CZECH),
+                        developerMode()))
                 .apply(birth);
-        assertEquals("V kolonii Delft se objevila nová jednotka.",
+        assertEquals("Kolonie Delft: přichází Nikias · svobodný kolonista.",
                 czech.getMessage());
         verifyOpensColony(czech);
     }
@@ -258,15 +273,21 @@ class TeProcessorNoticeTextTest {
         final I18n language = i18n(Locale.ROOT);
         final var colonyArrival = new org.akropia.model.turnevent.TurnEventGoTo(
                 "Dutch", org.akropia.model.turnevent.TurnEventGoTo.Kind.ARRIVED,
-                3, UnitType.MERCHANTMAN, "Delft").destination(7, false);
-        verifyOpensColony(new TeProcessorGoTo(language)
+                3, UnitType.MERCHANTMAN, "Delft", "Nikias")
+                .destination(7, false);
+        verifyOpensColony(new TeProcessorGoTo(language,
+                new org.akropia.gui.LocalizationHelper(language,
+                        developerMode()))
                 .apply(org.akropia.model.turnevent.TurnEventGoTo
                         .tryLoad(colonyArrival.save())));
         final var homeArrival = new org.akropia.model.turnevent.TurnEventGoTo(
                 "Dutch",
                 org.akropia.model.turnevent.TurnEventGoTo.Kind.ARRIVED_EUROPE,
-                3, UnitType.MERCHANTMAN, "Home port").destination(null, true);
-        assertTrue(new TeProcessorGoTo(language)
+                3, UnitType.MERCHANTMAN, "Home port", "Nikias")
+                .destination(null, true);
+        assertTrue(new TeProcessorGoTo(language,
+                new org.akropia.gui.LocalizationHelper(language,
+                        developerMode()))
                 .apply(org.akropia.model.turnevent.TurnEventGoTo
                         .tryLoad(homeArrival.save())) instanceof TeItemEurope);
         final var repair = new org.akropia.model.turnevent.TurnEventShipRepair(
@@ -319,9 +340,11 @@ class TeProcessorNoticeTextTest {
         final var arrival = new org.akropia.model.turnevent.TurnEventGoTo(
                 "Dutch",
                 org.akropia.model.turnevent.TurnEventGoTo.Kind.ARRIVED_MAP, 3,
-                UnitType.MERCHANTMAN, "50, 14").atLocation(at);
+                UnitType.MERCHANTMAN, "50, 14", "Nikias").atLocation(at);
         for (Locale locale : new Locale[] { Locale.ROOT, CZECH }) {
-            final TeItemSimple item = new TeProcessorGoTo(i18n(locale))
+            final TeItemSimple item = new TeProcessorGoTo(i18n(locale),
+                    new org.akropia.gui.LocalizationHelper(i18n(locale),
+                            developerMode()))
                     .apply(org.akropia.model.turnevent.TurnEventGoTo
                             .tryLoad(arrival.save()));
             assertEquals(at, item.getLocation().orElseThrow());
@@ -346,5 +369,13 @@ class TeProcessorNoticeTextTest {
         assertTrue(building.getUnitIcon().isEmpty());
         final TeItemSimple wagon = processor.apply(unitDone());
         assertEquals(UnitType.WAGON, wagon.getUnitIcon().orElseThrow());
+    }
+
+    private static org.akropia.gui.preferences.DeveloperMode developerMode() {
+        final org.akropia.gui.preferences.SettingService settings = org.mockito.Mockito
+                .mock(org.akropia.gui.preferences.SettingService.class);
+        org.mockito.Mockito.when(settings.load())
+                .thenReturn(new org.akropia.gui.preferences.Setting());
+        return new org.akropia.gui.preferences.DeveloperMode(settings);
     }
 }

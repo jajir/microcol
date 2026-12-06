@@ -26,14 +26,17 @@ import javafx.scene.layout.VBox;
  * may confirm.
  */
 public final class DisbandDialog extends AbstractMessageWindow {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     private final I18n i18n;
 
     private Optional<Boolean> answer = Optional.empty();
 
     @Inject
-    DisbandDialog(final ViewUtil viewUtil, final I18n i18n) {
+    DisbandDialog(final ViewUtil viewUtil, final I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(viewUtil, i18n);
+        this.unitLabels = unitLabels;
         this.i18n = i18n;
     }
 
@@ -53,8 +56,9 @@ public final class DisbandDialog extends AbstractMessageWindow {
         root.setPrefWidth(520);
         final Label title = new Label(i18n.get(Buttons.disbandTitle));
         title.setId("disbandTitle");
-        final Label question = new Label(i18n.get(Buttons.disbandQuestion,
-                i18n.get(UnitTypes.getUnitName(unit.getType()))));
+        final Label question = new Label();
+        unitLabels.bindText(question.textProperty(), () -> i18n
+                .get(Buttons.disbandQuestion, unitLabels.getUnitName(unit)));
         question.setId("disbandQuestion");
         question.setWrapText(true);
         question.setMinHeight(Region.USE_PREF_SIZE);

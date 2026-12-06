@@ -235,10 +235,11 @@ public final class DialogFight extends AbstractMessageWindow {
         });
         final Unit attacker = order.getAttacker();
         final Unit defender = order.getDefender();
-        attackerLabelName.setText(unitName(attacker));
+        localizationHelper.bindText(attackerLabelName.textProperty(),
+                () -> unitName(attacker));
         attackerImageView.setImage(imageProvider.getUnitImage(attacker));
-        defenderLabelName
-                .setText(order.getColonyDefense().map(this::colonyDefenderName)
+        localizationHelper.bindText(defenderLabelName.textProperty(),
+                () -> order.getColonyDefense().map(this::colonyDefenderName)
                         .orElseGet(() -> unitName(defender)));
         defenderImageView.setImage(imageProvider.getUnitImage(defender));
         showAndWait();
@@ -307,7 +308,7 @@ public final class DialogFight extends AbstractMessageWindow {
                 break;
             }
         }
-        final String name = localizationHelper.getUnitName(unit.getType());
+        final String name = localizationHelper.getUnitName(unit);
         if (hasSpecialRole(unit)) {
             return i18n.get(((org.akropia.model.unit.UnitFreeColonist) unit)
                     .getMilitaryRole() == org.akropia.model.MilitaryRole.CONTINENTAL

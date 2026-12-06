@@ -72,6 +72,35 @@ public class ScreenTurnReport extends AbstractScreen {
                         getEventPanels().size(), expectedNumberOfEvents));
     }
 
+    public void verifyFamineWorkerIdentity(final String colonyName,
+            final org.akropia.model.UnitType profession) {
+        final var player = getContext()
+                .getClassFromGuice(
+                        org.akropia.gui.event.model.GameModelController.class)
+                .getHumanPlayer();
+        final var losses = getModel().getTurnEventStore().getForPlayer(player)
+                .stream()
+                .filter(org.akropia.model.turnevent.TurnEventFaminePlagueColony.class::isInstance)
+                .map(org.akropia.model.turnevent.TurnEventFaminePlagueColony.class::cast)
+                .filter(loss -> loss.getColonyName().equals(colonyName)
+                        && loss.getVictim() == profession)
+                .collect(java.util.stream.Collectors.toList());
+        assertEquals(1, losses.size(),
+                "Expected one loss of the specified profession and colony");
+        final var loss = losses.get(0);
+        final var i18n = getContext()
+                .getClassFromGuice(org.akropia.i18n.I18n.class);
+        final boolean development = getContext()
+                .getClassFromGuice(
+                        org.akropia.gui.preferences.DeveloperMode.class)
+                .isEnabled();
+        final String identity = loss.getUnitName() + " · "
+                + i18n.get(org.akropia.gui.UnitTypes.getUnitName(profession))
+                + (development ? " #" + loss.getVictimId() : "");
+        verifyThatAtLeastOneEventMessageContains(
+                "Famine in colony " + colonyName + " killed " + identity + ".");
+    }
+
     public void verifyFamineLossCount(final int expectedCount) {
         final long actualCount = getEventPanels().stream()
                 .map(panel -> (Label) panel.getChildren().get(1))
@@ -353,6 +382,36 @@ public class ScreenTurnReport extends AbstractScreen {
         final Set<TurnEventPanel> panels = getNodeFinder().lookup(cssClass)
                 .queryAll();
         return new ArrayList<TurnEventPanel>(panels);
+    }
+
+    public void verifyUnitMessage(final int unitId,
+            final org.akropia.model.UnitType profession,
+            final String expectedOutcome) {
+        final org.akropia.i18n.I18n i18n = getContext()
+                .getClassFromGuice(org.akropia.i18n.I18n.class);
+        verifyThatAtLeastOneEventMessageContains(expectedUnitLabel(unitId,
+                i18n.get(org.akropia.gui.UnitTypes.getUnitName(profession)))
+                + " " + expectedOutcome);
+    }
+
+    public void verifyUnitIdentity(final int unitId,
+            final boolean development) {
+        final org.akropia.model.Unit unit = getModel().getUnitById(unitId);
+        final String identity = org.akropia.gui.UnitTypes.label(
+                getContext().getClassFromGuice(org.akropia.i18n.I18n.class),
+                unit);
+        final List<String> messages = getEventPanels().stream()
+                .map(panel -> ((Label) panel.getChildren().get(1)).getText())
+                .filter(text -> text.contains(identity))
+                .collect(java.util.stream.Collectors.toList());
+        assertFalse(messages.isEmpty(), "Missing worker identity: " + identity);
+        for (final String message : messages) {
+            assertEquals(development,
+                    message.contains(identity + " #" + unitId), message);
+            if (!development) {
+                assertFalse(message.matches("(?s).*#[0-9]+.*"), message);
+            }
+        }
     }
 
     public void verifyThatAtLeastOneEventMessageContains(

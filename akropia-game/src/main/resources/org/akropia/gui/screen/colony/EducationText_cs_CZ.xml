@@ -11,14 +11,14 @@
   <entry key="veteran">Veterán</entry>
   <entry key="active">Probíhá</entry>
   <entry key="paused">Pozastaveno</entry>
-  <entry key="course">Učitel #%s → žák #%s: %s; %s/%s — %s</entry>
+  <entry key="course">%s → %s: %s; %s/%s — %s</entry>
   <entry key="assign">Zahájit výuku</entry>
   <entry key="cancelCourse">Zrušit vybranou výuku</entry>
   <entry key="close">Zavřít</entry>
   <entry key="changed">Účastníci nebo kolonie se změnili. Zavřete a znovu otevřete okno.</entry>
   <entry key="none">Vyberte účastníky s dostupnou výukou. Je nutná odpovídající škola a volné místo učitele.</entry>
-  <entry key="graduated">%s: žák #%s dokončil výuku: %s → %s.</entry>
-  <entry key="learned">%s: pracovník #%s získal praxí odbornost: %s → %s.</entry>
+  <entry key="graduated">%s: %s dokončil výuku: %s → %s.</entry>
+  <entry key="learned">%s: %s získal praxí odbornost: %s → %s.</entry>
   <entry key="inlineRule">Vyberte studenta a dovednost pro učitele na každém pracovním místě školy. Volbou Bez výuky výuku zrušíte.</entry>
   <entry key="noTeaching">Bez výuky</entry>
 <entry key="noTeacher">Ve školní budově není učitel.</entry>

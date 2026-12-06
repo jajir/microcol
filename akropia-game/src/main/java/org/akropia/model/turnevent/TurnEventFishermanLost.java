@@ -1,5 +1,7 @@
 package org.akropia.model.turnevent;
 
+import org.akropia.model.UnitType;
+
 import org.akropia.model.Colony;
 import org.akropia.model.Location;
 import org.akropia.model.Unit;
@@ -8,6 +10,18 @@ import com.google.common.base.Preconditions;
 
 /** One persisted explanation for a fisherman lost at sea. */
 public final class TurnEventFishermanLost extends AbstractTurnEvent {
+    private final UnitType unitType;
+
+    public UnitType getUnitType() {
+        return unitType;
+    }
+
+    private final String unitName;
+
+    public String getUnitName() {
+        return unitName;
+    }
+
     public enum Reason {
         NO_CARGO_SPACE, NO_SAFE_LAND
     }
@@ -21,13 +35,18 @@ public final class TurnEventFishermanLost extends AbstractTurnEvent {
     public TurnEventFishermanLost(final Unit unit, final Colony colony,
             final Reason reason) {
         this(unit.getOwner().getName(), unit.getId(), unit.getLocation(),
-                colony.getId(), colony.getName(), reason);
+                colony.getId(), colony.getName(), reason,
+                unit.getName().orElseThrow(), unit.getType());
     }
 
     private TurnEventFishermanLost(final String owner, final Integer unitId,
             final Location location, final int colonyId,
-            final String colonyName, final Reason reason) {
+            final String colonyName, final Reason reason, final String unitName,
+            final UnitType unitType) {
         super(owner);
+        this.unitName = org.akropia.model.UnitNames.validate(unitType,
+                unitName);
+        this.unitType = java.util.Objects.requireNonNull(unitType);
         Preconditions.checkArgument(
                 unitId != null && unitId >= 0 && colonyId >= 0
                         && location != null && colonyName != null
@@ -65,6 +84,8 @@ public final class TurnEventFishermanLost extends AbstractTurnEvent {
         final TurnEventPo out = new TurnEventPo();
         out.setType(getClass().getSimpleName());
         out.setPlayerName(getPlayerName());
+        out.setUnitName(unitName);
+        out.setSubjectUnitType(unitType);
         out.setFishermanUnitId(unitId);
         out.setFishermanLossReason(reason.name());
         out.setClearedX(location.getX());
@@ -87,7 +108,7 @@ public final class TurnEventFishermanLost extends AbstractTurnEvent {
                 Location.of(po.getClearedX(), po.getClearedY()),
                 Preconditions.checkNotNull(po.getColonyId(),
                         "Missing colony id"),
-                po.getColonyName(),
-                Reason.valueOf(po.getFishermanLossReason()));
+                po.getColonyName(), Reason.valueOf(po.getFishermanLossReason()),
+                po.getUnitName(), po.getSubjectUnitType());
     }
 }

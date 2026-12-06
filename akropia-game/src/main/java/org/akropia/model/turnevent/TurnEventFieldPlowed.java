@@ -13,6 +13,11 @@ import com.google.common.base.Preconditions;
  * summary is off.
  */
 public final class TurnEventFieldPlowed extends AbstractTurnEvent {
+    private final String unitName;
+
+    public String getUnitName() {
+        return unitName;
+    }
 
     private final int unitId;
 
@@ -21,8 +26,11 @@ public final class TurnEventFieldPlowed extends AbstractTurnEvent {
     private final Location location;
 
     TurnEventFieldPlowed(final String playerName, final int unitId,
-            final UnitType unitType, final Location location) {
+            final UnitType unitType, final Location location,
+            final String unitName) {
         super(playerName);
+        this.unitName = org.akropia.model.UnitNames.validate(unitType,
+                unitName);
         Preconditions.checkArgument(unitId >= 0 && unitType != null
                 && UnitType.UNIT_TYPES.contains(unitType) && location != null,
                 "Invalid field plowed event");
@@ -51,6 +59,7 @@ public final class TurnEventFieldPlowed extends AbstractTurnEvent {
         final TurnEventPo po = new TurnEventPo();
         po.setType(getClass().getSimpleName());
         po.setPlayerName(getPlayerName());
+        po.setUnitName(unitName);
         po.setFieldPlowedUnitId(unitId);
         po.setFieldPlowedUnitType(unitType);
         po.setFieldPlowedX(location.getX());
@@ -70,7 +79,8 @@ public final class TurnEventFieldPlowed extends AbstractTurnEvent {
                 "Incomplete field plowed event");
         return new TurnEventFieldPlowed(po.getPlayerName(),
                 po.getFieldPlowedUnitId(), po.getFieldPlowedUnitType(),
-                Location.of(po.getFieldPlowedX(), po.getFieldPlowedY()));
+                Location.of(po.getFieldPlowedX(), po.getFieldPlowedY()),
+                po.getUnitName());
     }
 
 }

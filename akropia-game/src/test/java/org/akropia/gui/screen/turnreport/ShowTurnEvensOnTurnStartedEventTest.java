@@ -194,12 +194,12 @@ public class ShowTurnEvensOnTurnStartedEventTest {
 
     private TurnEvent routineNotice() {
         return new TurnEventGoTo("Dutch", TurnEventGoTo.Kind.ARRIVED, 3,
-                org.akropia.model.UnitType.GALLEON, "Delft");
+                org.akropia.model.UnitType.GALLEON, "Delft", "Nikias");
     }
 
     private TurnEvent arrivalNotice() {
         return new TurnEventGoTo("Dutch", TurnEventGoTo.Kind.ARRIVED_EUROPE, 3,
-                org.akropia.model.UnitType.GALLEON, "Home port");
+                org.akropia.model.UnitType.GALLEON, "Home port", "Nikias");
     }
 
     private void givenSavedNotices(final TurnEvent... notices) {

@@ -10,6 +10,12 @@ import com.google.common.base.Preconditions;
  * Persisted notice that a go-to order was paused or canceled, with its reason.
  */
 public final class TurnEventGoTo extends AbstractTurnEvent {
+    private final String unitName;
+
+    public String getUnitName() {
+        return unitName;
+    }
+
     public enum Kind {
         /** No route to the destination exists now; the order is retained. */
         PAUSED,
@@ -33,8 +39,10 @@ public final class TurnEventGoTo extends AbstractTurnEvent {
 
     public TurnEventGoTo(final String playerName, final Kind kind,
             final int unitId, final UnitType unitType,
-            final String destinationName) {
+            final String destinationName, final String unitName) {
         super(playerName);
+        this.unitName = org.akropia.model.UnitNames.validate(unitType,
+                unitName);
         this.kind = Preconditions.checkNotNull(kind);
         Preconditions.checkArgument(unitId >= 0 && unitType != null
                 && destinationName != null && !destinationName.isBlank(),
@@ -92,6 +100,7 @@ public final class TurnEventGoTo extends AbstractTurnEvent {
         final TurnEventPo po = new TurnEventPo();
         po.setType(getClass().getSimpleName());
         po.setPlayerName(getPlayerName());
+        po.setUnitName(unitName);
         po.setGoToKind(kind.name());
         po.setGoToUnitId(unitId);
         po.setGoToUnitType(unitType);
@@ -119,7 +128,8 @@ public final class TurnEventGoTo extends AbstractTurnEvent {
                 "Incomplete go-to location");
         return new TurnEventGoTo(po.getPlayerName(),
                 Kind.valueOf(po.getGoToKind()), po.getGoToUnitId(),
-                po.getGoToUnitType(), po.getGoToDestinationName())
+                po.getGoToUnitType(), po.getGoToDestinationName(),
+                po.getUnitName())
                 .destination(po.getColonyId(), po.isGoToEurope())
                 .atLocation(po.getGoToX() == null ? null
                         : Location.of(po.getGoToX(), po.getGoToY()));

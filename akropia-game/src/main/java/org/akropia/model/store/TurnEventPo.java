@@ -9,6 +9,34 @@ import org.akropia.model.UnitType;
 import org.akropia.model.Founder;
 
 public final class TurnEventPo {
+    private String unitName;
+    private UnitType subjectUnitType;
+    private Integer subjectUnitId;
+
+    public String getUnitName() {
+        return unitName;
+    }
+
+    public void setUnitName(String value) {
+        unitName = value;
+    }
+
+    public UnitType getSubjectUnitType() {
+        return subjectUnitType;
+    }
+
+    public void setSubjectUnitType(UnitType value) {
+        subjectUnitType = value;
+    }
+
+    public Integer getSubjectUnitId() {
+        return subjectUnitId;
+    }
+
+    public void setSubjectUnitId(Integer value) {
+        subjectUnitId = value;
+    }
+
     private Integer goToX;
     private Integer goToY;
 

@@ -7,9 +7,13 @@ z volných položek; při obnově použije výhradně uloženou identitu.
 `Model.make` ověřuje všechny uložené názvy před vytvořením živých jednotek.
 `ReferenceExpedition` vytváří pojmenované počáteční jednotky; připravené
 scénáře mají aktuální schéma bez migrace hráčských save. GUI zobrazuje identitu
-spolu s přeloženým typem. Balíčky ani směr závislostí se nemění.
+spolu s přeloženým typem. `gui.LocalizationHelper` formátuje konkrétní
+jednotku a podmiňuje diagnostické ID sdíleným `DeveloperMode`.
+Individuální události v `model.turnevent` uchovávají také jméno a profesi
+v okamžiku události; `TurnEventPo` je ukládá a načtení je validuje.
+Hlášení nepotřebuje dohledávat již zaniklou jednotku. Balíčky ani směr závislostí se nemění.
 [Pravidla](gap-analysis.md#unit-personal-names),
-[přejímka](functional-tests.md#unit-personal-names-2026-12-06).
+[přejímka](functional-tests.md#worker-labels-2026-12-06).
 
 ## Správa běžné partie bez kampaní — 26. listopadu 2026
 

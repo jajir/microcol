@@ -55,6 +55,7 @@ import com.google.inject.name.Named;
 
 @Listener
 public final class GamePanelPresenter {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     private final Logger logger = LoggerFactory
             .getLogger(GamePanelPresenter.class);
@@ -104,7 +105,9 @@ public final class GamePanelPresenter {
             final OneTurnMoveHighlighter oneTurnMoveHighlighter,
             final UnitUtil unitUtil,
             final MoveModeController moveModeController,
-            final ChoosePassengerDialog choosePassenger) {
+            final ChoosePassengerDialog choosePassenger,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
+        this.unitLabels = unitLabels;
         this.gameModelController = Preconditions
                 .checkNotNull(gameModelController);
         this.gamePreferences = gamePreferences;
@@ -528,10 +531,13 @@ public final class GamePanelPresenter {
             final Unit visitor, final NativeSettlement settlement) {
         final DialogMessage dialog = new DialogMessage(viewUtil, i18n);
         dialog.setTitle(i18n.get(Loc.nativeAttackTitle));
-        final StringBuilder text = new StringBuilder(i18n.get(
-                result.isConquered() ? Loc.nativeAttackConquered
-                        : Loc.nativeAttackRepelled,
-                result.getDefendersDefeated()));
+        final StringBuilder text = new StringBuilder(
+                unitLabels.getUnitName(visitor))
+                .append(": ")
+                .append(i18n.get(
+                        result.isConquered() ? Loc.nativeAttackConquered
+                                : Loc.nativeAttackRepelled,
+                        result.getDefendersDefeated()));
         if (result.isConquered()) {
             // The one draw of the conquest, reported with the outcome (R-0175).
             text.append(' ').append(result.getTreasureValue()
@@ -551,7 +557,7 @@ public final class GamePanelPresenter {
                     .append(i18n.get(
                             org.akropia.gui.dialog.Dialog.fight_promoted,
                             visitor.getOwner().getDisplayName(),
-                            promotion.getUnitId(), status));
+                            unitLabels.getUnitName(visitor), status));
         });
         // Only the player's own pupil and missionary are named here; a rival's
         // loss reaches its owner through the saved turn report.
@@ -561,8 +567,8 @@ public final class GamePanelPresenter {
                         .append(i18n.get(
                                 loss.isPupil() ? Loc.nativeConquestLossPupil
                                         : Loc.nativeConquestLossMissionary,
-                                i18n.get(org.akropia.gui.UnitTypes
-                                        .getUnitName(loss.getType())),
+                                unitLabels.getUnitName(loss.getUnitName(),
+                                        loss.getType(), loss.getUnitId()),
                                 i18n.get(StatusBarMessageService
                                         .nationLabel(settlement.getNation()))));
             }

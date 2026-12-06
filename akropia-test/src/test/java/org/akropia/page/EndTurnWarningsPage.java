@@ -55,7 +55,11 @@ public final class EndTurnWarningsPage extends AbstractScreen {
     }
 
     public void verifyUnitWarning(final int id, final String label) {
-        assertEquals(label, getButtonById("end-turn-unit-" + id).getText());
+        final int location = label.indexOf(" (");
+        assertEquals(
+                expectedUnitLabel(id, label.substring(0, location))
+                        + label.substring(location),
+                getButtonById("end-turn-unit-" + id).getText());
         assertTrue(getButtonById("end-turn-back").isDefaultButton());
         assertFalse(getButtonById("end-turn-proceed").isDefaultButton());
     }

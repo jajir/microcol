@@ -63,8 +63,9 @@ public final class EndTurnWarningsDialog extends AbstractMessageWindow {
             rows.getChildren().add(row);
         });
         for (final Unit unit : mapUnits) {
-            final Button row = ActionButtons.button(ButtonIcon.CENTER,
-                    localizationHelper.getUnitName(unit.getType()) + " ("
+            final Button row = ActionButtons.button(ButtonIcon.CENTER, "");
+            localizationHelper.bindText(row.textProperty(),
+                    () -> localizationHelper.getUnitName(unit) + " ("
                             + unit.getLocation().getX() + ", "
                             + unit.getLocation().getY() + ")");
             row.setId("end-turn-unit-" + unit.getId());

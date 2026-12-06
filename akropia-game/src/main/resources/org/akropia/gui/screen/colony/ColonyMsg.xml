@@ -78,7 +78,7 @@
     <entry key="fieldMissingDock">Build a dock before assigning fishing work.</entry>
     <entry key="jobOwlContribution">Worker contribution before colony bonuses: %s %s per turn</entry>
     <entry key="clearOpen">Clear specialty…</entry>
-    <entry key="clearSummary">Clear specialty? %s (unit %s) will become %s. The same person keeps identity, equipment, military rank and current work. The expertise and its training progress are lost.</entry>
+    <entry key="clearSummary">Clear specialty? %s will become %s. The same person keeps identity, equipment, military rank and current work. The expertise and its training progress are lost.</entry>
     <entry key="clearConfirm">Clear specialty</entry>
     <entry key="clearChanged">The colonist changed. The specialty was not cleared. Cancel, or review this message and try again.</entry>
     <entry key="clearUNAVAILABLE">This colonist is not available in this colony on your turn.</entry>

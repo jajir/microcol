@@ -11,6 +11,24 @@ import com.google.common.base.Preconditions;
  * result, so Continue and the turn report never resolve it again.
  */
 public final class TurnEventLostCityRumor extends AbstractTurnEvent {
+    private final int subjectUnitId;
+    private final String unitName;
+    private final org.akropia.model.UnitType unitType;
+
+    public String getUnitName() {
+        return unitName;
+    }
+
+    public org.akropia.model.UnitType getUnitType() {
+        return unitType;
+    }
+
+    /**
+     * The recruit for RECRUIT; otherwise the explorer that resolved the rumor.
+     */
+    public int getUnitId() {
+        return subjectUnitId;
+    }
 
     private final LostCityRumorRules.Outcome outcome;
     private final int explorerId;
@@ -22,8 +40,22 @@ public final class TurnEventLostCityRumor extends AbstractTurnEvent {
     public TurnEventLostCityRumor(final String playerName,
             final LostCityRumorRules.Outcome outcome, final int explorerId,
             final int gold, final NativeNation nation,
-            final boolean deSotoAverted) {
+            final boolean deSotoAverted, final String unitName,
+            final org.akropia.model.UnitType unitType,
+            final Integer subjectUnitId) {
         super(playerName);
+        Preconditions.checkArgument(
+                subjectUnitId != null && subjectUnitId >= 0
+                        && (outcome == LostCityRumorRules.Outcome.RECRUIT
+                                ? subjectUnitId != explorerId
+                                : subjectUnitId == explorerId),
+                "Invalid rumor subject identity");
+        this.subjectUnitId = subjectUnitId;
+        com.google.common.base.Preconditions.checkArgument(unitType != null,
+                "Missing unit identity");
+        this.unitName = org.akropia.model.UnitNames.validate(unitType,
+                unitName);
+        this.unitType = unitType;
         this.outcome = Preconditions.checkNotNull(outcome);
         Preconditions.checkArgument(explorerId >= 0 && gold >= 0,
                 "Invalid lost-city rumor event");
@@ -63,6 +95,9 @@ public final class TurnEventLostCityRumor extends AbstractTurnEvent {
         final TurnEventPo po = new TurnEventPo();
         po.setType(getClass().getSimpleName());
         po.setPlayerName(getPlayerName());
+        po.setUnitName(unitName);
+        po.setSubjectUnitId(subjectUnitId);
+        po.setSubjectUnitType(unitType);
         po.setRumorOutcome(outcome.name());
         po.setRumorExplorerId(explorerId);
         po.setRumorGold(gold);
@@ -84,6 +119,7 @@ public final class TurnEventLostCityRumor extends AbstractTurnEvent {
         return new TurnEventLostCityRumor(po.getPlayerName(),
                 LostCityRumorRules.Outcome.valueOf(po.getRumorOutcome()),
                 po.getRumorExplorerId(), po.getRumorGold(), po.getRumorNation(),
-                po.isRumorDeSotoAverted());
+                po.isRumorDeSotoAverted(), po.getUnitName(),
+                po.getSubjectUnitType(), po.getSubjectUnitId());
     }
 }

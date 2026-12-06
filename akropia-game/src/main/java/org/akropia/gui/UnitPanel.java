@@ -64,16 +64,11 @@ class UnitPanel {
         final VBox box = new VBox();
         // Stable identity of the described unit, for the tests of the panel.
         box.setId("unitPanel-" + unit.getId());
-        unit.getName().ifPresent(name -> {
-            final Label label = new Label(name);
-            label.setId("unitName-" + unit.getId());
-            label.setWrapText(true);
-            label.setMinHeight(Region.USE_PREF_SIZE);
-            box.getChildren().add(label);
-        });
-
-        final Label labelUnitType = new Label(
-                localizationHelper.getUnitName(unit.getType()));
+        final Label labelUnitType = new Label();
+        localizationHelper.bindUnitName(labelUnitType.textProperty(), unit);
+        labelUnitType.setId("unitName-" + unit.getId());
+        labelUnitType.setWrapText(true);
+        labelUnitType.setMinHeight(Region.USE_PREF_SIZE);
         labelUnitType.getStyleClass().add("unitType");
         box.getChildren().add(labelUnitType);
         if (unit instanceof org.akropia.model.unit.UnitFreeColonist

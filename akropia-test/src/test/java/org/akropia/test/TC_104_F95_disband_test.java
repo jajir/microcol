@@ -33,7 +33,7 @@ public class TC_104_F95_disband_test extends AbstractAkropiaTest {
 
     private static final int PASSENGER = 4;
 
-    private static final String QUESTION = "Disband Free Colonist? It is removed for good from the map and your saved game. Cancel changes nothing.";
+    private static final String QUESTION = "Disband %s? It is removed for good from the map and your saved game. Cancel changes nothing.";
 
     @Start
     private void start(final Stage stage) throws Exception {
@@ -57,7 +57,7 @@ public class TC_104_F95_disband_test extends AbstractAkropiaTest {
         disband.verifyControlEnabled(true);
         // The confirmation names the unit and the exact equipment outcome.
         disband.useControl();
-        disband.verifyConfirmation("Disband unit", QUESTION,
+        disband.verifyConfirmation(COLONIST, "Disband unit", QUESTION,
                 "No colony of yours is on this square, so all equipment is lost.");
         disband.verifyEquipmentLines("Tools: 0 kept, 30 lost.",
                 "Horses: 0 kept, 50 lost.", "Weapons: 0 kept, 0 lost.");
@@ -129,7 +129,7 @@ public class TC_104_F95_disband_test extends AbstractAkropiaTest {
         disband.verifyControlEnabled(true);
         // Standing on New Amsterdam's square, the colonist's equipment is kept.
         disband.useControl();
-        disband.verifyConfirmation("Disband unit", QUESTION,
+        disband.verifyConfirmation(COLONIST, "Disband unit", QUESTION,
                 "Kept equipment goes to New Amsterdam. The unit's orders end without any work being done.");
         disband.verifyEquipmentLines("Tools: 35 kept, 0 lost.",
                 "Horses: 50 kept, 0 lost.", "Weapons: 0 kept, 0 lost.");
@@ -207,7 +207,7 @@ public class TC_104_F95_disband_test extends AbstractAkropiaTest {
         disband.verifyUnitPresent(COLONIST, true);
         // Shift+D opens the same confirmation; Cancel changes nothing.
         shortcuts.pressKeys(KeyCode.SHIFT, KeyCode.D);
-        disband.verifyConfirmation("Disband unit", QUESTION,
+        disband.verifyConfirmation(COLONIST, "Disband unit", QUESTION,
                 "No colony of yours is on this square, so all equipment is lost.");
         disband.cancel();
         disband.verifyDialogClosed();
@@ -228,7 +228,7 @@ public class TC_104_F95_disband_test extends AbstractAkropiaTest {
         shortcuts.pressKeys(KeyCode.SHIFT, KeyCode.D);
         shortcuts.verifyOnlyMainWindowShowing();
         shortcuts.pressKeys(KeyCode.SHIFT, KeyCode.U);
-        disband.verifyConfirmation("Disband unit", QUESTION,
+        disband.verifyConfirmation(COLONIST, "Disband unit", QUESTION,
                 "No colony of yours is on this square, so all equipment is lost.");
         disband.cancel();
         disband.verifyDialogClosed();

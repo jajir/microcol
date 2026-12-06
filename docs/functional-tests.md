@@ -1,3 +1,79 @@
+<a id="worker-labels-2026-12-06"></a>
+## Jména pracovníků v celém rozhraní — 6. prosince 2026
+
+1. Rozšíření pravidla [identity jednotek](gap-analysis.md#unit-personal-names):
+   konkrétní pracovník má jméno a profesi, ID pouze ve vývojářském režimu.
+   Události uchovávají historickou identitu i po zániku pracovníka.
+2. `LocalizationHelperTest` ověřuje formát a přepnutí režimu;
+   `WorkerIdentityReportTest` obnovu historického hlášení, chybějící jméno,
+   zaniklého pracovníka a anglický i český text.
+   TC18/09 ověřuje F3 přímo v hlášení dokončeného pole a zachovává
+   kontrolu uložení/Continue. TC20/06 a TC48/01 zachovávají kontrolu identity;
+   TC68 kontroluje učitele, žáky a dokončení výuky.
+3. První modelový běh `20261206T083147Z-c306bfef5264` (PID 27572,
+   limit 600 s) trval 166,585 s, bez čekání na zámek: **4 975 testů,
+   0 failures, 7 errors, 0 skips**. Všech sedm chyb pochází z nových testů,
+   které mockovaly finální `DeveloperMode`, což zdejší Mockito nepodporuje.
+   Oprava používá skutečný přepínač a mockované úložiště nastavení.
+   Evidence zůstává v `target/verification/run-axzfesxk/model/`.
+4. Kontrola doplnila obnovování identity při F3 v živých popiscích a
+   uvolnění vazby textu při vyprázdnění výběru pracovníka. Druhý modelový běh
+   `20261206T084016Z-17d8362d4a6e` (PID 28169, limit 600 s) trval
+   163,381 s bez čekání: **4 976 testů ve 400 XML, 0 failures/errors/skips**.
+   Evidence: `target/verification/run-2z_er9xa/model/`. Všech 79 dotčených
+   zdrojových, lokalizačních a testových souborů odpovídá jeho snapshotu.
+5. První cílený Docker/Xvfb běh `20261206T084334Z-886fb70cf5e6`
+   (PID 31788, limit 3 600 s) trval 667,205 s bez čekání: **39 scénářů,
+   21 failures, 1 error, 0 skips**. Evidence: `target/docker-ui/run-NIAIWo/`.
+   Selhání porovnávala původní texty bez jména nebo nepočítala s vývojářským
+   režimem standardní testovací fixture. Jedna chyba byla čekáním na původní
+   českou formulaci povýšení v již zobrazeném dialogu. Kontroly identity nyní
+   ověřují jméno, očekávanou profesi a ID podle režimu; pluh TC18/09 výslovně
+   začne bez development mode a ověří F3 v obou směrech.
+6. Výběr tohoto běhu: TC18/04,05,09; TC20/06; TC68/01–09; TC09; TC10;
+   TC47/01,02; TC29/01,02; TC104/01,03,05; TC125/01–03; TC137/01,03,05;
+   TC123/03,04; TC199/01,07; TC59/02; TC60/02; TC74/02,13;
+   TC195/01,09; TC48/01.
+7. Dokončení kontroly doplnilo jméno nalezeného kolonisty (oddělené od ID
+   průzkumníka, který nález způsobil) a bojové zprávy o konkrétním pracovníkovi.
+   TC123/05 přidává ověření identity nalezeného kolonisty i po Continue.
+   Třetí modelový běh `20261206T085935Z-9bf2f1cb4eeb` (PID 32548,
+   limit 600 s) trval 161,557 s bez čekání: **4 977 testů ve 400 XML,
+   0 failures/errors/skips**. Evidence: `target/verification/run-17bm9ruk/model/`.
+   Všech 90 dotčených zdrojových, lokalizačních a testových souborů odpovídá
+   ověřenému snapshotu.
+8. Druhý cílený běh `20261206T090337Z-91094a7a91d2` (PID 34166,
+   limit 3 600 s) trval 769,554 s bez čekání: **40 scénářů, 6 failures,
+   0 errors/skips**, výběr z bodu 6 plus TC123/05.
+   Evidence: `target/docker-ui/run-RTaD34/`. Dvě kontroly bez development mode
+   odkryly starou závislost pohybu testovací myši na diagnostických
+   souřadnicích ve stavovém řádku; pomocná metoda nově ověřuje skutečné
+   hovered políčko a souřadnice jen při zapnuté diagnostice. Tři kontroly
+   doplňují očekávané ID domorodého obránce a poslední ověřuje identitu oběti
+   hladomoru z uložené události namísto původního obecného textu.
+   Jde pouze o opravy UI testů; herní zdroj a model/JUnit testy zůstávají
+   shodné s přijatým modelem v bodu 7.
+9. Třetí cílený Docker/Xvfb běh `20261206T092208Z-4fa41ed6e0f7`
+   (PID 38840, limit 3 600 s) prošel za 832,894 s bez čekání:
+   **40 scénářů v 17 XML, 0 failures/errors/skips**, výběr z bodu 6 plus
+   TC123/05. Evidence: `target/docker-ui/run-takCPo/`. Od spuštění cílené
+   sady se herní zdroje ani testy nezměnily. Všech 2 102 souborů modelové
+   fáze odpovídá přijatému snapshotu z bodu 7.
+10. Pevná smoke/support sada `20261206T093615Z-24fd0c91514f`
+    (PID 42839, watchdog 480 s) prošla za **285,776 s** včetně přípravy
+    a úklidu, bez čekání, v rozpočtu 420 s: **24 testů ve 14 XML,
+    0 failures/errors/skips**. Evidence:
+    `target/verification/run-0tjcleyr/precommit/`. Všech 2 622 souborů
+    herního a testovacího modulu včetně kořenového POM odpovídá snapshotu.
+11. Review ověřilo sdílené formátování identity, historické údaje událostí,
+    přepínání F3 a zachování herních kontrol v UI scénářích. Sdílený Java
+    formatter byl použit na všech dotčených Java souborech; závěrečné
+    opakování nic nezměnilo. Všech 14 dokumentačních kontrol, audit názvů
+    bez nevysvětlených výskytů a strict MkDocs prošly; logy jsou
+    v `target/worker-labels/`. Místní přejímka je dokončená.
+    Vzdálená regrese a publikace herní distribuce nebyly součástí
+    tohoto ověření.
+
 <a id="trade-route-tab-labels-2026-12-06"></a>
 ## Názvy záložek bez rámečku — 6. prosince 2026
 

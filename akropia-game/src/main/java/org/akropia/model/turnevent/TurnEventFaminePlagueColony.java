@@ -11,6 +11,11 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.base.Preconditions;
 
 public class TurnEventFaminePlagueColony extends AbstractTurnEvent {
+    private final String unitName;
+
+    public String getUnitName() {
+        return unitName;
+    }
 
     private final int colonyId;
 
@@ -24,8 +29,9 @@ public class TurnEventFaminePlagueColony extends AbstractTurnEvent {
 
     TurnEventFaminePlagueColony(final String playerName, final int colonyId,
             final String colonyName, final int victimId, final UnitType victim,
-            final List<Goods> stocks) {
+            final List<Goods> stocks, final String unitName) {
         super(playerName);
+        this.unitName = org.akropia.model.UnitNames.validate(victim, unitName);
         Preconditions.checkArgument(colonyId >= 0, "Invalid colony id");
         this.colonyId = colonyId;
         this.colonyName = Preconditions.checkNotNull(colonyName);
@@ -60,6 +66,7 @@ public class TurnEventFaminePlagueColony extends AbstractTurnEvent {
         final TurnEventPo out = new TurnEventPo();
         out.setType(getClass().getSimpleName());
         out.setPlayerName(getPlayerName());
+        out.setUnitName(unitName);
         out.setColonyId(colonyId);
         out.setColonyName(getColonyName());
         out.setFamineVictimId(victimId);
@@ -81,7 +88,8 @@ public class TurnEventFaminePlagueColony extends AbstractTurnEvent {
                     Preconditions.checkNotNull(po.getFamineVictim(),
                             "Missing famine victim"),
                     Preconditions.checkNotNull(po.getFamineStocks(),
-                            "Missing famine stocks"));
+                            "Missing famine stocks"),
+                    po.getUnitName());
         }
         return null;
     }

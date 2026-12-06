@@ -1019,9 +1019,12 @@ public final class ColonyLayoutPage extends AbstractScreen {
 
     public void verifyFieldUnitLabel(final int unitId,
             final String expectedTypeAndWork) {
-        assertEquals(
-                getModel().getUnitById(unitId).getName().orElseThrow() + " · "
-                        + expectedTypeAndWork,
+        final int marker = expectedTypeAndWork.indexOf(" · ");
+        final String profession = marker < 0 ? expectedTypeAndWork
+                : expectedTypeAndWork.substring(0, marker);
+        final String work = marker < 0 ? ""
+                : expectedTypeAndWork.substring(marker);
+        assertEquals(expectedUnitLabel(unitId, profession) + work,
                 getLabeledById("colony-field-unit-" + unitId).getText());
     }
 

@@ -239,8 +239,8 @@ public final class ColonyJobPage extends AbstractScreen {
             final String resultingRole) {
         verifyOpen();
         final String text = getLabeledById("jobDetails").getText();
-        assertTrue(text.contains(currentRole + " (unit " + workerId
-                + ") will become " + resultingRole), text);
+        assertTrue(text.contains(expectedUnitLabel(workerId, currentRole)
+                + " will become " + resultingRole), text);
         assertEquals("Clear specialty", getButtonById("jobConfirm").getText());
         assertFalse(getButtonById("jobConfirm").isDisabled());
         assertEquals("", getLabeledById("jobMessage").getText());

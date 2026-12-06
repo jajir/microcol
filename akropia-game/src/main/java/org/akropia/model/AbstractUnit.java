@@ -1802,7 +1802,8 @@ public abstract class AbstractUnit implements Unit {
             // A damaged ship cannot sail; the order ends with a reason.
             model.addTurnEvent(TurnEventProvider
                     .getGoToOrder(owner, TurnEventGoTo.Kind.CANCELLED_DAMAGED,
-                            id, getType(), goTo.getDestinationName())
+                            id, getType(), goTo.getDestinationName(),
+                            getName().orElse(null))
                     .destination(goTo.getColonyId(), goTo.isEurope())
                     .atLocation(goTo.getDestination()));
             goTo = null;
@@ -2811,7 +2812,8 @@ public abstract class AbstractUnit implements Unit {
                 if (isShip() && goTo.getColonyId() != null) {
                     model.addTurnEvent(TurnEventProvider
                             .getGoToOrder(owner, TurnEventGoTo.Kind.ARRIVED, id,
-                                    getType(), goTo.getDestinationName())
+                                    getType(), goTo.getDestinationName(),
+                                    getName().orElse(null))
                             .destination(goTo.getColonyId(), goTo.isEurope())
                             .atLocation(goTo.getDestination()));
                 }
@@ -2847,7 +2849,8 @@ public abstract class AbstractUnit implements Unit {
             if (blocked && !wasPaused) {
                 model.addTurnEvent(TurnEventProvider
                         .getGoToOrder(owner, TurnEventGoTo.Kind.PAUSED, id,
-                                getType(), goTo.getDestinationName())
+                                getType(), goTo.getDestinationName(),
+                                getName().orElse(null))
                         .destination(goTo.getColonyId(), goTo.isEurope())
                         .atLocation(goTo.getDestination()));
             }
@@ -2977,7 +2980,7 @@ public abstract class AbstractUnit implements Unit {
     private void cancelGoToWithNotice(final TurnEventGoTo.Kind kind) {
         model.addTurnEvent(TurnEventProvider
                 .getGoToOrder(owner, kind, id, getType(),
-                        goTo.getDestinationName())
+                        goTo.getDestinationName(), getName().orElse(null))
                 .destination(goTo.getColonyId(), goTo.isEurope())
                 .atLocation(goTo.getDestination()));
         goTo = null;

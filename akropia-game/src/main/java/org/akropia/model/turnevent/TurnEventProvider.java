@@ -36,9 +36,10 @@ public final class TurnEventProvider {
     /** Report why a go-to order of a unit was paused or canceled. */
     public static TurnEventGoTo getGoToOrder(final Player owner,
             final TurnEventGoTo.Kind kind, final int unitId,
-            final UnitType unitType, final String destinationName) {
+            final UnitType unitType, final String destinationName,
+            final String unitName) {
         return new TurnEventGoTo(owner.getName(), kind, unitId, unitType,
-                destinationName);
+                destinationName, unitName);
     }
 
     /** Persist one completed custom-house sale with its colony identity. */
@@ -123,7 +124,8 @@ public final class TurnEventProvider {
                         ? GoodsType.GOOD_TYPES.stream()
                                 .map(colony.getWarehouse()::getGoods)
                                 .collect(Collectors.toList())
-                        : java.util.Collections.emptyList());
+                        : java.util.Collections.emptyList(),
+                victim.getName().orElseThrow());
     }
 
     /**
@@ -177,8 +179,10 @@ public final class TurnEventProvider {
      * @param player required owner of new unit
      * @return turn event object
      */
-    public static TurnEvent getNewUnitInEurope(final Player player) {
-        return new TurnEventNewUnitInEurope(player.getName());
+    public static TurnEvent getNewUnitInEurope(final Player player,
+            final Unit unit) {
+        return new TurnEventNewUnitInEurope(player.getName(),
+                unit.getName().orElse(null), unit.getType(), unit.getId());
     }
 
     public static TurnEvent getFounderArrived(final Player player,
@@ -188,16 +192,21 @@ public final class TurnEventProvider {
 
     /** Report a native course that granted its skill or ended in hostility. */
     public static TurnEvent getNativeTeaching(final Player player,
-            final TurnEventNativeTeaching.Kind kind, final UnitType skill) {
-        return new TurnEventNativeTeaching(player.getName(), kind, skill);
+            final TurnEventNativeTeaching.Kind kind, final UnitType skill,
+            final Unit unit) {
+        return new TurnEventNativeTeaching(player.getName(), kind, skill,
+                unit.getName().orElseThrow(), unit.getType(), unit.getId());
     }
 
     /**
      * Report a native convert that joined a colony or returned to its tribe.
      */
     public static TurnEvent getNativeConvert(final Player player,
-            final TurnEventNativeConvert.Kind kind) {
-        return new TurnEventNativeConvert(player.getName(), kind);
+            final TurnEventNativeConvert.Kind kind, final Unit unit) {
+        return new TurnEventNativeConvert(player.getName(), kind,
+                unit == null ? null : unit.getName().orElseThrow(),
+                unit == null ? null : unit.getType(),
+                unit == null ? null : unit.getId());
     }
 
     /** Report one actual school or productive-work graduation. */
@@ -209,7 +218,7 @@ public final class TurnEventProvider {
                 colony.getName(), student.getId(), before, student.getType(),
                 veteranBefore,
                 ((org.akropia.model.unit.UnitFreeColonist) student).isVeteran(),
-                workExperience);
+                workExperience, student.getName().orElseThrow());
     }
 
     /**
@@ -296,9 +305,10 @@ public final class TurnEventProvider {
     public static TurnEvent getLostCityRumor(final Player player,
             final LostCityRumorRules.Outcome outcome, final int explorerId,
             final int gold, final NativeNation nation,
-            final boolean deSotoAverted) {
+            final boolean deSotoAverted, final Unit unit) {
         return new TurnEventLostCityRumor(player.getName(), outcome, explorerId,
-                gold, nation, deSotoAverted);
+                gold, nation, deSotoAverted, unit.getName().orElse(null),
+                unit.getType(), unit.getId());
     }
 
     /**
@@ -329,10 +339,10 @@ public final class TurnEventProvider {
      */
     public static TurnEvent getNativeConquestLoss(final Player owner,
             final NativeSettlement settlement, final int unitId,
-            final UnitType type, final boolean pupil) {
+            final UnitType type, final boolean pupil, final String unitName) {
         return new TurnEventNativeConquestLoss(owner.getName(), unitId, type,
                 pupil, settlement.getNation(), settlement.getId(),
-                settlement.getLocation());
+                settlement.getLocation(), unitName);
     }
 
     /** Notice that the Crown forced a war, possibly ending an alliance. */
@@ -360,9 +370,10 @@ public final class TurnEventProvider {
      * @return turn event object
      */
     public static TurnEvent getNewUnitInColony(final Player player,
-            final Colony colony) {
+            final Colony colony, final Unit unit) {
         return new TurnEventNewUnitInColony(player.getName(), colony.getId(),
-                colony.getName());
+                colony.getName(), unit.getName().orElse(null), unit.getType(),
+                unit.getId());
     }
 
     /**
@@ -394,7 +405,7 @@ public final class TurnEventProvider {
     public static TurnEvent getFieldPlowed(final Player player, final Unit unit,
             final Location field) {
         return new TurnEventFieldPlowed(player.getName(), unit.getId(),
-                unit.getType(), field);
+                unit.getType(), field, unit.getName().orElseThrow());
     }
 
     /**

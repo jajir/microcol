@@ -147,8 +147,10 @@ public final class NativeCombatPage extends AbstractScreen {
      */
     public void verifyReview(final String attacker, final String defender,
             final int attackerId, final int defenderId) {
-        assertEquals(attacker, getLabeledById("fightAttacker").getText());
-        assertEquals(defender, getLabeledById("fightDefender").getText());
+        assertEquals(expectedUnitLabel(attackerId, attacker),
+                getLabeledById("fightAttacker").getText());
+        assertEquals(expectedUnitLabel(defenderId, defender),
+                getLabeledById("fightDefender").getText());
         assertFalse(getLabeledById("fightDeclaration").isVisible());
         assertTrue(getLabeledById("fightHideAdvisor").isVisible());
         final org.akropia.gui.image.ImageProvider images = getContext()

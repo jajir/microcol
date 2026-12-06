@@ -20,6 +20,8 @@ import javafx.scene.layout.VBox;
 
 /** Basic political facts; game rules and transitions remain in the model. */
 final class EuropeanRelationsPanel extends VBox {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+
     private final GameModelController game;
     private final ViewUtil viewUtil;
     private final I18n i18n;
@@ -31,8 +33,10 @@ final class EuropeanRelationsPanel extends VBox {
     private final Label feedback = new Label();
 
     EuropeanRelationsPanel(final GameModelController game,
-            final ViewUtil viewUtil, final I18n i18n) {
+            final ViewUtil viewUtil, final I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(12);
+        this.unitLabels = unitLabels;
         this.game = game;
         this.viewUtil = viewUtil;
         this.i18n = i18n;
@@ -407,7 +411,7 @@ final class EuropeanRelationsPanel extends VBox {
                                                     "Contact unavailable")),
                             target));
             boolean accepted = new AllianceDialog(viewUtil, i18n, game,
-                    original, offer).review();
+                    original, offer, unitLabels).review();
             refresh();
             if (accepted)
                 feedback.setText(i18n.get(Stats.allianceFormed, label(actor),
@@ -496,7 +500,7 @@ final class EuropeanRelationsPanel extends VBox {
                                                     "Contact unavailable")),
                             target));
             boolean accepted = new PeaceDialog(viewUtil, i18n, game, original,
-                    offer).review();
+                    offer, unitLabels).review();
             refresh();
             if (accepted)
                 feedback.setText(i18n.get(PeaceText.accepted, label(actor),
@@ -522,7 +526,7 @@ final class EuropeanRelationsPanel extends VBox {
                                                     "Contact unavailable")),
                             target));
             boolean confirmed = new TributeDialog(viewUtil, i18n, game,
-                    original, offer).review();
+                    original, offer, unitLabels).review();
             refresh();
             if (confirmed)
                 feedback.setText(

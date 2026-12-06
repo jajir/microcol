@@ -23,11 +23,17 @@
    vybrána 5. prosince 2026 s předností pro více doložená jména. Jde o výběr
    z různých období a oblastí, nikoli rekonstrukci četnosti jmen. Lodní názvy
    jsou autorským tematickým výběrem pro hru.
-5. Karta jednotky na mapě ukazuje vlastní jméno vedle zachovaného typu.
-   Seznam a detail pracovníků v okolí města i označení lodí v přístavu
-   obsahují jméno a typ. Obecné nabídky nákupu a historická hlášení typu
-   jednotky nadále používají typová označení. Ověření vede
-   [funkční evidence](functional-tests.md#unit-personal-names-2026-12-06).
+5. Každý odkaz na konkrétního pracovníka používá vlastní jméno a přeloženou
+   profesi ve formátu `jméno · profese`. Platí to pro kartu, seznamy, nabídky,
+   potvrzovací dialogy, výuku, boj i hlášení tahu. Přípona `#ID` smí být
+   viditelná pouze při zapnutém vývojářském režimu; nejde o součást jména.
+   Obecné nabídky profesí a souhrnné počty nadále používají typové označení.
+6. Historické hlášení ukládá jméno a tehdejší profesi spolu s identifikátorem.
+   Pozdější změna profese, vlastníka nebo zánik pracovníka jeho text nezmění.
+   Načtení individuální události bez povinné identity se odmítne; jméno se
+   neodhaduje z ID ani z dnešního světa. Přepnutí F3 v otevřeném hlášení mění
+   jen zobrazení diagnostického ID a neopakuje herní událost. Ověření vede
+   [funkční evidence](functional-tests.md#worker-labels-2026-12-06).
 
 ## Názvy šesti jednotek — 19. listopadu 2026
 

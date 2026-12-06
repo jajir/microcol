@@ -8,9 +8,13 @@ import com.google.inject.Inject;
 
 public final class TeProcessorFishermanLost extends AbstractTeProcessor
         implements Function<TurnEvent, TeItemSimple> {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+
     @Inject
-    public TeProcessorFishermanLost(final I18n i18n) {
+    public TeProcessorFishermanLost(final I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(i18n);
+        this.unitLabels = unitLabels;
     }
 
     @Override
@@ -23,9 +27,10 @@ public final class TeProcessorFishermanLost extends AbstractTeProcessor
                 lost.getReason() == TurnEventFishermanLost.Reason.NO_CARGO_SPACE
                         ? TurnEvents.fishermanLostCargo
                         : TurnEvents.fishermanLostLand,
-                lost.getUnitId(), lost.getColonyName(),
-                lost.getLocation().getX(), lost.getLocation().getY()),
-                lost.getColonyId(), lost.getLocation())
-                .withUnitIcon(org.akropia.model.UnitType.COLONIST);
+                unitLabels.getUnitName(lost.getUnitName(), lost.getUnitType(),
+                        lost.getUnitId()),
+                lost.getColonyName(), lost.getLocation().getX(),
+                lost.getLocation().getY()), lost.getColonyId(),
+                lost.getLocation()).withUnitIcon(lost.getUnitType());
     }
 }

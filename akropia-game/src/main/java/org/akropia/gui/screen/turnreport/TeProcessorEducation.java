@@ -12,9 +12,13 @@ import org.akropia.model.turnevent.TurnEventEducationCompleted;
 /** Display recorded education without advancing or recalculating training. */
 public final class TeProcessorEducation extends AbstractTeProcessor
         implements Function<TurnEvent, TeItemSimple> {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+
     @Inject
-    TeProcessorEducation(I18n i18n) {
+    TeProcessorEducation(I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(i18n);
+        this.unitLabels = unitLabels;
     }
 
     public TeItemSimple apply(TurnEvent event) {
@@ -25,7 +29,9 @@ public final class TeProcessorEducation extends AbstractTeProcessor
                 getI18n().get(
                         step.isWorkExperience() ? EducationText.learned
                                 : EducationText.graduated,
-                        step.getColonyName(), step.getStudentId(),
+                        step.getColonyName(),
+                        unitLabels.getUnitName(step.getUnitName(),
+                                step.getBeforeType(), step.getStudentId()),
                         name(step.getBeforeType(), step.wasVeteran()),
                         name(step.getAfterType(), step.isVeteran())),
                 step.getColonyId()).withUnitIcon(step.getAfterType());

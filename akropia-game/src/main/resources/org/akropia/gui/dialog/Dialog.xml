@@ -88,7 +88,7 @@
     <entry key="fight_royalName">%s (mother city)</entry>
     <entry key="fight_roleDestroyed">%s: a Continental or soldier of the mother city was destroyed together with its equipment.</entry>
     <entry key="fight_roleLoss">A defeated Continental or soldier of the mother city is destroyed together with its equipment. An ordinary defeated soldier loses equipment as usual. The winner keeps its equipment. Both participants spend their remaining movement.</entry>
-    <entry key="fight_promoted">%s: unit #%s was promoted to %s.</entry>
+    <entry key="fight_promoted">%s: %s was promoted to %s.</entry>
     <entry key="fight_colonyArmed">Armed defenders of %s fight first, strongest first. Winning does not capture the colony while other defenders remain. The loser loses horses if mounted, otherwise weapons.</entry>
     <entry key="fight_colonyCivilians">No armed defender is left, so all colonists of %s defend together with base strength 1. Winning captures the colony and its indoor workers. Outdoor workers keep their owner and lose their colony job. Losing costs the attacker its horses or weapons.</entry>
     <entry key="fight_colonyRevere">No armed defender is left, so Paul Revere arms one worker of %s from the stored weapons (%s weapons are used up). Winning still captures the whole colony. If the worker wins, it keeps the weapons and joins the garrison outside, unless it is the last resident.</entry>

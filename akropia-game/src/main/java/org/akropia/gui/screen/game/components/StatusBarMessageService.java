@@ -441,7 +441,18 @@ public class StatusBarMessageService {
 
     private void addPartUnits(final List<SbPart> parts,
             final List<Unit> units) {
+        for (final Unit unit : units) {
+            if (unit.getName().isPresent()) {
+                parts.add(new SbPart(i18n) {
+                    @Override
+                    void writeTo(final StringBuilder buff) {
+                        buff.append(localizationHelper.getUnitName(unit));
+                    }
+                });
+            }
+        }
         final Map<UnitType, Long> groupedUnits = units.stream()
+                .filter(unit -> unit.getName().isEmpty())
                 .map(unit -> unit.getType()).collect(Collectors.groupingBy(
                         Function.identity(), Collectors.counting()));
         for (Map.Entry<UnitType, Long> entry : groupedUnits.entrySet()) {

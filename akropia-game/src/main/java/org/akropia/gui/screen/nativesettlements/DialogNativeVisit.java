@@ -56,6 +56,7 @@ import javafx.util.StringConverter;
  * relations, cargo and treasury stay as they were.
  */
 public final class DialogNativeVisit extends AbstractMessageWindow {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     public static final String CONTENT_ID = "nativeVisitContent";
 
@@ -245,7 +246,7 @@ public final class DialogNativeVisit extends AbstractMessageWindow {
 
     private final List<NativeVisitChoice> choices;
 
-    private final UnitType visitorType;
+    private final org.akropia.model.Unit visitor;
 
     private final NativeMarketView market;
 
@@ -423,15 +424,17 @@ public final class DialogNativeVisit extends AbstractMessageWindow {
      */
     public DialogNativeVisit(final ViewUtil viewUtil, final I18n i18n,
             final NativeSettlement settlement,
-            final List<NativeVisitChoice> choices, final UnitType visitorType,
-            final NativeMarketView market, final SaleTerms saleTerms,
-            final Runnable onTeach, final NativeChiefPreview chief,
-            final NativeMissionView mission,
-            final NativeMissionContestView contest, final Selection kept) {
+            final List<NativeVisitChoice> choices,
+            final org.akropia.model.Unit visitor, final NativeMarketView market,
+            final SaleTerms saleTerms, final Runnable onTeach,
+            final NativeChiefPreview chief, final NativeMissionView mission,
+            final NativeMissionContestView contest, final Selection kept,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(viewUtil, i18n);
+        this.unitLabels = unitLabels;
         this.settlement = settlement;
         this.choices = List.copyOf(choices);
-        this.visitorType = visitorType;
+        this.visitor = visitor;
         this.market = market;
         this.saleTerms = saleTerms;
         this.onTeach = onTeach;
@@ -456,11 +459,11 @@ public final class DialogNativeVisit extends AbstractMessageWindow {
         teach.setId(TEACH_BUTTON_ID);
         teach.setVisible(isTeachingAvailable());
         teach.setManaged(isTeachingAvailable());
-        teach.setOnAction(e -> new DialogNativeTeaching(viewUtil, i18n,
-                visitorType, settlement.getTeachableSkill(), () -> {
+        teach.setOnAction(e -> new DialogNativeTeaching(viewUtil, i18n, visitor,
+                settlement.getTeachableSkill(), () -> {
                     close();
                     onTeach.run();
-                }).showAndWait());
+                }, unitLabels).showAndWait());
         chiefButton.setId(CHIEF_BUTTON_ID);
         chiefButton.setVisible(chief != null);
         chiefButton.setManaged(chief != null);

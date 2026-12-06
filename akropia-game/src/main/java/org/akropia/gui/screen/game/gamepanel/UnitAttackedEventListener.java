@@ -13,6 +13,7 @@ import com.google.inject.Inject;
  */
 @Listener
 public final class UnitAttackedEventListener {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     private final GamePanelPainter gamePanelView;
 
@@ -24,7 +25,9 @@ public final class UnitAttackedEventListener {
     public UnitAttackedEventListener(final GamePanelPainter gamePanelView,
             final com.google.common.eventbus.EventBus eventBus,
             final org.akropia.i18n.I18n i18n,
-            final org.akropia.gui.dialog.DialogNavalOutcome navalDialog) {
+            final org.akropia.gui.dialog.DialogNavalOutcome navalDialog,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
+        this.unitLabels = unitLabels;
         this.navalDialog = navalDialog;
         this.eventBus = eventBus;
         this.i18n = i18n;
@@ -44,8 +47,8 @@ public final class UnitAttackedEventListener {
                     : i18n.get(org.akropia.gui.UnitTypes
                             .getUnitName(promotion.getToType()));
             return i18n.get(org.akropia.gui.dialog.Dialog.fight_promoted,
-                    winner.getOwner().getDisplayName(), promotion.getUnitId(),
-                    status);
+                    winner.getOwner().getDisplayName(),
+                    unitLabels.getUnitName(winner), status);
         }).orElse(null);
         final String message = lossMessage == null ? promotionMessage
                 : promotionMessage == null ? lossMessage
@@ -92,17 +95,19 @@ public final class UnitAttackedEventListener {
         if (outcome
                 .getResult() == org.akropia.model.ColonyBattleOutcome.Result.WORKER_CAPTURED) {
             // One worker changed hands; the colony and its other jobs stay.
-            return i18n.get(org.akropia.gui.dialog.Dialog.fight_workerCaptured,
-                    event.getAttacker().getOwner().getDisplayName(),
-                    outcome.getColony().getName());
+            return unitLabels.getUnitName(event.getDefeated()) + ": "
+                    + i18n.get(
+                            org.akropia.gui.dialog.Dialog.fight_workerCaptured,
+                            event.getAttacker().getOwner().getDisplayName(),
+                            outcome.getColony().getName());
         }
         final String equipment = equipmentMessage(event);
         if (!outcome.isMilitiaExited()) {
             return equipment;
         }
-        final String exit = i18n.get(
-                org.akropia.gui.dialog.Dialog.fight_revereExit,
-                event.getDefender().getOwner().getDisplayName());
+        final String exit = unitLabels.getUnitName(event.getDefender()) + ": "
+                + i18n.get(org.akropia.gui.dialog.Dialog.fight_revereExit,
+                        event.getDefender().getOwner().getDisplayName());
         return equipment == null ? exit : equipment + "\n" + exit;
     }
 
@@ -121,8 +126,10 @@ public final class UnitAttackedEventListener {
                 && (event
                         .getAttacker() instanceof org.akropia.model.unit.UnitNativeBrave
                         || event.getDefender() instanceof org.akropia.model.unit.UnitNativeBrave)) {
-            return i18n.get(org.akropia.gui.dialog.Dialog.fight_settlerKilled,
-                    event.getDefeated().getOwner().getDisplayName());
+            return unitLabels.getUnitName(event.getDefeated()) + ": "
+                    + i18n.get(
+                            org.akropia.gui.dialog.Dialog.fight_settlerKilled,
+                            event.getDefeated().getOwner().getDisplayName());
         }
         if (event
                 .getDefeated() instanceof org.akropia.model.unit.UnitArtillery) {
@@ -134,18 +141,20 @@ public final class UnitAttackedEventListener {
         if (event.wasDestroyed() && event
                 .getDefeated() instanceof org.akropia.model.unit.UnitFreeColonist) {
             // A defeated Continental or royal soldier leaves nothing behind.
-            return i18n.get(org.akropia.gui.dialog.Dialog.fight_roleDestroyed,
-                    event.getDefeated().getOwner().getDisplayName());
+            return unitLabels.getUnitName(event.getDefeated()) + ": "
+                    + i18n.get(
+                            org.akropia.gui.dialog.Dialog.fight_roleDestroyed,
+                            event.getDefeated().getOwner().getDisplayName());
         }
         if (!event.wasDestroyed() && event
                 .getDefeated() instanceof org.akropia.model.unit.UnitFreeColonist) {
             final org.akropia.model.unit.UnitFreeColonist defeated = (org.akropia.model.unit.UnitFreeColonist) event
                     .getDefeated();
-            return i18n.get(
-                    defeated.isHoldingWeapons()
+            return unitLabels.getUnitName(defeated) + ": "
+                    + i18n.get(defeated.isHoldingWeapons()
                             ? org.akropia.gui.dialog.Dialog.fight_lostHorses
                             : org.akropia.gui.dialog.Dialog.fight_lostWeapons,
-                    defeated.getOwner().getDisplayName());
+                            defeated.getOwner().getDisplayName());
         }
         return null;
     }

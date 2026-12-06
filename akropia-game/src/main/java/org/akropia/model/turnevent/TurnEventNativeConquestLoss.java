@@ -14,6 +14,11 @@ import com.google.common.base.Preconditions;
  * committed attack as the conquest.
  */
 public final class TurnEventNativeConquestLoss extends AbstractTurnEvent {
+    private final String unitName;
+
+    public String getUnitName() {
+        return unitName;
+    }
 
     private final int unitId;
     private final UnitType unitType;
@@ -25,8 +30,10 @@ public final class TurnEventNativeConquestLoss extends AbstractTurnEvent {
     TurnEventNativeConquestLoss(final String playerName, final int unitId,
             final UnitType unitType, final boolean pupil,
             final NativeNation nation, final int settlementId,
-            final Location location) {
+            final Location location, final String unitName) {
         super(playerName);
+        this.unitName = org.akropia.model.UnitNames.validate(unitType,
+                unitName);
         Preconditions.checkArgument(
                 unitType != null && nation != null && location != null,
                 "Invalid native conquest loss notice");
@@ -73,6 +80,7 @@ public final class TurnEventNativeConquestLoss extends AbstractTurnEvent {
         final TurnEventPo po = new TurnEventPo();
         po.setType(getClass().getSimpleName());
         po.setPlayerName(getPlayerName());
+        po.setUnitName(unitName);
         po.setNativeConquestLossUnitId(unitId);
         po.setNativeConquestLossUnitType(unitType.name());
         po.setNativeConquestLossPupil(pupil);
@@ -103,6 +111,7 @@ public final class TurnEventNativeConquestLoss extends AbstractTurnEvent {
                 po.getNativeConquestLossPupil(),
                 NativeNation.valueOf(po.getNativeConquestNation()),
                 po.getNativeConquestSettlementId(),
-                Location.of(po.getNativeConquestX(), po.getNativeConquestY()));
+                Location.of(po.getNativeConquestX(), po.getNativeConquestY()),
+                po.getUnitName());
     }
 }

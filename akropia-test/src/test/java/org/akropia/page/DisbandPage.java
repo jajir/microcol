@@ -77,12 +77,13 @@ public final class DisbandPage extends AbstractScreen {
         closeUnitActions();
     }
 
-    public void verifyConfirmation(final String expectedTitle,
+    public void verifyConfirmation(final int unitId, final String expectedTitle,
             final String expectedQuestion, final String expectedDestination) {
         assertEquals(expectedTitle, getNodeFinder().lookup("#disbandTitle")
                 .queryAs(Label.class).getText());
-        assertEquals(expectedQuestion, getNodeFinder()
-                .lookup("#disbandQuestion").queryAs(Label.class).getText());
+        assertEquals(String.format(expectedQuestion, expectedUnitLabel(unitId)),
+                getNodeFinder().lookup("#disbandQuestion").queryAs(Label.class)
+                        .getText());
         assertEquals(expectedDestination, getNodeFinder()
                 .lookup("#disbandDestination").queryAs(Label.class).getText());
     }

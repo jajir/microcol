@@ -12,10 +12,13 @@ import com.google.inject.Inject;
 /** Display the recorded finished plowing without reading the current world. */
 public final class TeProcessorFieldPlowed extends AbstractTeProcessor
         implements Function<TurnEvent, TeItemSimple> {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     @Inject
-    TeProcessorFieldPlowed(final I18n i18n) {
+    TeProcessorFieldPlowed(final I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(i18n);
+        this.unitLabels = unitLabels;
     }
 
     @Override
@@ -25,10 +28,10 @@ public final class TeProcessorFieldPlowed extends AbstractTeProcessor
         }
         final TurnEventFieldPlowed plowed = (TurnEventFieldPlowed) turnEvent;
         return new TeItemSimple(getI18n().get(TurnEvents.fieldPlowed,
-                getI18n().get(UnitTypes.getUnitName(plowed.getUnitType())),
-                plowed.getUnitId(), plowed.getLocation().getX(),
-                plowed.getLocation().getY()), plowed.getLocation())
-                .withUnitIcon(plowed.getUnitType());
+                unitLabels.getUnitName(plowed.getUnitName(),
+                        plowed.getUnitType(), plowed.getUnitId()),
+                plowed.getLocation().getX(), plowed.getLocation().getY()),
+                plowed.getLocation()).withUnitIcon(plowed.getUnitType());
     }
 
 }

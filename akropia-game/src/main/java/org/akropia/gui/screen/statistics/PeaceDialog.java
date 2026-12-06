@@ -15,6 +15,8 @@ import javafx.scene.layout.*;
 
 /** Review, postpone or explicitly settle one saved peace proposal. */
 final class PeaceDialog extends AbstractMessageWindow {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+
     private final GameModelController game;
     private final Model model;
     private final PeaceOffer offer;
@@ -24,8 +26,10 @@ final class PeaceDialog extends AbstractMessageWindow {
     private boolean accepted;
 
     PeaceDialog(ViewUtil viewUtil, I18n i18n, GameModelController game,
-            Model model, PeaceOffer offer) {
+            Model model, PeaceOffer offer,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(viewUtil, i18n);
+        this.unitLabels = unitLabels;
         this.game = game;
         this.model = model;
         this.offer = offer;
@@ -44,11 +48,11 @@ final class PeaceDialog extends AbstractMessageWindow {
         Unit visitor = model.getAllUnits().stream()
                 .filter(unit -> unit.getId() == offer.getVisitorId())
                 .findFirst().orElse(null);
-        Label contact = new Label(
-                visitor != null && visitor.isAtPlaceLocation()
+        Label contact = new Label();
+        unitLabels.bindText(contact.textProperty(),
+                () -> visitor != null && visitor.isAtPlaceLocation()
                         ? i18n.get(PeaceText.visitor,
-                                i18n.get(UnitTypes
-                                        .getUnitName(visitor.getType())),
+                                unitLabels.getUnitName(visitor),
                                 visitor.getLocation().getX(),
                                 visitor.getLocation().getY())
                         : i18n.get(PeaceText.visitorUnavailable));

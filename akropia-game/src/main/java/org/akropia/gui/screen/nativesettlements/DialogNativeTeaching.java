@@ -26,6 +26,7 @@ import javafx.scene.layout.VBox;
  * closing the window changes nothing; only the start button runs the callback.
  */
 public final class DialogNativeTeaching extends AbstractMessageWindow {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     public static final String CONTENT_ID = "nativeTeachingContent";
 
@@ -35,7 +36,7 @@ public final class DialogNativeTeaching extends AbstractMessageWindow {
 
     public static final String BACK_BUTTON_ID = "nativeTeachingBack";
 
-    private final UnitType visitorType;
+    private final org.akropia.model.Unit visitor;
 
     private final UnitType skill;
 
@@ -49,10 +50,12 @@ public final class DialogNativeTeaching extends AbstractMessageWindow {
      * @param onConfirm run after the player confirms, after this window closed
      */
     public DialogNativeTeaching(final ViewUtil viewUtil, final I18n i18n,
-            final UnitType visitorType, final UnitType skill,
-            final Runnable onConfirm) {
+            final org.akropia.model.Unit visitor, final UnitType skill,
+            final Runnable onConfirm,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(viewUtil, i18n);
-        this.visitorType = visitorType;
+        this.unitLabels = unitLabels;
+        this.visitor = visitor;
         this.skill = skill;
         line.setId(LINE_ID);
         line.setWrapText(true);
@@ -92,10 +95,11 @@ public final class DialogNativeTeaching extends AbstractMessageWindow {
     @Override
     public void updateLanguage(final I18n i18n) {
         setTitle(i18n.get(Loc.nativeTeachingTitle));
-        line.setText(i18n.get(Loc.nativeTeachingLine,
-                i18n.get(UnitTypes.getUnitName(visitorType)),
-                i18n.get(UnitTypes.getUnitName(skill)),
-                NativeTeachingCourse.REQUIRED_UPDATES));
+        unitLabels.bindText(line.textProperty(),
+                () -> i18n.get(Loc.nativeTeachingLine,
+                        unitLabels.getUnitName(visitor),
+                        i18n.get(UnitTypes.getUnitName(skill)),
+                        NativeTeachingCourse.REQUIRED_UPDATES));
         confirm.setText(i18n.get(Loc.nativeTeachingConfirm));
         back.setText(i18n.get(Loc.nativeTeachingBack));
     }

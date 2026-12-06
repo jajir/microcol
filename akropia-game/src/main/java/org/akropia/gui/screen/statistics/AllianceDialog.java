@@ -15,6 +15,8 @@ import javafx.scene.layout.*;
 
 /** Review, postpone or explicitly settle one saved alliance proposal. */
 final class AllianceDialog extends AbstractMessageWindow {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+
     private final GameModelController game;
     private final Model model;
     private final AllianceOffer offer;
@@ -24,8 +26,10 @@ final class AllianceDialog extends AbstractMessageWindow {
     private boolean accepted;
 
     AllianceDialog(ViewUtil viewUtil, I18n i18n, GameModelController game,
-            Model model, AllianceOffer offer) {
+            Model model, AllianceOffer offer,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
         super(viewUtil, i18n);
+        this.unitLabels = unitLabels;
         this.game = game;
         this.model = model;
         this.offer = offer;
@@ -48,11 +52,11 @@ final class AllianceDialog extends AbstractMessageWindow {
         Unit visitor = model.getAllUnits().stream()
                 .filter(unit -> unit.getId() == offer.getVisitorId())
                 .findFirst().orElse(null);
-        Label contact = new Label(
-                visitor != null && visitor.isAtPlaceLocation()
+        Label contact = new Label();
+        unitLabels.bindText(contact.textProperty(),
+                () -> visitor != null && visitor.isAtPlaceLocation()
                         ? i18n.get(Stats.allianceVisitor,
-                                i18n.get(UnitTypes
-                                        .getUnitName(visitor.getType())),
+                                unitLabels.getUnitName(visitor),
                                 visitor.getLocation().getX(),
                                 visitor.getLocation().getY())
                         : i18n.get(Stats.allianceVisitorUnavailable));

@@ -76,8 +76,7 @@ abstract class AbstractPanelConstruction implements JavaFxComponent {
         java.util.List<String> workerNames = slots.stream()
                 .filter(slot -> !slot.isEmpty()).map(slot -> {
                     org.akropia.model.Unit unit = slot.getUnit();
-                    return i18n.get(org.akropia.gui.UnitTypes
-                            .getUnitName(unit.getType()));
+                    return org.akropia.gui.UnitTypes.label(i18n, unit);
                 }).collect(java.util.stream.Collectors.toList());
         if (workerNames.isEmpty()) {
             return baseName;

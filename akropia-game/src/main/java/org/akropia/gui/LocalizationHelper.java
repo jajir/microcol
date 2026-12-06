@@ -19,9 +19,41 @@ public final class LocalizationHelper {
      */
     private final I18n i18n;
 
-    @Inject
+    private final org.akropia.gui.preferences.DeveloperMode developerMode;
+
     public LocalizationHelper(final I18n i18n) {
+        this(i18n, null);
+    }
+
+    @Inject
+    public LocalizationHelper(final I18n i18n,
+            final org.akropia.gui.preferences.DeveloperMode developerMode) {
         this.i18n = Preconditions.checkNotNull(i18n);
+        this.developerMode = developerMode;
+    }
+
+    public void bindUnitName(final javafx.beans.property.StringProperty text,
+            final org.akropia.model.Unit unit) {
+        bindText(text, () -> getUnitName(unit));
+    }
+
+    public void bindText(final javafx.beans.property.StringProperty text,
+            final java.util.function.Supplier<String> value) {
+        text.bind(javafx.beans.binding.Bindings.createStringBinding(value::get,
+                developerMode.enabledProperty()));
+    }
+
+    public String getUnitName(final org.akropia.model.Unit unit) {
+        return getUnitName(unit.getName().orElse(null), unit.getType(),
+                unit.getId());
+    }
+
+    public String getUnitName(final String name, final UnitType type,
+            final int id) {
+        return (name == null ? "" : name + " · ") + getUnitName(type)
+                + (Preconditions.checkNotNull(developerMode,
+                        "Unit identities require the runtime developer mode")
+                        .isEnabled() ? " #" + id : "");
     }
 
     public String getTerrainName(final TerrainType terrainType) {

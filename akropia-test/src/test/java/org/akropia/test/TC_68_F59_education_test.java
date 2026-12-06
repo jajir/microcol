@@ -70,8 +70,8 @@ public class TC_68_F59_education_test extends AbstractAkropiaTest {
         game.nextTurnAndCloseDialogs();
         game.nextTurnAndCloseDialogs();
         ScreenTurnReport graduation = game.nextTurn().orElseThrow();
-        graduation.verifyThatAtLeastOneEventMessageContains(
-                "student #0 completed education");
+        graduation.verifyUnitMessage(0, UnitType.COLONIST,
+                "completed education");
         graduation.close();
         colony = game.openColonyAt(COLONY, "New Amsterdam");
         education.verifyUnitType(0, UnitType.MASTER_CARPENTER);
@@ -106,8 +106,8 @@ public class TC_68_F59_education_test extends AbstractAkropiaTest {
         // The saved nineteenth productive turn becomes expertise on actual
         // output.
         ScreenTurnReport learning = game.nextTurn().orElseThrow();
-        learning.verifyThatAtLeastOneEventMessageContains(
-                "pracovník #303 získal praxí odbornost");
+        learning.verifyUnitMessage(303, UnitType.COLONIST,
+                "získal praxí odbornost");
         learning.close();
         colony = game.openColonyAt(COLONY, "New Amsterdam");
         education.verifyUnitType(303, UnitType.MASTER_POTTER);

@@ -15,11 +15,18 @@ import javafx.scene.layout.VBox;
 
 /** Read-only teaching overview; assignments use the shared education dialog. */
 final class SchoolPanel extends VBox {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
+    private final org.akropia.model.Model model;
+
     private final Colony colony;
     private final I18n i18n;
 
-    SchoolPanel(final Colony colony, final I18n i18n) {
+    SchoolPanel(final Colony colony, final I18n i18n,
+            final org.akropia.gui.LocalizationHelper unitLabels,
+            final org.akropia.model.Model model) {
         super(8);
+        this.unitLabels = unitLabels;
+        this.model = model;
         this.colony = colony;
         this.i18n = i18n;
         setId("schoolPanel");
@@ -70,15 +77,13 @@ final class SchoolPanel extends VBox {
         final VBox row = new VBox(4);
         row.getStyleClass().add("school-summary-row");
         row.getChildren()
-                .add(label("schoolTeacherName-" + id,
-                        course != null
-                                ? i18n.get(EducationText.participants,
-                                        teacher == null ? "—"
-                                                : "#" + teacher.getId(),
-                                        "#" + course.getStudentId())
-                                : teacher == null
-                                        ? i18n.get(EducationText.vacant)
-                                        : unitName(teacher)));
+                .add(label("schoolTeacherName-" + id, () -> course != null
+                        ? i18n.get(EducationText.participants,
+                                teacher == null ? "—" : unitName(teacher),
+                                unitName(model
+                                        .getUnitById(course.getStudentId())))
+                        : teacher == null ? i18n.get(EducationText.vacant)
+                                : unitName(teacher)));
         if (course == null) {
             if (teacher != null) {
                 row.getChildren().add(label("schoolState-" + id,
@@ -104,8 +109,14 @@ final class SchoolPanel extends VBox {
     }
 
     private String unitName(final Unit unit) {
-        return "#" + unit.getId() + " — "
-                + i18n.get(UnitTypes.getUnitName(unit.getType()));
+        return unitLabels.getUnitName(unit);
+    }
+
+    private Label label(final String id,
+            final java.util.function.Supplier<String> text) {
+        final Label label = label(id, "");
+        unitLabels.bindText(label.textProperty(), text);
+        return label;
     }
 
     private Label label(final String id, final String text) {

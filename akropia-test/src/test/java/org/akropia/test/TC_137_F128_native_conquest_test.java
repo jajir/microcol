@@ -94,7 +94,7 @@ public class TC_137_F128_native_conquest_test extends AbstractAkropiaTest {
 
     private static final String CONQUERED_CS = "Přemohli jste 2 obránce(ů) a sídlo jste dobyli.";
 
-    private static final String PROMOTED_CS = "byla povýšena";
+    private static final String PROMOTED_CS = "získává povýšení";
 
     /** Fragment of the saved pupil loss notice in the turn report. */
     private static final String LOSS_EN = "who was learning in a conquered settlement of the";

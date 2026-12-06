@@ -7,6 +7,12 @@ import com.google.common.base.Preconditions;
 
 /** Frozen report of one completed social, school, or work-learning step. */
 public final class TurnEventEducationCompleted extends AbstractTurnEvent {
+    private final String unitName;
+
+    public String getUnitName() {
+        return unitName;
+    }
+
     private final int colonyId;
     private final String colonyName;
     private final int studentId;
@@ -20,8 +26,10 @@ public final class TurnEventEducationCompleted extends AbstractTurnEvent {
             final String colonyName, final int studentId,
             final UnitType beforeType, final UnitType afterType,
             final boolean wasVeteran, final boolean veteran,
-            final boolean workExperience) {
+            final boolean workExperience, final String unitName) {
         super(playerName);
+        this.unitName = org.akropia.model.UnitNames.validate(afterType,
+                unitName);
         Preconditions
                 .checkArgument(
                         colonyId >= 0 && studentId >= 0 && beforeType != null
@@ -77,6 +85,7 @@ public final class TurnEventEducationCompleted extends AbstractTurnEvent {
         final TurnEventPo po = new TurnEventPo();
         po.setType(getClass().getSimpleName());
         po.setPlayerName(getPlayerName());
+        po.setUnitName(unitName);
         po.setColonyId(colonyId);
         po.setColonyName(colonyName);
         po.setEducationStudentId(studentId);
@@ -105,6 +114,7 @@ public final class TurnEventEducationCompleted extends AbstractTurnEvent {
                 po.getColonyId(), po.getColonyName(),
                 po.getEducationStudentId(), po.getEducationBeforeType(),
                 po.getEducationAfterType(), po.getEducationWasVeteran(),
-                po.getEducationVeteran(), po.getEducationWorkExperience());
+                po.getEducationVeteran(), po.getEducationWorkExperience(),
+                po.getUnitName());
     }
 }

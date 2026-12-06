@@ -2443,3 +2443,17 @@ nejde o novou uživatelskou studii.
    [klávesové zkratky](keyboard-shortcuts.md#detail-navigation).
    [Lokální testy](functional-tests.md#detail-navigation-2026-12-05)
    nejsou hráčskou studií.
+
+
+## Označení konkrétního pracovníka — 6. prosince 2026
+
+Hráč rozpozná stejnou osobu podle `jméno · profese` v nabídce, detailu,
+potvrzení i hlášení výsledku. Profese se překládá, osobní jméno zůstává
+zachované. Historické zprávy používají profesi v okamžiku události.
+Diagnostická přípona `#ID` patří pouze do vývojářského režimu; F3 v otevřeném
+hlášení ji zapne nebo vypne bez změny události. Obecné nabídky nákupu profesí
+nepředstírají identitu dosud neexistujícího pracovníka.
+
+[Pravidla identity](gap-analysis.md#unit-personal-names) vlastní rozsah;
+[funkční evidence](functional-tests.md#worker-labels-2026-12-06) zaznamenává
+ověření. Nejde o výsledek hráčské studie.

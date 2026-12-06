@@ -77,6 +77,7 @@ import javafx.scene.text.TextAlignment;
  */
 @Singleton
 public final class PanelColonyFields implements JavaFxComponent {
+    private final org.akropia.gui.LocalizationHelper unitLabels;
 
     private final Logger logger = LoggerFactory
             .getLogger(PanelColonyFields.class);
@@ -133,7 +134,9 @@ public final class PanelColonyFields implements JavaFxComponent {
             final PaintService paintService, final EventBus eventBus,
             final I18n i18n, final FontService fontService,
             final NativeLandGuard nativeLand, final DialogMessage dropMessage,
-            final PanelOutsideColony outsideColony) {
+            final PanelOutsideColony outsideColony,
+            final org.akropia.gui.LocalizationHelper unitLabels) {
+        this.unitLabels = unitLabels;
         this.outsideColony = Preconditions.checkNotNull(outsideColony);
         this.dropMessage = Preconditions.checkNotNull(dropMessage);
         this.nativeLand = Preconditions.checkNotNull(nativeLand);
@@ -236,10 +239,17 @@ public final class PanelColonyFields implements JavaFxComponent {
                 super.updateItem(unit, empty);
                 setId(empty || unit == null ? null
                         : "colony-field-unit-" + unit.getId());
-                setText(empty || unit == null ? null
-                        : UnitTypes.label(i18n, unit) + (unit == workingUnit
-                                ? " · " + i18n.get(ColonyMsg.fieldWorkerMark)
-                                : ""));
+                textProperty().unbind();
+                if (empty || unit == null) {
+                    setText(null);
+                } else {
+                    unitLabels.bindText(textProperty(),
+                            () -> unitLabels.getUnitName(unit)
+                                    + (unit == workingUnit
+                                            ? " · " + i18n.get(
+                                                    ColonyMsg.fieldWorkerMark)
+                                            : ""));
+                }
                 setWrapText(true);
             }
         });
@@ -665,6 +675,7 @@ public final class PanelColonyFields implements JavaFxComponent {
         output.getChildren().clear();
         production.setVisible(false);
         production.setManaged(false);
+        workerName.textProperty().unbind();
         workerName.setText(i18n.get(ColonyMsg.noWorker));
         yield.setText(i18n.get(ColonyMsg.yieldSummary, "0"));
         if (!center && !field.isValid()) {
@@ -704,7 +715,7 @@ public final class PanelColonyFields implements JavaFxComponent {
             return;
         }
         paintService.paintUnitWithoutFlag(gc, Point.of(0, 0), selectedUnit);
-        workerName.setText(UnitTypes.label(i18n, selectedUnit));
+        unitLabels.bindUnitName(workerName.textProperty(), selectedUnit);
         if (selectedUnit != worker) {
             workerState
                     .setText(i18n.get(!center && field.isWorkedByAnotherColony()

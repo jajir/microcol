@@ -60,7 +60,15 @@ public final class TurnReportPanel implements GameScreen {
             final TurnReportView turnReportView, final TeService teService,
             final EventBus eventBus,
             final EuropeOpeningRequest europeOpeningRequest,
-            final SelectedTileManager selectedTileManager) {
+            final SelectedTileManager selectedTileManager,
+            final org.akropia.gui.preferences.DeveloperMode developerMode) {
+        developerMode.enabledProperty()
+                .addListener((observable, oldValue, newValue) -> {
+                    if (gameModelController.isGameModelReady()) {
+                        beforeShow();
+                    }
+                });
+
         this.imageProvider = Preconditions.checkNotNull(imageProvider);
         this.selectedTileManager = selectedTileManager;
         this.europeOpeningRequest = Preconditions

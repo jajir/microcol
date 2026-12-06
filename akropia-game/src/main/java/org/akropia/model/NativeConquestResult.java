@@ -16,13 +16,20 @@ public final class NativeConquestResult {
      * unit's owner.
      */
     public static final class Loss {
+        private final String unitName;
+
+        public String getUnitName() {
+            return unitName;
+        }
+
         private final int unitId;
         private final UnitType type;
         private final String ownerName;
         private final boolean pupil;
 
         Loss(final int unitId, final UnitType type, final String ownerName,
-                final boolean pupil) {
+                final boolean pupil, final String unitName) {
+            this.unitName = UnitNames.validate(type, unitName);
             this.unitId = unitId;
             this.type = type;
             this.ownerName = ownerName;

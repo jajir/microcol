@@ -121,8 +121,8 @@ public abstract class Ship extends UnitWithCargo {
             if (manualVoyage) {
                 model.addTurnEvent(TurnEventProvider.getGoToOrder(getOwner(),
                         org.akropia.model.turnevent.TurnEventGoTo.Kind.ARRIVED_EUROPE,
-                        getId(), getType(), "Home port")
-                        .destination(null, true));
+                        getId(), getType(), "Home port",
+                        getName().orElseThrow()).destination(null, true));
             }
             model.getTurnEventStore()
                     .add(TurnEventProvider.getShipComeEuropePort(getOwner()));
@@ -139,8 +139,8 @@ public abstract class Ship extends UnitWithCargo {
                         org.akropia.model.turnevent.TurnEventGoTo.Kind.ARRIVED_MAP,
                         getId(), getType(),
                         departureLocation.getX() + ", "
-                                + departureLocation.getY())
-                        .atLocation(departureLocation));
+                                + departureLocation.getY(),
+                        getName().orElseThrow()).atLocation(departureLocation));
             }
             model.fireUnitArrivedToColonies(this);
         } else if (place.recordBlockedArrival()) {
@@ -160,7 +160,7 @@ public abstract class Ship extends UnitWithCargo {
                                     + departureLocation.getY()));
             model.addTurnEvent(TurnEventProvider.getGoToOrder(getOwner(),
                     org.akropia.model.turnevent.TurnEventGoTo.Kind.RETURN_BLOCKED,
-                    getId(), getType(), target)
+                    getId(), getType(), target, getName().orElseThrow())
                     .destination(model.getGoToDestination(this)
                             .flatMap(location -> model.getColoniesAt(location,
                                     getOwner()))
