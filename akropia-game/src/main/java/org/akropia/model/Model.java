@@ -533,6 +533,7 @@ public class Model {
         final Calendar calendar = Calendar.make(modelPo.getCalendar());
         final WorldMap worldMap = new WorldMap(modelPo);
         validateSavedColonyFields(modelPo, worldMap);
+        UnitNames.validateSaved(modelPo.getUnits());
         final UnitStorage unitStorage = new UnitStorage(
                 IdManager.makeFromModelPo(modelPo));
 

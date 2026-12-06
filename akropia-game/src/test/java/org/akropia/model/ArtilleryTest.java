@@ -34,6 +34,8 @@ class ArtilleryTest {
         UnitPo defender = po.getUnits().stream()
                 .filter(unit -> unit.getId() == 6).findFirst().orElseThrow();
         defender.setType(UnitType.ARTILLERY);
+        defender.setName(org.akropia.model.UnitNames
+                .initialName(defender.getType(), defender.getId()));
         defender.setWorkUpdates(null);
         defender.setMissionary(null);
         defender.setWorkSkill(null);
@@ -281,12 +283,16 @@ class ArtilleryTest {
                     .filter(unit -> unit.getId() == 6).findFirst()
                     .orElseThrow();
             attacking.setType(UnitType.ARTILLERY);
+            attacking.setName(org.akropia.model.UnitNames
+                    .initialName(attacking.getType(), attacking.getId()));
             attacking.setWorkUpdates(null);
             attacking.setMissionary(null);
             attacking.setWorkSkill(null);
             attacking.setArtilleryDamaged(damaged);
             attacking.setHoldingWeapons(false);
             defending.setType(UnitType.COLONIST);
+            defending.setName(org.akropia.model.UnitNames
+                    .initialName(defending.getType(), defending.getId()));
             defending.setWorkUpdates(0);
             defending.setMissionary(false);
             defending.setArtilleryDamaged(null);
@@ -327,12 +333,16 @@ class ArtilleryTest {
         UnitPo defending = data.getUnits().stream()
                 .filter(unit -> unit.getId() == 6).findFirst().orElseThrow();
         attacking.setType(UnitType.ARTILLERY);
+        attacking.setName(org.akropia.model.UnitNames
+                .initialName(attacking.getType(), attacking.getId()));
         attacking.setWorkUpdates(null);
         attacking.setMissionary(null);
         attacking.setWorkSkill(null);
         attacking.setArtilleryDamaged(false);
         attacking.setHoldingWeapons(false);
         defending.setType(UnitType.COLONIST);
+        defending.setName(org.akropia.model.UnitNames
+                .initialName(defending.getType(), defending.getId()));
         defending.setWorkUpdates(0);
         defending.setMissionary(false);
         defending.setArtilleryDamaged(null);

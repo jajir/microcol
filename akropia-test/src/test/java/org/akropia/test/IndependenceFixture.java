@@ -66,6 +66,7 @@ final class IndependenceFixture {
             unit.addProperty("missionary", false);
             unit.addProperty("id", id);
             unit.addProperty("type", type);
+            org.akropia.test.UnitNameFixture.assign(unit);
             unit.addProperty("ownerId", "Dutch");
             unit.add("placeMap", place);
             unit.add("cargo", cargo);
@@ -116,6 +117,7 @@ final class IndependenceFixture {
             final JsonObject unit = new JsonObject();
             unit.addProperty("id", id);
             unit.addProperty("type", type.name());
+            org.akropia.test.UnitNameFixture.assign(unit);
             unit.addProperty("ownerId", owner);
             unit.add("placeMap", place);
             unit.add("cargo", cargo);
@@ -257,6 +259,7 @@ final class IndependenceFixture {
         final JsonObject unit = new JsonObject();
         unit.addProperty("id", id);
         unit.addProperty("type", type);
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", "Dutch");
         unit.add("action", action);
         return unit;

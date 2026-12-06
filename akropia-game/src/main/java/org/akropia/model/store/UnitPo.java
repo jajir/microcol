@@ -19,6 +19,16 @@ public class UnitPo {
 
     private Integer id;
 
+    private String name;
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(final String name) {
+        this.name = name;
+    }
+
     private UnitType type;
 
     private String ownerId;

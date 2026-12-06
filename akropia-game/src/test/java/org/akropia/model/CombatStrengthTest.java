@@ -264,6 +264,8 @@ class CombatStrengthTest {
         second.setId(20);
         second.setOwnerId("France");
         second.setType(UnitType.COLONIST);
+        second.setName(org.akropia.model.UnitNames.initialName(second.getType(),
+                second.getId()));
         second.setWorkUpdates(0);
         second.setMissionary(false);
         second.setAction(new UnitActionNoActionPo());

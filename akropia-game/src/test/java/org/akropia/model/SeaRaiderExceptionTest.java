@@ -27,6 +27,8 @@ class SeaRaiderExceptionTest {
         final UnitPo attacker = data.getUnits().stream()
                 .filter(unit -> unit.getId() == 3).findFirst().orElseThrow();
         attacker.setType(attackerType);
+        attacker.setName(org.akropia.model.UnitNames
+                .initialName(attacker.getType(), attacker.getId()));
         attacker.setAvailableMoves(attackerType.getSpeed());
         attacker.getCargo().getSlots().clear();
         data.getUnits().removeIf(unit -> unit.getId() <= 2);
@@ -36,6 +38,8 @@ class SeaRaiderExceptionTest {
         final UnitPo target = new UnitPo();
         target.setId(100);
         target.setType(targetType);
+        target.setName(org.akropia.model.UnitNames.initialName(target.getType(),
+                target.getId()));
         target.setOwnerId(targetOwner);
         target.setAvailableMoves(targetType.getSpeed());
         target.setAction(new UnitActionNoAction().save());

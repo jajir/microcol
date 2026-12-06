@@ -106,6 +106,7 @@ public final class ColonyDefensePage extends AbstractScreen {
                 }
             }
             worker.addProperty("id", SECOND_RESIDENT + index);
+            org.akropia.test.UnitNameFixture.assign(worker);
             worker.remove("placeColonyField");
             worker.add("placeConstructionSlot", new JsonObject());
             units.add(worker);

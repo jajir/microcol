@@ -296,6 +296,8 @@ class IndustrialProductionTest {
                         || "MIXED".equals(crew) && index > 0;
                 resident.setType(
                         UnitType.valueOf(specialist ? expert : "COLONIST"));
+                resident.setName(org.akropia.model.UnitNames
+                        .initialName(resident.getType(), resident.getId()));
                 resident.setPlaceColonyField(null);
                 resident.setPlaceConstructionSlot(
                         new PlaceConstructionSlotPo());

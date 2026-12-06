@@ -184,4 +184,36 @@ public class TC_20_F02_colony_names_test extends AbstractAkropiaTest {
         dialog.verifyFoundingUnchanged(founder, Location.of(18, 11), 1, 3, 3);
         dialog.cancel();
     }
+
+    @Test
+    @Tag("local")
+    void TC_06_unit_names_remain_visible_after_save_and_load()
+            throws Exception {
+        final File saved = getContext()
+                .getClassFromGuice(org.akropia.model.game.po.SavedGames.class)
+                .target("unit-names.akropia");
+        final FileSelectingService files = getContext()
+                .getClassFromGuice(FileSelectingService.class);
+        when(files.loadFile(any(File.class))).thenReturn(testFileName, saved);
+        final GamePage game = WelcomePage.of(getContext()).loadGame();
+        final String workerName = getContext().getModel().getUnitById(0)
+                .getName().orElseThrow();
+        final String shipName = getContext().getModel().getUnitById(3).getName()
+                .orElseThrow();
+
+        // Select a worker and a ship: identity and type are both visible.
+        game.selectMapUnit(0);
+        game.verifyUnitIdentity(0, workerName, "Free Colonist");
+        game.selectMapUnit(3);
+        game.verifyUnitIdentity(3, shipName, "Galleon");
+
+        // Saving and loading preserves each name rather than drawing a new one.
+        game.saveGame(saved);
+        game.verifySavedGame(saved);
+        final GamePage restored = game.exitToMenu().loadGame();
+        restored.selectMapUnit(0);
+        restored.verifyUnitIdentity(0, workerName, "Free Colonist");
+        restored.selectMapUnit(3);
+        restored.verifyUnitIdentity(3, shipName, "Galleon");
+    }
 }

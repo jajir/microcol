@@ -430,7 +430,9 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.placeCarrierAtColony(wagon, 0);
         final ColonyScreen town = game.openColonyAt(Location.of(24, 16),
                 "New Amsterdam");
-        layout.verifyDepot("Cargo Depot - Galleon #3");
+        layout.verifyDepot("Cargo Depot - "
+                + getContext().getModel().getUnitById(3).getName().orElseThrow()
+                + " · Galleon #3");
         layout.tryDraggingCarrier(3);
         layout.verifyCarrierCannotDrag(3);
         layout.tryDraggingCarrier(wagon);
@@ -482,7 +484,9 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         town.verifyThatStatusBarContains("Transport people, goods or animals");
         layout.verifyCarrierGeometryUnchanged();
         layout.verifyAvailableContainers(6);
-        layout.verifyDepot("Cargo Depot - Galleon #3");
+        layout.verifyDepot("Cargo Depot - "
+                + getContext().getModel().getUnitById(3).getName().orElseThrow()
+                + " · Galleon #3");
         new InGameLayoutPage(getContext())
                 .saveEvidence("colony-combined-depot.png");
         town.close();

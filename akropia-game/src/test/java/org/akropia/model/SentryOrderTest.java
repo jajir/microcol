@@ -270,6 +270,8 @@ class SentryOrderTest {
         final UnitPo foreign = new UnitPo();
         foreign.setId(100);
         foreign.setType(UnitType.CARAVEL);
+        foreign.setName(org.akropia.model.UnitNames
+                .initialName(foreign.getType(), foreign.getId()));
         foreign.setOwnerId("Dutch's King");
         foreign.setAvailableMoves(4);
         foreign.setAction(new UnitActionNoActionPo());

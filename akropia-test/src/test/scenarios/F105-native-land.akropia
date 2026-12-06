@@ -10,6 +10,7 @@
     },
     "units": [
       {
+        "name" : "Aigialos",
         "id": 3,
         "type": "FRIGATE",
         "ownerId": "Dutch",
@@ -34,6 +35,7 @@
         "mounted": false
       },
       {
+        "name" : "Ababos",
         "workUpdates": 0,
         "missionary": false,
         "id": 0,
@@ -52,6 +54,7 @@
         "mounted": false
       },
       {
+        "name" : "Abous",
         "workUpdates": 0,
         "missionary": false,
         "id": 1,
@@ -70,6 +73,7 @@
         "mounted": false
       },
       {
+        "name" : "Ageas",
         "workUpdates": 0,
         "missionary": false,
         "id": 4,
@@ -94,6 +98,7 @@
         "mounted": false
       },
       {
+        "name" : "Agedamos",
         "workUpdates": 0,
         "missionary": false,
         "id": 5,
@@ -118,6 +123,7 @@
         "mounted": false
       },
       {
+        "name" : "Anaxikrates",
         "workUpdates": 0,
         "missionary": false,
         "type": "COLONIST",
@@ -138,6 +144,7 @@
         }
       },
       {
+        "name" : "Iris",
         "type": "GALLEON",
         "ownerId": "Dutch",
         "cargo": {
@@ -162,6 +169,7 @@
         }
       },
       {
+        "name" : "Anaximbrotos",
         "workUpdates": 0,
         "missionary": false,
         "id": 104,
@@ -180,6 +188,7 @@
         "mounted": false
       },
       {
+        "name" : "Kalliope",
         "id": 106,
         "type": "GALLEON",
         "ownerId": "France",

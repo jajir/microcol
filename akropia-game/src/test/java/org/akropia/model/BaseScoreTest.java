@@ -228,6 +228,8 @@ class BaseScoreTest {
                         && unit.getType() == UnitType.COLONIST)
                 .findFirst().orElseThrow();
         person.setType(UnitType.valueOf(type));
+        person.setName(org.akropia.model.UnitNames.initialName(person.getType(),
+                person.getId()));
         final BaseScore servant = france(load(data)).getBaseScore();
         assertEquals(colonist.getServants() + 1, servant.getServants());
         assertEquals(colonist.getColonists() - 1, servant.getColonists());

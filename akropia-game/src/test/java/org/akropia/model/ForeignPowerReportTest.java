@@ -149,6 +149,8 @@ class ForeignPowerReportTest {
             final boolean holdingWeapons) {
         final UnitPo po = model.getUnitById(6).save();
         po.setId(id);
+        po.setName(org.akropia.model.UnitNames.initialName(po.getType(),
+                po.getId()));
         po.setOwnerId(owner);
         po.getPlaceMap().setLocation(at);
         po.setVeteran(veteran);
@@ -163,6 +165,8 @@ class ForeignPowerReportTest {
         po.setId(id);
         po.setOwnerId(owner);
         po.setType(UnitType.ARTILLERY);
+        po.setName(org.akropia.model.UnitNames.initialName(po.getType(),
+                po.getId()));
         po.setHoldingWeapons(false);
         po.setMounted(false);
         po.setMissionary(null);
@@ -177,6 +181,8 @@ class ForeignPowerReportTest {
         final UnitPo po = new UnitPo();
         po.setId(id);
         po.setType(type);
+        po.setName(org.akropia.model.UnitNames.initialName(po.getType(),
+                po.getId()));
         po.setOwnerId(owner);
         po.setAction(new UnitActionNoAction().save());
         po.setAvailableMoves(0);

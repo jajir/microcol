@@ -114,6 +114,7 @@ public final class MissionaryOrdinationPage extends AbstractScreen {
         unit.addProperty("missionary", missionary);
         unit.addProperty("id", id);
         unit.addProperty("type", type);
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", "Dutch");
         unit.add("placeMap", place);
         unit.add("cargo", cargo);

@@ -93,6 +93,8 @@ class FounderOwlAndClayProductionTest {
                 .filter(saved -> saved.getId() == unitId).findFirst()
                 .orElseThrow();
         unit.setType(type);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setPlaceColonyField(null);
         unit.setPlaceConstructionSlot(new PlaceConstructionSlotPo());
         final ConstructionPo hall = colony.getConstructions().stream()

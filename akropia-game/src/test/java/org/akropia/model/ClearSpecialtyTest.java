@@ -287,6 +287,8 @@ class ClearSpecialtyTest {
                 .filter(unit -> unit.getId() == 0).findFirst().orElseThrow();
         foreign.setId(900);
         foreign.setType(UnitType.EXPERT_FARMER);
+        foreign.setName(org.akropia.model.UnitNames
+                .initialName(foreign.getType(), foreign.getId()));
         foreign.setOwnerId("Dutch's King");
         foreign.setPlaceColonyField(null);
         final PlaceMapPo place = new PlaceMapPo();

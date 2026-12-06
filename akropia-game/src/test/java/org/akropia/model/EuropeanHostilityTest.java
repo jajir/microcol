@@ -310,6 +310,8 @@ class EuropeanHostilityTest {
         final UnitPo data = new UnitPo();
         data.setId(id);
         data.setType(UnitType.GALLEON);
+        data.setName(org.akropia.model.UnitNames.initialName(data.getType(),
+                data.getId()));
         data.setOwnerId(owner);
         data.setAction(new UnitActionNoAction().save());
         data.setAvailableMoves(0);

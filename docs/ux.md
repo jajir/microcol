@@ -1,3 +1,18 @@
+## Rozpoznání pojmenované jednotky — 6. prosince 2026
+
+1. Hráč potřebuje poznat téhož pracovníka nebo loď po přesunu, výuce a načtení.
+   Vlastní jméno vzniká automaticky; příchod jednotky neotevírá další dialog.
+2. Výběr či prohlédnutí jednotky na mapě ukáže jméno a zachovaný typ na kartě.
+   V okolí města jsou jména v seznamu i detailu pracovníka. Přístav používá
+   jméno v přístupném označení lodě a v nadpisu jejího nákladu. Jméno pracovníka
+   zůstává stejné po změně práce; typ stále vysvětluje aktuální schopnosti.
+3. Žádný nový potvrzovací, rušící ani přejmenovací krok nevzniká. Neplatná
+   uložená identita se odmítne při načítání běžnou chybovou cestou; UI ji
+   potichu nenahrazuje novým jménem. Pravidla vlastní
+   [pojmenování jednotek](gap-analysis.md#unit-personal-names).
+4. Chování ověřily cílené automatizované UI scénáře, nejde o výsledek
+   hráčské studie. [Přejímka a její rozsah](functional-tests.md#unit-personal-names-2026-12-06).
+
 <a id="colony-field-panel-2026-12-04"></a>
 <a id="colony-panel-order-2026-12-05"></a>
 

@@ -81,6 +81,8 @@ public class TC_34_F26_rival_first_colony_test extends AbstractAkropiaTest {
             final UnitPo spare = new UnitPo();
             spare.setId(id);
             spare.setType(UnitType.COLONIST);
+            spare.setName(org.akropia.model.UnitNames
+                    .initialName(spare.getType(), spare.getId()));
             spare.setOwnerId("France");
             spare.setAction(founder.getAction());
             spare.setWorkUpdates(0);

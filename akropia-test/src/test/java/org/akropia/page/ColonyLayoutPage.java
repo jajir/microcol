@@ -565,6 +565,7 @@ public final class ColonyLayoutPage extends AbstractScreen {
         final var wagon = units.get(0).getAsJsonObject().deepCopy();
         wagon.addProperty("id", 139);
         wagon.addProperty("type", "WAGON");
+        org.akropia.test.UnitNameFixture.assign(wagon);
         wagon.addProperty("movementThirds", 3);
         final var location = wagon.getAsJsonObject("placeMap")
                 .getAsJsonObject("location");
@@ -614,6 +615,7 @@ public final class ColonyLayoutPage extends AbstractScreen {
         for (int id = 200; id <= 208; id++) {
             final var unit = source.deepCopy();
             unit.addProperty("id", id);
+            org.akropia.test.UnitNameFixture.assign(unit);
             final var location = unit.getAsJsonObject("placeMap")
                     .getAsJsonObject("location");
             location.addProperty("x", id == 208 ? 25 : 23);
@@ -1037,6 +1039,9 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     units.getSelectionModel().getSelectedItem());
             assertFalse(
                     getLabeledById("colony-field-worker").getText().isBlank());
+            getModel().getUnitById(expectedId).getName().ifPresent(
+                    name -> assertTrue(getLabeledById("colony-field-worker")
+                            .getText().startsWith(name + " · ")));
             assertEquals(expectedState,
                     getLabeledById("colony-field-worker-state").getText());
         });

@@ -263,6 +263,8 @@ class NativeLandCombatTest {
                     .filter(unit -> unit.getId() == 6).findFirst()
                     .orElseThrow();
             gun.setType(UnitType.ARTILLERY);
+            gun.setName(org.akropia.model.UnitNames.initialName(gun.getType(),
+                    gun.getId()));
             gun.setWorkUpdates(null);
             gun.setMissionary(null);
             gun.setWorkSkill(null);
@@ -612,6 +614,8 @@ class NativeLandCombatTest {
                     .filter(unit -> unit.getId() == COLONIST_ID).findFirst()
                     .orElseThrow();
             wagon.setType(UnitType.WAGON);
+            wagon.setName(org.akropia.model.UnitNames
+                    .initialName(wagon.getType(), wagon.getId()));
             wagon.setWorkUpdates(null);
             wagon.setMissionary(null);
             wagon.setCargo(new org.akropia.model.store.CargoPo());
@@ -636,6 +640,8 @@ class NativeLandCombatTest {
                 .filter(unit -> unit.getId() == COLONIST_ID).findFirst()
                 .orElseThrow();
         train.setType(UnitType.TREASURE_TRAIN);
+        train.setName(org.akropia.model.UnitNames.initialName(train.getType(),
+                train.getId()));
         train.setWorkUpdates(null);
         train.setMissionary(null);
         train.setHoldingWeapons(false);
@@ -684,6 +690,8 @@ class NativeLandCombatTest {
                 .filter(unit -> unit.getType() == UnitType.BRAVE).findFirst()
                 .orElseThrow();
         target.setType(UnitType.TREASURE_TRAIN);
+        target.setName(org.akropia.model.UnitNames.initialName(target.getType(),
+                target.getId()));
         target.setOwnerId("France");
         target.setNativeHomeSettlementId(null);
         target.setNativeHomeless(null);

@@ -37,6 +37,8 @@ class VoyageReversalTest {
         final PlaceHighSeasPo voyage = ship.getPlaceHighSeas();
         if (duration == 4) {
             ship.setType(UnitType.MERCHANTMAN);
+            ship.setName(org.akropia.model.UnitNames.initialName(ship.getType(),
+                    ship.getId()));
             ship.setAvailableMoves(5);
             ship.getCargo().getSlots().remove(4);
             data.getModel().getUnits().removeIf(unit -> unit.getId() == 13);
@@ -205,6 +207,8 @@ class VoyageReversalTest {
         blocker.setId(100);
         blocker.setOwnerId("Dutch's King");
         blocker.setType(UnitType.GALLEON);
+        blocker.setName(org.akropia.model.UnitNames
+                .initialName(blocker.getType(), blocker.getId()));
         blocker.setAction(new UnitActionNoAction().save());
         blocker.setAvailableMoves(6);
         final PlaceMapPo at = new PlaceMapPo();

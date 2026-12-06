@@ -315,6 +315,7 @@ public final class TreasureCargoPage extends AbstractScreen {
         final JsonObject train = new JsonObject();
         train.addProperty("id", TRAIN_ID);
         train.addProperty("type", "TREASURE_TRAIN");
+        org.akropia.test.UnitNameFixture.assign(train);
         train.addProperty("ownerId", "Dutch");
         train.addProperty("treasureValue", TRAIN_VALUE);
         train.addProperty("movementThirds", 3);

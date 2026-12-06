@@ -262,6 +262,7 @@ public final class NativeConvertPage extends AbstractScreen {
         final JsonObject unit = new JsonObject();
         unit.addProperty("id", id);
         unit.addProperty("type", type);
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", DUTCH);
         unit.add("placeMap", place);
         unit.add("cargo", cargo);

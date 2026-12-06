@@ -11,6 +11,7 @@
     },
     "units": [
       {
+        "name" : "Aigialos",
         "id": 3,
         "type": "GALLEON",
         "ownerId": "Dutch",
@@ -42,6 +43,7 @@
         "mounted": false
       },
       {
+        "name" : "Ababos",
         "workUpdates": 0,
         "missionary": false,
         "id": 0,
@@ -60,6 +62,7 @@
         "placeConstructionSlot": {}
       },
       {
+        "name" : "Abous",
         "workUpdates": 0,
         "missionary": false,
         "id": 1,
@@ -78,6 +81,7 @@
         "placeConstructionSlot": {}
       },
       {
+        "name" : "Ageas",
         "workUpdates": 0,
         "missionary": false,
         "id": 4,
@@ -102,6 +106,7 @@
         }
       },
       {
+        "name" : "Anaxikrates",
         "workUpdates": 0,
         "missionary": false,
         "type": "COLONIST",
@@ -122,6 +127,7 @@
         }
       },
       {
+        "name" : "Iris",
         "type": "GALLEON",
         "ownerId": "Dutch",
         "cargo": {
@@ -146,6 +152,7 @@
         }
       },
       {
+        "name" : "Boukolos",
         "workUpdates": 0,
         "missionary": false,
         "id": 200,
@@ -164,6 +171,7 @@
         "placeConstructionSlot": {}
       },
       {
+        "name" : "Boukon",
         "workUpdates": 0,
         "missionary": false,
         "id": 201,

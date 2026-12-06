@@ -67,6 +67,8 @@ class OpenFieldCivilianBattleTest {
                 .filter(unit -> unit.getId() == DEFENDER_ID).findFirst()
                 .orElseThrow();
         defender.setType(defenderType);
+        defender.setName(org.akropia.model.UnitNames
+                .initialName(defender.getType(), defender.getId()));
         defender.setHoldingWeapons(false);
         defender.setMounted(false);
         defender.setVeteran(false);

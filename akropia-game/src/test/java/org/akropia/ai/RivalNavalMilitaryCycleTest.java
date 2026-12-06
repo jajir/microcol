@@ -273,6 +273,8 @@ class RivalNavalMilitaryCycleTest {
         final UnitPo ship = new UnitPo();
         ship.setId(id);
         ship.setType(type);
+        ship.setName(org.akropia.model.UnitNames.initialName(ship.getType(),
+                ship.getId()));
         ship.setOwnerId(owner);
         ship.setAction(template.getAction());
         ship.setMovementThirds(MovementPoints.ofPoints(type.getSpeed()));

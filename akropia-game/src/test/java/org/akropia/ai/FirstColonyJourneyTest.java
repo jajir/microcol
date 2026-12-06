@@ -236,6 +236,8 @@ class FirstColonyJourneyTest {
         final UnitPo unit = new UnitPo();
         unit.setId(id);
         unit.setType(UnitType.COLONIST);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setOwnerId(owner);
         unit.setAction(template.getAction());
         unit.setWorkUpdates(0);

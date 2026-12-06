@@ -52,6 +52,8 @@ class EuropePurchaseLimitTest {
         final UnitPo saved = new UnitPo();
         saved.setId(WAGON_ID);
         saved.setType(UnitType.WAGON);
+        saved.setName(org.akropia.model.UnitNames.initialName(saved.getType(),
+                saved.getId()));
         saved.setOwnerId("Dutch");
         saved.setAvailableMoves(1);
         saved.setAction(new UnitActionNoActionPo());

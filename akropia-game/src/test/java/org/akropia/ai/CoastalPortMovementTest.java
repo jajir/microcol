@@ -257,6 +257,8 @@ class CoastalPortMovementTest {
         enemy.setId(900);
         enemy.setOwnerId("Dutch's King");
         enemy.setType(UnitType.FRIGATE);
+        enemy.setName(org.akropia.model.UnitNames.initialName(enemy.getType(),
+                enemy.getId()));
         enemy.setAvailableMoves(1);
         enemy.setCargo(new org.akropia.model.store.CargoPo());
         PlaceMapPo place = new PlaceMapPo();
@@ -361,6 +363,8 @@ class CoastalPortMovementTest {
         enemy.setId(900);
         enemy.setOwnerId("Dutch's King");
         enemy.setType(UnitType.FRIGATE);
+        enemy.setName(org.akropia.model.UnitNames.initialName(enemy.getType(),
+                enemy.getId()));
         enemy.setAvailableMoves(1);
         enemy.setCargo(new org.akropia.model.store.CargoPo());
         PlaceMapPo place = new PlaceMapPo();

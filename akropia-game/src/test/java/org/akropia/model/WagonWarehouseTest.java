@@ -53,6 +53,8 @@ class WagonWarehouseTest {
         final UnitPo savedWagon = new UnitPo();
         savedWagon.setId(WAGON_ID);
         savedWagon.setType(UnitType.WAGON);
+        savedWagon.setName(org.akropia.model.UnitNames
+                .initialName(savedWagon.getType(), savedWagon.getId()));
         savedWagon.setOwnerId("Dutch");
         savedWagon.setAvailableMoves(1);
         savedWagon.setAction(new UnitActionNoActionPo());

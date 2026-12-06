@@ -85,6 +85,8 @@ class NavalCombatTest {
         final UnitPo original = data.getUnits().stream()
                 .filter(unit -> unit.getId() == 3).findFirst().orElseThrow();
         original.setType(attackerType);
+        original.setName(org.akropia.model.UnitNames
+                .initialName(original.getType(), original.getId()));
         original.setAvailableMoves(attackerType.getSpeed());
         original.getCargo().getSlots().clear();
         final UnitPo originalPassenger = data.getUnits().stream()
@@ -96,6 +98,8 @@ class NavalCombatTest {
         final UnitPo enemy = new UnitPo();
         enemy.setId(100);
         enemy.setType(defenderType);
+        enemy.setName(org.akropia.model.UnitNames.initialName(enemy.getType(),
+                enemy.getId()));
         enemy.setOwnerId("France");
         enemy.setAvailableMoves(defenderType.getSpeed());
         enemy.setAction(new UnitActionNoAction().save());
@@ -113,6 +117,8 @@ class NavalCombatTest {
             final UnitPo second = new UnitPo();
             second.setId(102);
             second.setType(secondDefender);
+            second.setName(org.akropia.model.UnitNames
+                    .initialName(second.getType(), second.getId()));
             second.setOwnerId("France");
             second.setAvailableMoves(secondDefender.getSpeed());
             second.setAction(new UnitActionNoAction().save());
@@ -129,6 +135,8 @@ class NavalCombatTest {
         }
         if (passenger) {
             originalPassenger.setId(101);
+            originalPassenger.setName(org.akropia.model.UnitNames.initialName(
+                    originalPassenger.getType(), originalPassenger.getId()));
             originalPassenger.setOwnerId("France");
             originalPassenger.setPlaceCargoSlot(new PlaceCargoSlotPo());
             cargo.getSlots().get(0).setUnitId(101);

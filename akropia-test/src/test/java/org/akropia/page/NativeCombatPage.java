@@ -86,6 +86,7 @@ public final class NativeCombatPage extends AbstractScreen {
         unit.addProperty("missionary", false);
         unit.addProperty("id", id);
         unit.addProperty("type", "COLONIST");
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", "Dutch");
         unit.add("placeMap", place);
         unit.add("cargo", cargo);

@@ -1,3 +1,15 @@
+## UC-022/114: vlastní jména jednotek — 6. prosince 2026
+
+1. UC-022 a UC-114 doplňují trvalé jméno lodě nebo kolonisty. Typ a schopnosti
+   zůstávají viditelné; výuka, převzetí a save/load nemění jméno.
+   [Pravidla](gap-analysis.md#unit-personal-names).
+2. `TC_20_F02_colony_names_test.TC_06_unit_names_remain_visible_after_save_and_load`
+   ověřuje jméno i typ pracovníka a lodě na mapě před uložením a po načtení.
+   `TC_48_F39_ship_purchase_prices_test.TC_01_cancel_buy_twice_and_continue`
+   ověřuje jména nově koupených lodí, jejich jedinečnost, přístupné označení
+   v přístavu a zachování při Continue. Modelové hranice kontroluje `UnitNamesTest`.
+   Skutečné výsledky vlastní [funkční evidence](functional-tests.md#unit-personal-names-2026-12-06).
+
 ## Detail obchodní cesty — úprava rozložení 5. prosince 2026
 
 1. UC-029/030/116: záložky mají levé odsazení a text bez podtržení,

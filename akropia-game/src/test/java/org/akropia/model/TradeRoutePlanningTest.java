@@ -82,6 +82,8 @@ class TradeRoutePlanningTest {
                 .filter(unit -> unit.getId() == WAGON_ID).findFirst()
                 .orElseThrow();
         wagon.setType(UnitType.WAGON);
+        wagon.setName(org.akropia.model.UnitNames.initialName(wagon.getType(),
+                wagon.getId()));
         wagon.setTools(0);
         wagon.setHoldingWeapons(false);
         wagon.setMounted(false);

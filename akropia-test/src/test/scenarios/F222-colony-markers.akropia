@@ -11,6 +11,7 @@
     },
     "units": [
       {
+        "name" : "Aigialos",
         "id": 3,
         "type": "GALLEON",
         "ownerId": "Dutch",
@@ -36,6 +37,7 @@
         "movementThirds": 9
       },
       {
+        "name" : "Anaxikrates",
         "workUpdates": 0,
         "missionary": false,
         "id": 100,
@@ -51,6 +53,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxilas",
         "workUpdates": 0,
         "missionary": false,
         "id": 101,
@@ -66,6 +69,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxillos",
         "workUpdates": 0,
         "missionary": false,
         "id": 102,
@@ -81,6 +85,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaximandros",
         "workUpdates": 0,
         "missionary": false,
         "id": 103,
@@ -96,6 +101,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaximbrotos",
         "workUpdates": 0,
         "missionary": false,
         "id": 104,
@@ -111,6 +117,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaximenes",
         "workUpdates": 0,
         "missionary": false,
         "id": 105,
@@ -126,6 +133,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxion",
         "workUpdates": 0,
         "missionary": false,
         "id": 106,
@@ -141,6 +149,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxiphilos",
         "workUpdates": 0,
         "missionary": false,
         "id": 107,
@@ -156,6 +165,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxiphon",
         "workUpdates": 0,
         "missionary": false,
         "id": 108,
@@ -171,6 +181,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxippidas",
         "workUpdates": 0,
         "missionary": false,
         "id": 109,
@@ -186,6 +197,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxippos",
         "workUpdates": 0,
         "missionary": false,
         "id": 110,
@@ -201,6 +213,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxistratos",
         "workUpdates": 0,
         "missionary": false,
         "id": 111,
@@ -216,6 +229,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxithemis",
         "workUpdates": 0,
         "missionary": false,
         "id": 112,
@@ -231,6 +245,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxitheos",
         "workUpdates": 0,
         "missionary": false,
         "id": 113,
@@ -246,6 +261,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxitimos",
         "workUpdates": 0,
         "missionary": false,
         "id": 114,
@@ -261,6 +277,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Anaxon",
         "workUpdates": 0,
         "missionary": false,
         "id": 115,
@@ -276,6 +293,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Angeilis",
         "workUpdates": 0,
         "missionary": false,
         "id": 116,
@@ -291,6 +309,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Angelion",
         "workUpdates": 0,
         "missionary": false,
         "id": 117,
@@ -306,6 +325,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Angelippos",
         "workUpdates": 0,
         "missionary": false,
         "id": 118,
@@ -321,6 +341,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Angeliskos",
         "workUpdates": 0,
         "missionary": false,
         "id": 119,
@@ -336,6 +357,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Angelos",
         "workUpdates": 0,
         "missionary": false,
         "id": 120,
@@ -351,6 +373,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Ankyros",
         "workUpdates": 0,
         "missionary": false,
         "id": 121,
@@ -366,6 +389,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Antigonos",
         "workUpdates": 0,
         "missionary": false,
         "id": 122,
@@ -381,6 +405,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apatourios",
         "workUpdates": 0,
         "missionary": false,
         "id": 123,
@@ -396,6 +421,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apeiratides",
         "workUpdates": 0,
         "missionary": false,
         "id": 124,
@@ -411,6 +437,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apellaios",
         "workUpdates": 0,
         "missionary": false,
         "id": 125,
@@ -426,6 +453,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apellas",
         "workUpdates": 0,
         "missionary": false,
         "id": 126,
@@ -441,6 +469,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apelles",
         "workUpdates": 0,
         "missionary": false,
         "id": 127,
@@ -456,6 +485,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apellias",
         "workUpdates": 0,
         "missionary": false,
         "id": 128,
@@ -471,6 +501,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apellichos",
         "workUpdates": 0,
         "missionary": false,
         "id": 129,
@@ -486,6 +517,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apellides",
         "workUpdates": 0,
         "missionary": false,
         "id": 130,
@@ -501,6 +533,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apellikon",
         "workUpdates": 0,
         "missionary": false,
         "id": 131,
@@ -516,6 +549,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apellinos",
         "workUpdates": 0,
         "missionary": false,
         "id": 132,
@@ -531,6 +565,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apellion",
         "workUpdates": 0,
         "missionary": false,
         "id": 133,
@@ -546,6 +581,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apemantokles",
         "workUpdates": 0,
         "missionary": false,
         "id": 134,
@@ -561,6 +597,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Apemantos",
         "workUpdates": 0,
         "missionary": false,
         "id": 135,
@@ -576,6 +613,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristochos",
         "workUpdates": 0,
         "missionary": false,
         "id": 136,
@@ -591,6 +629,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Ariston",
         "workUpdates": 0,
         "missionary": false,
         "id": 137,
@@ -606,6 +645,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristonax",
         "workUpdates": 0,
         "missionary": false,
         "id": 138,
@@ -621,6 +661,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristonidas",
         "workUpdates": 0,
         "missionary": false,
         "id": 139,
@@ -636,6 +677,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristonomos",
         "workUpdates": 0,
         "missionary": false,
         "id": 140,
@@ -651,6 +693,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristonous",
         "workUpdates": 0,
         "missionary": false,
         "id": 141,
@@ -666,6 +709,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristonymos",
         "workUpdates": 0,
         "missionary": false,
         "id": 142,
@@ -681,6 +725,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristopamon",
         "workUpdates": 0,
         "missionary": false,
         "id": 143,
@@ -696,6 +741,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristopappos",
         "workUpdates": 0,
         "missionary": false,
         "id": 144,
@@ -711,6 +757,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristophaes",
         "workUpdates": 0,
         "missionary": false,
         "id": 145,
@@ -726,6 +773,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristophamos",
         "workUpdates": 0,
         "missionary": false,
         "id": 146,
@@ -741,6 +789,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristophanes",
         "workUpdates": 0,
         "missionary": false,
         "id": 147,
@@ -756,6 +805,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristophilos",
         "workUpdates": 0,
         "missionary": false,
         "id": 148,
@@ -771,6 +821,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristophon",
         "workUpdates": 0,
         "missionary": false,
         "id": 149,
@@ -786,6 +837,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristophos",
         "workUpdates": 0,
         "missionary": false,
         "id": 150,
@@ -801,6 +853,7 @@
         "movementThirds": 3
       },
       {
+        "name" : "Aristophylos",
         "workUpdates": 0,
         "missionary": false,
         "id": 151,

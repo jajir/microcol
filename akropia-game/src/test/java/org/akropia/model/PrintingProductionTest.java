@@ -74,6 +74,8 @@ class PrintingProductionTest {
                         .filter(saved -> saved.getId() == id).findFirst()
                         .orElseThrow();
                 unit.setType(workerType(names[index]));
+                unit.setName(org.akropia.model.UnitNames
+                        .initialName(unit.getType(), unit.getId()));
                 unit.setPlaceColonyField(null);
                 unit.setPlaceConstructionSlot(new PlaceConstructionSlotPo());
                 hall.getSlots().get(index).setWorkerId(id);

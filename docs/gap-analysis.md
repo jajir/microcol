@@ -1,3 +1,34 @@
+<a id="unit-personal-names"></a>
+## Vlastní jména jednotek — 6. prosince 2026
+
+1. Každá loď a každý kolonista včetně specialistů dostane při vzniku vlastní
+   jméno. Lidé používají seznam 1 000 mužských osobních jmen z řeckého prostředí,
+   lodě samostatný seznam 200 názvů z mytologie, moře a přírody. Vozy, děla,
+   poklady a domorodí bojovníci zůstávají u typového označení.
+2. Nová jednotka dostává pseudonáhodně vybrané volné jméno, reprodukovatelné
+   podle ID jednotky a obsazených jmen. Opakování obnoveného tahu nepřelosuje
+   jména a pojmenování nespotřebovává bojovou náhodu. Jména jsou jedinečná
+   mezi existujícími pojmenovanými jednotkami celé partie, bez rozlišení
+   velikosti písmen a po normalizaci Unicode. Po vyčerpání seznamu se používá
+   přípona ` 2`, pak ` 3` atd. Jméno zaniklé jednotky lze znovu použít.
+3. Jméno je součást identity: nemění se při výuce, změně výstroje, povolání,
+   přesunu nebo vlastníka. Uložení uchovává konkrétní jméno; načítání odmítá
+   chybějící, neplatná a duplicitní jména a nevytváří za ně náhradu. Platí
+   společná validace textu a limit 64 Unicode code pointů. Přejmenování hráčem
+   není součástí tohoto chování.
+4. Připravené scénáře a výchozí expedice mají předem přiřazená jména. Herní
+   seznamy používají latinku bez diakritiky, jedno jméno na řádku, nejvýše
+   12 znaků bez případné číselné přípony. Osobní jména vycházejí z
+   [LGPN-Ling, Sophie Minon a spolupracovníci](https://lgpn-ling.huma-num.fr/),
+   vybrána 5. prosince 2026 s předností pro více doložená jména. Jde o výběr
+   z různých období a oblastí, nikoli rekonstrukci četnosti jmen. Lodní názvy
+   jsou autorským tematickým výběrem pro hru.
+5. Karta jednotky na mapě ukazuje vlastní jméno vedle zachovaného typu.
+   Seznam a detail pracovníků v okolí města i označení lodí v přístavu
+   obsahují jméno a typ. Obecné nabídky nákupu a historická hlášení typu
+   jednotky nadále používají typová označení. Ověření vede
+   [funkční evidence](functional-tests.md#unit-personal-names-2026-12-06).
+
 ## Názvy šesti jednotek — 19. listopadu 2026
 
 Schválené názvy jsou **Orfický telestés**, **Philosopher**, **Wayfarer**,

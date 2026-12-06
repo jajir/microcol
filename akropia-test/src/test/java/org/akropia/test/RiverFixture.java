@@ -92,6 +92,7 @@ final class RiverFixture {
                                 : deposit == ResourceOverlay.SILVER
                                         ? "EXPERT_SILVER_MINER"
                                         : "EXPERT_ORE_MINER");
+                org.akropia.test.UnitNameFixture.assign(unit);
             }
         }
         for (final JsonElement entry : model.getAsJsonArray("colonies")) {

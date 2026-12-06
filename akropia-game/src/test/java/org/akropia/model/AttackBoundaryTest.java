@@ -31,6 +31,8 @@ class AttackBoundaryTest {
         final UnitPo target = data.getUnits().stream()
                 .filter(u -> u.getId() == 6).findFirst().orElseThrow();
         target.setType(targetType);
+        target.setName(org.akropia.model.UnitNames.initialName(target.getType(),
+                target.getId()));
         target.setWorkUpdates(targetType == UnitType.COLONIST
                 || targetType == UnitType.MASTER_BLACKSMITH ? 0 : null);
         target.setMissionary(targetType == UnitType.COLONIST
@@ -43,6 +45,8 @@ class AttackBoundaryTest {
         force.setId(20);
         force.setOwnerId("Dutch");
         force.setType(role);
+        force.setName(org.akropia.model.UnitNames.initialName(force.getType(),
+                force.getId()));
         force.setWorkUpdates(
                 role == UnitType.COLONIST || role == UnitType.MASTER_BLACKSMITH
                         ? 0

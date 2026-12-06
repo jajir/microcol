@@ -217,6 +217,7 @@ final class RoyalVictoryFixture {
         unit.addProperty("missionary", false);
         unit.addProperty("id", id);
         unit.addProperty("type", "COLONIST");
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", owner);
         unit.add("placeMap", place);
         unit.add("cargo", cargo);

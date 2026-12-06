@@ -136,6 +136,8 @@ class LasCasasConvertTest {
         unit.setId(FOREIGN_ID);
         unit.setOwnerId(KING_NAME);
         unit.setType(UnitType.COLONIST);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setMissionary(false);
         unit.setWorkUpdates(0);
         unit.setAction(new UnitActionNoActionPo());

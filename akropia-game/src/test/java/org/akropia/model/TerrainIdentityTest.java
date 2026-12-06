@@ -189,6 +189,8 @@ class TerrainIdentityTest {
         final UnitPo foreign = new UnitPo();
         foreign.setId(FOREIGN_SHIP_ID);
         foreign.setType(UnitType.GALLEON);
+        foreign.setName(org.akropia.model.UnitNames
+                .initialName(foreign.getType(), foreign.getId()));
         foreign.setOwnerId(FOREIGN_OWNER);
         final CargoPo cargo = new CargoPo();
         final List<CargoSlotPo> slots = new ArrayList<>();

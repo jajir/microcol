@@ -72,6 +72,8 @@ class UnitTurnOrdersTest {
     private Unit addEnemy(final Model model) {
         final UnitPo enemy = model.getUnitById(0).save();
         enemy.setId(900);
+        enemy.setName(org.akropia.model.UnitNames.initialName(enemy.getType(),
+                enemy.getId()));
         enemy.setOwnerId("Dutch's King");
         enemy.getPlaceMap().setLocation(Location.of(24, 14));
         return model.createUnit(model.save(), enemy);

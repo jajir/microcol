@@ -225,6 +225,7 @@ class WorldWorkersTest {
         final var ship = new org.akropia.model.store.UnitPo();
         ship.setId(900);
         ship.setType(UnitType.FRIGATE);
+        ship.setName(UnitNames.initialName(ship.getType(), ship.getId()));
         ship.setOwnerId("France");
         ship.setAvailableMoves(UnitType.FRIGATE.getSpeed());
         ship.setAction(new org.akropia.model.unit.UnitActionNoAction().save());
@@ -408,6 +409,7 @@ class WorldWorkersTest {
         guard.setPlaceMap(place);
         guard.setId(901);
         guard.setType(shipType);
+        guard.setName(UnitNames.initialName(shipType, guard.getId()));
         guard.setAvailableMoves(shipType.getSpeed());
         guard.setOwnerId("Dutch");
         guard.getPlaceMap().setLocation(original.getUnitById(0).getLocation());

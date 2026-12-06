@@ -136,6 +136,7 @@ public final class NativeContestPage extends AbstractScreen {
         final JsonObject unit = new JsonObject();
         unit.addProperty("id", id);
         unit.addProperty("type", "COLONIST");
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", owner);
         unit.add("cargo", cargo);
         unit.add("action", action);

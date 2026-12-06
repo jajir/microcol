@@ -80,6 +80,8 @@ class TurnPreparationActionTest {
         final UnitPo plower = new UnitPo();
         plower.setId(PLOWER_ID);
         plower.setType(UnitType.COLONIST);
+        plower.setName(org.akropia.model.UnitNames.initialName(plower.getType(),
+                plower.getId()));
         plower.setOwnerId("Dutch");
         plower.setPlaceMap(place);
         plower.setAction(new UnitActionNoActionPo());

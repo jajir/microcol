@@ -85,6 +85,7 @@ public final class NativeSpecialistJourneyPage extends AbstractScreen {
         final JsonObject brave = find(sourceModel.getAsJsonArray("units"), "id",
                 SOURCE_BRAVE_ID);
         brave.addProperty("id", RESIDENT_BRAVE_ID);
+        org.akropia.test.UnitNameFixture.assign(brave);
         model.getAsJsonArray("units").add(brave);
 
         final JsonObject manager = model.getAsJsonObject("gameManager");

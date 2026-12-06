@@ -211,6 +211,7 @@ public final class ReferenceExpedition {
         unit.setId(id);
         unit.setOwnerId(owner);
         unit.setType(type);
+        unit.setName(org.akropia.model.UnitNames.initialName(type, id));
         if (type.isColonist()) {
             unit.setWorkUpdates(0);
             unit.setMissionary(false);

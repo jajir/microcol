@@ -13,6 +13,11 @@ import org.akropia.model.unit.UnitWithCargo;
  */
 public interface Unit {
 
+    /**
+     * Persistent personal name; empty for unnamed equipment and native braves.
+     */
+    Optional<String> getName();
+
     boolean isShip();
 
     /** Sign of the retained task, independent of remaining movement. */

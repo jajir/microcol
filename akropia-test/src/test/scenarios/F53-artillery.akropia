@@ -33,6 +33,7 @@
         "artilleryDamaged": false
       },
       {
+        "name" : "Abous",
         "workUpdates": 0,
         "missionary": false,
         "id": 1,
@@ -57,6 +58,7 @@
         }
       },
       {
+        "name" : "Agannos",
         "workUpdates": 0,
         "missionary": false,
         "id": 2,
@@ -81,6 +83,7 @@
         }
       },
       {
+        "name" : "Aigialos",
         "id": 3,
         "type": "GALLEON",
         "ownerId": "Dutch",
@@ -109,6 +112,7 @@
         "mounted": false
       },
       {
+        "name" : "Ageas",
         "workUpdates": 0,
         "missionary": false,
         "id": 4,
@@ -127,6 +131,7 @@
         "mounted": false
       },
       {
+        "name" : "Agedamos",
         "workUpdates": 0,
         "missionary": false,
         "id": 5,
@@ -145,6 +150,7 @@
         "mounted": false
       },
       {
+        "name" : "Ageios",
         "workUpdates": 0,
         "missionary": false,
         "id": 6,

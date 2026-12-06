@@ -89,6 +89,8 @@ class HomeEuropeClosureTest {
     private void inboundToEurope(final GameModelPo data) {
         final UnitPo ship = savedShip(data);
         ship.setType(UnitType.MERCHANTMAN);
+        ship.setName(org.akropia.model.UnitNames.initialName(ship.getType(),
+                ship.getId()));
         ship.setAvailableMoves(5);
         ship.getCargo().getSlots().remove(4);
         data.getModel().getUnits().removeIf(unit -> unit.getId() == 13);
@@ -131,6 +133,8 @@ class HomeEuropeClosureTest {
         outbound.setId(OUTBOUND_ID);
         outbound.setOwnerId("Dutch");
         outbound.setType(UnitType.GALLEON);
+        outbound.setName(org.akropia.model.UnitNames
+                .initialName(outbound.getType(), outbound.getId()));
         outbound.setAction(new UnitActionNoActionPo());
         outbound.setAvailableMoves(6);
         outbound.setPlaceHighSeas(voyage);
@@ -257,6 +261,8 @@ class HomeEuropeClosureTest {
         final UnitPo pier = new UnitPo();
         pier.setId(PIER_ID);
         pier.setType(UnitType.COLONIST);
+        pier.setName(org.akropia.model.UnitNames.initialName(pier.getType(),
+                pier.getId()));
         pier.setOwnerId("Dutch");
         pier.setAction(new UnitActionNoActionPo());
         pier.setAvailableMoves(1);

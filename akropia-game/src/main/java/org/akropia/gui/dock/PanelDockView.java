@@ -166,8 +166,7 @@ public class PanelDockView implements JavaFxComponent {
 
     private String shipLabel(final UnitWithCargo ship) {
         return (i18n == null ? ship.getType().name()
-                : i18n.get(UnitTypes.getUnitName(ship.getType()))) + " #"
-                + ship.getId();
+                : UnitTypes.label(i18n, ship)) + " #" + ship.getId();
     }
 
     private void updateCargoTitle() {

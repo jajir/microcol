@@ -64,6 +64,7 @@ public final class PoliticalProductionPage extends AbstractScreen {
             }
         }
         waiting.addProperty("id", WAITING_COLONIST);
+        org.akropia.test.UnitNameFixture.assign(waiting);
         model.getAsJsonArray("units").add(waiting);
         final Path directory = Path.of("target", "f69");
         Files.createDirectories(directory);
@@ -114,6 +115,7 @@ public final class PoliticalProductionPage extends AbstractScreen {
                         .getAsJsonArray("slots")) {
                     final JsonObject unit = template.deepCopy();
                     unit.addProperty("id", 6 + carpenter);
+                    org.akropia.test.UnitNameFixture.assign(unit);
                     model.getAsJsonArray("units").add(unit);
                     slot.getAsJsonObject().addProperty("workerId",
                             6 + carpenter++);

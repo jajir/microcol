@@ -420,6 +420,8 @@ class FleetReportTest {
         final UnitPo unit = new UnitPo();
         unit.setId(id);
         unit.setType(type);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setOwnerId(owner);
         unit.setAvailableMoves(type.getSpeed());
         unit.setAction(new UnitActionNoAction().save());

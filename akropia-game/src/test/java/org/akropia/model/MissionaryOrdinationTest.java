@@ -100,6 +100,8 @@ class MissionaryOrdinationTest {
         po.setId(PIER_ID);
         po.setOwnerId("Dutch");
         po.setType(type);
+        po.setName(org.akropia.model.UnitNames.initialName(po.getType(),
+                po.getId()));
         po.setWorkUpdates(0);
         po.setMissionary(false);
         po.setAction(new UnitActionNoActionPo());

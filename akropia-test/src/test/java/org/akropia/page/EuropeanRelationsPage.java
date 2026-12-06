@@ -330,6 +330,7 @@ public final class EuropeanRelationsPage extends AbstractScreen {
         }
         final JsonObject dragoon = soldier.deepCopy();
         dragoon.addProperty("id", 7);
+        org.akropia.test.UnitNameFixture.assign(dragoon);
         dragoon.addProperty("veteran", true);
         dragoon.addProperty("mounted", true);
         dragoon.add("action",
@@ -338,6 +339,7 @@ public final class EuropeanRelationsPage extends AbstractScreen {
         final JsonObject frigate = galleon.deepCopy();
         frigate.addProperty("id", 8);
         frigate.addProperty("type", "FRIGATE");
+        org.akropia.test.UnitNameFixture.assign(frigate);
         frigate.addProperty("ownerId", "France");
         frigate.getAsJsonObject("placeMap").getAsJsonObject("location")
                 .addProperty("x", 40);

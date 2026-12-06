@@ -119,6 +119,8 @@ public class UnitColonistEmbarkTest {
         UnitPo foreign = new UnitPo();
         foreign.setId(100);
         foreign.setType(UnitType.GALLEON);
+        foreign.setName(org.akropia.model.UnitNames
+                .initialName(foreign.getType(), foreign.getId()));
         foreign.setOwnerId("Dutch's King");
         foreign.setAvailableMoves(3);
         foreign.setAction(new UnitActionNoAction().save());

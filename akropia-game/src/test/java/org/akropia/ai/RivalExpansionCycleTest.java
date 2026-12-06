@@ -534,6 +534,8 @@ class RivalExpansionCycleTest {
         final UnitPo extra = new UnitPo();
         extra.setId(id);
         extra.setType(UnitType.GALLEON);
+        extra.setName(org.akropia.model.UnitNames.initialName(extra.getType(),
+                extra.getId()));
         extra.setOwnerId(RIVAL);
         extra.setAction(template.getAction());
         extra.setMovementThirds(0);
@@ -561,6 +563,8 @@ class RivalExpansionCycleTest {
         final UnitPo crew = new UnitPo();
         crew.setId(id);
         crew.setType(UnitType.COLONIST);
+        crew.setName(org.akropia.model.UnitNames.initialName(crew.getType(),
+                crew.getId()));
         crew.setOwnerId(RIVAL);
         crew.setAction(template.getAction());
         crew.setWorkUpdates(0);

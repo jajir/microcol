@@ -1,3 +1,16 @@
+## Identita pojmenovaných jednotek — 6. prosince 2026
+
+`model.UnitNames` vlastní oba katalogy, výběr volného jména a validaci textu
+s globální jedinečností. `model.unit.UnitFactory` při vzniku přiřadí jméno
+z volných položek; při obnově použije výhradně uloženou identitu.
+`AbstractUnit` jméno uchovává nezávisle na typu a vlastníkovi, `UnitPo` je ukládá.
+`Model.make` ověřuje všechny uložené názvy před vytvořením živých jednotek.
+`ReferenceExpedition` vytváří pojmenované počáteční jednotky; připravené
+scénáře mají aktuální schéma bez migrace hráčských save. GUI zobrazuje identitu
+spolu s přeloženým typem. Balíčky ani směr závislostí se nemění.
+[Pravidla](gap-analysis.md#unit-personal-names),
+[přejímka](functional-tests.md#unit-personal-names-2026-12-06).
+
 ## Správa běžné partie bez kampaní — 26. listopadu 2026
 
 1. `model.game` vlastní `GameModel`, vytvoření a obnovu partie přes

@@ -10,6 +10,7 @@
     },
     "units": [
       {
+        "name" : "Aigialos",
         "id": 3,
         "type": "GALLEON",
         "ownerId": "Dutch",
@@ -41,6 +42,7 @@
         "mounted": false
       },
       {
+        "name" : "Ababos",
         "workUpdates": 0,
         "missionary": false,
         "id": 0,
@@ -59,6 +61,7 @@
         "mounted": false
       },
       {
+        "name" : "Abous",
         "workUpdates": 0,
         "missionary": false,
         "id": 1,
@@ -77,6 +80,7 @@
         "mounted": false
       },
       {
+        "name" : "Ageas",
         "workUpdates": 0,
         "missionary": false,
         "id": 4,
@@ -95,6 +99,7 @@
         "mounted": false
       },
       {
+        "name" : "Anaxikrates",
         "workUpdates": 0,
         "missionary": false,
         "type": "COLONIST",
@@ -115,6 +120,7 @@
         }
       },
       {
+        "name" : "Iris",
         "type": "CARAVEL",
         "ownerId": "Dutch",
         "cargo": {
@@ -139,6 +145,7 @@
         }
       },
       {
+        "name" : "Anaxilas",
         "workUpdates": 0,
         "missionary": false,
         "type": "COLONIST",
@@ -159,6 +166,7 @@
         }
       },
       {
+        "name" : "Anaximandros",
         "workUpdates": 0,
         "missionary": false,
         "type": "COLONIST",
@@ -179,6 +187,7 @@
         }
       },
       {
+        "name" : "Anaximbrotos",
         "workUpdates": 0,
         "missionary": false,
         "type": "COLONIST",

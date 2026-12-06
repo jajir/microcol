@@ -113,6 +113,8 @@ class ColonyDefenseTest {
         final UnitPo po = new UnitPo();
         po.setId(id);
         po.setType(UnitType.COLONIST);
+        po.setName(org.akropia.model.UnitNames.initialName(po.getType(),
+                po.getId()));
         po.setOwnerId("France");
         final CargoPo cargo = new CargoPo();
         cargo.setSlots(new ArrayList<>());
@@ -705,6 +707,8 @@ class ColonyDefenseTest {
         final UnitPo data = new UnitPo();
         data.setId(id);
         data.setType(UnitType.GALLEON);
+        data.setName(org.akropia.model.UnitNames.initialName(data.getType(),
+                data.getId()));
         data.setOwnerId(owner);
         data.setAction(new UnitActionNoAction().save());
         data.setAvailableMoves(0);

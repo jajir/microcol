@@ -17,6 +17,7 @@ import org.akropia.model.Place;
 import org.akropia.model.PlaceBuilderPo;
 import org.akropia.model.Player;
 import org.akropia.model.Unit;
+import org.akropia.model.UnitNames;
 import org.akropia.model.UnitType;
 import org.akropia.model.store.ModelPo;
 import org.akropia.model.store.UnitPo;
@@ -322,6 +323,8 @@ public class UnitFactory {
 
     public Unit createUnit(final Model model, final ModelPo modelPo,
             final UnitPo unitPo) {
+        final String name = UnitNames.validate(unitPo.getType(),
+                unitPo.getName());
 
         Preconditions.checkArgument(
                 unitPo.getType() == UnitType.ARTILLERY
@@ -382,6 +385,7 @@ public class UnitFactory {
         checkSavedCargoReservations(modelPo, unitPo);
 
         final Unit unit = unitResolver.apply(unitCreateRequest);
+        ((AbstractUnit) unit).initializeName(name);
         if (unit instanceof UnitTreasure) {
             ((UnitTreasure) unit).setPickup(unitPo.getTreasurePickupColonyId(),
                     unitPo.getTreasurePickupNet());
@@ -540,6 +544,11 @@ public class UnitFactory {
 
     public Unit createUnit(final UnitCreateRequest unitCreateRequest) {
         final Unit unit = unitResolver.apply(unitCreateRequest);
+        ((AbstractUnit) unit).initializeName(UnitNames.suggest(unit.getType(),
+                unit.getId(),
+                unitCreateRequest.getModel().getAllUnits().stream()
+                        .flatMap(existing -> existing.getName().stream())
+                        .collect(Collectors.toList())));
         if (unit.isAtHighSea()) {
             final org.akropia.model.Location origin = unitCreateRequest
                     .getModel().getHighSea().getDefaultArrivalLocation()

@@ -343,6 +343,7 @@ public class TC_30_F22_expert_purchase_test extends AbstractAkropiaTest {
                 com.google.gson.JsonObject unit = value.getAsJsonObject();
                 if (unit.get("id").getAsInt() == 102) {
                     unit.addProperty("type", typeName);
+                    org.akropia.test.UnitNameFixture.assign(unit);
                     unit.addProperty("movementThirds",
                             MovementPoints.ofPoints(type.getSpeed()));
                     com.google.gson.JsonArray slots = new com.google.gson.JsonArray();

@@ -10,6 +10,7 @@
   },
   "units": [
     {
+      "name" : "Aigialos",
       "id": 3,
     "departureLocation": {"x": 49, "y": 15},
     "departureDirection": "east",
@@ -46,6 +47,7 @@
       "movementThirds": 18
     },
     {
+      "name" : "Ababos",
       "workUpdates": 0,
       "missionary": false,
       "id": 0,
@@ -61,6 +63,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Abous",
       "workUpdates": 0,
       "missionary": false,
       "id": 1,
@@ -76,6 +79,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agannos",
       "workUpdates": 0,
       "missionary": false,
       "id": 2,
@@ -91,6 +95,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Ageas",
       "workUpdates": 0,
       "missionary": false,
       "id": 4,
@@ -106,6 +111,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agedamos",
       "workUpdates": 0,
       "missionary": false,
       "id": 5,
@@ -121,6 +127,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Ageios",
       "workUpdates": 0,
       "missionary": false,
       "id": 6,
@@ -136,6 +143,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agekrates",
       "workUpdates": 0,
       "missionary": false,
       "id": 7,
@@ -151,6 +159,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Ageladas",
       "workUpdates": 0,
       "missionary": false,
       "id": 8,
@@ -166,6 +175,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelaidas",
       "workUpdates": 0,
       "missionary": false,
       "id": 9,
@@ -181,6 +191,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelaios",
       "workUpdates": 0,
       "missionary": false,
       "id": 10,
@@ -196,6 +207,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelaos",
       "workUpdates": 0,
       "missionary": false,
       "id": 11,
@@ -211,6 +223,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelarchos",
       "workUpdates": 0,
       "missionary": false,
       "id": 12,
@@ -226,6 +239,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Ageles",
       "workUpdates": 0,
       "missionary": false,
       "id": 13,
@@ -241,6 +255,7 @@
       "movementThirds": 0
     },
     {
+      "name" : "Agelippos",
       "workUpdates": 0,
       "missionary": false,
       "id": 14,
@@ -256,6 +271,7 @@
       "movementThirds": 0
     },
     {
+      "name" : "Agelochos",
       "workUpdates": 0,
       "missionary": false,
       "id": 15,
@@ -271,6 +287,7 @@
       "movementThirds": 0
     },
     {
+      "name" : "Agemachos",
       "workUpdates": 0,
       "missionary": false,
       "id": 16,

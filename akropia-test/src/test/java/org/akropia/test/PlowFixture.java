@@ -49,6 +49,7 @@ final class PlowFixture {
                 unit.addProperty("tools", tools);
                 if (unitType != null) {
                     unit.addProperty("type", unitType);
+                    org.akropia.test.UnitNameFixture.assign(unit);
                     // Every free colonist keeps a valid, empty work history.
                     unit.addProperty("workUpdates", 0);
                     unit.addProperty("missionary", false);

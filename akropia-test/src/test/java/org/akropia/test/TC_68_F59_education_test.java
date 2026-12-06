@@ -420,6 +420,7 @@ public class TC_68_F59_education_test extends AbstractAkropiaTest {
                     final JsonObject unit = value.getAsJsonObject();
                     if (unit.get("id").getAsInt() == 4) {
                         unit.addProperty("type", "EXPERT_FARMER");
+                        org.akropia.test.UnitNameFixture.assign(unit);
                         unit.addProperty("veteran", true);
                         unit.addProperty("tools", 100);
                     }

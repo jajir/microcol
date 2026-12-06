@@ -85,6 +85,8 @@ class RebelWarCombatTest {
         final UnitPo out = new UnitPo();
         out.setId(id);
         out.setType(UnitType.COLONIST);
+        out.setName(org.akropia.model.UnitNames.initialName(out.getType(),
+                out.getId()));
         out.setOwnerId(owner);
         out.setPlaceMap(place);
         out.setAction(new UnitActionNoActionPo());
@@ -859,6 +861,8 @@ class RebelWarCombatTest {
         final UnitPo wagon = soldier(ATTACKER, REBEL, ORIGIN, false,
                 MilitaryRole.COLONIAL);
         wagon.setType(UnitType.WAGON);
+        wagon.setName(org.akropia.model.UnitNames.initialName(wagon.getType(),
+                wagon.getId()));
         wagon.setMissionary(null);
         wagon.setInterventionDelivered(true);
         final ModelPo data = savedWorld(true, wagon);

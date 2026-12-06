@@ -56,6 +56,8 @@ class MilitaryRoleCombatTest {
         final UnitPo out = new UnitPo();
         out.setId(id);
         out.setType(UnitType.COLONIST);
+        out.setName(org.akropia.model.UnitNames.initialName(out.getType(),
+                out.getId()));
         out.setOwnerId(owner);
         out.setPlaceMap(place);
         out.setAction(new UnitActionNoActionPo());

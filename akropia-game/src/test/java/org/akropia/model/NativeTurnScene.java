@@ -176,6 +176,8 @@ final class NativeTurnScene {
         final UnitPo unit = new UnitPo();
         unit.setId(id);
         unit.setType(type);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setOwnerId(ownerName);
         unit.setAction(new UnitActionNoActionPo());
         unit.setMovementThirds(0);

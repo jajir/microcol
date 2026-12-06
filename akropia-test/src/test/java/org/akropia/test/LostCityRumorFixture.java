@@ -154,6 +154,8 @@ final class LostCityRumorFixture {
         final UnitPo unit = new UnitPo();
         unit.setId(SCOUT_ID);
         unit.setType(UnitType.COLONIST);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setOwnerId("Dutch");
         unit.setWorkUpdates(0);
         unit.setMissionary(false);

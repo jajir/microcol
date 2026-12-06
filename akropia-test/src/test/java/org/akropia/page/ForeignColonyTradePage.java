@@ -279,6 +279,8 @@ public final class ForeignColonyTradePage extends AbstractScreen {
         final UnitPo unit = new UnitPo();
         unit.setId(id);
         unit.setType(type);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setOwnerId(DUTCH);
         unit.setAvailableMoves(type.getSpeed());
         unit.setAction(new UnitActionNoAction().save());

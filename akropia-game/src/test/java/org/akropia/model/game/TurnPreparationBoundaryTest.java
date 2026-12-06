@@ -86,6 +86,8 @@ class TurnPreparationBoundaryTest {
         final UnitPo pioneer = new UnitPo();
         pioneer.setId(PIONEER_ID);
         pioneer.setType(UnitType.COLONIST);
+        pioneer.setName(org.akropia.model.UnitNames
+                .initialName(pioneer.getType(), pioneer.getId()));
         pioneer.setOwnerId("Dutch");
         pioneer.setPlaceMap(place);
         pioneer.setAction(work);

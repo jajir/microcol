@@ -10,6 +10,7 @@
   },
   "units": [
     {
+      "name" : "Aigialos",
       "id": 3,
       "type": "GALLEON",
       "ownerId": "Dutch",
@@ -35,6 +36,7 @@
       "movementThirds": 18
     },
     {
+      "name" : "Ababos",
       "workUpdates": 0,
       "missionary": false,
       "id": 0,
@@ -50,6 +52,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Abous",
       "workUpdates": 0,
       "missionary": false,
       "id": 1,
@@ -65,6 +68,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agannos",
       "workUpdates": 0,
       "missionary": false,
       "id": 2,
@@ -80,6 +84,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Ageas",
       "workUpdates": 0,
       "missionary": false,
       "id": 4,
@@ -95,6 +100,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agedamos",
       "workUpdates": 0,
       "missionary": false,
       "id": 5,
@@ -110,6 +116,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Ageios",
       "workUpdates": 0,
       "missionary": false,
       "id": 6,
@@ -125,6 +132,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agekrates",
       "workUpdates": 0,
       "missionary": false,
       "id": 7,
@@ -140,6 +148,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Ageladas",
       "workUpdates": 0,
       "missionary": false,
       "id": 8,
@@ -155,6 +164,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelaidas",
       "workUpdates": 0,
       "missionary": false,
       "id": 9,
@@ -170,6 +180,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelaios",
       "workUpdates": 0,
       "missionary": false,
       "id": 10,
@@ -185,6 +196,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelaos",
       "workUpdates": 0,
       "missionary": false,
       "id": 11,
@@ -200,6 +212,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelarchos",
       "workUpdates": 0,
       "missionary": false,
       "id": 12,
@@ -215,6 +228,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Ageles",
       "workUpdates": 0,
       "missionary": false,
       "id": 13,
@@ -230,6 +244,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelippos",
       "workUpdates": 0,
       "missionary": false,
       "id": 14,
@@ -245,6 +260,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agelochos",
       "workUpdates": 0,
       "missionary": false,
       "id": 15,
@@ -260,6 +276,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agemachos",
       "workUpdates": 0,
       "missionary": false,
       "id": 16,
@@ -275,6 +292,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agippos",
       "workUpdates": 0,
       "missionary": false,
       "id": 17,
@@ -290,6 +308,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Aglaos",
       "workUpdates": 0,
       "missionary": false,
       "id": 18,
@@ -305,6 +324,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Aglon",
       "workUpdates": 0,
       "missionary": false,
       "id": 19,
@@ -320,6 +340,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agon",
       "workUpdates": 0,
       "missionary": false,
       "id": 20,
@@ -335,6 +356,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Agron",
       "workUpdates": 0,
       "missionary": false,
       "id": 21,
@@ -350,6 +372,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Aidemon",
       "workUpdates": 0,
       "missionary": false,
       "id": 22,
@@ -365,6 +388,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Aidemos",
       "workUpdates": 0,
       "missionary": false,
       "id": 23,
@@ -380,6 +404,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Aidesios",
       "workUpdates": 0,
       "missionary": false,
       "id": 24,
@@ -401,6 +426,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Aidippos",
       "workUpdates": 0,
       "missionary": false,
       "id": 25,
@@ -422,6 +448,7 @@
       "movementThirds": 3
     },
     {
+      "name" : "Aidoios",
       "workUpdates": 0,
       "missionary": false,
       "id": 26,

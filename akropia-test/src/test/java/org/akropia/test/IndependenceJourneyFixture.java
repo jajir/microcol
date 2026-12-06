@@ -278,6 +278,7 @@ final class IndependenceJourneyFixture {
         unit.addProperty("missionary", false);
         unit.addProperty("id", id);
         unit.addProperty("type", "COLONIST");
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", DUTCH);
         unit.add("placeMap", place);
         unit.add("cargo", cargo);

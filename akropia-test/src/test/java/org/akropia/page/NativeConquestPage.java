@@ -306,6 +306,7 @@ public final class NativeConquestPage extends AbstractScreen {
         final JsonObject unit = new JsonObject();
         unit.addProperty("id", id);
         unit.addProperty("type", type);
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", owner);
         unit.add("cargo", cargo);
         unit.add("action", action);

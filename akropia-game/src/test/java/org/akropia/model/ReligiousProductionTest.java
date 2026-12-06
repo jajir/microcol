@@ -57,6 +57,8 @@ class ReligiousProductionTest {
             worker.setPlaceColonyField(null);
             worker.setPlaceConstructionSlot(new PlaceConstructionSlotPo());
             worker.setType(workerType);
+            worker.setName(org.akropia.model.UnitNames
+                    .initialName(worker.getType(), worker.getId()));
             religious.getSlots().get(0).setWorkerId(0);
         }
         if (penn) {

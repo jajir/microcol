@@ -72,6 +72,8 @@ class ShipRosterTest {
             UnitPo ship = saved.getUnits().stream().filter(u -> u.getId() == 3)
                     .findFirst().orElseThrow();
             ship.setType(type);
+            ship.setName(org.akropia.model.UnitNames.initialName(ship.getType(),
+                    ship.getId()));
             ship.setAvailableMoves(type.getSpeed());
             ship.getPlaceHighSeas().setWeather(type.getSpeed() >= 6 ? 1 : 0);
             saved.getUnits().removeIf(unit -> unit.getId() == 15
@@ -152,6 +154,8 @@ class ShipRosterTest {
             UnitPo ship = saved.getUnits().stream().filter(u -> u.getId() == 3)
                     .findFirst().orElseThrow();
             ship.setType(type);
+            ship.setName(org.akropia.model.UnitNames.initialName(ship.getType(),
+                    ship.getId()));
             ship.setAvailableMoves(type.getSpeed());
             ship.getPlaceHighSeas().setWeather(type.getSpeed() >= 6 ? 1 : 0);
             saved.getUnits()
@@ -227,6 +231,8 @@ class ShipRosterTest {
         UnitPo ship = saved.getUnits().stream().filter(u -> u.getId() == 3)
                 .findFirst().orElseThrow();
         ship.setType(UnitType.CARAVEL);
+        ship.setName(org.akropia.model.UnitNames.initialName(ship.getType(),
+                ship.getId()));
         ship.getPlaceHighSeas().setWeather(0);
         assertThrows(IllegalArgumentException.class, () -> load(saved));
     }

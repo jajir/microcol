@@ -159,6 +159,8 @@ class FranklinPeaceOfferTest {
                 .findFirst().orElseThrow();
         final UnitPo po = model.getUnitById(6).save();
         po.setId(900);
+        po.setName(org.akropia.model.UnitNames.initialName(po.getType(),
+                po.getId()));
         po.setOwnerId("Spain");
         po.getPlaceMap().setLocation(at);
         po.setHoldingWeapons(false);

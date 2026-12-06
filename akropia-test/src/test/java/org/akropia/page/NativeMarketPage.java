@@ -186,6 +186,7 @@ public final class NativeMarketPage extends AbstractScreen {
         final JsonObject unit = new JsonObject();
         unit.addProperty("id", id);
         unit.addProperty("type", type);
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", "Dutch");
         unit.add("placeMap", place);
         unit.add("cargo", empty);

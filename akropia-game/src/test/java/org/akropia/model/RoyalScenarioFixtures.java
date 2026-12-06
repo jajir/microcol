@@ -260,6 +260,8 @@ public final class RoyalScenarioFixtures {
         ship.setId(CARRIER_ID);
         ship.setOwnerId(KING);
         ship.setType(UnitType.WAR_GALLEY);
+        ship.setName(org.akropia.model.UnitNames.initialName(ship.getType(),
+                ship.getId()));
         ship.setAction(new UnitActionNoAction().save());
         ship.setAvailableMoves(UnitType.WAR_GALLEY.getSpeed());
         ship.setDepartureLocation(Location.of(49, 15));
@@ -293,6 +295,8 @@ public final class RoyalScenarioFixtures {
         soldier.setId(FIRST_PASSENGER_ID + indexOf(aboardIds, id));
         soldier.setOwnerId(KING);
         soldier.setType(UnitType.COLONIST);
+        soldier.setName(org.akropia.model.UnitNames
+                .initialName(soldier.getType(), soldier.getId()));
         soldier.setHoldingWeapons(true);
         soldier.setMounted(family == Family.CAVALRY);
         soldier.setMilitaryRole(MilitaryRole.ROYAL);

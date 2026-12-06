@@ -98,6 +98,8 @@ class PatrolInterceptionTest {
         final UnitPo unit = new UnitPo();
         unit.setId(id);
         unit.setType(type);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setOwnerId(owner);
         unit.setAvailableMoves(type.getSpeed());
         unit.setAction(new UnitActionNoAction().save());
@@ -198,6 +200,8 @@ class PatrolInterceptionTest {
         final UnitPo colonist = new UnitPo();
         colonist.setId(PASSENGER_ID);
         colonist.setType(UnitType.COLONIST);
+        colonist.setName(org.akropia.model.UnitNames
+                .initialName(colonist.getType(), colonist.getId()));
         colonist.setOwnerId("France");
         colonist.setWorkUpdates(0);
         colonist.setMissionary(false);

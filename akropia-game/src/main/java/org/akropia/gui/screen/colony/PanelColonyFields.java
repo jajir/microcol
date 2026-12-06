@@ -233,8 +233,7 @@ public final class PanelColonyFields implements JavaFxComponent {
                 setId(empty || unit == null ? null
                         : "colony-field-unit-" + unit.getId());
                 setText(empty || unit == null ? null
-                        : i18n.get(UnitTypes.getUnitName(unit.getType())) + " #"
-                                + unit.getId()
+                        : UnitTypes.label(i18n, unit) + " #" + unit.getId()
                                 + (unit == workingUnit
                                         ? " · " + i18n
                                                 .get(ColonyMsg.fieldWorkerMark)
@@ -693,8 +692,7 @@ public final class PanelColonyFields implements JavaFxComponent {
             return;
         }
         paintService.paintUnitWithoutFlag(gc, Point.of(0, 0), selectedUnit);
-        workerName.setText(
-                i18n.get(UnitTypes.getUnitName(selectedUnit.getType())));
+        workerName.setText(UnitTypes.label(i18n, selectedUnit));
         if (selectedUnit != worker) {
             workerState
                     .setText(i18n.get(!center && field.isWorkedByAnotherColony()

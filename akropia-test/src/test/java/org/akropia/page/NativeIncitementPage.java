@@ -202,6 +202,7 @@ public final class NativeIncitementPage extends AbstractScreen {
         final JsonObject unit = new JsonObject();
         unit.addProperty("id", id);
         unit.addProperty("type", type);
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", owner);
         unit.add("cargo", cargo);
         unit.add("action", action);
@@ -229,6 +230,7 @@ public final class NativeIncitementPage extends AbstractScreen {
         final JsonObject unit = unit(id, "BRAVE", "AZTEC", at);
         final JsonObject sentry = new JsonObject();
         sentry.addProperty("type", "sentry");
+        org.akropia.test.UnitNameFixture.assign(sentry);
         unit.add("action", sentry);
         unit.addProperty("nativeHomeless", true);
         unit.addProperty("nativeRole", "BRAVE");

@@ -64,6 +64,13 @@ class UnitPanel {
         final VBox box = new VBox();
         // Stable identity of the described unit, for the tests of the panel.
         box.setId("unitPanel-" + unit.getId());
+        unit.getName().ifPresent(name -> {
+            final Label label = new Label(name);
+            label.setId("unitName-" + unit.getId());
+            label.setWrapText(true);
+            label.setMinHeight(Region.USE_PREF_SIZE);
+            box.getChildren().add(label);
+        });
 
         final Label labelUnitType = new Label(
                 localizationHelper.getUnitName(unit.getType()));

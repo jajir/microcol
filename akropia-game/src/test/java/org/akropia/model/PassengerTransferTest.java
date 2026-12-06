@@ -135,6 +135,8 @@ class PassengerTransferTest {
         UnitPo unit = new UnitPo();
         unit.setId(id);
         unit.setType(type);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         if (type == UnitType.COLONIST || type == UnitType.INDENTURED_SERVANT
                 || type == UnitType.PETTY_CRIMINAL
                 || UnitType.EUROPEAN_SPECIALISTS.contains(type)

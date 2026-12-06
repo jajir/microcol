@@ -178,6 +178,8 @@ class AtlanticVoyageTest {
         added.setId(100);
         added.setOwnerId(owner);
         added.setType(UnitType.GALLEON);
+        added.setName(org.akropia.model.UnitNames.initialName(added.getType(),
+                added.getId()));
         added.setAction(new org.akropia.model.unit.UnitActionNoAction().save());
         added.setAvailableMoves(6);
         PlaceMapPo place = new PlaceMapPo();

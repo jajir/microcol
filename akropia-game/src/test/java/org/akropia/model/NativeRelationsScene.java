@@ -180,6 +180,8 @@ final class NativeRelationsScene {
         final UnitPo unit = new UnitPo();
         unit.setId(nextUnitId++);
         unit.setType(type);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setOwnerId(owner);
         if (type == UnitType.COLONIST) {
             unit.setWorkUpdates(0);

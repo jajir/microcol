@@ -51,6 +51,20 @@ public abstract class AbstractUnit implements Unit {
      */
     private final int id;
 
+    private String name;
+
+    @Override
+    public final Optional<String> getName() {
+        return Optional.ofNullable(name);
+    }
+
+    /** Used once by the factory for a newly created or restored identity. */
+    public final void initializeName(final String name) {
+        Preconditions.checkState(this.name == null,
+                "Unit name already assigned");
+        this.name = UnitNames.validate(getType(), name);
+    }
+
     /**
      * Immutable model.
      */
@@ -2306,6 +2320,7 @@ public abstract class AbstractUnit implements Unit {
     public UnitPo save() {
         final UnitPo unitPo = new UnitPo();
         unitPo.setId(id);
+        unitPo.setName(name);
         unitPo.setMovementThirds(movementThirds);
         unitPo.setOwnerId(owner.getName());
         unitPo.setType(getType());

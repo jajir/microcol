@@ -29,6 +29,7 @@ public final class SeaRaiderPage extends AbstractScreen {
             JsonObject unit = element.getAsJsonObject();
             if (unit.get("id").getAsInt() == 0) {
                 unit.addProperty("type", "FRIGATE");
+                org.akropia.test.UnitNameFixture.assign(unit);
                 unit.addProperty("movementThirds", MovementPoints.ofPoints(6));
                 unit.getAsJsonObject("cargo").getAsJsonArray("slots")
                         .add(new JsonObject());
@@ -36,6 +37,7 @@ public final class SeaRaiderPage extends AbstractScreen {
                         .add(new JsonObject());
             } else if (unit.get("id").getAsInt() == 6) {
                 unit.addProperty("type", "SEA_RAIDER");
+                org.akropia.test.UnitNameFixture.assign(unit);
                 unit.addProperty("movementThirds", MovementPoints.ofPoints(8));
                 JsonArray slots = new JsonArray();
                 JsonObject goods = new JsonObject();

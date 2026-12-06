@@ -152,6 +152,8 @@ class IndependenceDeclarationTest {
         final UnitPo out = new UnitPo();
         out.setId(id);
         out.setType(type);
+        out.setName(org.akropia.model.UnitNames.initialName(out.getType(),
+                out.getId()));
         out.setOwnerId("Dutch");
         out.setPlaceMap(place);
         out.setAction(new UnitActionNoActionPo());

@@ -207,6 +207,8 @@ class UnitPurchaseDemandTest {
         finalId.setId(Integer.MAX_VALUE - 1);
         finalId.setOwnerId("Dutch");
         finalId.setType(UnitType.COLONIST);
+        finalId.setName(org.akropia.model.UnitNames
+                .initialName(finalId.getType(), finalId.getId()));
         finalId.setWorkUpdates(0);
         finalId.setMissionary(false);
         finalId.setAction(new UnitActionNoActionPo());

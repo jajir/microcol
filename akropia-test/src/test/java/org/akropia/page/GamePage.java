@@ -182,6 +182,16 @@ public class GamePage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
+    public void verifyUnitIdentity(final int unitId, final String name,
+            final String type) {
+        assertEquals(name,
+                getModel().getUnitById(unitId).getName().orElseThrow());
+        assertEquals(name, getLabeledById("unitName-" + unitId).getText());
+        assertEquals(type,
+                getNodeFinder().lookup("#unitPanel-" + unitId + " .unitType")
+                        .queryLabeled().getText());
+    }
+
     public void selectMapUnit(final int unitId) {
         final Unit unit = getModel().getUnitById(unitId);
         openUnitContextAt(unit.getLocation());

@@ -36,11 +36,15 @@ public class TC_48_F39_ship_purchase_prices_test extends AbstractAkropiaTest {
         ships.confirmCaravel(true);
         ships.verifyHistory(1, 1500, 1100);
         ships.verifyShip(103);
+        final String firstName = ships.nameOf(103);
+        ships.verifyName(103, firstName);
         europe.openBuyUnitScreen();
         ships.verifyQuote("CARAVEL", 1100, true);
         ships.confirmCaravel(false);
         ships.verifyHistory(2, 400, 1200);
         ships.verifyShip(104);
+        final String secondName = ships.nameOf(104);
+        ships.verifyName(104, secondName);
         // The next quote is unaffordable, while other types retain their base.
         europe.openBuyUnitScreen();
         ships.verifyQuote("CARAVEL", 1200, false);
@@ -52,6 +56,8 @@ public class TC_48_F39_ship_purchase_prices_test extends AbstractAkropiaTest {
         ships.verifyHistory(2, 400, 1200);
         ships.verifyShip(103);
         ships.verifyShip(104);
+        ships.verifyName(103, firstName);
+        ships.verifyName(104, secondName);
         europe.openBuyUnitScreen();
         ships.verifyQuote("CARAVEL", 1200, false);
         offer.escape();

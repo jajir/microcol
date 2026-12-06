@@ -1,3 +1,71 @@
+<a id="unit-personal-names-2026-12-06"></a>
+## Vlastní jména jednotek — 6. prosince 2026
+
+1. Rozsah UC-022/114: automatické pojmenování lodí a kolonistů, jedinečnost,
+   číselná přípona po vyčerpání katalogů, trvalá identita a zobrazení na mapě,
+   v okolí města a v přístavu. [Pravidla](gap-analysis.md#unit-personal-names).
+2. `UnitNamesTest` kontroluje katalogy 1 000/200, hranice textu a číslování,
+   odmítnutí chybějících či duplicitních jmen, nákup, výuku, převzetí a obnovu.
+   TC20/06 a rozšířený TC48/01 kontrolují skutečnou cestu hráče.
+3. První modelový běh `20261206T050109Z-3219acd0efb8` (PID 82486,
+   limit 600 s) skončil za 161,912 s bez čekání na zámek: 4 958 testů ve
+   399 XML, 3 failures, 7 errors, 0 skips. Sedm chyb pocházelo z ručně
+   sestavených/změněných fixture; tři selhání obnovy tahu odhalila
+   nereprodukovatelný výběr jmen. Evidence zůstává v
+   `target/verification/run-_w24pap5/model/`. Výběr nyní používá ID jednotky,
+   fixture mají odpovídající jméno a validace identity předchází konstrukci.
+4. Druhý modelový běh `20261206T050637Z-9e96beca4f6a` (PID 82901,
+   limit 600 s) trval 155,795 s, bez čekání: 4 958 testů ve 399 XML,
+   0 failures, 2 errors, 0 skips. Obnova tahu již prošla; zbývala jedna
+   ručně sestavená doprovodná loď ve fixture dvou testů `WorldWorkersTest`.
+   Její jméno bylo doplněno; evidence je v `target/verification/run-ybj28iq8/`.
+5. Finální modelový běh `20261206T051012Z-67285bf6148c` (PID 83262,
+   limit 600 s) prošel za 157,854 s, bez čekání: **4 958 testů ve 399 XML,
+   nula failures/errors/skips**. Reporty `target/verification/run-emzmkb31/model/`.
+   Kontrola manifestu potvrdila shodu spustitelných zdrojů s pracovním stromem.
+6. První cílené Docker/Xvfb UI `20261206T051323Z-6d0dab838280`
+   (PID 84142, limit 1 800 s) skončilo za 312,958 s bez čekání: 25 testů,
+   3 failures, 0 errors/skips. TC20 (6), TC48 (3), TC194 (4) a kontrakt
+   stránek (3) prošly; v TC195 prošlo 6 z 9 scénářů. Tři scénáře odmítly
+   při načtení kopírované fixture s duplicitním jménem nebo jménem vozu.
+   Reporty `target/docker-ui/run-RBb1QL/` zůstávají neúspěšné.
+7. Oprava výslovně doplňuje identitu v JSON fixture při změně ID/typu;
+   `UnitNameFixtureTest` pokrývá kopírování a přechod člověk/vůz/loď.
+   TC195 očekává v nákladu jméno i typ a kontroluje jméno vybraného pracovníka.
+   Herní zdroje a modelové testy odpovídají úspěšnému modelovému manifestu;
+   modelová přejímka se znovu nepouští kvůli změně pomocných UI fixture.
+8. Opakovaná cílená Docker/Xvfb sada `20261206T052316Z-161567e3fca1`
+   (PID 84754, limit 1 800 s) prošla za 347,161 s bez čekání:
+   **25 testů v 5 XML, nula failures/errors/skips**, stejný výběr TC20,
+   TC48, TC194, TC195 a `PageVerificationContractTest`.
+   Reporty: `target/docker-ui/run-XsFm0w/`. Kontrola otisků potvrdila
+   shodu všech 230 změněných zdrojů, fixture a katalogů.
+9. Požadovaný `UnitNameFixtureTest` v tomto běhu nebyl proveden, protože
+   mu chyběla značka `local`. Po jejím doplnění prošel společně
+   s `PageVerificationContractTest` v doplňkovém běhu
+   `20261206T053127Z-9ddcc239cbea` (PID 85275, limit 900 s):
+   **4 testy ve 2 XML, nula failures/errors/skips**, 52,508 s bez čekání.
+   Reporty: `target/docker-ui/run-rM1pws/`.
+10. Pevná smoke/support sada `20261206T053322Z-bc2a1824b686` (PID 85636)
+    prošla za **298,486 s z celkového limitu 420 s včetně úklidu**,
+    bez čekání na zámek (vnější supervisor 480 s): **24 testů ve 14 XML,
+    nula failures/errors/skips**. Zahrnuje deset pevných UI scénářů
+    a čtrnáct podpůrných testů včetně nového `UnitNameFixtureTest`.
+    Reporty: `target/verification/run-cj9rp9fo/precommit/`. Výběr je úplný
+    a manifest odpovídá všem 230 změněným zdrojům, fixture a katalogům.
+    Lokální přejímka model/JUnit, cílených UI a smoke je dokončená.
+11. Sdílený Java formatter byl použit na všech 124 změněných Java souborech;
+    opakovaný běh byl beze změny. Review zkontrolovalo tvorbu a obnovu identity,
+    zachování jména při změně povolání/vlastníka, jedinečnost a reprodukovatelnost
+    výběru i příslušné UI cesty. Oba katalogy odpovídají schváleným seznamům
+    byte po bytu; 104 scénářů mění pouze jména jednotek (archiv zachovává
+    ostatní součásti). Základ ověřených změn je
+    `2d101fa189e5015b42f73d0f721f462d85b469a2`; otisky 230 zdrojů, fixture
+    a katalogů zůstaly před smoke beze změny. Kontrola dokumentace prošla
+    14 testy konzistence, auditem názvu a strict MkDocs; logy jsou v
+    `target/unit-names/`.
+   Plná regrese a publikace nejsou tímto záznamem ověřeny.
+
 <a id="detail-navigation-2026-12-05"></a>
 ## Klávesové přepínání detailů — 5. prosince 2026
 

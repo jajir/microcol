@@ -190,6 +190,7 @@ public final class RebelSupportPage extends AbstractScreen {
         unit.addProperty("missionary", false);
         unit.addProperty("id", id);
         unit.addProperty("type", "COLONIST");
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", "Dutch");
         unit.add("placeConstructionSlot", new JsonObject());
         final JsonObject cargo = new JsonObject();

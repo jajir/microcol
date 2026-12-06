@@ -10,6 +10,7 @@
     },
     "units": [
       {
+        "name" : "Aigialos",
         "id": 3,
         "type": "GALLEON",
         "ownerId": "Dutch",
@@ -56,6 +57,7 @@
         "mounted": false
       },
       {
+        "name" : "Ababos",
         "workUpdates": 0,
         "missionary": false,
         "id": 0,
@@ -74,6 +76,7 @@
         "mounted": false
       },
       {
+        "name" : "Abous",
         "workUpdates": 0,
         "missionary": false,
         "id": 1,
@@ -114,6 +117,7 @@
         }
       },
       {
+        "name" : "Agedamos",
         "workUpdates": 0,
         "missionary": false,
         "id": 5,
@@ -165,6 +169,7 @@
         ]
       },
       {
+        "name" : "Ababos 2",
         "workUpdates": 0,
         "missionary": false,
         "id": 1000,

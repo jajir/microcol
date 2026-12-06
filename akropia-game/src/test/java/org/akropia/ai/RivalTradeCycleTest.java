@@ -166,6 +166,8 @@ class RivalTradeCycleTest {
         final UnitPo extra = new UnitPo();
         extra.setId(id);
         extra.setType(UnitType.GALLEON);
+        extra.setName(org.akropia.model.UnitNames.initialName(extra.getType(),
+                extra.getId()));
         extra.setOwnerId(RIVAL);
         extra.setAction(template.getAction());
         extra.setMovementThirds(0);
@@ -191,6 +193,8 @@ class RivalTradeCycleTest {
         final UnitPo founder = new UnitPo();
         founder.setId(SECOND_FOUNDER_ID);
         founder.setType(UnitType.COLONIST);
+        founder.setName(org.akropia.model.UnitNames
+                .initialName(founder.getType(), founder.getId()));
         founder.setOwnerId(RIVAL);
         founder.setAction(template.getAction());
         founder.setWorkUpdates(0);

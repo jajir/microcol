@@ -71,6 +71,8 @@ class JettisonTest {
                 .filter(unit -> unit.getId() == 3).findFirst().orElseThrow();
         final PlaceHighSeasPo voyage = ship.getPlaceHighSeas();
         ship.setType(UnitType.MERCHANTMAN);
+        ship.setName(org.akropia.model.UnitNames.initialName(ship.getType(),
+                ship.getId()));
         ship.setAvailableMoves(5);
         ship.getCargo().getSlots().remove(4);
         data.getModel().getUnits().removeIf(unit -> unit.getId() == 13);

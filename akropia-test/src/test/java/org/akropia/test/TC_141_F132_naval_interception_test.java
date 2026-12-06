@@ -251,6 +251,7 @@ public class TC_141_F132_naval_interception_test extends AbstractAkropiaTest {
         final JsonObject unit = new JsonObject();
         unit.addProperty("id", PATROL_ID);
         unit.addProperty("type", "SEA_RAIDER");
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.addProperty("ownerId", "France");
         // A seaRaider holds two goods or passengers; both holds are empty.
         final JsonArray slots = new JsonArray();

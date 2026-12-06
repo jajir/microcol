@@ -167,6 +167,8 @@ class NativeConvertColonyTest {
         unit.setId(id);
         unit.setOwnerId(DUTCH_NAME);
         unit.setType(jesuit ? UnitType.JESUIT_MISSIONARY : UnitType.COLONIST);
+        unit.setName(org.akropia.model.UnitNames.initialName(unit.getType(),
+                unit.getId()));
         unit.setMissionary(!jesuit);
         unit.setWorkUpdates(0);
         unit.setAction(new UnitActionNoActionPo());

@@ -245,6 +245,7 @@ public class TC_29_F21_passenger_transfer_test extends AbstractAkropiaTest {
                 unit.add("placeMap", place);
             } else if (id == 1000) {
                 unit.addProperty("type", "GALLEON");
+                org.akropia.test.UnitNameFixture.assign(unit);
                 unit.remove("workUpdates");
                 unit.remove("missionary");
                 unit.remove("workSkill");
@@ -452,6 +453,7 @@ public class TC_29_F21_passenger_transfer_test extends AbstractAkropiaTest {
                 // An unequipped copy of the one-move colonist.
                 third = unit.deepCopy();
                 third.addProperty("id", 6);
+                org.akropia.test.UnitNameFixture.assign(third);
                 third.addProperty("tools", 0);
             }
         }

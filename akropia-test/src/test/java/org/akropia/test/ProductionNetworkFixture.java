@@ -145,6 +145,7 @@ final class ProductionNetworkFixture {
         unit.remove("placeConstructionSlot");
         unit.addProperty("id", id);
         unit.addProperty("type", type);
+        org.akropia.test.UnitNameFixture.assign(unit);
         unit.add(place, new JsonObject());
         units.add(unit);
     }

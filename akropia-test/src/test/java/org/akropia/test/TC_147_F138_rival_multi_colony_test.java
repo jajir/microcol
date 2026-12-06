@@ -301,6 +301,8 @@ public class TC_147_F138_rival_multi_colony_test extends AbstractAkropiaTest {
         final UnitPo extra = new UnitPo();
         extra.setId(id);
         extra.setType(UnitType.GALLEON);
+        extra.setName(org.akropia.model.UnitNames.initialName(extra.getType(),
+                extra.getId()));
         extra.setOwnerId("France");
         extra.setAction(template.getAction());
         extra.setMovementThirds(0);
@@ -323,6 +325,8 @@ public class TC_147_F138_rival_multi_colony_test extends AbstractAkropiaTest {
         final UnitPo crew = new UnitPo();
         crew.setId(id);
         crew.setType(UnitType.COLONIST);
+        crew.setName(org.akropia.model.UnitNames.initialName(crew.getType(),
+                crew.getId()));
         crew.setOwnerId("France");
         crew.setAction(template.getAction());
         crew.setWorkUpdates(0);

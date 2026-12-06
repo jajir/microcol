@@ -151,6 +151,7 @@ public class TC_64_F55_naval_combat_test extends AbstractAkropiaTest {
             final JsonObject unit = value.getAsJsonObject();
             if (unit.get("id").getAsInt() == 0) {
                 unit.addProperty("type", "SEA_RAIDER");
+                org.akropia.test.UnitNameFixture.assign(unit);
                 // A seaRaider holds two goods or passengers; keep ore and the
                 // passenger in the first two holds.
                 final JsonArray slots = unit.getAsJsonObject("cargo")

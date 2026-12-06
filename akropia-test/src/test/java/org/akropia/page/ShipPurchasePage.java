@@ -48,6 +48,19 @@ public final class ShipPurchasePage extends AbstractScreen {
                 .filter(unit -> unit.getType() == UnitType.CARAVEL).count());
     }
 
+    public String nameOf(final int id) {
+        return getModel().getUnitById(id).getName().orElseThrow();
+    }
+
+    public void verifyName(final int id, final String expected) {
+        assertEquals(expected, nameOf(id));
+        assertEquals(1, getModel().getAllUnits().stream().filter(
+                unit -> unit.getName().filter(expected::equals).isPresent())
+                .count());
+        assertEquals(expected + " · Caravel #" + id, getNodeFinder()
+                .lookup("#europe-dock-ship-" + id).query().getAccessibleText());
+    }
+
     public void verifyShip(int id) {
         Unit ship = getModel().getUnitById(id);
         assertSame(UnitType.CARAVEL, ship.getType());
