@@ -1,3 +1,39 @@
+<a id="colony-worker-fog-2026-12-07"></a>
+## Hranice průzkumu po přiřazení pracovníka — 7. prosince 2026
+
+1. UC-006/032: přiřazení pracovníka na okolní pole odkrývá krajinu podle
+   jeho nové pozice. `MapManager` obnovuje obrys neprozkoumané oblasti také
+   při `UnitMovedToLocationEvent`, která přichází až po odkrytí. Návrat
+   z kolonie proto používá stejnou znalost terénu pro políčka i jejich obrys.
+2. `TC_26_F18_fog_of_war_test/TC_12` připraví západní hranici průzkumu,
+   přiřadí volného pracovníka na západní pole přes UI a zavře kolonii.
+   Ověřuje pozici, odkrytí, odstranění původního obrysu, nový obrys
+   a pixely odkrytého i nadále skrytého terénu. Používá stávající F18;
+   příprava obnoví průzkum před akcí, samotná akce už neobnovuje cache testem.
+3. Model/JUnit prošel: **4 986 testů ve 400 reportech, 0 selhání, chyb
+   a vynechání**, 157,398 s včetně přípravy a úklidu (limit 600 s).
+   Reporty: `target/verification/run-xb_bp5rd/`; completion
+   `20261207T100224Z-b4a4a4424c68`, PID 69315. Všechny tři změněné Java
+   soubory odpovídají testované kopii založené na `8d28255d2`.
+4. Cílené Docker/Xvfb ověření TC26 (11 scénářů včetně nového TC12),
+   TC69 (1 scénář) a `PageVerificationContractTest` (3 kontroly) prošlo:
+   **15 kontrol ve 3 reportech, 0 selhání, chyb a vynechání**, 213,207 s
+   včetně přípravy a úklidu (limit 1 200 s). Reporty:
+   `target/docker-ui/run-w6RIjM/`; completion
+   `20261207T100527Z-fd0a59e973f1`, PID 70631. Snímek
+   `akropia-test/warehouse-qa/colony-worker-revealed-frontier.png`
+   vizuálně potvrzuje spojitý nový západní obrys bez původní vnitřní čáry.
+5. Pevná smoke/support selekce `scripts/ui-tests/smoke.json` prošla:
+   **24 kontrol ve 14 reportech, 0 selhání, chyb a vynechání**, 282,385 s
+   včetně přípravy a úklidu, pod limitem 420 s. Reporty:
+   `target/verification/run-54d4s6o7/`; completion
+   `20261207T100934Z-94264e50a0ae`, PID 71504. Všechny tři změněné Java
+   soubory odpovídají také zdrojové kopii smoke; od modelové přejímky se
+   nezměnily. Sdílený Eclipse formatter a kontrola diffu byly provedeny.
+6. Dokumentačních 14 kontrol, audit názvů a strict MkDocs prošly.
+   Plná regrese, vzdálená CI, Pages ani herní distribuce se neověřovaly;
+   tato lokální přejímka nedokládá publikaci nového sestavení.
+
 <a id="menu-focus-2026-12-06"></a>
 ## Neutrální fokus úvodního menu — 6. prosince 2026
 

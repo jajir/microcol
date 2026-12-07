@@ -1,3 +1,11 @@
+## UC-006/032: odkrytí okolí pracovníkem — 7. prosince 2026
+
+1. Po přiřazení pracovníka na okolní pole a zavření detailu kolonie se
+   nově odkrytá krajina napojí na známou mapu bez původního obrysu mlhy.
+   Nová hranice nadále odděluje neprozkoumaná políčka.
+2. Scénář `TC26/F18/12` a stav přejímky jsou v
+   [testové evidenci](functional-tests.md#colony-worker-fog-2026-12-07).
+
 ## Přímé přiřazení pasažéra k práci — 7. prosince 2026
 
 1. UC-025 a UC-032: z nákladového prostoru vlastní lodi v přístavu kolonie

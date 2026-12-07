@@ -17,6 +17,7 @@ import org.akropia.model.event.GameStartedEvent;
 import org.akropia.model.event.TurnStartedEvent;
 import org.akropia.model.event.UnitArrivedToColoniesEvent;
 import org.akropia.model.event.UnitMovedStepFinishedEvent;
+import org.akropia.model.event.UnitMovedToLocationEvent;
 
 import com.google.common.base.Preconditions;
 import com.google.common.eventbus.Subscribe;
@@ -82,6 +83,14 @@ public final class MapManager {
     private void onUnitMovedStepFinished(
             final UnitMovedStepFinishedEvent event) {
         if (event.getUnit().getOwner().isHuman()) {
+            hiddenCoastMapGenerator.setMap(model.get().getMap());
+        }
+    }
+
+    @Subscribe
+    private void onUnitMovedToLocation(final UnitMovedToLocationEvent event) {
+        if (event.getUnit().getOwner().isHuman()) {
+            // Colony assignments reveal terrain without a walking step.
             hiddenCoastMapGenerator.setMap(model.get().getMap());
         }
     }

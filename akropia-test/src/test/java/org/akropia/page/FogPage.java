@@ -129,6 +129,10 @@ public final class FogPage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
+    public void startUnitTurn(final int unitId) {
+        getRobot().interact(() -> getModel().getUnitById(unitId).startTurn());
+    }
+
     /**
      * The royal force wins the colony's defense battle while the player cannot
      * see it.
@@ -323,6 +327,14 @@ public final class FogPage extends AbstractScreen {
                         org.akropia.gui.screen.game.gamepanel.MapManager.class)
                         .getHiddenImageCoast(interior),
                 "An explored interior tile must not keep an obsolete fog border");
+    }
+
+    public void verifyFogBorder(final Location edge) {
+        assertNotNull(
+                getContext().getClassFromGuice(
+                        org.akropia.gui.screen.game.gamepanel.MapManager.class)
+                        .getHiddenImageCoast(edge),
+                "An explored frontier tile must have a fog border");
     }
 
     public void verifySightRadius(final int unitId, final int expected) {

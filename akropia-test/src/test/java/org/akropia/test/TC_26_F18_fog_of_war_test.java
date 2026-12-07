@@ -18,6 +18,45 @@ import javafx.stage.Stage;
 /** Unknown map contents stay hidden while exploration survives continuation. */
 @ExtendWith(ApplicationExtension.class)
 public class TC_26_F18_fog_of_war_test extends AbstractAkropiaTest {
+
+    @Test
+    @Tag("local")
+    void TC_12_colony_assignment_refreshes_the_exploration_border()
+            throws Exception {
+        // Prepare a colony whose western surroundings are still unknown.
+        final GamePage game = WelcomePage.of(getContext()).loadGame();
+        final FogPage fog = new FogPage(getContext());
+        final org.akropia.page.ColonyScreen initial = game
+                .openColonyAt(OWN_COLONY, "New Amsterdam");
+        initial.assignOutdoorWorkersToTownHall();
+        initial.close();
+        fog.placeUnit(0, OWN_COLONY);
+        fog.startUnitTurn(0);
+        fog.forgetExploration();
+        fog.observeFromUnit(3);
+        game.exitToMenu();
+        new FreePlayAuditPage(getContext()).continueGame();
+        fog.centerFrontier();
+        final Location field = Location.of(23, 16);
+        final Location revealed = Location.of(22, 16);
+        final Location beyond = Location.of(21, 16);
+        fog.verifyExplored(revealed, false);
+        fog.verifyFogBorder(field);
+
+        // Assign the town worker west, then return to the world map.
+        final org.akropia.page.ColonyScreen colony = game
+                .openColonyAt(OWN_COLONY, "New Amsterdam");
+        colony.moveWorkerFromPierToField(0, org.akropia.model.Direction.west);
+        colony.close();
+        fog.verifyUnitLocation(0, field);
+        fog.verifyExplored(revealed, true);
+        fog.verifyNoFogBorder(field);
+        fog.verifyFogBorder(revealed);
+        fog.verifyRevealedPixels(revealed);
+        fog.verifyFogPixels(beyond);
+        fog.saveMapEvidence("colony-worker-revealed-frontier.png");
+    }
+
     private static final File FIXTURE = new File(
             "src/test/scenarios/F18-fog-of-war.akropia");
     private static final Location START = Location.of(25, 16);
