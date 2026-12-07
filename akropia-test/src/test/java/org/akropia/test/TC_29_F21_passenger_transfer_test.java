@@ -480,6 +480,109 @@ public class TC_29_F21_passenger_transfer_test extends AbstractAkropiaTest {
                 com.google.gson.JsonObject.class);
     }
 
+    @Test
+    @Tag("local")
+    void TC_10_passenger_moves_directly_from_port_to_field() throws Exception {
+        // A pioneer aboard a ship in this colony has one movement point.
+        loadColonyWorkFixture(3);
+        GamePage game = WelcomePage.of(getContext()).loadGame();
+        ColonyScreen colony = game.openColonyAt(Location.of(24, 16),
+                "New Amsterdam");
+        PassengerTransferPage passengers = new PassengerTransferPage(
+                getContext());
+        colony.selectShipInPort(3);
+
+        // Drop directly onto the empty northern field and return equipment
+        // once.
+        colony.dragPassengerToField(1, org.akropia.model.Direction.north);
+        passengers.verifyWorkingPassenger(4, SHORE, 0, 80);
+        passengers.verifyCargoSlotEmpty(3, 1);
+        passengers.verifyAboard(5, 2, 5, 0);
+        passengers.verifyShip(Location.of(24, 16), 6);
+        colony.verifyWarehouseGoods(org.akropia.model.Goods
+                .of(org.akropia.model.GoodsType.TOOLS, 80));
+
+        // Continue retains the job and the freed hold without returning gear
+        // twice.
+        game = colony.close();
+        game.exitToMenu();
+        game = new FreePlayAuditPage(getContext()).continueGame();
+        passengers.verifyWorkingPassenger(4, SHORE, 0, 80);
+        passengers.verifyCargoSlotEmpty(3, 1);
+    }
+
+    @Test
+    @Tag("local")
+    void TC_11_exhausted_passenger_stays_aboard_after_field_drop()
+            throws Exception {
+        // An exhausted pioneer may unload in port, but cannot move to its
+        // fields.
+        loadColonyWorkFixture(0);
+        GamePage game = WelcomePage.of(getContext()).loadGame();
+        ColonyScreen colony = game.openColonyAt(Location.of(24, 16),
+                "New Amsterdam");
+        PassengerTransferPage passengers = new PassengerTransferPage(
+                getContext());
+        colony.selectShipInPort(3);
+        colony.dragPassengerToField(1, org.akropia.model.Direction.north);
+
+        // Rejection explains the failed action and preserves passenger and
+        // cargo.
+        colony.verifyRejectedWorkerDrop("Cannot move worker here");
+        org.akropia.page.DialogMessagePage.of(getContext()).close();
+        passengers.verifyAboard(4, 1, 0, 80);
+        passengers.verifyAboard(5, 2, 5, 0);
+        passengers.verifyShip(Location.of(24, 16), 6);
+        colony.verifyWarehouseGoods(org.akropia.model.Goods
+                .of(org.akropia.model.GoodsType.TOOLS, 0));
+        colony.close();
+    }
+
+    @Test
+    @Tag("local")
+    void TC_12_occupied_field_keeps_passenger_aboard() throws Exception {
+        // The northwestern field already has a worker; this passenger can move.
+        loadColonyWorkFixture(3);
+        GamePage game = WelcomePage.of(getContext()).loadGame();
+        ColonyScreen colony = game.openColonyAt(Location.of(24, 16),
+                "New Amsterdam");
+        PassengerTransferPage passengers = new PassengerTransferPage(
+                getContext());
+        colony.selectShipInPort(3);
+        colony.dragPassengerToField(1, org.akropia.model.Direction.northWest);
+
+        // No unloading, equipment return or movement occurs on an occupied
+        // drop.
+        colony.verifyRejectedWorkerDrop("Cannot move worker here");
+        org.akropia.page.DialogMessagePage.of(getContext()).close();
+        passengers.verifyAboard(4, 1, 1, 80);
+        passengers.verifyAboard(5, 2, 5, 0);
+        passengers.verifyShip(Location.of(24, 16), 6);
+        colony.verifyWarehouseGoods(org.akropia.model.Goods
+                .of(org.akropia.model.GoodsType.TOOLS, 0));
+        colony.close();
+    }
+
+    private void loadColonyWorkFixture(final int movementThirds)
+            throws Exception {
+        final com.google.gson.JsonObject saved = readFixture();
+        for (com.google.gson.JsonElement entry : saved.getAsJsonObject("model")
+                .getAsJsonArray("units")) {
+            final com.google.gson.JsonObject unit = entry.getAsJsonObject();
+            if (unit.get("id").getAsInt() == 4) {
+                unit.addProperty("movementThirds", movementThirds);
+            }
+            if (unit.get("id").getAsInt() == 3) {
+                final com.google.gson.JsonObject location = unit
+                        .getAsJsonObject("placeMap")
+                        .getAsJsonObject("location");
+                location.addProperty("x", 24);
+                location.addProperty("y", 16);
+            }
+        }
+        useFixture(saved);
+    }
+
     private void loadPortFixture(boolean europe) throws Exception {
         com.google.gson.JsonObject saved = readFixture();
         for (com.google.gson.JsonElement entry : saved.getAsJsonObject("model")

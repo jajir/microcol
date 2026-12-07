@@ -1,3 +1,19 @@
+## Práce přímo z lodě — 7. prosince 2026
+
+1. Hráč v detailu kolonie vybere vlastní loď v jejím přístavu a přetáhne
+   konkrétního pasažéra z nákladového prostoru na volné pracovní pole.
+   Samostatné přetažení na břeh není potřeba. Podmínky a cenu vlastní
+   [společné pravidlo](gap-analysis.md#workers-on-world-map).
+2. Po úspěchu se uvolní nákladový prostor, pracovník se objeví na poli
+   a aktualizují se zásoby i produkce. Body lodě zůstávají stejné.
+   Předčasné ukončení tahu ani potvrzovací dialog úspěch nevyžaduje.
+3. Nedostupné pole, nedostatek pohybu nebo prostoru pro vybavení přesun
+   odmítnou s vysvětlením; pracovník zůstane na lodi. Zrušení případné otázky
+   na domorodou půdu rovněž nic nepřesune.
+4. Jde o implementovanou cestu ověřovanou automatizovanými testy, nikoli
+   o pozorování hráčské studie. Skutečné výsledky jsou v
+   [lokální přejímce](functional-tests.md#passenger-colony-work-2026-12-07).
+
 <a id="menu-focus-2026-12-06"></a>
 ## Neutrální fokus úvodního menu — 6. prosince 2026
 

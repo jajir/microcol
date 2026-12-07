@@ -255,11 +255,22 @@ public abstract class AbstractUnit implements Unit {
 
     static final int COLONY_TRANSFER_INSUFFICIENT_MOVEMENT = -2;
 
+    boolean canDisembarkForColonyWork(final Colony colony) {
+        return isAtCargoSlot()
+                && getPlaceCargoSlot().getOwnerUnit().isAtPlaceLocation()
+                && getPlaceCargoSlot().getOwnerUnit().getLocation()
+                        .equals(colony.getLocation())
+                && canUnitDisembarkAt(colony.getLocation());
+    }
+
     /** Cost of a job transfer, or a negative value when it cannot be made. */
     int colonyTransferCost(final Colony colony, final Location target) {
         final Location origin = isAtPlaceConstructionSlot()
                 ? getPlaceConstruction().getColony().getLocation()
-                : isAtPlaceLocation() ? getLocation() : null;
+                : isAtPlaceLocation() ? getLocation()
+                        : canDisembarkForColonyWork(colony)
+                                ? colony.getLocation()
+                                : null;
         if (origin == null) {
             return -1;
         }
@@ -2084,7 +2095,7 @@ public abstract class AbstractUnit implements Unit {
     /**
      * Called only after the complete transfer has been validated and priced.
      */
-    protected void prepareForColonyJob() {
+    protected void prepareForColonyJob(final Colony colony) {
     }
 
     @Override
@@ -2095,7 +2106,7 @@ public abstract class AbstractUnit implements Unit {
                 structureSlot.getColony().getLocation());
         Preconditions.checkState(transferCost >= 0,
                 "Worker cannot reach the colony");
-        prepareForColonyJob();
+        prepareForColonyJob(structureSlot.getColony());
         final boolean leavesColony = isColonyResident()
                 && !isAlreadyInSameColony(structureSlot.getColony());
         if (isAlreadyInSameColony(structureSlot.getColony())) {
@@ -2122,7 +2133,7 @@ public abstract class AbstractUnit implements Unit {
                 colonyField.getLocation());
         Preconditions.checkState(transferCost >= 0,
                 "Worker cannot reach the field");
-        prepareForColonyJob();
+        prepareForColonyJob(colonyField.getColony());
         final boolean leavesColony = isColonyResident()
                 && !isAlreadyInSameColony(colonyField.getColony());
         if (isAlreadyInSameColony(colonyField.getColony())) {

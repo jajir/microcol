@@ -470,8 +470,20 @@ public class UnitFreeColonist extends CanMount {
     }
 
     @Override
-    protected void prepareForColonyJob() {
-        unequipAll();
+    protected void prepareForColonyJob(final Colony colony) {
+        if (isAtCargoSlot()) {
+            // The assignment validated every equipment return before mutation.
+            getCarriedEquipment().forEach((type, amount) -> {
+                if (amount > 0) {
+                    colony.getWarehouse().addGoods(Goods.of(type, amount));
+                }
+            });
+            holdingWeapons = false;
+            mounted = false;
+            tools = 0;
+        } else {
+            unequipAll();
+        }
         militaryRole = MilitaryRole.COLONIAL;
         interventionDelivered = false;
     }

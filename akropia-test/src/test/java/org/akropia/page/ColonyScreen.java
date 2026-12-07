@@ -802,6 +802,21 @@ public class ColonyScreen extends AbstractScreen {
                 cancel, beforeDrop, whileHovering);
     }
 
+    public void dragPassengerToField(final int slotIndex,
+            final org.akropia.model.Direction direction)
+            throws InterruptedException {
+        showSurroundingArea();
+        final StackPane crate = getListOfCrates().get(slotIndex);
+        revealGameContent(crate);
+        getRobot().drag(crate, MouseButton.PRIMARY).moveBy(12, 0);
+        revealGameContent(getNodeFinder().lookup("#colony-field-map").query());
+        getRobot()
+                .dropTo(findPlaceOfField(
+                        colony.getColonyFieldInDirection(direction)))
+                .release(MouseButton.PRIMARY);
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
     public void moveFieldWorkerToTownCenter(final int unitId,
             final boolean cancel) throws InterruptedException {
         showSurroundingArea();

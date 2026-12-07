@@ -1,3 +1,13 @@
+## Přímé přiřazení pasažéra k práci — 7. prosince 2026
+
+1. UC-025 a UC-032: z nákladového prostoru vlastní lodi v přístavu kolonie
+   přetáhnout kolonistu přímo na pole. TC29/F21, scénáře TC_10–TC_12,
+   ověřují úspěch a Continue, odmítnutí bez pohybových bodů a obsazené pole;
+   kontrolují také vybavení, zásoby, druhého pasažéra a body lodě.
+2. Modelové hranice pokrývá `PassengerTransferTest`; okolní pracovní cesty
+   chrání TC39/F31 a TC40/F32. [Pravidla](gap-analysis.md#workers-on-world-map),
+   [výsledky přejímky](functional-tests.md#passenger-colony-work-2026-12-07).
+
 ## UC-032/038: návrat pracovníka přetažením na město — 6. prosince 2026
 
 1. Pracovníka z okolního pole lze přetáhnout na střed mapky kolonie a vrátit

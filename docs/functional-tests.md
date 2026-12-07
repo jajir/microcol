@@ -21682,3 +21682,50 @@ and strict MkDocs passed. No remote CI or distribution publication was verified.
    finální dokumentační kontrola zahrnuje 14 testů, audit názvu a strict MkDocs.
    Lokální přejímka je dokončená; plná regrese, vzdálené CI a publikace nebyly
    spuštěny ani ověřovány.
+
+
+<a id="passenger-colony-work-2026-12-07"></a>
+## Direct passenger-to-field assignment — 2026-12-07
+
+1. UC-025/032: model-owned assignment accepts a passenger on an owned ship
+   in the receiving colony's coastal port. Validation precedes equipment,
+   cargo, movement and job mutations; the existing field journey price applies.
+   The same shared path permits free same-port indoor assignment. Ordinary
+   arrival and standalone unloading retain their previous behavior.
+2. `PassengerTransferTest` adds successful assignment and save/load, zero and
+   insufficient fractional movement, occupied field, full equipment storage,
+   ship outside the port, mounted equipment return and zero-cost indoor work.
+   TC29/F21 TC_10–TC_12 exercise actual cargo-to-field dragging, Continue,
+   insufficient movement and occupied-field rejection. TC39/F31 and TC40/F32
+   cover neighboring work assignment behavior; page-contract checks remain required.
+3. First model attempt `20261207T070848Z-45649c285a98` (PID 42627,
+   timeout 600 s) failed in compilation after 35.938 s, before test execution:
+   warehouse capacity is `Goods`, so the new comparison needed `getAmount()`.
+   Corrected the comparison; failed evidence remains in the completion directory
+   and `target/verification/run-pg5337nd/`.
+4. Model retry `20261207T071006Z-614074d0aed7` (PID 43140, timeout 600 s)
+   passed in 163.656 s with no lock wait or cleanup errors: **4,986 tests in
+   400 fresh XML reports, zero failures/errors/skips**, under
+   `target/verification/run-1r9tcktz/`. All seven changed Java source hashes
+   match its immutable snapshot and `target/passenger-colony-work/source-sha256.json`.
+5. Targeted Docker/Xvfb attempt `20261207T071319Z-8d10c04373c9`
+   (PID 49075, timeout 1,200 s) passed **43 tests in four fresh XML reports,
+   zero failures/errors/skips**, under `target/docker-ui/run-1w3qPl/`:
+   all 12 TC29 cases (including TC_10–TC_12), all 13 TC39 cases, all 15 TC40
+   cases and three `PageVerificationContractTest` checks. Execution and cleanup
+   took 435.001 s; the separate local-lock wait was 97.796 s. Source hashes
+   remained unchanged. This targeted run is separate from the 420-second smoke budget.
+6. Smoke attempt `20261207T072237Z-c12ca215195b` (PID 50750, supervisor
+   timeout 480 s) passed **24 smoke/support tests in 14 fresh XML reports,
+   zero failures/errors/skips**, under `target/verification/run-f9aaydl5/`.
+   Total execution, preparation and cleanup took **287.450 s**, within the
+   **420-second budget**; the separate local-lock wait was 132.258 s.
+   All seven changed Java source hashes match both model and smoke snapshots.
+7. Reviewed the cargo-location eligibility, destination and movement validation,
+   equipment capacity before mutation, cargo release, unchanged ship movement,
+   job persistence and neighboring indoor/field paths. Shared Eclipse formatting
+   was applied to the seven changed Java files. Fourteen documentation consistency
+   tests, the naming audit and strict MkDocs passed. Final logs are under
+   `target/passenger-colony-work/`. Unrelated UX-tooling changes remain outside
+   this change. Local acceptance is complete; no remote CI or distribution
+   publication was inspected or claimed.

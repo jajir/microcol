@@ -2124,6 +2124,19 @@ movement opens a modal explanation and preserves the worker's job, location,
 movement and stocks. Map movement commands retain their explicit-cancellation
 rule. The [population and empty-city rule](#population-during-construction-and-empty-colonies-2026-11-21) applies to the same transfer paths. See [verification](functional-tests.md#colony-worker-drop-2026-11-21).
 
+**Direct passenger-to-work assignment, agreed 2026-12-07:** in the colony
+screen, dragging a colonist from an owned ship in that same coastal port onto
+an available field assigns work without a separate unloading gesture. Validate
+passenger eligibility, the destination, land rights, equipment storage and the
+whole movement price before changing cargo or employment. The same-port
+unloading portion is free; the field journey uses the existing terrain/road
+movement rules, including their full-movement exception. Ship movement is
+unchanged. Rejection or canceling the land question leaves the passenger,
+equipment, movement and warehouse untouched. Successful assignment returns
+carried equipment once and frees its hold. The shared indoor-work path likewise
+uses the free same-port transfer. Arrival alone still leaves passengers aboard.
+[Local acceptance](functional-tests.md#passenger-colony-work-2026-12-07).
+
 ## Colony workers on the world map
 
 1. **Agreed future behavior, corrected 2026-11-03:** [R-0405](requirements/done/R-0405.md) is being refined, not implemented. Outdoor workers are visible/selectable on their actual world squares with land-work commands on the map and in the colony; fishing uses the colony controls described in item 8. Indoor building workers and the internal garrison remain inside the colony view; genuinely outside units appear on the map/Outside colony.

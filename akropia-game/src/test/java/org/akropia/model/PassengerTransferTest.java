@@ -113,6 +113,132 @@ class PassengerTransferTest {
                 ship().getCargo().getSlotByIndex(4).getGoods().orElseThrow());
     }
 
+    private ColonyField prepareWorkField(final int moves) {
+        prepare(PORT, moves);
+        final Location target = PORT.add(Direction.east.getVector());
+        final Map<Location, TerrainType> terrain = data.getModel().getMap()
+                .getTerrainMap();
+        terrain.put(target, TerrainType.GRASSLAND);
+        data.getModel().getMap().setTerrainType(terrain);
+        data.getModel().getMap().setTrees(java.util.Collections.emptySet());
+        data.getModel().getColonies().get(0).getColonyWarehouse().put("TOOLS",
+                0);
+        data.getModel().getColonies().get(0).getColonyWarehouse().put("HORSE",
+                0);
+        model = Model.make(data.getModel(), GameModel.gameOverEvaluators());
+        return model.getColonyAt(PORT).orElseThrow()
+                .getColonyFieldInDirection(Direction.east);
+    }
+
+    @Test
+    void passengerTakesFieldAtomicallyAndReturnsEquipment() {
+        final ColonyField field = prepareWorkField(1);
+        final Colony colony = field.getColony();
+        final int tools = colony.getWarehouse().getGoods(GoodsType.TOOLS)
+                .getAmount();
+        final int shipMovement = ship().getMovementThirds();
+        assertTrue(field.canAccept(passenger(), GoodsType.GRAIN));
+        passenger().placeToColonyField(field, GoodsType.GRAIN);
+        assertSame(passenger(), field.getUnit().orElseThrow());
+        assertTrue(slot().isEmpty());
+        assertEquals(0, passenger().getMovementThirds());
+        assertEquals(0, ((UnitFreeColonist) passenger()).getTools());
+        assertEquals(tools + 80,
+                colony.getWarehouse().getGoods(GoodsType.TOOLS).getAmount());
+        assertEquals(shipMovement, ship().getMovementThirds());
+        assertEquals(Goods.of(GoodsType.ORE, 7),
+                ship().getCargo().getSlotByIndex(4).getGoods().orElseThrow());
+        reload();
+        assertEquals(field.getLocation(), passenger().getLocation());
+        assertTrue(passenger().hasAssignedWork());
+        assertTrue(slot().isEmpty());
+    }
+
+    @Test
+    void exhaustedPassengerCannotTakeField() {
+        final ColonyField field = prepareWorkField(0);
+        assertFalse(field.canAccept(passenger(), GoodsType.GRAIN));
+        assertTrue(field.isWaitingForMovement(passenger(), GoodsType.GRAIN));
+        unchangedOnRejection(
+                () -> passenger().placeToColonyField(field, GoodsType.GRAIN));
+        otherCargoUnchanged();
+    }
+
+    @Test
+    void fullEquipmentWarehouseKeepsPassengerAboard() {
+        final ColonyField field = prepareWorkField(1);
+        final ColonyWarehouse warehouse = field.getColony().getWarehouse();
+        warehouse.setGoods(Goods.of(GoodsType.TOOLS,
+                warehouse.getStorageCapacity(GoodsType.TOOLS).getAmount()));
+        assertFalse(field.canAccept(passenger(), GoodsType.GRAIN));
+        unchangedOnRejection(
+                () -> passenger().placeToColonyField(field, GoodsType.GRAIN));
+        otherCargoUnchanged();
+    }
+
+    @Test
+    void occupiedFieldKeepsPassengerAndEquipmentAboard() {
+        final ColonyField field = prepareWorkField(1).getColony()
+                .getColonyFieldInDirection(Direction.west);
+        assertFalse(field.canAccept(passenger(), GoodsType.GRAIN));
+        unchangedOnRejection(
+                () -> passenger().placeToColonyField(field, GoodsType.GRAIN));
+        otherCargoUnchanged();
+    }
+
+    @Test
+    void shipOutsidePortCannotAssignPassengerToColonyWork() {
+        final ColonyField field = prepareWorkField(1);
+        ship().placeToLocation(WATER);
+        assertFalse(field.canAccept(passenger(), GoodsType.GRAIN));
+        unchangedOnRejection(
+                () -> passenger().placeToColonyField(field, GoodsType.GRAIN));
+        otherCargoUnchanged();
+    }
+
+    @Test
+    void mountedPassengerPaysTerrainCostBeforeReturningEquipment() {
+        final ColonyField field = prepareWorkField(5);
+        final int cost = passenger().getEntryCostThirds(PORT,
+                field.getLocation());
+        final int horses = field.getColony().getWarehouse()
+                .getGoods(GoodsType.HORSE).getAmount();
+        passenger().placeToColonyField(field, GoodsType.GRAIN);
+        assertEquals(Math.min(15 - cost, 3), passenger().getMovementThirds());
+        assertFalse(((UnitFreeColonist) passenger()).isMounted());
+        assertEquals(horses + 50, field.getColony().getWarehouse()
+                .getGoods(GoodsType.HORSE).getAmount());
+        assertTrue(slot().isEmpty());
+    }
+
+    @Test
+    void exhaustedPassengerCanTakeAnIndoorJobWithoutMovement() {
+        final Colony colony = prepareWorkField(0).getColony();
+        final ConstructionSlot job = colony
+                .getConstructionByType(ConstructionType.TOWN_HALL)
+                .getConstructionSlots().stream()
+                .filter(ConstructionSlot::isEmpty).findFirst().orElseThrow();
+        final int tools = colony.getWarehouse().getGoods(GoodsType.TOOLS)
+                .getAmount();
+        assertTrue(job.canAccept(passenger()));
+        passenger().placeToColonyStructureSlot(job);
+        assertSame(passenger(), job.getUnit());
+        assertEquals(0, passenger().getMovementThirds());
+        assertEquals(tools + 80,
+                colony.getWarehouse().getGoods(GoodsType.TOOLS).getAmount());
+        assertTrue(slot().isEmpty());
+    }
+
+    @Test
+    void partiallySpentPassengerMustAffordTheWholeTerrainCost() {
+        final ColonyField field = prepareWorkField(5);
+        ((AbstractUnit) passenger()).setMovementThirds(1);
+        assertTrue(field.isWaitingForMovement(passenger(), GoodsType.GRAIN));
+        unchangedOnRejection(
+                () -> passenger().placeToColonyField(field, GoodsType.GRAIN));
+        otherCargoUnchanged();
+    }
+
     private void reload() {
         data.setModel(model.save());
         Path file = directory.resolve("passenger.akropia");

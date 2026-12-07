@@ -248,6 +248,22 @@ public final class PassengerTransferPage extends AbstractScreen {
                 .anyMatch(slot -> slot.getUnit().orElse(null) == unit));
     }
 
+    public void verifyWorkingPassenger(final int unitId,
+            final Location location, final int movementThirds,
+            final int warehouseTools) {
+        final UnitFreeColonist unit = (UnitFreeColonist) getModel()
+                .getUnitById(unitId);
+        assertTrue(unit.hasAssignedWork());
+        assertEquals(location, unit.getLocation());
+        assertEquals(movementThirds, unit.getMovementThirds());
+        assertEquals(0, unit.getTools());
+        assertEquals(warehouseTools, unit.getWorkingColony().orElseThrow()
+                .getWarehouse().getGoods(GoodsType.TOOLS).getAmount());
+        assertFalse(((UnitWithCargo) getModel().getUnitById(3)).getCargo()
+                .getSlots().stream()
+                .anyMatch(slot -> slot.getUnit().orElse(null) == unit));
+    }
+
     public void verifyShip(Location location, int moves) {
         Unit ship = getModel().getUnitById(3);
         assertTrue(ship.isAtPlaceLocation());

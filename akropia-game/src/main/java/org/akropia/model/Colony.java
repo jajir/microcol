@@ -1674,6 +1674,18 @@ public class Colony {
     }
 
     boolean canAcceptWorker(final Unit unit) {
+        if (unit instanceof UnitFreeColonist && unit.isAtCargoSlot()) {
+            return isValid() && unit.getOwner() == owner
+                    && ((AbstractUnit) unit).canDisembarkForColonyWork(this)
+                    && ((UnitFreeColonist) unit).getCarriedEquipment()
+                            .entrySet().stream()
+                            .filter(entry -> entry.getValue() > 0)
+                            .allMatch(entry -> (long) warehouse
+                                    .getGoods(entry.getKey()).getAmount()
+                                    + entry.getValue() <= warehouse
+                                            .getStorageCapacity(entry.getKey())
+                                            .getAmount());
+        }
         if (!canWorkerActHere(unit) || model.hasGoToOrder(unit)) {
             return false;
         }
