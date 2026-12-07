@@ -48,6 +48,44 @@ class DesktopTest(unittest.TestCase):
         self.assertEqual(("xdotool", "mouseup", "1"), command.call_args.args)
         self.assertEqual("error", self.events()[-1]["status"])
 
+    def test_wait_after_rejects_invalid_values_before_input(self):
+        for value in (-1, 5.01, float("nan"), float("inf"), True, "1", None):
+            with self.subTest(value=value), patch.object(self.desktop, "capture", return_value=(self.frame, b"png")), patch.object(self.desktop, "command") as command:
+                with self.assertRaisesRegex(ValueError, "wait_after"):
+                    self.desktop.perform("key", combo="Return", wait_after=value)
+                command.assert_not_called()
+                self.assertEqual(0, self.desktop.actions)
+
+    def test_wait_after_releases_input_then_waits_before_final_capture(self):
+        for delay in (0, 0.25, 5):
+            self.desktop.actions = 0
+            steps = []
+            def capture():
+                steps.append("capture")
+                return self.frame, b"png"
+            with self.subTest(delay=delay), patch.object(self.desktop, "capture", side_effect=capture), patch.object(self.desktop, "command", side_effect=lambda *args: steps.append(args)), patch("desktop.time.sleep", side_effect=lambda seconds: steps.append(("sleep", seconds))):
+                self.desktop.perform("click", x=10, y=20, button="left", modifiers=["ctrl"], wait_after=delay)
+            self.assertEqual("capture", steps[0])
+            self.assertEqual([("xdotool", "mouseup", "1", "keyup", "Control_L"), ("sleep", delay), "capture"], steps[-3:])
+            self.assertEqual(1, self.desktop.actions)
+            self.assertEqual(delay, self.events()[-1]["arguments"]["wait_after"])
+
+    def test_cited_note_reuses_evidence_with_current_limits_without_capture(self):
+        frame = "a" * 32
+        self.desktop.frames.mkdir(exist_ok=True)
+        (self.desktop.frames / (frame + ".png")).write_bytes(b"existing evidence")
+        with patch.object(self.desktop, "capture") as capture, patch("desktop.os.environ", {"UX_DEADLINE": "110", "UX_REPORT_DEADLINE": "410"}), patch("desktop.time.time", return_value=100):
+            result = self.desktop.note("Next turn", "Playable state", "Turn completed", frame, turn=0)
+        capture.assert_not_called()
+        self.assertEqual(frame + ".png", result["frame"])
+        self.assertTrue(result["reused_frame"])
+        self.assertEqual(10, result["seconds_remaining"])
+        self.assertEqual(310, result["report_seconds_remaining"])
+        self.assertEqual(1, result["actions_remaining"])
+        self.assertEqual("play", result["phase"])
+        self.assertEqual(0, self.desktop.actions)
+        self.assertEqual(frame, self.events()[-1]["source"])
+
     def test_notes_preserve_unicode_and_source(self):
         with patch.object(self.desktop, "capture", return_value=(self.frame, b"png")):
             self.desktop.note("Kolonie", "Příjem", "Nic", "guess", "Nejasné")

@@ -25,8 +25,11 @@ def fixture():
     entry.place(x=20, y=20, width=500, height=35)
     text.trace_add("write", save)
     def enter(event):
-        state["return"] = True
-        save()
+        def completed():
+            state["return"] = True
+            entry.configure(background="lightgreen")
+            save()
+        root.after(500, completed)
     entry.bind("<Return>", enter)
     canvas = tk.Canvas(root, background="lightblue")
     canvas.place(x=20, y=100, width=500, height=350)
@@ -114,7 +117,10 @@ async def check():
                 await client.initialize()
                 listed = await client.list_tools()
                 assert {t.name for t in listed.tools} == {"screenshot", "click", "double_click", "move", "drag", "scroll", "key", "type_text", "wait", "record_note"}
-                checks.append("MCP initialization and ten desktop tools")
+                for tool in listed.tools:
+                    if tool.name in {"click", "double_click", "drag", "move", "scroll", "key", "type_text"}:
+                        assert tool.inputSchema["properties"]["wait_after"]["default"] == 0.25
+                checks.append("MCP initialization and ten desktop tools with wait_after")
                 async def call(name, **arguments):
                     result = await client.call_tool(name, arguments)
                     assert not result.isError, str(result)
@@ -128,18 +134,26 @@ async def check():
                 checks.append("out-of-screen input rejected")
                 await call("click", x=x + 60, y=y + 35)
                 await call("type_text", text="Příliš žluťoučký 🦊")
-                await call("key", combo="Return")
+                await call("key", combo="Return", wait_after=0.8)
+                assert json.loads((RESULTS / "fixture.json").read_text())["return"], "Delayed UI result not ready after combined action/wait"
+                checks.append("action wait_after includes delayed UI result in one call")
                 await call("drag", x=x + 60, y=y + 140, to_x=x + 200, to_y=y + 240)
                 await call("scroll", x=x + 200, y=y + 240, amount=2)
                 await call("move", x=400, y=400)
-                await call("wait", seconds=0.1)
+                result = await call("wait", seconds=0.1)
+                source = json.loads(next(c.text for c in result.content if c.type == "text"))["frame"]
                 state = json.loads((RESULTS / "fixture.json").read_text())
                 assert state["text"] == "Příliš žluťoučký 🦊", state
                 assert state["return"], state
                 assert state["drag"] == [x + 200, y + 240], state
                 assert state["scroll"] == 2, state
                 checks += ["focus and Unicode clipboard", "keyboard Return", "native drag", "native scroll"]
-                await call("record_note", goal="self-check", expected="native inputs", observed=str(state), source="fixture")
+                frames_before = set((RESULTS / "screenshots").glob("*.png"))
+                result = await call("record_note", goal="self-check", expected="native inputs", observed=str(state), source=source)
+                assert set((RESULTS / "screenshots").glob("*.png")) == frames_before, "Note captured a redundant screenshot"
+                metadata = json.loads(next(c.text for c in result.content if c.type == "text"))
+                assert metadata["reused_frame"] and metadata["frame"] == source
+                checks.append("cited notes reuse screenshots without desktop capture")
                 events = [json.loads(line) for line in (RESULTS / "actions.jsonl").read_text().splitlines()]
                 assert any(e["kind"] == "note" for e in events)
                 for event in events:
@@ -148,10 +162,10 @@ async def check():
                             assert (RESULTS / "screenshots" / event[field]).is_file()
                 checks.append("durable notes and linked screenshot files")
                 await call("record_note", goal="profile finding", expected="explicit fields",
-                           observed="Unicode nález", source="fixture", finding="Clear feedback",
+                           observed="Unicode nález", source=source, finding="Clear feedback",
                            category="finding", classification="positive", severity="info")
                 await call("record_note", goal="screen coverage", expected="tracked coverage",
-                           observed="fixture tested", source="fixture", category="coverage",
+                           observed="fixture tested", source=source, category="coverage",
                            screen="fixture", status="tested")
                 invalid = await client.call_tool("record_note", {"goal": "invalid", "expected": "reject",
                     "observed": "invalid type", "source": "fixture", "category": "finding"})

@@ -42,14 +42,17 @@ class Desktop:
         if data[:8] != b"\x89PNG\r\n\x1a\n" or len(data) < 24:
             raise ValueError("Capture did not produce a PNG")
         width, height = struct.unpack(">II", data[16:24])
-        metadata = {"frame": name, "width": width, "height": height}
+        return {"frame": name, "width": width, "height": height, **self.limits()}, data
+
+    def limits(self):
+        metadata = {}
         if os.environ.get("UX_DEADLINE"):
             metadata["seconds_remaining"] = max(0, round(float(os.environ["UX_DEADLINE"]) - time.time()))
         metadata["actions_remaining"] = max(0, self.max_actions - self.actions)
         if os.environ.get("UX_REPORT_DEADLINE"):
             metadata["report_seconds_remaining"] = max(0, round(float(os.environ["UX_REPORT_DEADLINE"]) - time.time()))
             metadata["phase"] = "play" if metadata.get("seconds_remaining", 0) > 0 else "report"
-        return metadata, data
+        return metadata
 
     def observe(self):
         frame, data = self.capture()
@@ -102,7 +105,7 @@ class Desktop:
                         self.log({"kind": "cleanup_error", "action": action, "error": str(error)})
             else:
                 self.command(*command)
-            time.sleep(0.25)
+            time.sleep(values.get("wait_after", 0.25))
             after, data = self.capture()
             self.log({**event, "status": "delivered", "after": after["frame"]})
             return {**after, "actions_remaining": self.max_actions - self.actions}, data
@@ -111,6 +114,9 @@ class Desktop:
             raise
 
     def prepare(self, action, values, frame):
+        wait_after = values.get("wait_after", 0.25)
+        if type(wait_after) not in (int, float) or not 0 <= wait_after <= 5:
+            raise ValueError("wait_after must be between zero and five seconds")
         if action in ("click", "double_click", "drag"):
             modifiers = values.get("modifiers", [])
             if (not isinstance(modifiers, list)
@@ -180,11 +186,14 @@ class Desktop:
                       finding=finding, category=category, classification=classification,
                       severity=severity, turn=turn, screen=screen, status=status)
         validate_note(values)
-        cited_frames(source, {p.stem for p in (self.directory / "screenshots").glob("*.png")})
+        references = cited_frames(source, {p.stem for p in self.frames.glob("*.png")})
         if category == "finding":
             number = 1 + sum(e.get("kind") == "note" and e.get("category") == "finding"
                              for e in events_in(self.directory))
             values["finding_id"] = f"UX-{number:03}"
-        frame, _ = self.capture()
+        if references:
+            frame = {"frame": sorted(references)[0] + ".png", "reused_frame": True, **self.limits()}
+        else:
+            frame, _ = self.capture()
         self.log({"kind": "note", **frame, **values})
         return {**frame, **({"finding_id": values["finding_id"]} if "finding_id" in values else {})}

@@ -19,6 +19,12 @@ click/drop and are then released. A separate key call does not hold a modifier
 for a later drag. This desktop is Linux: use its UI shortcuts, not macOS
 Command equivalents; alt sends Linux Alt (Option name); meta sends Linux Super, not macOS Command.
 JavaFX on Linux does not expose Super as isMetaDown; use Linux game shortcuts.
+For an action that needs time to finish, set wait_after (0–5 seconds, default
+0.25) on click, double_click, drag, move, scroll, key or type_text. It replaces
+the default pause and returns one screenshot after waiting, within one action.
+Prefer this to action followed by a separate wait when the delay is predictable.
+Use short/default pauses for immediate responses; do not add long waits blindly.
+If the returned screen is still transitioning, wait and inspect again.
 Observe before acting and verify the actual result afterwards. Delivered input
 is not proof that a command worked. After three meaningfully different failed
 attempts, record the obstacle and try an available alternative. Distinguish
@@ -30,15 +36,21 @@ Screenshots show play and report time remaining and the input action budget.
 Use the requested play window; do not stop at an arbitrary number of turns.
 Count completed human turns only after observing the next playable state; do
 not infer turns from dates. Record initial turn=0 and each completed turn as a
-brief progress note with turn=N. Quiet turns can have a one-sentence observation.
+minimal progress note with turn=N. For a quiet turn, use short goal/expected/
+observed fields (for example: "Next turn" / "Playable state" / "Turn completed")
+and cite its screenshot. Do not repeat the treasury, colony state or strategy.
+Keep every observed turn checkpoint; these preserve the exact turn count.
 Do not skip turns just to increase the count. Reserve the last 120 play seconds
 or 25 input actions for a final save. The separate 300-second report allowance
 is for saving/loading verification and reporting, NOT additional gameplay.
 If an actual victory/defeat occurs, capture it before dismissing anything.
 
 Use record_note with the existing goal, expected, observed and source fields:
-- category="progress": brief decision, purpose, expected versus actual result,
-  visible evidence behind the decision. Use turn only for observed checkpoints.
+- category="progress": outside the required minimal turn checkpoints, record
+  only a milestone, changed understanding/plan, new obstacle or abandoned approach.
+  Explain the change and its visible evidence; omit routine successful actions
+  and unchanged state already recorded automatically. Use turn only for observed
+  checkpoints, once per turn.
 - category="finding": finding contains the specific issue or positive result;
   classification is bug, unclear, contradiction, hypothesis, tool_error or
   positive; severity is high, medium, low or info. A bug label is the player's
@@ -52,7 +64,12 @@ Use record_note with the existing goal, expected, observed and source fields:
   remaining goal, save name and reload result. Use blocked only when no viable
   gameplay remains; limited progress is not blocking. Never fabricate an ending.
 
+Record a finding when it first appears or new evidence changes it. Refer to its
+existing finding_id for repetitions; do not create duplicate descriptions.
+Record coverage when a journey's status changes, not for each revisit.
 Cite screenshot frame IDs in source, including the pre-action frame when useful.
+A note reuses a cited screenshot; it does not refresh the screen. Use an action
+result or screenshot to observe a new state before describing it.
 Copy frame IDs exactly from tool responses; do not reconstruct them from memory.
 An unknown screenshot citation rejects the note immediately. Correct the reference
 and submit the note again before continuing. Reuse accepted references in the report.

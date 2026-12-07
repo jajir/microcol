@@ -37,8 +37,8 @@ navazování rozehraných kampaní tato verze nezavádí.
 4. Přihlašovací údaje jsou připojené jen při běhu a nevstupují do image ani ZIPu.
    Vybraný prompt se připojí samostatně pouze pro čtení. Jeden kompatibilní image
    lze použít se všemi třemi profily bez nového sestavování kvůli výběru hráče.
-5. Image nese protokol nástroje `3`. Starší image bez dvojkliku a držených
-   modifikátorů nový runner odmítne; je nutné jej znovu sestavit a ověřit.
+5. Image nese protokol nástroje `4`. Starší image bez čekání po akci a opakovaného
+   použití snímků u poznámek nový runner odmítne; je nutné jej znovu sestavit a ověřit.
 
 ## UX/UI reviewer — 22. listopadu 2026
 
@@ -125,6 +125,65 @@ zůstávají zachované; konfigurace hostitelské plochy se nemění.
 6. Živý test sestavoval hru s `-Dmaven.javadoc.skip=true` v dočasné kopii
    Dockerfile kvůli dříve zjištěným chybám Javadoc. Neověřuje Javadoc ani
    nativní macOS. Žádný nový dlouhý běh UX hráče nebyl součástí této přejímky.
+
+## Úspornější interakce a poznámky — 7. prosince 2026
+
+1. Vstupní operace `click`, `double_click`, `drag`, `move`, `scroll`, `key`
+   a `type_text` přijímají volitelné `wait_after` v sekundách od 0 do 5.
+   Hodnota nahrazuje dosavadní výchozí pauzu 0,25 s před výsledným snímkem.
+   Například `click(x=200, y=300, wait_after=1)` provede klik, uvolní vstup,
+   počká jednu sekundu a vrátí jediný výsledný snímek v rámci jedné akce.
+   Snímky před akcí i po čekání zůstávají v důkazech. Neplatné čekání se odmítne
+   před vstupem a nespotřebuje akci. Samostatný `wait` zůstává dostupný.
+2. Hráč využívá delší čekání při předvídatelném přechodu; běžné okamžité akce
+   zbytečně nezpomaluje. Nástroj nerozpoznává ustálení obrazu ani úspěch herní
+   operace. Pokud výsledný snímek stále ukazuje přechod, hráč znovu počká a
+   ověří viditelný výsledek. Žádné automatické dávky dalších herních akcí se
+   nezavádějí.
+3. `record_note` s platnou citací použije již existující snímek bez nového
+   snímání plochy. Při více citacích zůstávají všechny v důkazech; pole `frame`
+   pro náhled obsahuje první citované ID v lexikografickém pořadí a
+   `reused_frame=true`. Čas poznámky a zbývající rozpočty jsou aktuální,
+   nikoli časem pořízení snímku. Poznámka není novým pozorováním obrazovky.
+   Neznámá citace se nadále odmítá; starší volání bez ID snímku stále pořídí
+   nový snímek. Export a kontrola existence citovaných důkazů se nemění.
+4. Společný profil vyžaduje podrobnější průběžnou poznámku jen při milníku,
+   změně pochopení či plánu, novém problému nebo opuštění postupu. Opakování
+   již popsaného nálezu odkazuje na jeho ID; pokrytí se zapisuje při změně
+   stavu cesty, nikoli při každé návštěvě. Automatický záznam akcí pokračuje.
+5. Každý skutečně pozorovaný dokončený tah si ponechává stručný číslovaný
+   záznam a citaci snímku. Klidné tahy neopakují ekonomiku a strategii;
+   postačí cíl dalšího tahu, očekávání hratelného stavu a potvrzení dokončení.
+   Validátor stále vyžaduje souvislou řadu od nuly, pokrytí a jediný závěrečný
+   záznam. Přesnost počtu tahů se nesnižuje.
+6. Checkpointy pro pokračování z rozvinuté partie, cíle umožňující dřívější
+   ukončení a automatické rozpoznávání dokončení nejsou součástí této změny.
+   Úspora času či tokenů není zatím změřena srovnávacími hráčskými běhy.
+
+### Přejímka čekání a úspornějších poznámek — 7. prosince 2026
+
+1. Základ: `a190476f028e647280441a45be8f07449faa940f` plus změny ovladače.
+   Přenosné testy: 28 testů bez selhání, chyb či přeskočení, včetně hranic
+   čekání, pořadí uvolnění vstupu / čekání / výsledného snímku a citované
+   poznámky bez snímání plochy s aktuálními rozpočty.
+2. Modelová přejímka `20261207T104732Z-12b5d3278432`: 4 986 testů ve 400 XML
+   reportech, bez selhání, chyb či přeskočení; 157,626 s včetně úklidu.
+   Výsledek: `target/verification/run-kicug_f8/summary.json`.
+3. Živý Docker/X11/MCP běh `20261207T105023Z-4fbe069c8422`: všech 16 kontrol
+   prošlo, 155,980 s včetně úklidu. Ověřeno zpřístupnění `wait_after` ve všech
+   sedmi vstupních operacích, opožděná reakce UI v jednom volání a poznámka
+   odkazující na existující snímek bez nového snímání. Dosavadní kontroly
+   dvojkliku, modifikátorů, přetažení, Unicode a spuštění hry zůstávají platné.
+   Výsledek: `akropia-ux-test/runs/20261207T105024Z-c088819b/selfcheck.json`.
+4. Pevný smoke/support výběr `scripts/ui-tests/smoke.json`, běh
+   `20261207T105313Z-29dfae59014a`: 24 testů ve 14 XML reportech, bez selhání,
+   chyb či přeskočení. Celkem 285,186 s včetně úklidu, pod limitem 420 s.
+   Výsledek: `target/verification/run-gy5h4zmj/summary.json`.
+   Modelové, živé a smoke ověření pokrývají stejné spustitelné zdroje změny.
+5. Živý test použil dočasnou kopii Dockerfile s `-Dmaven.javadoc.skip=true`
+   kvůli dříve zjištěným chybám Javadoc. Neověřuje Javadoc, nativní macOS ani
+   skutečnou úsporu dlouhých hráčských běhů. Zdrojový Dockerfile tento přepínač
+   nepřidává.
 
 ## Spuštění
 

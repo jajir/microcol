@@ -160,7 +160,7 @@ class ProfilesEvidenceTest(unittest.TestCase):
         auth = self.root / 'auth.json'
         auth.write_text('secret')
         outputs = ['a' * 40, 'sha256:tested', json.dumps({
-            'org.akropia.ux.protocol': '3', 'org.akropia.ux.revision': 'b' * 40,
+            'org.akropia.ux.protocol': '4', 'org.akropia.ux.revision': 'b' * 40,
             'org.akropia.ux.source-sha256': 'c' * 64}), json.dumps({'ExitCode': 0, 'OOMKilled': False})]
         with patch.object(run, 'ROOT', self.root), patch.object(run.signal, 'signal'), \
                 patch.dict(run.os.environ, {'CODEX_HOME': str(self.root)}), \
