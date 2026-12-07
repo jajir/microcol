@@ -11,6 +11,23 @@ import session
 
 
 class SessionTest(unittest.TestCase):
+    def test_openbox_preserves_window_controls_but_releases_modified_mouse(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, destination = Path(directory) / "original.xml", Path(directory) / "player.xml"
+            source.write_text('''<openbox_config xmlns="http://openbox.org/3.4/rc">
+                <keyboard><keybind key="A-F4"/></keyboard>
+                <mouse><context name="Frame"><mousebind button="A-Left" action="Drag"/>
+                <mousebind button="W-Right" action="Press"/></context>
+                <context name="Titlebar"><mousebind button="Left" action="Drag"/>
+                <mousebind button="Left" action="DoubleClick"/></context></mouse>
+                </openbox_config>''')
+            original = source.read_bytes()
+            session.write_openbox_config(source, destination)
+            tree = session.ET.parse(destination)
+            self.assertEqual(["Left", "Left"], [b.get("button") for b in tree.findall(".//{*}mousebind")])
+            self.assertEqual("A-F4", tree.find(".//{*}keybind").get("key"))
+            self.assertEqual(original, source.read_bytes())
+
     def test_report_without_observation_is_not_a_completed_session(self):
         with tempfile.TemporaryDirectory() as directory:
             results = Path(directory)
@@ -51,6 +68,7 @@ class SessionTest(unittest.TestCase):
                     patch.object(Path, "home", return_value=home), patch.object(Path, "read_text", read), \
                     patch.object(session.sys, "argv", ["session.py", "play"]), patch.object(session.time, "sleep"), \
                     patch.object(session.signal, "signal"), patch.object(session.os, "killpg"), \
+                    patch.object(session, "write_openbox_config"), \
                     patch.object(session.shutil, "copyfile", side_effect=auth), \
                     patch.object(session.subprocess, "Popen", side_effect=processes):
                 self.assertEqual(124, session.main())
@@ -60,6 +78,7 @@ class SessionTest(unittest.TestCase):
             config = (home / ".codex/config.toml").read_text()
             self.assertIn('model = "selected-model"', config)
             self.assertIn('DISPLAY = ":99"', config)
+            self.assertIn('"double_click"', config.split('enabled_tools = ')[1].splitlines()[0])
             self.assertIn('sandbox_mode = "read-only"', config)
             self.assertIn('shell_tool = false', config)
             self.assertIn('default_tools_approval_mode = "approve"', config)

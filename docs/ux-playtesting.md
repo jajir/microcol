@@ -37,8 +37,8 @@ navazování rozehraných kampaní tato verze nezavádí.
 4. Přihlašovací údaje jsou připojené jen při běhu a nevstupují do image ani ZIPu.
    Vybraný prompt se připojí samostatně pouze pro čtení. Jeden kompatibilní image
    lze použít se všemi třemi profily bez nového sestavování kvůli výběru hráče.
-5. Image nese protokol nástroje `2`. Starý image s pevnou kontrolou 40 tahů
-   nový runner odmítne; je nutné jej jednou znovu sestavit a ověřit.
+5. Image nese protokol nástroje `3`. Starší image bez dvojkliku a držených
+   modifikátorů nový runner odmítne; je nutné jej znovu sestavit a ověřit.
 
 ## UX/UI reviewer — 22. listopadu 2026
 
@@ -64,6 +64,67 @@ s odkazy mezi skupinami. Není předepsaný minimální počet nálezů.
 Změna upravuje pouze text profilu a zachovává společný protokol poznámek,
 časové rezervy, ukládání i profily `strategist` a `beginner`. Listopadové piloty
 níže ověřovaly předchozí zadání; nedokládají kvalitu výstupu této úpravy.
+
+## Dvojklik a modifikátory — 6. prosince 2026
+
+Ovladač nabízí deset MCP operací: `screenshot`, `click`, `double_click`, `move`,
+`drag`, `scroll`, `key`, `type_text`, `wait` a `record_note`.
+`double_click` provede dva nativní kliky se vzdáleností 100 ms v jednom volání;
+spotřebuje jednu vstupní akci a snímek vrací až po celém gestu.
+Dva samostatné příkazy `click` nejsou jeho náhradou.
+
+`click`, `double_click` a `drag` přijímají volitelné `modifiers`, například
+`["ctrl", "shift"]`. Povolená jména jsou `shift`, `ctrl`, `alt` a `meta`,
+bez duplicit. Modifikátory se stisknou před gestem, drží až do uvolnění myši
+na cíli a poté se uvolní i při chybě vstupu. Neplatné parametry nevstřikují vstup.
+Původní volání bez modifikátorů zůstávají platná. Samostatný `key` klávesu
+stiskne a uvolní; nedrží ji pro následující přetažení.
+
+Testovací plocha je Linux/X11. `alt` posílá Alt (název Option na macOS),
+`meta` posílá Linux Super. JavaFX na Linuxu Super nehlásí jako `isMetaDown`;
+nejde o emulaci macOS Command. Hra používá linuxová pravidla: například rychlý
+nákup vyžaduje Ctrl. Tato kontrola nepotvrzuje nativní macOS.
+Živá JavaFX fixture ověřuje počet kliknutí, Shift/Ctrl/Alt při kliknutí i puštění
+přetaženého objektu a jejich nepřítomnost v následujícím běžném kliku.
+X11 fixture zvlášť ověřuje držený Super i kombinaci všech čtyř modifikátorů
+při kliku, dvojkliku a tažení a uvolnění před následujícím běžným klikem.
+Samostatné stisknutí/uvolnění kláves během rozpracovaného gesta není nové API.
+
+Každá UX relace odvozuje vlastní `openbox.xml` z konfigurace kontejneru a odstraňuje
+modifikované myší zkratky správce oken. Alt + tažení tak neposouvá celé okno
+místo herního objektu. Běžné ovládání titulku okna a klávesové zkratky Openboxu
+zůstávají zachované; konfigurace hostitelské plochy se nemění.
+
+### Přejímka rozšíření ovladače — 7. prosince 2026
+
+1. Přenosné testy ovladače: 25 testů bez selhání, chyb či přeskočení.
+2. Živý Docker/X11/MCP běh `20261207T072507Z-6a129d259892` na základu
+   `a436ff2b2d8a096cefb396d841b2eee4ec59ba9a` prošel všemi 14 kontrolami.
+   Ověřil deset dostupných nástrojů, Unicode vstup, nativní drag-and-drop,
+   dvojklik, držené modifikátory a jejich uvolnění i spuštění zabalené hry.
+   Výsledek: `akropia-ux-test/runs/20261207T072936Z-31eb89bf/selfcheck.json`.
+   Běh trval 156,362 s; čekání na sdílený testovací zámek 269,007 s je oddělené.
+3. Na aktuálním základu `9f75726b113b69b255b0d52cc2d1305fd6b25f87`
+   modelová přejímka `20261207T073244Z-981395444a1e` prošla 4 986 testy
+   ve 400 XML reportech, bez selhání, chyb či přeskočení (174,841 s včetně
+   úklidu). Výsledek: `target/verification/run-55a6v9wi/summary.json`.
+   Navazující živý běh `20261207T073554Z-4caa15e67147` znovu prošel všemi
+   14 kontrolami (162,555 s); výsledek:
+   `akropia-ux-test/runs/20261207T073554Z-8b0fe521/selfcheck.json`.
+4. Pevný smoke/support výběr `scripts/ui-tests/smoke.json`, běh
+   `20261207T073853Z-6fb1b88545c4`, prošel 24 testy v 14 XML reportech,
+   bez selhání, chyb či přeskočení. Celkem 294,607 s včetně úklidu, pod limitem
+   420 s; výsledek: `target/verification/run-w82nermp/summary.json`.
+   Všechny přejímky na aktuálním základu používají stejné zdroje ovladače.
+5. Předchozí pokusy zůstávají neúspěšné: `20261206T122036Z-fe64609b3051`
+   odhalil zachytávání Alt + tažení Openboxem;
+   `20261206T122642Z-c5024b9d57fb` skončil bez závěrečného reportu po chybě
+   `No space left on device` při vytváření `xvfb.log`;
+   `20261207T071059Z-000c21eb09b8` odhalil chybné očekávání JavaFX Meta
+   pro linuxový Super. Opravená kontrola dokládá Super zvlášť maskou X11.
+6. Živý test sestavoval hru s `-Dmaven.javadoc.skip=true` v dočasné kopii
+   Dockerfile kvůli dříve zjištěným chybám Javadoc. Neověřuje Javadoc ani
+   nativní macOS. Žádný nový dlouhý běh UX hráče nebyl součástí této přejímky.
 
 ## Spuštění
 

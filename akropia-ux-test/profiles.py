@@ -3,7 +3,7 @@ from pathlib import Path
 
 PLAYERS = {"strategist": 2700, "ux-reviewer": 2700, "beginner": 2400}
 REPORT_SECONDS = 300
-PROTOCOL = "2"
+PROTOCOL = "3"
 
 
 def prompt_for(player, directory=None):

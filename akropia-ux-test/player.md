@@ -12,6 +12,13 @@ Start one ordinary new game, with default world and difficulty unless the UI
 requires a choice; record those choices and any visible world seed. Never use
 a tutorial to claim completion of Free game. No replacement games, deliberate
 losing or retirement to manufacture an ending. Use only the fresh test profile.
+Use double_click for a native double-click, not two separate click calls.
+For held mouse modifiers, pass modifiers=["shift"], ["ctrl"], ["alt"], ["meta"]
+or a combination to click, double_click or drag. They remain held through the
+click/drop and are then released. A separate key call does not hold a modifier
+for a later drag. This desktop is Linux: use its UI shortcuts, not macOS
+Command equivalents; alt sends Linux Alt (Option name); meta sends Linux Super, not macOS Command.
+JavaFX on Linux does not expose Super as isMetaDown; use Linux game shortcuts.
 Observe before acting and verify the actual result afterwards. Delivered input
 is not proof that a command worked. After three meaningfully different failed
 attempts, record the obstacle and try an available alternative. Distinguish

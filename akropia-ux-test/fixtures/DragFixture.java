@@ -3,6 +3,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
@@ -18,6 +19,15 @@ public final class DragFixture {
         public void start(Stage stage) {
             final Label source = new Label("Drag source");
             final Label target = new Label("Drop target");
+            final Label fullSource = new Label("Modified drag source");
+            final Label fullTarget = new Label("Modified drop / click");
+            fullSource.relocate(30, 120);
+            fullTarget.relocate(330, 120);
+            fullSource.setOnDragDetected(event -> fullSource.startFullDrag());
+            fullTarget.setOnMouseDragReleased(event -> System.out
+                    .println("MODIFIED_DROP " + modifiers(event)));
+            fullTarget.setOnMouseClicked(event -> System.out.println(
+                    "CLICK " + event.getClickCount() + " " + modifiers(event)));
             source.relocate(30, 40);
             target.relocate(330, 40);
             source.setOnDragDetected(event -> {
@@ -39,7 +49,9 @@ public final class DragFixture {
                 System.out.println("DROPPED");
                 event.consume();
             });
-            stage.setScene(new Scene(new Pane(source, target), 500, 200));
+            stage.setScene(
+                    new Scene(new Pane(source, target, fullSource, fullTarget),
+                            600, 240));
             stage.setMinWidth(500);
             stage.setMinHeight(240);
             stage.show();
@@ -50,12 +62,25 @@ public final class DragFixture {
                 final var from = source
                         .localToScreen(source.getBoundsInLocal());
                 final var to = target.localToScreen(target.getBoundsInLocal());
+                final var fullFrom = fullSource
+                        .localToScreen(fullSource.getBoundsInLocal());
+                final var fullTo = fullTarget
+                        .localToScreen(fullTarget.getBoundsInLocal());
                 System.out.println("READY " + Math.round(from.getCenterX())
                         + " " + Math.round(from.getCenterY()) + " "
                         + Math.round(to.getCenterX()) + " "
-                        + Math.round(to.getCenterY()));
+                        + Math.round(to.getCenterY()) + " "
+                        + Math.round(fullFrom.getCenterX()) + " "
+                        + Math.round(fullFrom.getCenterY()) + " "
+                        + Math.round(fullTo.getCenterX()) + " "
+                        + Math.round(fullTo.getCenterY()));
             });
             mapped.play();
+        }
+
+        private String modifiers(MouseEvent event) {
+            return event.isShiftDown() + " " + event.isControlDown() + " "
+                    + event.isAltDown() + " " + event.isMetaDown();
         }
     }
 }

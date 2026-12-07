@@ -8,10 +8,20 @@ import subprocess
 import sys
 import time
 import zipfile
+import xml.etree.ElementTree as ET
 from evidence import verify_play_evidence, package_results
 from profiles import REPORT_SECONDS
 
 RESULTS = Path(os.environ.get("UX_RESULTS", "/results"))
+
+def write_openbox_config(source, destination):
+    tree = ET.parse(source)
+    # Modified mouse gestures belong to the game, not window movement/resizing.
+    for context in tree.findall(".//{*}mouse/{*}context"):
+        for binding in list(context):
+            if binding.tag.endswith("mousebind") and "-" in binding.get("button", ""):
+                context.remove(binding)
+    tree.write(destination, encoding="utf-8", xml_declaration=True)
 
 
 
@@ -38,7 +48,9 @@ def main():
     outcome = {"status": "failed", "exit_code": None}
     began = time.monotonic()
     try:
-        start(["openbox"], "openbox")
+        config = RESULTS / "openbox.xml"
+        write_openbox_config("/etc/xdg/openbox/rc.xml", config)
+        start(["openbox", "--config", str(config)], "openbox")
         start(["xcompmgr", "-n"], "compositor")
         time.sleep(0.5)
         if sys.argv[1:] == ["check"]:
@@ -68,7 +80,7 @@ def main():
                 '[mcp_servers.desktop]', 'command = "/opt/ux-venv/bin/python"',
                 'args = ["/opt/ux/server.py"]', 'required = true',
                 'default_tools_approval_mode = "approve"',
-                'enabled_tools = ["screenshot", "click", "move", "drag", "scroll", "key", "type_text", "wait", "record_note"]',
+                'enabled_tools = ["screenshot", "click", "double_click", "move", "drag", "scroll", "key", "type_text", "wait", "record_note"]',
                 'tool_timeout_sec = 30',
                 '[mcp_servers.desktop.env]', 'UX_RESULTS = "/results"',
                 'UX_MAX_ACTIONS = ' + json.dumps(os.environ.get("UX_MAX_ACTIONS", "100")),

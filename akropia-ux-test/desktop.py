@@ -4,10 +4,13 @@ import os
 from pathlib import Path
 import struct
 import subprocess
+import sys
 import time
 import uuid
 from evidence import validate_note, events_in, cited_frames
 from datetime import datetime, timezone
+
+MODIFIERS = {"shift": "Shift_L", "ctrl": "Control_L", "alt": "Alt_L", "meta": "Super_L"}
 
 
 class Desktop:
@@ -79,11 +82,24 @@ class Desktop:
                 self.paste(values["text"])
             elif action == "wait":
                 time.sleep(values["seconds"])
-            elif action == "drag":
+            elif action in ("click", "double_click", "drag"):
+                keys = [MODIFIERS[m] for m in values.get("modifiers", [])]
+                button = "1" if action == "drag" else str({"left": 1, "middle": 2, "right": 3}[values["button"]])
+                release = ["xdotool", "mouseup", button]
+                if keys:
+                    release += ["keyup", *keys]
                 try:
+                    if keys:
+                        self.command("xdotool", "keydown", *keys)
                     self.command(*command)
                 finally:
-                    self.command("xdotool", "mouseup", "1")
+                    failing = sys.exc_info()[0] is not None
+                    try:
+                        self.command(*release)
+                    except Exception as error:
+                        if not failing:
+                            raise
+                        self.log({"kind": "cleanup_error", "action": action, "error": str(error)})
             else:
                 self.command(*command)
             time.sleep(0.25)
@@ -95,15 +111,24 @@ class Desktop:
             raise
 
     def prepare(self, action, values, frame):
-        if action in ("click", "move", "drag", "scroll"):
+        if action in ("click", "double_click", "drag"):
+            modifiers = values.get("modifiers", [])
+            if (not isinstance(modifiers, list)
+                    or any(not isinstance(m, str) or m not in MODIFIERS for m in modifiers)
+                    or len(modifiers) != len(set(modifiers))):
+                raise ValueError("Modifiers must be a list of distinct shift, ctrl, alt or meta names")
+        if action in ("click", "double_click", "move", "drag", "scroll"):
             self.point(values["x"], values["y"], frame)
             # --sync waits forever when the pointer is already at the destination.
             command = ["xdotool", "mousemove", str(values["x"]), str(values["y"])]
-            if action == "click":
+            if action in ("click", "double_click"):
                 button = values["button"]
                 if button not in ("left", "middle", "right"):
                     raise ValueError("Unknown mouse button")
-                command += ["click", str({"left": 1, "middle": 2, "right": 3}[button])]
+                command += ["click"]
+                if action == "double_click":
+                    command += ["--repeat", "2", "--delay", "100"]
+                command += [str({"left": 1, "middle": 2, "right": 3}[button])]
             elif action == "drag":
                 self.point(values["to_x"], values["to_y"], frame)
                 # JavaFX starts native DnD on motion; a later motion must enter the drop target.

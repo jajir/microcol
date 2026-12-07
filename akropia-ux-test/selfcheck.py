@@ -17,7 +17,7 @@ def fixture():
     root.geometry("800x600+100+100")
     root.configure(background="white")
     text = tk.StringVar()
-    state = {"text": "", "drag": None, "return": False, "scroll": 0}
+    state = {"text": "", "drag": None, "return": False, "scroll": 0, "mouse": []}
     def save(*args):
         state["text"] = text.get()
         (RESULTS / "fixture.json").write_text(json.dumps(state))
@@ -37,6 +37,10 @@ def fixture():
     def scrolled(event):
         state["scroll"] += 1
         save()
+    def released(event):
+        state["mouse"].append(event.state & 0x4d)  # X11 Shift, Control, Mod1/Alt, Mod4/Super.
+        save()
+    canvas.bind("<ButtonRelease-1>", released)
     canvas.bind("<B1-Motion>", dragged)
     canvas.bind("<Button-5>", scrolled)
     def ready():
@@ -47,8 +51,7 @@ def fixture():
     root.mainloop()
 
 
-async def check_javafx_drag():
-    from desktop import Desktop
+async def check_javafx_drag(call):
     log_path = RESULTS / "javafx-drag.log"
     with log_path.open("w") as log:
         process = subprocess.Popen([
@@ -65,9 +68,28 @@ async def check_javafx_drag():
                 await asyncio.sleep(0.05)
             else:
                 raise RuntimeError("JavaFX fixture failed to start")
-            x, y, to_x, to_y = map(int, ready.split()[1:])
-            Desktop(RESULTS).perform("drag", x=x, y=y, to_x=to_x, to_y=to_y)
+            x, y, to_x, to_y, full_x, full_y, full_to_x, full_to_y = map(int, ready.split()[1:])
+            await call("drag", x=x, y=y, to_x=to_x, to_y=to_y)
             assert "DROPPED" in log_path.read_text().splitlines(), "JavaFX drop not delivered"
+            for modifiers in ([], ["shift"], ["ctrl"], ["alt"], ["meta"], ["ctrl", "shift"], ["shift", "ctrl", "alt", "meta"]):
+                # GTK maps Super to WINDOWS, not JavaFX META (macOS Command).
+                flags = " ".join(str(m in modifiers).lower() for m in ("shift", "ctrl", "alt")) + " false"
+                offset = len(log_path.read_text())
+                await call("drag", x=full_x, y=full_y, to_x=full_to_x, to_y=full_to_y, modifiers=modifiers)
+                assert "MODIFIED_DROP " + flags in log_path.read_text()[offset:].splitlines(), ("drop modifiers", modifiers)
+                # Pause beyond the click interval so each double-click starts at count one.
+                await call("wait", seconds=0.6)
+                offset = len(log_path.read_text())
+                await call("double_click", x=full_to_x, y=full_to_y, modifiers=modifiers)
+                assert "CLICK 2 " + flags in log_path.read_text()[offset:].splitlines(), ("double-click modifiers", modifiers)
+                await call("wait", seconds=0.6)
+                offset = len(log_path.read_text())
+                await call("click", x=full_to_x, y=full_to_y, modifiers=modifiers)
+                assert "CLICK 1 " + flags in log_path.read_text()[offset:].splitlines(), ("click modifiers", modifiers)
+                await call("wait", seconds=0.6)
+                offset = len(log_path.read_text())
+                await call("click", x=full_to_x, y=full_to_y)
+                assert "CLICK 1 false false false false" in log_path.read_text()[offset:].splitlines(), "Modifiers stuck after gesture"
         finally:
             process.terminate()
             process.wait(timeout=5)
@@ -91,8 +113,8 @@ async def check():
             async with ClientSession(*streams) as client:
                 await client.initialize()
                 listed = await client.list_tools()
-                assert len(listed.tools) == 9
-                checks.append("MCP initialization and nine desktop tools")
+                assert {t.name for t in listed.tools} == {"screenshot", "click", "double_click", "move", "drag", "scroll", "key", "type_text", "wait", "record_note"}
+                checks.append("MCP initialization and ten desktop tools")
                 async def call(name, **arguments):
                     result = await client.call_tool(name, arguments)
                     assert not result.isError, str(result)
@@ -143,11 +165,25 @@ async def check():
                 assert any(e.get("finding_id") == "UX-001" for e in recorded)
                 assert any(e.get("screen") == "fixture" and e.get("status") == "tested" for e in recorded)
                 checks.append("structured profile findings and coverage through MCP")
+                for modifiers, mask in ((["meta"], 64), (["shift", "ctrl", "alt", "meta"], 77)):
+                    for action, count in (("click", 1), ("double_click", 2), ("drag", 1)):
+                        offset = len(json.loads((RESULTS / "fixture.json").read_text())["mouse"])
+                        arguments = {"x": x + 60, "y": y + 140, "modifiers": modifiers}
+                        if action == "drag":
+                            arguments.update(to_x=x + 200, to_y=y + 240)
+                        await call(action, **arguments)
+                        events = json.loads((RESULTS / "fixture.json").read_text())["mouse"][offset:]
+                        assert events == [mask] * count, (action, modifiers, events)
+                        await call("click", x=x + 60, y=y + 140)
+                        assert json.loads((RESULTS / "fixture.json").read_text())["mouse"][-1] == 0
+                checks.append("X11 Super and combined modifiers held and released through MCP")
+                await check_javafx_drag(call)
+                checks += ["JavaFX native drag-and-drop delivers payload",
+                           "JavaFX double-click count and click modifiers through MCP",
+                           "JavaFX drop modifiers and released keys through MCP"]
     finally:
         process.terminate()
         process.wait(timeout=5)
-    await check_javafx_drag()
-    checks.append("JavaFX native drag-and-drop delivers payload")
     with (RESULTS / "game.log").open("w") as log:
         game = subprocess.Popen(["java", "-Duser.home=/home/player", "-Dprism.order=sw", "-DsoundEnabled=false",
                                  "-jar", "/opt/akropia/game.jar"], stdout=log, stderr=log)

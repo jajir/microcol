@@ -54,6 +54,41 @@ class DesktopTest(unittest.TestCase):
         self.assertEqual("Příjem", self.events()[0]["expected"])
         self.assertEqual("guess", self.events()[0]["source"])
 
+    def test_invalid_modifiers_rejected_before_input(self):
+        for modifiers in ("ctrl", ["command"], ["ctrl", "ctrl"], [None], [["shift"]]):
+            with self.subTest(modifiers=modifiers), patch.object(self.desktop, "capture", return_value=(self.frame, b"png")), patch.object(self.desktop, "command") as command:
+                with self.assertRaises(ValueError):
+                    self.desktop.perform("double_click", x=10, y=20, button="left", modifiers=modifiers)
+                command.assert_not_called()
+                self.assertEqual(0, self.desktop.actions)
+
+    def test_double_click_holds_modifiers_and_uses_one_budget_entry(self):
+        with patch.object(self.desktop, "capture", return_value=(self.frame, b"png")), patch.object(self.desktop, "command") as command, patch("desktop.time.sleep"):
+            self.desktop.perform("double_click", x=10, y=20, button="left", modifiers=["ctrl", "shift"])
+        self.assertEqual([
+            ("xdotool", "keydown", "Control_L", "Shift_L"),
+            ("xdotool", "mousemove", "10", "20", "click", "--repeat", "2", "--delay", "100", "1"),
+            ("xdotool", "mouseup", "1", "keyup", "Control_L", "Shift_L")],
+            [call.args for call in command.call_args_list])
+        self.assertEqual(1, self.desktop.actions)
+        self.assertEqual(["started", "delivered"], [e["status"] for e in self.events()])
+        self.assertEqual(["ctrl", "shift"], self.events()[-1]["arguments"]["modifiers"])
+
+    def test_modifiers_released_when_keydown_or_gesture_fails(self):
+        for side_effect in ([RuntimeError("input failed"), b""], [b"", RuntimeError("input failed"), b""]):
+            self.desktop.actions = 0
+            with self.subTest(side_effect=side_effect), patch.object(self.desktop, "capture", return_value=(self.frame, b"png")), patch.object(self.desktop, "command", side_effect=side_effect) as command:
+                with self.assertRaisesRegex(RuntimeError, "input failed"):
+                    self.desktop.perform("drag", x=0, y=0, to_x=10, to_y=20, modifiers=["alt", "meta"])
+                self.assertEqual(("xdotool", "mouseup", "1", "keyup", "Alt_L", "Super_L"), command.call_args.args)
+
+    def test_cleanup_failure_does_not_hide_original_error(self):
+        with patch.object(self.desktop, "capture", return_value=(self.frame, b"png")), patch.object(self.desktop, "command", side_effect=[RuntimeError("input failed"), RuntimeError("release failed")]):
+            with self.assertRaisesRegex(RuntimeError, "input failed"):
+                self.desktop.perform("double_click", x=10, y=20, button="left")
+        self.assertEqual("release failed", self.events()[-2]["error"])
+        self.assertEqual("input failed", self.events()[-1]["error"])
+
     def test_mcp_restart_does_not_reset_action_budget(self):
         self.desktop.log({"kind": "action", "number": 1, "status": "started"})
         restarted = Desktop(self.desktop.directory, max_actions=1)

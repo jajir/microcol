@@ -1,7 +1,7 @@
 """Only screen-level tools are exposed to the player; MCP uses stdio."""
 import json
 import os
-from typing import Optional
+from typing import List, Optional
 from mcp.server.fastmcp import FastMCP, Image
 from desktop import Desktop
 
@@ -21,10 +21,14 @@ def screenshot():
 
 
 @mcp.tool()
-def click(x: int, y: int, button: str = "left"):
-    """Click a visible screen location and return the resulting screenshot."""
-    return result(desktop.perform("click", x=x, y=y, button=button))
+def click(x: int, y: int, button: str = "left", modifiers: Optional[List[str]] = None):
+    """Click with optional held shift/ctrl/alt/meta modifiers; return a screenshot."""
+    return result(desktop.perform("click", x=x, y=y, button=button, modifiers=modifiers or []))
 
+@mcp.tool()
+def double_click(x: int, y: int, button: str = "left", modifiers: Optional[List[str]] = None):
+    """Send two native clicks 100 ms apart with optional shift/ctrl/alt/meta held."""
+    return result(desktop.perform("double_click", x=x, y=y, button=button, modifiers=modifiers or []))
 
 @mcp.tool()
 def move(x: int, y: int):
@@ -33,10 +37,9 @@ def move(x: int, y: int):
 
 
 @mcp.tool()
-def drag(x: int, y: int, to_x: int, to_y: int):
-    """Drag with the left button between visible locations."""
-    return result(desktop.perform("drag", x=x, y=y, to_x=to_x, to_y=to_y))
-
+def drag(x: int, y: int, to_x: int, to_y: int, modifiers: Optional[List[str]] = None):
+    """Drag with the left button; hold shift/ctrl/alt/meta through drop, then release."""
+    return result(desktop.perform("drag", x=x, y=y, to_x=to_x, to_y=to_y, modifiers=modifiers or []))
 
 @mcp.tool()
 def scroll(x: int, y: int, amount: int):
