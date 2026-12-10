@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.akropia.model.Location;
 import org.akropia.model.NativeChiefOutcome;
+import org.akropia.page.DialogMessagePage;
 import org.akropia.page.FogPage;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.GamePage;
@@ -51,6 +52,11 @@ public class TC_132_F123_chief_encounter_test extends AbstractAkropiaTest {
         // reward or risk.
         visit.rememberRetiredVisit();
         visit.enterSettlement(SCOUT_AT, CAPITAL);
+        // The refusal explains the available roles; dismissing it costs
+        // nothing.
+        DialogMessagePage.of(getContext()).verifyDialogTextContains(
+                "This unit has no available action here.");
+        DialogMessagePage.of(getContext()).close();
         visit.verifyChiefUnavailable(SCOUT_ID, CAPITAL);
         visit.verifyChooserClosed();
         // Saving and continuing cannot restore the retired interaction.
@@ -58,6 +64,11 @@ public class TC_132_F123_chief_encounter_test extends AbstractAkropiaTest {
         new FreePlayAuditPage(getContext()).continueGame();
         visit.rememberRetiredVisit();
         visit.enterSettlement(SEASONED_AT, CAPITAL);
+        // The refusal explains the available roles; dismissing it costs
+        // nothing.
+        DialogMessagePage.of(getContext()).verifyDialogTextContains(
+                "This unit has no available action here.");
+        DialogMessagePage.of(getContext()).closeWithEscape();
         visit.verifyChiefUnavailable(SEASONED_ID, CAPITAL);
         visit.verifyChooserClosed();
     }
@@ -75,6 +86,11 @@ public class TC_132_F123_chief_encounter_test extends AbstractAkropiaTest {
         // reward or risk.
         visit.rememberRetiredVisit();
         visit.enterSettlement(SCOUT_AT, CAPITAL);
+        // The refusal explains the available roles; dismissing it costs
+        // nothing.
+        DialogMessagePage.of(getContext()).verifyDialogTextContains(
+                "This unit has no available action here.");
+        DialogMessagePage.of(getContext()).close();
         visit.verifyChiefUnavailable(SCOUT_ID, CAPITAL);
         visit.verifyChooserClosed();
     }
@@ -91,6 +107,11 @@ public class TC_132_F123_chief_encounter_test extends AbstractAkropiaTest {
         // reward or risk.
         visit.rememberRetiredVisit();
         visit.enterSettlement(SCOUT_AT, CAPITAL);
+        // The refusal explains the available roles; dismissing it costs
+        // nothing.
+        DialogMessagePage.of(getContext()).verifyDialogTextContains(
+                "This unit has no available action here.");
+        DialogMessagePage.of(getContext()).close();
         visit.verifyChiefUnavailable(SCOUT_ID, CAPITAL);
         visit.verifyChooserClosed();
         // Saving and continuing cannot restore the retired interaction.
@@ -98,6 +119,11 @@ public class TC_132_F123_chief_encounter_test extends AbstractAkropiaTest {
         new FreePlayAuditPage(getContext()).continueGame();
         visit.rememberRetiredVisit();
         visit.enterSettlement(SEASONED_AT, CAPITAL);
+        // The refusal explains the available roles; dismissing it costs
+        // nothing.
+        DialogMessagePage.of(getContext()).verifyDialogTextContains(
+                "This unit has no available action here.");
+        DialogMessagePage.of(getContext()).closeWithEscape();
         visit.verifyChiefUnavailable(SEASONED_ID, CAPITAL);
         visit.verifyChooserClosed();
     }
@@ -114,6 +140,11 @@ public class TC_132_F123_chief_encounter_test extends AbstractAkropiaTest {
         // reward or risk.
         visit.rememberRetiredVisit();
         visit.enterSettlement(SEASONED_AT, CAPITAL);
+        // The refusal explains the available roles; dismissing it costs
+        // nothing.
+        DialogMessagePage.of(getContext()).verifyDialogTextContains(
+                "This unit has no available action here.");
+        DialogMessagePage.of(getContext()).closeWithEscape();
         visit.verifyChiefUnavailable(SEASONED_ID, CAPITAL);
         visit.verifyChooserClosed();
     }
@@ -132,6 +163,11 @@ public class TC_132_F123_chief_encounter_test extends AbstractAkropiaTest {
         // reward or risk.
         visit.rememberRetiredVisit();
         visit.enterSettlement(SCOUT_AT, CAPITAL);
+        // The refusal explains the available roles; dismissing it costs
+        // nothing.
+        DialogMessagePage.of(getContext()).verifyDialogTextContains(
+                "Tato jednotka zde nemá dostupnou akci.");
+        DialogMessagePage.of(getContext()).closeWithEscape();
         visit.verifyChiefUnavailable(SCOUT_ID, CAPITAL);
         visit.verifyChooserClosed();
     }

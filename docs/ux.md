@@ -347,6 +347,13 @@
    Přesná pravidla vlastní
    [vztahy a půda](gap-analysis.md#native-and-european-relations).
 
+6. Doplnění 10. prosince 2026: pokus jednotky bez dostupné misie či útoku
+   o vstup do známé sousední osady zobrazí důvod a požadované role. OK
+   nebo Escape hlášení zavře; poloha, zbývající pohyb i ostatní herní stav
+   se nemění. Encyklopedie poutníka popisuje dohled do dvou polí i bez koně
+   a lepší výsledky průzkumu zvěstí, nikoli zrušené návštěvy náčelníka.
+   Ověření uvádí [cílená evidence](functional-tests.md#wayfarer-visit-feedback-2026-12-10).
+
 ## Čitelné datum výpravy — 20. listopadu 2026
 
 1. Krátký zápis `Léto 5 · Rok 1` ukazuje den období, číslovaný 1–21.

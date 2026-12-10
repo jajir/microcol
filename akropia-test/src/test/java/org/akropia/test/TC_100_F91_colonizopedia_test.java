@@ -473,6 +473,10 @@ public class TC_100_F91_colonizopedia_test extends AbstractAkropiaTest {
         help.verifyReferenceProperties(
                 "colonizopediaUnitProperties_EXPERT_FISHERMAN",
                 "water fields only");
+        help.verifyReferenceProperties("colonizopediaUnitProperties_WAYFARER",
+                "sees two tiles away even without a horse",
+                "better chances of gold or a new colonist and lower risks",
+                "Scouting alone does not allow entry into native settlements");
         help.verifyReferenceProperties("colonizopediaUnitProperties_CULTIVATOR",
                 "completes improvements faster");
         help.verifyHandDrawnFramesWithoutStripes();
@@ -528,6 +532,10 @@ public class TC_100_F91_colonizopedia_test extends AbstractAkropiaTest {
                 "Může zahájit boj: ne");
         help.verifyReferenceProperties(
                 "colonizopediaUnitProperties_MASTER_BLACKSMITH", "Nářadí ×2.0");
+        help.verifyReferenceProperties("colonizopediaUnitProperties_WAYFARER",
+                "vidí do vzdálenosti dvou polí i bez koně",
+                "větší šanci na zlato či nového kolonistu a menší rizika",
+                "Samotná průzkumnická role neumožňuje vstup do domorodých osad");
         help.captureDialog("colonizopediaReference", "r0284-units-cs.png");
         help.typeSearch("delostrelectvo");
         help.verifyTopicTitles("Jednotky");

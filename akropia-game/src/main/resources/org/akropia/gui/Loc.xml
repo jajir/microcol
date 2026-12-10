@@ -107,6 +107,7 @@
 	<entry key="nativeAdvisorShowOnMap">Show on map</entry>
 	<entry key="nativeAdvisorUnavailable">This settlement is no longer available on the map.</entry>
 	<entry key="nativeVisitTitle">Local settlement</entry>
+	<entry key="nativeVisitUnavailable">This unit has no available action here. A native settlement cannot be entered by ordinary movement: a mission requires a missionary, and an attack requires an eligible armed land unit.</entry>
 	<entry key="nativeVisitIntro">Choose an action below. Closing this window changes nothing, and the unit stays where it is.</entry>
 	<entry key="nativeVisitSkillLine">Offers to teach: %s.</entry>
 	<entry key="nativeVisitActionScoutChief">Visit the chief</entry>

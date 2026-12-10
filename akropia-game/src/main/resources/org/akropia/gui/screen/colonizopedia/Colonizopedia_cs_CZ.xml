@@ -79,7 +79,7 @@ Zrušením před potvrzením zůstane hra beze změny.</entry>
 <entry key="unitPioneer">S nástroji — orba: %s; cesty: %s; kácení: %s</entry>
 <entry key="unitCombat">Může zahájit boj: %s</entry>
 <entry key="unitArmedRoles">se zbraněmi</entry>
-<entry key="unitScout">Odborník na průzkum: zkoumá zvěsti a navštěvuje místní osady; širší rozhled i bez koně.</entry>
+<entry key="unitScout">Odborník na průzkum: vidí do vzdálenosti dvou polí i bez koně. Při průzkumu zvěstí o ztracených městech má větší šanci na zlato či nového kolonistu a menší rizika. Samotná průzkumnická role neumožňuje vstup do domorodých osad.</entry>
 <entry key="unitCultivator">Kultivátor: dokončuje úpravy rychleji a získává více dřeva při kácení.</entry>
 <entry key="unitVeteran">Veterán: s výzbrojí je silnější než běžný voják; koně umožní jízdní bojovou roli.</entry>
 <entry key="unitMissionary">Odborný misionář: může zakládat a přebírat místní misie.</entry>

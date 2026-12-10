@@ -1,3 +1,16 @@
+## UC-060/065/066/114: Poutník a odmítnutí návštěvy osady — 10. prosince 2026
+
+1. Pokus o vstup do známé sousední osady bez dostupné akce vysvětlí,
+   že misie potřebuje misionáře a útok způsobilou ozbrojenou pozemní jednotku.
+   TC132/01–05 ověřují hlášení v obou jazycích, zavření pomocí OK/Escape,
+   zachování herního stavu a nedostupnost zrušeného UC-062. TC137/03
+   pokrývá také neozbrojeného kolonistu; TC133 a ostatní TC137 zachovávají
+   platnou cestu misie a útoku.
+2. TC100/08–09 kontrolují český i anglický popisek poutníka v encyklopedii:
+   dohled do dvou polí bez koně, výhodu při průzkumu zvěstí a omezení vstupu
+   do osad. Pravidla jednotky se nemění. Skutečné výsledky vlastní
+   [funkční evidence](functional-tests.md#wayfarer-visit-feedback-2026-12-10).
+
 ## Přímé pracovní přesuny pasažérů — 10. prosince 2026
 
 UC-025/032 zahrnují přetažení pasažéra z vlastní lodě v přístavu přímo do

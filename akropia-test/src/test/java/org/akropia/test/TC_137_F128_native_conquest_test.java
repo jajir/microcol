@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.akropia.model.Location;
+import org.akropia.page.DialogMessagePage;
 import org.akropia.page.FogPage;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.GamePage;
@@ -233,6 +234,9 @@ public class TC_137_F128_native_conquest_test extends AbstractAkropiaTest {
 
         // The colonist sees the refusal line and no attack button.
         visit.enterSettlement(COLONIST_AT, CAPITAL);
+        DialogMessagePage.of(getContext()).verifyDialogTextContains(
+                "an attack requires an eligible armed land unit");
+        DialogMessagePage.of(getContext()).close();
         visit.verifyChooserClosed();
         conquest.verifyWorldUnchanged();
     }

@@ -465,6 +465,11 @@ public final class GamePanelPresenter {
         } else if (gameModelController.getModel()
                 .getNativeConquestQuote(visitor, settlement).isPresent()) {
             confirmNativeAttack(visitor, settlement);
+        } else {
+            final DialogMessage dialog = new DialogMessage(viewUtil, i18n);
+            dialog.setText(i18n.get(Loc.nativeVisitTitle),
+                    i18n.get(Loc.nativeVisitUnavailable));
+            dialog.showAndWait();
         }
     }
 

@@ -93,7 +93,7 @@ každý stav viditelné nebo povolené. Přesné podmínky a náklady patří mo
 | Rozpustit jednotku | Nabídka → potvrzovací dialog | Nevratná akce, odmítnutí např. naloženého dopravce; zachovat vysvětlení následků |
 | Zaútočit / dobýt nepřátelskou kolonii | Pohybový cíl na protivníka, podle pravidel a kontextu | Cíl pohybu může změnit význam na boj. Návštěvní dialog sídla má vlastní větev útoku |
 | Prozkoumat území / navštívit nález | Pohyb do příslušného pole | Průzkum a nález jsou následkem pohybu; univerzální tlačítko automatického průzkumu v mapové nabídce nenalezeno |
-| Navštívit domorodé sídlo | Pohybový cíl na známé sousední sídlo → nabídka návštěvy | Podle role/stavu náčelník, učení, obchod, tribut, misie včetně soupeřící misie, podněcování a útok |
+| Navštívit domorodé sídlo | Pohybový cíl na známé sousední sídlo → potvrzení dostupné akce | Misie nebo povolený útok; jednotka bez dostupné akce dostane vysvětlení podmínek. OK i Escape zavřou hlášení bez pohybu či změny herního stavu. Viz [pravidla osad](ux.md#domoroda-prizen-a-puda-20-listopadu-2026). |
 | Obchodovat v cizí kolonii | Vhodný kontakt přes pohybový cíl → obchodní dialog | Diplomacie, náklad a další modelové podmínky; není to otevření plné správy cizího města |
 | Plánovat/editovat obchodní trasu | Přepínač plánovače, výběr trasy v mapě, pravý panel, Nová trasa | Samostatný režim: mapový klik vybírá trasu, neposouvá jednotku ani neotevírá město. Přiřazení dopravce a nákladové operace navazují na správu tras/kolonie |
 | Změnit vybavení/roli, práci v budově, náklad, výuku | Otevřít kolonii nebo domovský přístav → jeho ovládání | Nezaměňovat existenci těchto akcí za přímé mapové příkazy |

@@ -1,3 +1,42 @@
+<a id="wayfarer-visit-feedback-2026-12-10"></a>
+## Wayfarer description and refused settlement entry — 2026-12-10
+
+1. UC-060/065/066/114: the Czech and English unit reference describes the
+   Wayfarer's two-tile sight and improved lost-city rumor outcomes. It no
+   longer promises retired native visits. Moving onto a known adjacent
+   settlement with neither a mission nor a conquest quote opens the existing
+   warning dialog with the required roles; OK and Escape dismiss it without
+   moving the visitor or changing gameplay state. Model rules are unchanged.
+2. Targeted coverage: TC132/01–05 (ordinary scout and Wayfarer, both languages,
+   OK/Escape, unchanged serialized state, save/continue), TC137 (unarmed refusal
+   and neighboring conquest paths), TC133 (mission path), TC100/08–09 (unit
+   reference in both languages), and `PageVerificationContractTest`.
+3. All **4,998 model/JUnit tests in 400 XML reports passed with zero failures,
+   errors or skips**. Completion run `20261210T170324Z-55235855d2b0`
+   (PID 33563, timeout 600 s) took 154.988 s with no lock wait;
+   reports: `target/verification/run-qfh1dwl9/`. Source hashes remained
+   unchanged after dispatch.
+4. Targeted Docker/Xvfb passed **20 tests in 5 XML reports, zero failures,
+   errors or skips**, in 207.654 s with no lock wait. Completion:
+   `20261210T170632Z-db8225370c7d` (PID 34350, timeout 1,200 s);
+   reports: `target/docker-ui/run-HO8WzQ/`. The exact selection was TC132/01–05,
+   TC133/01–05, TC137/01–05, TC100/08–09 and the three
+   `PageVerificationContractTest` checks. Source hashes are unchanged.
+   The log also retains event-handler exceptions in unchanged neighboring
+   paths: `MouseOverTileListener` after game shutdown and overlapping conquest
+   animations. They did not fail the selected assertions; this task does not
+   repair those paths or claim an exception-free log.
+   Fixed smoke/support completion `20261210T171043Z-ed6523e40711`
+   (PID 34541, outer timeout 480 s) passed **24 tests in 14 XML reports,
+   zero failures, errors or skips** in 282.495 s including cleanup, below
+   the 420-second total budget. Reports: `target/verification/run-6soawthl/`.
+   All nine implementation/resource/test file hashes match the final working
+   tree and both verification snapshots. No remote regression or publication
+   verification was performed.
+5. The shared Java formatter was applied to the five changed Java files.
+   All 14 documentation checks, the name audit (zero unexplained occurrences)
+   and strict MkDocs passed; logs: `target/wayfarer-visit-20261210/`.
+
 <a id="passenger-work-reasons-2026-12-10"></a>
 ## Passenger workplace assignment and rejection reasons — 2026-12-10
 

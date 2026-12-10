@@ -79,7 +79,7 @@ Cancel before confirming to leave the game unchanged.</entry>
 <entry key="unitPioneer">With tools — plow: %s; roads: %s; clear forest: %s</entry>
 <entry key="unitCombat">Can initiate combat: %s</entry>
 <entry key="unitArmedRoles">with weapons</entry>
-<entry key="unitScout">Scouting specialist: explores rumors and visits native settlements; wider sight even without a horse.</entry>
+<entry key="unitScout">Scouting specialist: sees two tiles away even without a horse. Exploring lost-city rumors gives better chances of gold or a new colonist and lower risks. Scouting alone does not allow entry into native settlements.</entry>
 <entry key="unitCultivator">Expert pioneer: completes improvements faster and gains more lumber from clearing forest.</entry>
 <entry key="unitVeteran">Veteran: stronger than an ordinary soldier when armed; horses give the mounted combat role.</entry>
 <entry key="unitMissionary">Expert missionary: can establish and contest native missions.</entry>

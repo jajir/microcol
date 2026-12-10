@@ -107,6 +107,7 @@
 	<entry key="nativeAdvisorShowOnMap">Zobrazit na mapě</entry>
 	<entry key="nativeAdvisorUnavailable">Tato osada už na mapě není k dispozici.</entry>
 	<entry key="nativeVisitTitle">Místní sídlo</entry>
+	<entry key="nativeVisitUnavailable">Tato jednotka zde nemá dostupnou akci. Do domorodé osady nelze vstoupit běžným pohybem: misie vyžaduje misionáře a útok bojeschopnou ozbrojenou pozemní jednotku.</entry>
 	<entry key="nativeVisitIntro">Vyberte níže akci. Zavření okna nic nemění a jednotka zůstane na místě.</entry>
 	<entry key="nativeVisitSkillLine">Nabízí výuku: %s.</entry>
 	<entry key="nativeVisitActionScoutChief">Navštívit náčelníka</entry>

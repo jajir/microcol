@@ -52,7 +52,7 @@ public enum Loc implements MessageKeyResource {
     nativeSettlementsNone, nativeAdvisorNations, nativeAdvisorChiefFacts,
     nativeAdvisorChiefNotLearned, nativeAdvisorShowOnMap,
     nativeAdvisorUnavailable, nativeVisitTitle, nativeVisitIntro,
-    nativeVisitSkillLine, nativeVisitActionScoutChief,
+    nativeVisitUnavailable, nativeVisitSkillLine, nativeVisitActionScoutChief,
     nativeVisitActionTeaching, nativeVisitActionTrade, nativeVisitActionTribute,
     nativeVisitActionMission, nativeVisitActionAttack, nativeVisitLine,
     nativeVisitLimitRoleRefused, nativeVisitLimitRelationRefused,
