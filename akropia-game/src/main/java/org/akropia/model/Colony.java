@@ -18,8 +18,11 @@ import org.akropia.model.store.ConstructionPo;
 import org.akropia.model.store.EducationCoursePo;
 import org.akropia.model.turnevent.TurnEventProvider;
 import org.akropia.model.unit.UnitArtillery;
+import org.akropia.model.unit.UnitActionType;
+import org.akropia.model.unit.Ship;
 import org.akropia.model.unit.UnitWithCargo;
 import org.akropia.model.unit.UnitFreeColonist;
+import org.akropia.model.unit.UnitFreeColonist.EquipmentProblem;
 import org.akropia.model.unit.UnitLaborer;
 
 import com.google.common.base.MoreObjects;
@@ -331,7 +334,12 @@ public class Colony {
 
     /** @return skills this registered resident is qualified to teach */
     public List<UnitType> getTeachingSkills(final Unit teacher) {
-        if (!isResident(teacher) || !(teacher instanceof UnitFreeColonist)) {
+        return isResident(teacher) ? qualifiedTeachingSkills(teacher)
+                : List.of();
+    }
+
+    private List<UnitType> qualifiedTeachingSkills(final Unit teacher) {
+        if (!(teacher instanceof UnitFreeColonist)) {
             return List.of();
         }
         final List<UnitType> out = new ArrayList<>();
@@ -479,7 +487,7 @@ public class Colony {
         final int tier = EducationSkills.tier(slot.getConstructionType());
         return tier == 0 || slot.getConstruction().getConstructionSlots()
                 .indexOf(slot) < tier
-                && getTeachingSkills(unit).stream()
+                && qualifiedTeachingSkills(unit).stream()
                         .anyMatch(skill -> EducationSkills.tier(skill) <= tier);
     }
 
@@ -1674,28 +1682,64 @@ public class Colony {
     }
 
     boolean canAcceptWorker(final Unit unit) {
-        if (unit instanceof UnitFreeColonist && unit.isAtCargoSlot()) {
-            return isValid() && unit.getOwner() == owner
-                    && ((AbstractUnit) unit).canDisembarkForColonyWork(this)
-                    && ((UnitFreeColonist) unit).getCarriedEquipment()
-                            .entrySet().stream()
-                            .filter(entry -> entry.getValue() > 0)
-                            .allMatch(entry -> (long) warehouse
-                                    .getGoods(entry.getKey()).getAmount()
-                                    + entry.getValue() <= warehouse
-                                            .getStorageCapacity(entry.getKey())
-                                            .getAmount());
+        return getWorkerAssignmentProblem(unit).isEmpty();
+    }
+
+    Optional<ColonyWorkProblem> getWorkerAssignmentProblem(final Unit unit) {
+        if (!(unit instanceof UnitFreeColonist) || !isValid()
+                || unit.getOwner() != owner || !model.isGameRunning()
+                || model.tryGetUnitById(unit.getId()).orElse(null) != unit) {
+            return Optional.of(ColonyWorkProblem.UNAVAILABLE);
         }
-        if (!canWorkerActHere(unit) || model.hasGoToOrder(unit)) {
-            return false;
+        if (model.getCurrentPlayer() != owner) {
+            return Optional.of(ColonyWorkProblem.WRONG_TURN);
+        }
+        if (model.hasGoToOrder(unit)
+                || unit.getAction().getType() == UnitActionType.sentry
+                || unit.getAction().getType() == UnitActionType.fortify
+                || unit.isAtCargoSlot() && unit.getAction()
+                        .getType() != UnitActionType.noAction) {
+            return Optional.of(ColonyWorkProblem.ACTIVE_ORDER);
         }
         final UnitFreeColonist colonist = (UnitFreeColonist) unit;
-        return (!colonist.isHoldingWeapons() || colonist
-                .getEquipmentProblem(GoodsType.WEAPONS, false).isEmpty())
-                && (!colonist.isHoldingTools() || colonist
-                        .getEquipmentProblem(GoodsType.TOOLS, false).isEmpty())
-                && (!colonist.isMounted() || colonist
-                        .getEquipmentProblem(GoodsType.HORSE, false).isEmpty());
+        if (unit.isAtCargoSlot()) {
+            final Unit carrier = unit.getPlaceCargoSlot().getOwnerUnit();
+            if (carrier instanceof Ship && ((Ship) carrier).isDamaged()) {
+                return Optional.of(ColonyWorkProblem.SHIP_DAMAGED);
+            }
+            if (!carrier.isAtPlaceLocation()
+                    || !carrier.getLocation().equals(getLocation())) {
+                return Optional.of(ColonyWorkProblem.NOT_IN_PORT);
+            }
+            if (!((AbstractUnit) unit).canDisembarkForColonyWork(this)) {
+                return Optional.of(ColonyWorkProblem.UNAVAILABLE);
+            }
+            return colonist.getCarriedEquipment().entrySet().stream()
+                    .filter(entry -> entry.getValue() > 0)
+                    .anyMatch(entry -> (long) warehouse.getGoods(entry.getKey())
+                            .getAmount() + entry.getValue() > warehouse
+                                    .getStorageCapacity(entry.getKey())
+                                    .getAmount()) ? Optional.of(
+                                            ColonyWorkProblem.EQUIPMENT_STORAGE)
+                                            : Optional.empty();
+        }
+        if (!canWorkerActHere(unit)) {
+            return Optional.of(ColonyWorkProblem.UNAVAILABLE);
+        }
+        for (GoodsType equipment : List.of(GoodsType.WEAPONS, GoodsType.TOOLS,
+                GoodsType.HORSE)) {
+            if (colonist.getCarriedEquipment().getOrDefault(equipment, 0) > 0) {
+                final Optional<EquipmentProblem> problem = colonist
+                        .getEquipmentProblem(equipment, false);
+                if (problem.isPresent()) {
+                    return Optional
+                            .of(problem.get() == EquipmentProblem.STORAGE_FULL
+                                    ? ColonyWorkProblem.EQUIPMENT_STORAGE
+                                    : ColonyWorkProblem.EQUIPMENT_LOCATION);
+                }
+            }
+        }
+        return Optional.empty();
     }
 
     /**

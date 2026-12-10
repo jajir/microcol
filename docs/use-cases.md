@@ -1,3 +1,13 @@
+## Přímé pracovní přesuny pasažérů — 10. prosince 2026
+
+UC-025/032 zahrnují přetažení pasažéra z vlastní lodě v přístavu přímo do
+budovy, školy či na pracovní políčko včetně rybolovu, pokud to dovolují
+společná pravidla. Odmítnutí vysvětlí konkrétní překážku a zachová celý stav.
+TC29/F21 TC_13–TC_17 doplňují truhlárnu, plný sklad výstroje, konvertitu a
+nezpůsobilého učitele; TC_10–TC_12 nadále ověřují pracovní pole.
+[Pravidla](gap-analysis.md#workers-on-world-map),
+[přejímka](functional-tests.md#passenger-work-reasons-2026-12-10).
+
 ## UC-006/032: odkrytí okolí pracovníkem — 7. prosince 2026
 
 1. Po přiřazení pracovníka na okolní pole a zavření detailu kolonie se

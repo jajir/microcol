@@ -244,7 +244,7 @@ public class TC_39_F31_shared_colony_fields_test extends AbstractAkropiaTest {
         colony.verifyNumberOfUnitsAtPier(1);
         colony.verifyFieldWorker(0, Location.of(23, 16), 4);
         colony.verifyThatStatusBarContains(
-                "This worker or square is unavailable");
+                "equipment will not fit in the warehouse");
     }
 
     @Test

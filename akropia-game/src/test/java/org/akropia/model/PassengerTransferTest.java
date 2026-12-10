@@ -159,6 +159,9 @@ class PassengerTransferTest {
         final ColonyField field = prepareWorkField(0);
         assertFalse(field.canAccept(passenger(), GoodsType.GRAIN));
         assertTrue(field.isWaitingForMovement(passenger(), GoodsType.GRAIN));
+        assertEquals(ColonyWorkProblem.INSUFFICIENT_MOVEMENT,
+                field.getAssignmentProblem(passenger(), GoodsType.GRAIN)
+                        .orElseThrow());
         unchangedOnRejection(
                 () -> passenger().placeToColonyField(field, GoodsType.GRAIN));
         otherCargoUnchanged();
@@ -190,6 +193,9 @@ class PassengerTransferTest {
     void shipOutsidePortCannotAssignPassengerToColonyWork() {
         final ColonyField field = prepareWorkField(1);
         ship().placeToLocation(WATER);
+        assertEquals(ColonyWorkProblem.NOT_IN_PORT,
+                field.getAssignmentProblem(passenger(), GoodsType.GRAIN)
+                        .orElseThrow());
         assertFalse(field.canAccept(passenger(), GoodsType.GRAIN));
         unchangedOnRejection(
                 () -> passenger().placeToColonyField(field, GoodsType.GRAIN));
@@ -229,11 +235,141 @@ class PassengerTransferTest {
         assertTrue(slot().isEmpty());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = { "LUMBER_MILL", "BLACKSMITHS_HOUSE", "SMALL_WINERY",
+            "WEAVERS_HOUSE", "SMALL_OIL_PRESS", "SMALL_POTTERY", "TOWN_HALL",
+            "CHAPEL" })
+    void passengerCanTakeEveryIndoorProductionFamily(final String building) {
+        final Colony colony = prepareWorkField(0).getColony();
+        final ConstructionSlot job = colony
+                .getConstructionByType(ConstructionType.valueOf(building))
+                .getFirstEmptySlot().orElseThrow();
+        final int shipMovement = ship().getMovementThirds();
+        assertTrue(job.getAssignmentProblem(passenger()).isEmpty());
+        passenger().placeToColonyStructureSlot(job);
+        assertSame(passenger(), job.getUnit());
+        assertTrue(slot().isEmpty());
+        assertEquals(80,
+                colony.getWarehouse().getGoods(GoodsType.TOOLS).getAmount());
+        assertEquals(0, passenger().getMovementThirds());
+        assertEquals(shipMovement, ship().getMovementThirds());
+        reload();
+        assertTrue(passenger().isAtPlaceConstructionSlot());
+        assertEquals(ConstructionType.valueOf(building),
+                passenger().getPlaceConstruction().getConstructionSlot()
+                        .getConstructionType());
+        assertTrue(slot().isEmpty());
+    }
+
+    @Test
+    void passengerJobReportsEquipmentAndOccupiedSlotWithoutMutation() {
+        final Colony colony = prepareWorkField(1).getColony();
+        final ConstructionSlot job = colony
+                .getConstructionByType(ConstructionType.LUMBER_MILL)
+                .getFirstEmptySlot().orElseThrow();
+        colony.getWarehouse().setGoods(Goods.of(GoodsType.TOOLS, 100));
+        assertEquals(ColonyWorkProblem.EQUIPMENT_STORAGE,
+                job.getAssignmentProblem(passenger()).orElseThrow());
+        unchangedOnRejection(() -> passenger().placeToColonyStructureSlot(job));
+        colony.getWarehouse().setGoods(Goods.of(GoodsType.TOOLS, 0));
+        final Unit resident = model.addUnitOutSideColony(colony);
+        resident.placeToColonyStructureSlot(job);
+        assertEquals(ColonyWorkProblem.OCCUPIED,
+                job.getAssignmentProblem(passenger()).orElseThrow());
+        unchangedOnRejection(() -> passenger().placeToColonyStructureSlot(job));
+        otherCargoUnchanged();
+    }
+
+    @Test
+    void convertPassengerCannotManufactureButCanWorkAField() {
+        final ColonyField field = prepareWorkField(1);
+        ((UnitFreeColonist) passenger())
+                .becomeNativeConvert(NativeNation.ARAWAK);
+        final ConstructionSlot job = field.getColony()
+                .getConstructionByType(ConstructionType.LUMBER_MILL)
+                .getFirstEmptySlot().orElseThrow();
+        assertEquals(ColonyWorkProblem.WORK_FORBIDDEN,
+                job.getAssignmentProblem(passenger()).orElseThrow());
+        unchangedOnRejection(() -> passenger().placeToColonyStructureSlot(job));
+        assertTrue(field.getAssignmentProblem(passenger(), GoodsType.GRAIN)
+                .isEmpty());
+        passenger().placeToColonyField(field, GoodsType.GRAIN);
+        assertSame(passenger(), field.getUnit().orElseThrow());
+    }
+
+    @Test
+    void passengerCanTeachOnlyAnEligibleSkill() {
+        prepareWorkField(0);
+        final ConstructionPo school = new ConstructionPo();
+        school.setType(ConstructionType.SCHOOLHOUSE);
+        data.getModel().getColonies().get(0).getConstructions().add(school);
+        model = Model.make(data.getModel(), GameModel.gameOverEvaluators());
+        ConstructionSlot job = model.getColonyAt(PORT).orElseThrow()
+                .getConstructionByType(ConstructionType.SCHOOLHOUSE)
+                .getSlotAt(0);
+        assertEquals(ColonyWorkProblem.TEACHER_UNQUALIFIED,
+                job.getAssignmentProblem(passenger()).orElseThrow());
+        final ConstructionSlot rejectedJob = job;
+        unchangedOnRejection(
+                () -> passenger().placeToColonyStructureSlot(rejectedJob));
+        data.getModel().getUnits().stream().filter(unit -> unit.getId() == 16)
+                .findFirst().orElseThrow().setType(UnitType.EXPERT_FARMER);
+        model = Model.make(data.getModel(), GameModel.gameOverEvaluators());
+        job = model.getColonyAt(PORT).orElseThrow()
+                .getConstructionByType(ConstructionType.SCHOOLHOUSE)
+                .getSlotAt(0);
+        assertTrue(job.getAssignmentProblem(passenger()).isEmpty());
+        passenger().placeToColonyStructureSlot(job);
+        assertSame(passenger(), job.getUnit());
+    }
+
+    @Test
+    void passengerFishingRequiresDockAndMovement() {
+        prepareWorkField(1);
+        final Map<Location, TerrainType> terrain = data.getModel().getMap()
+                .getTerrainMap();
+        final Location fishingAt = PORT.add(Direction.east.getVector());
+        terrain.put(fishingAt, TerrainType.OCEAN);
+        data.getModel().getMap().setTerrainType(terrain);
+        model = Model.make(data.getModel(), GameModel.gameOverEvaluators());
+        ColonyField field = model.getColonyAt(PORT).orElseThrow()
+                .getColonyFieldInDirection(Direction.east);
+        assertEquals(ColonyWorkProblem.MISSING_DOCK,
+                field.getAssignmentProblem(passenger(), GoodsType.GRAIN)
+                        .orElseThrow());
+        final ColonyField rejectedField = field;
+        final String before = snapshot();
+        assertThrows(IllegalArgumentException.class, () -> passenger()
+                .placeToColonyField(rejectedField, GoodsType.GRAIN));
+        assertEquals(before, snapshot());
+        final ConstructionPo dock = new ConstructionPo();
+        dock.setType(ConstructionType.DOCK);
+        dock.setSlots(List.of());
+        data.getModel().getColonies().get(0).getConstructions().add(dock);
+        model = Model.make(data.getModel(), GameModel.gameOverEvaluators());
+        field = model.getColonyAt(PORT).orElseThrow()
+                .getColonyFieldInDirection(Direction.east);
+        ((AbstractUnit) passenger()).setActionPoints(0);
+        assertEquals(ColonyWorkProblem.INSUFFICIENT_MOVEMENT,
+                field.getAssignmentProblem(passenger(), GoodsType.GRAIN)
+                        .orElseThrow());
+        ((AbstractUnit) passenger()).setActionPoints(1);
+        assertTrue(field.getAssignmentProblem(passenger(), GoodsType.GRAIN)
+                .isEmpty());
+        passenger().placeToColonyField(field, GoodsType.GRAIN);
+        assertTrue(passenger().isFishing());
+        assertTrue(slot().isEmpty());
+        assertEquals(0, passenger().getActionPoints());
+    }
+
     @Test
     void partiallySpentPassengerMustAffordTheWholeTerrainCost() {
         final ColonyField field = prepareWorkField(5);
         ((AbstractUnit) passenger()).setMovementThirds(1);
         assertTrue(field.isWaitingForMovement(passenger(), GoodsType.GRAIN));
+        assertEquals(ColonyWorkProblem.INSUFFICIENT_MOVEMENT,
+                field.getAssignmentProblem(passenger(), GoodsType.GRAIN)
+                        .orElseThrow());
         unchangedOnRejection(
                 () -> passenger().placeToColonyField(field, GoodsType.GRAIN));
         otherCargoUnchanged();

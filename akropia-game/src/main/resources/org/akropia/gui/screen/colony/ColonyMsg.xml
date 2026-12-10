@@ -74,7 +74,7 @@
     <entry key="jobWORK_FORBIDDEN">A native convert cannot work in a manufacturing building.</entry>
     <entry key="jobChanged">The worker or job changed. Nothing was assigned. Review the refreshed choices and confirm again or cancel.</entry>
     <entry key="jobNoChoices">No jobs are available for this colonist here.</entry>
-    <entry key="jobDropRejected">This worker cannot take that job now. Check the turn, job availability and equipment storage.</entry>
+    <entry key="jobDropRejected">This worker cannot take that job now.</entry>
     <entry key="fieldMissingDock">Build a dock before assigning fishing work.</entry>
     <entry key="jobOwlContribution">Worker contribution before colony bonuses: %s %s per turn</entry>
     <entry key="clearOpen">Clear specialty…</entry>
@@ -158,4 +158,19 @@
 <entry key="tileLargeRiver">Large river</entry>
 <entry key="tileResource">Resource: %s (included in yields)</entry>
   <entry key="goodsContainerHelp">Transport goods or animals in this container. Drag them into the container to load them. This carrier cannot transport people.</entry>
+    <entry key="workUNAVAILABLE">This worker or destination is no longer available. Reopen the colony and try again.</entry>
+    <entry key="workWRONG_TURN">Wait for your turn before assigning this worker.</entry>
+    <entry key="workACTIVE_ORDER">Cancel the worker’s current order or activate the worker before assigning a job.</entry>
+    <entry key="workNOT_IN_PORT">Bring the ship into this colony before assigning its passengers to work.</entry>
+    <entry key="workSHIP_DAMAGED">Passengers cannot leave a damaged ship. Wait for the ship to be repaired.</entry>
+    <entry key="workEQUIPMENT_STORAGE">The worker’s equipment will not fit in the warehouse. Free storage space before assigning the job.</entry>
+    <entry key="workUNREACHABLE">This worker cannot reach that workplace. Choose a reachable workplace.</entry>
+    <entry key="workOCCUPIED">This workplace is occupied. Choose a free workplace or move its worker first.</entry>
+    <entry key="workWORK_FORBIDDEN">A native convert cannot work in manufacturing. Choose a field or another permitted job.</entry>
+    <entry key="workTEACHER_UNQUALIFIED">This worker cannot teach at this school. Choose a worker with a skill the school can teach.</entry>
+    <entry key="workEQUIPMENT_LOCATION">Bring the worker into the colony to return equipment before taking this job.</entry>
+    <entry key="workFIELD_FOREIGN_UNIT">Another nation’s unit is on this square. Choose a free square.</entry>
+    <entry key="workFIELD_LAND_BLOCKED">Land rights prevent working this square. Choose another square or resolve its ownership first.</entry>
+    <entry key="workFIELD_SETTLEMENT">A colony occupies this square. Choose an unoccupied square.</entry>
+    <entry key="workSCHOOL_CAPACITY">This school has no teaching place available. Move a teacher or upgrade the school.</entry>
 </properties>

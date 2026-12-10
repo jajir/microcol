@@ -264,6 +264,29 @@ public final class PassengerTransferPage extends AbstractScreen {
                 .anyMatch(slot -> slot.getUnit().orElse(null) == unit));
     }
 
+    public void verifyIndoorPassenger(final int unitId,
+            final org.akropia.model.ConstructionType building,
+            final int slotIndex, final int movementThirds,
+            final int warehouseTools) {
+        final UnitFreeColonist unit = (UnitFreeColonist) getModel()
+                .getUnitById(unitId);
+        final org.akropia.model.Colony colony = unit.getWorkingColony()
+                .orElseThrow();
+        assertTrue(unit.isAtPlaceConstructionSlot());
+        final org.akropia.model.ConstructionSlot slot = colony
+                .getConstructionByType(building).getConstructionSlots()
+                .get(slotIndex);
+        assertSame(unit, slot.getUnit());
+        assertSame(slot, unit.getPlaceConstruction().getConstructionSlot());
+        assertEquals(movementThirds, unit.getMovementThirds());
+        assertEquals(0, unit.getTools());
+        assertEquals(warehouseTools,
+                colony.getWarehouse().getGoods(GoodsType.TOOLS).getAmount());
+        assertFalse(((UnitWithCargo) getModel().getUnitById(3)).getCargo()
+                .getSlots().stream()
+                .anyMatch(hold -> hold.getUnit().orElse(null) == unit));
+    }
+
     public void verifyShip(Location location, int moves) {
         Unit ship = getModel().getUnitById(3);
         assertTrue(ship.isAtPlaceLocation());

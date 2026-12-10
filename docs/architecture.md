@@ -1,3 +1,15 @@
+## Důvody odmítnutí práce z lodě — 10. prosince 2026
+
+`model.ColonyWorkProblem` pojmenovává důvod odmítnutí pracovního přesunu.
+`Colony` vlastní způsobilost pracovníka a vrácení výstroje;
+`ConstructionSlot` a `ColonyField` přidávají podmínky konkrétního místa.
+Způsobilost učitele se ověřuje i před vystoupením z lodě; dotazy na výukové
+kurzy nadále vyžadují skutečné obyvatele kolonie.
+Dotazy `canAccept` i zobrazené důvody používají stejnou kontrolu.
+`gui.screen.colony` pouze překládá výsledek; nepřebírá pravidla pohybu,
+profese ani skladové kapacity. Odpovědnosti balíčků se nemění.
+[Přejímka](functional-tests.md#passenger-work-reasons-2026-12-10).
+
 ## Identita pojmenovaných jednotek — 6. prosince 2026
 
 `model.UnitNames` vlastní oba katalogy, výběr volného jména a validaci textu

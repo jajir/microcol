@@ -1,3 +1,108 @@
+<a id="passenger-work-reasons-2026-12-10"></a>
+## Passenger workplace assignment and rejection reasons — 2026-12-10
+
+1. UC-025/032 retain the direct same-port passenger transfer introduced on
+   7 December. Shared model queries now distinguish destination, worker,
+   equipment, movement, profession and teaching restrictions. GUI building
+   and field drops translate the result instead of inventing a stale offer.
+2. `PassengerTransferTest` covers basic indoor jobs, persistence, full equipment
+   storage, occupied jobs, convert restrictions, qualified teaching and fishing
+   with dock/movement prerequisites. TC29/F21 TC_13–TC_17 add real cargo-to-building
+   gestures, third carpenter slot and Continue, unchanged-state storage and
+   teaching rejection and successful teacher arrival, and a convert's refusal
+   followed by permitted chapel work. The carpenter scenario checks hammer
+   production and subsequent rejection when all three jobs are occupied.
+   TC_10–TC_12 retain field transfer and failure checks; TC39/F31 checks the
+   neighboring field/equipment behavior with the updated reason.
+3. The user's `konec4.akropia` was inspected without modification. In an isolated
+   in-memory diagnostic, local model classes dated 6 December refused Aspasios
+   (135) directly from Agave (1) into Emporion's free carpenter slot; landing
+   first succeeded. Compiling the current three affected model classes into
+   `/tmp/akropia-cargo-analysis.keGfcx/current` made the direct assignment succeed.
+   The archive records only `0.7.0-SNAPSHOT`, so it does not identify the user's
+   executable commit. No game distribution was inspected or published.
+4. First model attempt `20261210T072619Z-753dd7f03072` (PID 86274,
+   timeout 600 s) failed during compilation after 22.420 s, before tests:
+   the new equipment query lacked the nested `EquipmentProblem` import.
+   Corrected the import; retained evidence in `target/verification/run-hnq0mpfg/`.
+   Model retry `20261210T072800Z-e5d47f947977` (PID 86364, timeout 600 s)
+   ran all **4,998 tests** in 160.819 s: **2 failures, 0 errors, 0 skips**,
+   under `target/verification/run-9g4q93k2/`. Both failures were new scenarios:
+   teaching eligibility still required residency, and the missing-dock test
+   expected `IllegalStateException` instead of the model's `IllegalArgumentException`.
+   Teaching qualification is now reused before residency while education-course
+   queries retain their resident requirement. Corrected the test expectation;
+   added TC29 TC_17 for an eligible teacher arriving directly from the hold.
+   Model retry `20261210T073235Z-4351956be040` (PID 87372, timeout 600 s)
+   stopped after about 70 s when the host disk filled: `summary.tmp` could not
+   be written, and supervisor result/notification files are absent. Tests had
+   started: 96 partial reports contain 1,646 tests, 0 failures, 72 errors and
+   0 skips. Seventy-one errors could not create JUnit temp directories on the
+   container's read-only filesystem; one could not remove a temp directory.
+   Reports are incomplete and this attempt is not accepted.
+   Docker subsequently reported that its engine could not continue because
+   `log/vm/init.log` could not be written. The missing callback was diagnosed
+   from the saved command and Docker backend logs on the user's status request.
+   The three failed attempts' source copies were archived with verified hashes;
+   the second and third use a checked delta against the first archive. Logs and
+   reports remain at their original paths. Identical large files in completed
+   verification snapshots were replaced with byte-verified APFS copy-on-write
+   clones, retaining contents and paths while freeing disk space. This shared
+   5,406,825,124 duplicate bytes across 6,946 files and left approximately
+   6.2 GiB free; the operation log is `target/passenger-work-reasons/apfs-dedup.log`.
+   Docker's ordinary restart timed out after 60 s; TERM stopped its application
+   processes except the unresponsive backend PID 2746, which required KILL.
+   After a fresh start, `docker info` succeeded in 1.183 s and the owned-container
+   query in 0.016 s returned no containers. This proves readiness for the retry,
+   not permanent recovery. Fresh model retry `20261210T083816Z-7e443440dd0a`
+   (PID 12956, timeout 600 s) passed in **154.912 s** with no lock wait or
+   cleanup errors: **4,998 tests in 400 complete XML reports, zero failures,
+   errors or skips**, under `target/verification/run-uxe2kvfl/`. All ten changed
+   game source/resource/test hashes match the accepted snapshot.
+5. The updated model also passed the same isolated diagnostic over the user's
+   untouched save: Aspasios left the hold and occupied the free carpenter slot.
+   Evidence: `target/passenger-work-reasons/user-save.log`. Shared Eclipse
+   formatting was applied. Fourteen documentation consistency checks, the name
+   audit and strict MkDocs passed before this evidence update. Further acceptance
+   results will be recorded after inspection.
+6. Targeted Docker/Xvfb attempt `20261210T084118Z-dbae1ed42c3b` (PID 13693,
+   timeout 1,200 s) selects all TC29/F21, TC39/F31, TC40/F32 and TC68/F59 cases,
+   plus `PageVerificationContractTest`. This checks passenger gestures, shared
+   fields, other job choices and education together. It completed in 631.247 s:
+   **57 tests, 0 failures, 3 errors, 0 skips**, under `target/docker-ui/run-Zv4Kyh/`.
+   TC39 (13), TC40 (15), TC68 (9) and the page contract (3) passed. TC29's new
+   TC_13/15/17 had already moved their workers into buildings, but the new
+   `verifyIndoorPassenger` helper wrongly reused a map-location check. The model
+   correctly rejects `getLocation()` for a worker inside a building. The helper
+   now checks the actual construction slot, movement, returned equipment and
+   cleared cargo directly, preserving all gameplay assertions.
+7. Passenger/UI-contract retry `20261210T085259Z-39392d0d97fb` (PID 14237,
+   timeout 900 s) reruns all 17 TC29 cases and all three page-contract checks.
+   The game sources and the passing TC39/40/68 selections are unchanged, so their
+   complete zero-failure reports are retained. The model phase remains applicable;
+   only the new passenger verification helper changed. The retry passed in
+   **201.214 s** with no lock wait or cleanup errors: **20 tests in two fresh
+   XML reports, zero failures/errors/skips**, under `target/docker-ui/run-Q2Hzmc/`.
+   Together with the three unchanged passing classes, the accepted targeted
+   selection contains **57 tests in five zero-failure reports** (54 player
+   scenarios and three page-contract checks). The earlier failed TC29 report
+   remains failed and is not included in that accepted selection.
+8. Smoke attempt `20261210T085646Z-121dc87573aa` (PID 14665, supervisor timeout
+   480 s) passed **24 smoke/support tests in 14 fresh XML reports, zero failures,
+   errors or skips**, under `target/verification/run-aglbth7b/`. Total execution,
+   preparation and cleanup took **284.791 s**, within the **420-second budget**,
+   with no lock wait or cleanup errors. All 14 changed executable source/resource
+   hashes match the smoke snapshot and `target/passenger-work-reasons/source-sha256.json`;
+   all ten game hashes also match the accepted model snapshot.
+9. Final review checked destination selection, shared pre-mutation validation,
+   equipment return, unchanged ship movement, school qualification before
+   residency, specific refusal text and the full-building fallback. Shared
+   Eclipse formatting was applied to all 12 changed Java files. Fourteen
+   documentation consistency tests, the naming audit and strict MkDocs passed;
+   final logs are under `target/passenger-work-reasons/`. Local acceptance is
+   complete. The user's save and unrelated `work/` files remain untouched.
+   No remote CI, Pages or game-distribution publication was inspected or claimed.
+
 <a id="colony-worker-fog-2026-12-07"></a>
 ## Hranice průzkumu po přiřazení pracovníka — 7. prosince 2026
 

@@ -1,18 +1,24 @@
-## Práce přímo z lodě — 7. prosince 2026
+## Práce přímo z lodě — doplnění 10. prosince 2026
 
 1. Hráč v detailu kolonie vybere vlastní loď v jejím přístavu a přetáhne
-   konkrétního pasažéra z nákladového prostoru na volné pracovní pole.
-   Samostatné přetažení na břeh není potřeba. Podmínky a cenu vlastní
+   konkrétního pasažéra z nákladového prostoru na dostupné pracovní místo
+   v budově nebo v okolí města, včetně rybolovu. Samostatné přetažení na břeh
+   není potřeba. Podmínky a cenu vlastní
    [společné pravidlo](gap-analysis.md#workers-on-world-map).
-2. Po úspěchu se uvolní nákladový prostor, pracovník se objeví na poli
-   a aktualizují se zásoby i produkce. Body lodě zůstávají stejné.
-   Předčasné ukončení tahu ani potvrzovací dialog úspěch nevyžaduje.
-3. Nedostupné pole, nedostatek pohybu nebo prostoru pro vybavení přesun
-   odmítnou s vysvětlením; pracovník zůstane na lodi. Zrušení případné otázky
-   na domorodou půdu rovněž nic nepřesune.
-4. Jde o implementovanou cestu ověřovanou automatizovanými testy, nikoli
-   o pozorování hráčské studie. Skutečné výsledky jsou v
-   [lokální přejímce](functional-tests.md#passenger-colony-work-2026-12-07).
+2. Budova využije volné místo; plná budova vysvětlí obsazenost. Přesun do
+   budovy na stejném políčku nevyžaduje pohybové body. Pole zachovávají cenu
+   pohybu, práva k půdě, omezení produkce a u rybolovu požadavek na dok.
+   Škola přijímá pouze způsobilého učitele; konvertita nesmí do výroby.
+3. Odmítnutí ukáže důvod z modelu a další krok: například uvolnit sklad pro
+   výstroj, zvolit volné místo, aktivovat pracovníka nebo počkat na pohyb.
+   Obecná hláška nesmí vydávat změnu nabídky za zjištěnou příčinu odmítnutí.
+   Zrušení otázky na půdu ani odmítnutý přesun neodeberou pracovníka z lodi
+   a nevrátí část výstroje do skladu.
+4. Po úspěchu se uvolní nákladový prostor, pracovník se objeví na cílovém
+   místě a aktualizují se zásoby i produkce. Body lodě zůstávají stejné.
+   Původní přejímka je v [evidenci z 7. prosince](functional-tests.md#passenger-colony-work-2026-12-07);
+   rozšíření a jeho aktuální stav v [nové evidenci](functional-tests.md#passenger-work-reasons-2026-12-10).
+   Automatizované scénáře nejsou náhradou hráčské studie.
 
 <a id="menu-focus-2026-12-06"></a>
 ## Neutrální fokus úvodního menu — 6. prosince 2026

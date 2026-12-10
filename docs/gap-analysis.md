@@ -2137,6 +2137,19 @@ carried equipment once and frees its hold. The shared indoor-work path likewise
 uses the free same-port transfer. Arrival alone still leaves passengers aboard.
 [Local acceptance](functional-tests.md#passenger-colony-work-2026-12-07).
 
+**All colony workplaces and rejection reasons, agreed 2026-12-10:** the same
+cargo-to-work gesture applies to available indoor jobs, eligible teaching and
+outdoor production including fishing. Existing profession, dock, movement,
+land and equipment rules still apply. The model supplies the actual rejection
+reason before any transfer; the UI explains that reason and the next step
+instead of claiming that the worker or job changed. A full building is an
+explainable refused destination. The source of the reported Emporion failure
+was reproduced with older local model classes; the current model accepted the
+same saved passenger directly into the carpenter job. This is model evidence,
+not confirmation of the user's executable revision or a published update.
+[Implementation and acceptance](functional-tests.md#passenger-work-reasons-2026-12-10).
+
+
 ## Colony workers on the world map
 
 1. **Agreed future behavior, corrected 2026-11-03:** [R-0405](requirements/done/R-0405.md) is being refined, not implemented. Outdoor workers are visible/selectable on their actual world squares with land-work commands on the map and in the colony; fishing uses the colony controls described in item 8. Indoor building workers and the internal garrison remain inside the colony view; genuinely outside units appear on the map/Outside colony.

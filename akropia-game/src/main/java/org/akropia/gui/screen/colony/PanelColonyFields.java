@@ -446,21 +446,8 @@ public final class PanelColonyFields implements JavaFxComponent {
     }
 
     private ColonyMsg dropProblem(final ColonyField field, final Unit unit) {
-        if (field.isWaitingForMovement(unit, defaultGoods(field))) {
-            return ColonyMsg.fieldInsufficientMovement;
-        }
-        if (!field.isValid()) {
-            return ColonyMsg.fieldChanged;
-        }
-        if (field.isMissingDock()) {
-            return ColonyMsg.fieldMissingDock;
-        }
-        if (field.isWorkedByAnotherColony()) {
-            return ColonyMsg.fieldWorked;
-        }
-        return !field.canProduce(defaultGoods(field))
-                ? ColonyMsg.fieldCannotProduce
-                : ColonyMsg.fieldChanged;
+        return ColonyMsg.forWorkProblem(
+                field.getAssignmentProblem(unit, defaultGoods(field)));
     }
 
     private void afterDrag(final DragEvent event, final Runnable action) {

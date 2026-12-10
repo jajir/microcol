@@ -60,25 +60,52 @@ public final class ColonyField {
     }
 
     public boolean canAccept(final Unit unit, final GoodsType goodsType) {
-        return canAssignWorker(unit, goodsType) && ((AbstractUnit) unit)
-                .colonyTransferCost(colony, getLocation()) >= 0;
+        return getAssignmentProblem(unit, goodsType).isEmpty();
     }
 
     /** Whether movement alone prevents assigning this worker to this field. */
     public boolean isWaitingForMovement(final Unit unit,
             final GoodsType goodsType) {
-        return canAssignWorker(unit, goodsType)
-                && ((AbstractUnit) unit).colonyTransferCost(colony,
-                        getLocation()) == AbstractUnit.COLONY_TRANSFER_INSUFFICIENT_MOVEMENT;
+        return getAssignmentProblem(unit, goodsType)
+                .orElse(null) == ColonyWorkProblem.INSUFFICIENT_MOVEMENT;
     }
 
-    private boolean canAssignWorker(final Unit unit,
+    public Optional<ColonyWorkProblem> getAssignmentProblem(final Unit unit,
             final GoodsType goodsType) {
-        return isValid() && colony.getColonyFields().contains(this)
-                && goodsType != null && isEmpty() && canProduce(goodsType)
-                && model.isColonyFieldAvailable(colony.getOwner(),
-                        getLocation())
-                && colony.canAcceptWorker(unit);
+        if (!isValid() || !colony.getColonyFields().contains(this)) {
+            return Optional.of(ColonyWorkProblem.UNAVAILABLE);
+        }
+        if (!isEmpty()) {
+            return Optional.of(ColonyWorkProblem.OCCUPIED);
+        }
+        if (isWorkedByAnotherColony()) {
+            return Optional.of(ColonyWorkProblem.OTHER_COLONY);
+        }
+        if (isMissingDock()) {
+            return Optional.of(ColonyWorkProblem.MISSING_DOCK);
+        }
+        if (goodsType == null || !canProduce(goodsType)) {
+            return Optional.of(ColonyWorkProblem.CANNOT_PRODUCE);
+        }
+        if (!model.isColonyFieldAvailable(colony.getOwner(), getLocation())) {
+            return Optional.of(model.getColonyAt(getLocation()).isPresent()
+                    ? ColonyWorkProblem.FIELD_SETTLEMENT
+                    : model.getUnitsAt(getLocation()).stream().anyMatch(
+                            other -> other.getOwner() != colony.getOwner())
+                                    ? ColonyWorkProblem.FIELD_FOREIGN_UNIT
+                                    : ColonyWorkProblem.FIELD_LAND_BLOCKED);
+        }
+        final Optional<ColonyWorkProblem> workerProblem = colony
+                .getWorkerAssignmentProblem(unit);
+        if (workerProblem.isPresent()) {
+            return workerProblem;
+        }
+        final int cost = ((AbstractUnit) unit).colonyTransferCost(colony,
+                getLocation());
+        return cost == AbstractUnit.COLONY_TRANSFER_INSUFFICIENT_MOVEMENT
+                ? Optional.of(ColonyWorkProblem.INSUFFICIENT_MOVEMENT)
+                : cost < 0 ? Optional.of(ColonyWorkProblem.UNREACHABLE)
+                        : Optional.empty();
     }
 
     private boolean canWorkerActHere(final Unit unit) {

@@ -147,7 +147,9 @@ abstract class AbstractPanelConstructionWithSlots
 
     private Optional<ConstructionSlot> dropTarget(final Point point) {
         return findConstructionSlot(point).filter(ConstructionSlot::isEmpty)
-                .or(() -> getConstruction().getFirstEmptySlot());
+                .or(() -> getConstruction().getFirstEmptySlot())
+                .or(() -> getConstruction().getConstructionSlots().stream()
+                        .findFirst());
     }
 
     private void onDragDropped(final DragEvent event) {
@@ -168,12 +170,10 @@ abstract class AbstractPanelConstructionWithSlots
                         event.setDropCompleted(true);
                     } catch (IllegalStateException
                             | IllegalArgumentException rejected) {
-                        final Colony colony = getConstruction().getColony();
-                        final ColonyMsg reason = unit
-                                .isColonyTransferWaitingForMovement(colony,
-                                        colony.getLocation())
-                                                ? ColonyMsg.fieldInsufficientMovement
-                                                : ColonyMsg.jobChanged;
+                        final ColonyMsg reason = target
+                                .map(slot -> ColonyMsg.forWorkProblem(
+                                        slot.getAssignmentProblem(unit)))
+                                .orElse(ColonyMsg.workUNAVAILABLE);
                         ColonyWorkDropRejectedEvent.afterDrag(event,
                                 getEventBus(), reason);
                     }
@@ -203,7 +203,12 @@ abstract class AbstractPanelConstructionWithSlots
                         .tryReadUnit((unit, transferFrom) -> {
                             // Accept the gesture so a refused release can
                             // explain why.
-                            offeredDropSlot = slot;
+                            offeredDropSlot = slot.canAccept(unit) ? slot
+                                    : getConstruction().getConstructionSlots()
+                                            .stream()
+                                            .filter(candidate -> candidate
+                                                    .canAccept(unit))
+                                            .findFirst().orElse(slot);
                             event.acceptTransferModes(TransferMode.MOVE);
                         }));
         event.consume();

@@ -74,7 +74,7 @@
     <entry key="jobWORK_FORBIDDEN">Místní konvertita nemůže pracovat ve výrobní budově.</entry>
     <entry key="jobChanged">Pracovník nebo pracovní místo se změnili. Práce nebyla přidělena. Zkontrolujte obnovené možnosti a znovu potvrďte nebo zrušte výběr.</entry>
     <entry key="jobNoChoices">Pro tohoto kolonistu zde není dostupná žádná práce.</entry>
-    <entry key="jobDropRejected">Tento pracovník nyní nemůže přijmout danou práci. Zkontrolujte tah, dostupnost místa a prostor pro vybavení ve skladu.</entry>
+    <entry key="jobDropRejected">Pracovník nyní nemůže přijmout tuto práci.</entry>
     <entry key="fieldMissingDock">Před přidělením rybolovu postavte dok.</entry>
     <entry key="jobOwlContribution">Příspěvek pracovníka před bonusy kolonie: %s %s za tah</entry>
     <entry key="clearOpen">Zrušit specializaci…</entry>
@@ -158,4 +158,19 @@
 <entry key="tileLargeRiver">Velká řeka</entry>
 <entry key="tileResource">Surovinový bonus: %s (zahrnut ve výnosech)</entry>
   <entry key="goodsContainerHelp">V tomto kontejneru můžete převážet zboží nebo zvířata. Náklad do něj přetáhněte. Tento přepravce nemůže převážet lidi.</entry>
+    <entry key="workUNAVAILABLE">Pracovník nebo cílové místo již nejsou dostupní. Znovu otevřete kolonii a zkuste to znovu.</entry>
+    <entry key="workWRONG_TURN">S přidělením pracovníka počkejte na svůj tah.</entry>
+    <entry key="workACTIVE_ORDER">Před přidělením práce zrušte aktuální rozkaz pracovníka nebo pracovníka aktivujte.</entry>
+    <entry key="workNOT_IN_PORT">Nejprve přiveďte loď do této kolonie, potom přidělte jejím pasažérům práci.</entry>
+    <entry key="workSHIP_DAMAGED">Pasažéři nemohou opustit poškozenou loď. Počkejte na její opravu.</entry>
+    <entry key="workEQUIPMENT_STORAGE">Pracovníkova výstroj se nevejde do skladu. Před přidělením práce uvolněte místo ve skladu.</entry>
+    <entry key="workUNREACHABLE">Pracovník se na toto pracovní místo nemůže dostat. Vyberte dostupné místo.</entry>
+    <entry key="workOCCUPIED">Toto pracovní místo je obsazené. Vyberte volné místo nebo nejprve přesuňte jeho pracovníka.</entry>
+    <entry key="workWORK_FORBIDDEN">Domorodý konvertita nemůže pracovat ve výrobě. Vyberte pole nebo jinou povolenou práci.</entry>
+    <entry key="workTEACHER_UNQUALIFIED">Tento pracovník nemůže v této škole učit. Vyberte pracovníka s odborností, kterou škola umožňuje vyučovat.</entry>
+    <entry key="workEQUIPMENT_LOCATION">Přiveďte pracovníka do kolonie, aby mohl před nástupem do práce odevzdat výstroj.</entry>
+    <entry key="workFIELD_FOREIGN_UNIT">Na políčku stojí jednotka jiného národa. Vyberte volné políčko.</entry>
+    <entry key="workFIELD_LAND_BLOCKED">Práva k půdě neumožňují na tomto políčku pracovat. Vyberte jiné políčko nebo nejprve vyřešte jeho vlastnictví.</entry>
+    <entry key="workFIELD_SETTLEMENT">Na políčku stojí kolonie. Vyberte políčko bez kolonie.</entry>
+    <entry key="workSCHOOL_CAPACITY">Tato škola nemá volné učitelské místo. Přesuňte učitele nebo školu vylepšete.</entry>
 </properties>

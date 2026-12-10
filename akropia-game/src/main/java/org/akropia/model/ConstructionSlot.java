@@ -1,5 +1,7 @@
 package org.akropia.model;
 
+import java.util.Optional;
+
 import org.akropia.model.store.ConstructionSlotPo;
 import org.akropia.model.unit.UnitFreeColonist;
 
@@ -235,14 +237,39 @@ public class ConstructionSlot {
     }
 
     public boolean canAccept(final Unit unit) {
-        return isValid()
-                && getColony().getConstructions().contains(construction)
-                && construction.getConstructionSlots().contains(this)
-                && isEmpty() && getColony().canAcceptWorker(unit)
-                && ((AbstractUnit) unit).colonyTransferCost(getColony(),
-                        getColony().getLocation()) >= 0
-                && getColony().canAcceptSchoolTeacher(this, unit)
-                && isWorkAllowed(unit, getConstructionType());
+        return getAssignmentProblem(unit).isEmpty();
+    }
+
+    public Optional<ColonyWorkProblem> getAssignmentProblem(final Unit unit) {
+        if (!isValid() || !getColony().getConstructions().contains(construction)
+                || !construction.getConstructionSlots().contains(this)) {
+            return Optional.of(ColonyWorkProblem.UNAVAILABLE);
+        }
+        if (!isEmpty()) {
+            return Optional.of(ColonyWorkProblem.OCCUPIED);
+        }
+        final Optional<ColonyWorkProblem> workerProblem = getColony()
+                .getWorkerAssignmentProblem(unit);
+        if (workerProblem.isPresent()) {
+            return workerProblem;
+        }
+        if (!isWorkAllowed(unit, getConstructionType())) {
+            return Optional.of(ColonyWorkProblem.WORK_FORBIDDEN);
+        }
+        final int schoolTier = EducationSkills.tier(getConstructionType());
+        if (schoolTier > 0 && construction.getConstructionSlots()
+                .indexOf(this) >= schoolTier) {
+            return Optional.of(ColonyWorkProblem.SCHOOL_CAPACITY);
+        }
+        if (!getColony().canAcceptSchoolTeacher(this, unit)) {
+            return Optional.of(ColonyWorkProblem.TEACHER_UNQUALIFIED);
+        }
+        final int cost = ((AbstractUnit) unit).colonyTransferCost(getColony(),
+                getColony().getLocation());
+        return cost == AbstractUnit.COLONY_TRANSFER_INSUFFICIENT_MOVEMENT
+                ? Optional.of(ColonyWorkProblem.INSUFFICIENT_MOVEMENT)
+                : cost < 0 ? Optional.of(ColonyWorkProblem.UNREACHABLE)
+                        : Optional.empty();
     }
 
     /**

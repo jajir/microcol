@@ -6,6 +6,11 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.akropia.model.Location;
+import org.akropia.model.ConstructionType;
+import org.akropia.model.Goods;
+import org.akropia.model.GoodsType;
+import org.akropia.page.ColonyJobPage;
+import org.akropia.page.DialogMessagePage;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.ColonyScreen;
 import org.akropia.page.EuropePortScreen;
@@ -553,7 +558,7 @@ public class TC_29_F21_passenger_transfer_test extends AbstractAkropiaTest {
 
         // No unloading, equipment return or movement occurs on an occupied
         // drop.
-        colony.verifyRejectedWorkerDrop("Cannot move worker here");
+        colony.verifyRejectedWorkerDrop("This workplace is occupied");
         org.akropia.page.DialogMessagePage.of(getContext()).close();
         passengers.verifyAboard(4, 1, 1, 80);
         passengers.verifyAboard(5, 2, 5, 0);
@@ -563,8 +568,207 @@ public class TC_29_F21_passenger_transfer_test extends AbstractAkropiaTest {
         colony.close();
     }
 
+    @Test
+    @Tag("local")
+    void TC_13_passenger_takes_third_carpenter_job_without_movement_and_survives_continue()
+            throws Exception {
+        // Two carpenters leave one free job; the exhausted passenger still has
+        // tools.
+        final com.google.gson.JsonObject saved = colonyWorkFixture(0);
+        final com.google.gson.JsonObject town = saved.getAsJsonObject("model")
+                .getAsJsonArray("colonies").get(0).getAsJsonObject();
+        town.getAsJsonObject("colonyWarehouse").addProperty("LUMBER", 60);
+        for (com.google.gson.JsonElement item : town
+                .getAsJsonArray("colonyFields")) {
+            item.getAsJsonObject().remove("workerId");
+            item.getAsJsonObject().remove("producedGoodsType");
+        }
+        for (com.google.gson.JsonElement item : town
+                .getAsJsonArray("constructions")) {
+            final com.google.gson.JsonObject building = item.getAsJsonObject();
+            if (building.get("type").getAsString().equals("CARPENTERS_STAND")) {
+                building.getAsJsonArray("slots").get(0).getAsJsonObject()
+                        .addProperty("workerId", 0);
+                building.getAsJsonArray("slots").get(1).getAsJsonObject()
+                        .addProperty("workerId", 1);
+            }
+        }
+        for (com.google.gson.JsonElement item : saved.getAsJsonObject("model")
+                .getAsJsonArray("units")) {
+            final com.google.gson.JsonObject unit = item.getAsJsonObject();
+            if (unit.get("id").getAsInt() == 0
+                    || unit.get("id").getAsInt() == 1) {
+                unit.remove("placeColonyField");
+                unit.add("placeConstructionSlot",
+                        new com.google.gson.JsonObject());
+            }
+        }
+        useFixture(saved);
+        GamePage game = WelcomePage.of(getContext()).loadGame();
+        final ColonyScreen colony = game.openColonyAt(Location.of(24, 16),
+                "New Amsterdam");
+        final PassengerTransferPage passengers = new PassengerTransferPage(
+                getContext());
+        colony.selectShipInPort(3);
+
+        // Drop from the hold onto the carpenter building, without a separate
+        // landing.
+        colony.dragPassengerToBuilding(1, "id_carpenter");
+        passengers.verifyIndoorPassenger(4, ConstructionType.CARPENTERS_STAND,
+                2, 0, 80);
+        passengers.verifyCargoSlotEmpty(3, 1);
+        passengers.verifyAboard(5, 2, 5, 0);
+        passengers.verifyShip(Location.of(24, 16), 6);
+        colony.verifyWarehouseGoods(Goods.of(GoodsType.LUMBER, 60));
+        colony.verifyThatProductionIs(GoodsType.HAMMERS, 9);
+
+        // The now full building explains refusal and leaves the other passenger
+        // aboard.
+        final ColonyJobPage jobs = new ColonyJobPage(getContext());
+        jobs.rememberWorld();
+        colony.dragPassengerToBuilding(2, "id_carpenter");
+        colony.verifyRejectedWorkerDrop("This workplace is occupied");
+        DialogMessagePage.of(getContext()).close();
+        jobs.verifyWorldUnchanged();
+        passengers.verifyAboard(5, 2, 5, 0);
+
+        // Continue preserves the third worker and returns the equipment only
+        // once.
+        game = colony.close();
+        game.exitToMenu();
+        new FreePlayAuditPage(getContext()).continueGame();
+        passengers.verifyIndoorPassenger(4, ConstructionType.CARPENTERS_STAND,
+                2, 0, 80);
+        passengers.verifyCargoSlotEmpty(3, 1);
+    }
+
+    @Test
+    @Tag("local")
+    void TC_14_full_equipment_storage_explains_rejection_and_preserves_everything()
+            throws Exception {
+        final com.google.gson.JsonObject saved = colonyWorkFixture(3);
+        saved.getAsJsonObject("model").getAsJsonArray("colonies").get(0)
+                .getAsJsonObject().getAsJsonObject("colonyWarehouse")
+                .addProperty("TOOLS", 100);
+        useFixture(saved);
+        final ColonyScreen colony = WelcomePage.of(getContext()).loadGame()
+                .openColonyAt(Location.of(24, 16), "New Amsterdam");
+        colony.selectShipInPort(3);
+        final ColonyJobPage jobs = new ColonyJobPage(getContext());
+        jobs.rememberWorld();
+
+        // Returning the passenger's tools would overflow the warehouse.
+        colony.dragPassengerToBuilding(1, "id_carpenter");
+        colony.verifyRejectedWorkerDrop(
+                "equipment will not fit in the warehouse");
+        DialogMessagePage.of(getContext()).close();
+        jobs.verifyWorldUnchanged();
+        new PassengerTransferPage(getContext()).verifyAboard(4, 1, 1, 80);
+        colony.close();
+    }
+
+    @Test
+    @Tag("local")
+    void TC_15_convert_passenger_gets_a_manufacturing_reason_and_can_join_chapel()
+            throws Exception {
+        final com.google.gson.JsonObject saved = colonyWorkFixture(3);
+        for (com.google.gson.JsonElement item : saved.getAsJsonObject("model")
+                .getAsJsonArray("units")) {
+            final com.google.gson.JsonObject unit = item.getAsJsonObject();
+            if (unit.get("id").getAsInt() == 4) {
+                unit.addProperty("nativeConvert", true);
+                unit.addProperty("nativeConvertNation", "ARAWAK");
+                unit.addProperty("nativeConvertUnassignedUpdates", 0);
+            }
+        }
+        useFixture(saved);
+        final ColonyScreen colony = WelcomePage.of(getContext()).loadGame()
+                .openColonyAt(Location.of(24, 16), "New Amsterdam");
+        colony.selectShipInPort(3);
+        final ColonyJobPage jobs = new ColonyJobPage(getContext());
+        jobs.rememberWorld();
+
+        // A convert cannot manufacture, but the rejected gesture returns no
+        // equipment.
+        colony.dragPassengerToBuilding(1, "id_carpenter");
+        colony.verifyRejectedWorkerDrop(
+                "A native convert cannot work in manufacturing");
+        DialogMessagePage.of(getContext()).close();
+        jobs.verifyWorldUnchanged();
+
+        // The same passenger can take a permitted job directly from the hold.
+        colony.dragPassengerToBuilding(1, "id_church");
+        new PassengerTransferPage(getContext()).verifyIndoorPassenger(4,
+                ConstructionType.CHAPEL, 0, 3, 80);
+        colony.close();
+    }
+
+    @Test
+    @Tag("local")
+    void TC_16_unqualified_passenger_gets_a_school_reason_without_leaving_ship()
+            throws Exception {
+        final com.google.gson.JsonObject saved = colonyWorkFixture(3);
+        saved.getAsJsonObject("model").getAsJsonArray("colonies").get(0)
+                .getAsJsonObject().getAsJsonArray("constructions")
+                .add(com.google.gson.JsonParser.parseString(
+                        "{\"type\":\"SCHOOLHOUSE\",\"slots\":[{},{},{}]}"));
+        useFixture(saved);
+        final ColonyScreen colony = WelcomePage.of(getContext()).loadGame()
+                .openColonyAt(Location.of(24, 16), "New Amsterdam");
+        colony.selectShipInPort(3);
+        final ColonyJobPage jobs = new ColonyJobPage(getContext());
+        jobs.rememberWorld();
+
+        // An ordinary colonist has no eligible teaching skill.
+        colony.dragPassengerToBuilding(1, "id_school");
+        colony.verifyRejectedWorkerDrop(
+                "This worker cannot teach at this school");
+        DialogMessagePage.of(getContext()).close();
+        jobs.verifyWorldUnchanged();
+        colony.close();
+    }
+
+    @Test
+    @Tag("local")
+    void TC_17_qualified_passenger_can_teach_directly_from_the_hold()
+            throws Exception {
+        final com.google.gson.JsonObject saved = colonyWorkFixture(0);
+        saved.getAsJsonObject("model").getAsJsonArray("colonies").get(0)
+                .getAsJsonObject().getAsJsonArray("constructions")
+                .add(com.google.gson.JsonParser.parseString(
+                        "{\"type\":\"SCHOOLHOUSE\",\"slots\":[{},{},{}]}"));
+        for (com.google.gson.JsonElement item : saved.getAsJsonObject("model")
+                .getAsJsonArray("units")) {
+            final com.google.gson.JsonObject unit = item.getAsJsonObject();
+            if (unit.get("id").getAsInt() == 4) {
+                unit.addProperty("type", "EXPERT_FARMER");
+            }
+        }
+        useFixture(saved);
+        final ColonyScreen colony = WelcomePage.of(getContext()).loadGame()
+                .openColonyAt(Location.of(24, 16), "New Amsterdam");
+        colony.selectShipInPort(3);
+
+        // The farmer's skill qualifies while still aboard; no landing or
+        // movement is needed.
+        colony.dragPassengerToBuilding(1, "id_school");
+        final PassengerTransferPage passengers = new PassengerTransferPage(
+                getContext());
+        passengers.verifyIndoorPassenger(4, ConstructionType.SCHOOLHOUSE, 0, 0,
+                80);
+        passengers.verifyCargoSlotEmpty(3, 1);
+        passengers.verifyAboard(5, 2, 5, 0);
+        passengers.verifyShip(Location.of(24, 16), 6);
+        colony.close();
+    }
+
     private void loadColonyWorkFixture(final int movementThirds)
             throws Exception {
+        useFixture(colonyWorkFixture(movementThirds));
+    }
+
+    private com.google.gson.JsonObject colonyWorkFixture(
+            final int movementThirds) throws Exception {
         final com.google.gson.JsonObject saved = readFixture();
         for (com.google.gson.JsonElement entry : saved.getAsJsonObject("model")
                 .getAsJsonArray("units")) {
@@ -580,7 +784,7 @@ public class TC_29_F21_passenger_transfer_test extends AbstractAkropiaTest {
                 location.addProperty("y", 16);
             }
         }
-        useFixture(saved);
+        return saved;
     }
 
     private void loadPortFixture(boolean europe) throws Exception {
