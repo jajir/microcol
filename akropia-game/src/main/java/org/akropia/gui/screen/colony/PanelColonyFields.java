@@ -103,8 +103,7 @@ public final class PanelColonyFields implements JavaFxComponent {
     private final NativeLandGuard nativeLand;
     private final DialogMessage dropMessage;
 
-    private final javafx.scene.layout.FlowPane mainPanel = new javafx.scene.layout.FlowPane(
-            10, 16);
+    private final HBox mainPanel = new HBox(10);
     private final Label detailTitle = new Label();
     private final Canvas preview = new Canvas(TILE_WIDTH_IN_PX,
             TILE_WIDTH_IN_PX);
@@ -291,10 +290,7 @@ public final class PanelColonyFields implements JavaFxComponent {
         right.setMinSize(510, 320);
         right.setPrefHeight(320);
         right.setMaxSize(Double.MAX_VALUE, 320);
-        right.prefWidthProperty().bind(javafx.beans.binding.Bindings
-                .when(mainPanel.widthProperty().greaterThanOrEqualTo(910))
-                .then(mainPanel.widthProperty().subtract(400))
-                .otherwise(mainPanel.widthProperty()));
+        HBox.setHgrow(right, Priority.ALWAYS);
         tileName.setWrapText(true);
         workerName.setWrapText(true);
         workerName.setMinHeight(Region.USE_PREF_SIZE);
@@ -314,9 +310,8 @@ public final class PanelColonyFields implements JavaFxComponent {
         workerState.setId("colony-field-worker-state");
         yield.setId("colony-field-yield");
         mainPanel.setId("colony-fields-panel");
-        mainPanel.setMinWidth(0);
         mainPanel.getChildren().addAll(left, tileScroll, right);
-        mainPanel.setRowValignment(javafx.geometry.VPos.TOP);
+        mainPanel.setAlignment(Pos.TOP_LEFT);
         mainPanel.setMaxHeight(Region.USE_PREF_SIZE);
         mainPanel.getStyleClass().add("colony-fields");
     }

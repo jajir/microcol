@@ -155,8 +155,12 @@ public class ColonyScreen extends AbstractScreen {
             assertEquals(panels.get(0).lookup(".goods-values").getLayoutY(),
                     values.getLayoutY(), 0.5);
             assertTrue(bounds.getWidth() >= minimumGoodsWidth);
-            assertTrue(bounds.getMinX() >= 0
-                    && bounds.getMaxX() <= panel.getScene().getWidth());
+            final Bounds row = panel.getParent()
+                    .localToScene(panel.getParent().getLayoutBounds());
+            assertTrue(bounds.getMinX() >= row.getMinX()
+                    && bounds.getMaxX() <= row.getMaxX() + 1);
+            assertEquals(panels.get(0).getLayoutY(), panel.getLayoutY(), .5,
+                    "Goods stay in one row even outside the viewport");
             for (int other = index + 1; other < panels.size(); other++) {
                 final VBox next = panels.get(other);
                 final Bounds second = next
@@ -198,6 +202,8 @@ public class ColonyScreen extends AbstractScreen {
     public void verifyLocalProduction(final GoodsType type,
             final String expectedName, final String expectedStock,
             final String expectedProduction) {
+        revealGameContent(
+                getNodeFinder().lookup("#colony-good-" + type.name()).query());
         getRobot().interact(() -> {
             final VBox panel = getNodeFinder()
                     .lookup("#colony-good-" + type.name()).queryAs(VBox.class);
@@ -209,7 +215,7 @@ public class ColonyScreen extends AbstractScreen {
             final Text text = (Text) name.lookup(".text");
             assertEquals(name.getText(), text.getText());
             final Node viewport = panel.getScene()
-                    .lookup(".screen-scroll .viewport");
+                    .lookup(".screen-scroll > .viewport");
             final Bounds visible = viewport
                     .localToScene(viewport.getBoundsInLocal());
             assertTrue(

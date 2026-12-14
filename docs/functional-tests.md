@@ -1,3 +1,74 @@
+<a id="colony-fixed-rows-2026-12-14"></a>
+## Fixed colony rows — 14 December 2026
+
+1. The user approved keeping goods, the four field columns and the
+   school/depot/construction row together at every window width. Horizontal
+   overflow uses the existing page ScrollPane; header and status bar stay
+   fixed. Minimum widths preserve readable labels and controls.
+2. HBox replaces the goods and field FlowPanes; goods retain content-sized
+   cells and distribute spare width between them. The minimum uses a fixed
+   minimum gap, so widening does not lock the next narrower layout. A
+   three-column GridPane replaces the management FlowPane and width bindings.
+   Colony-specific CSS restores the computed content minimum instead of the
+   shared zero minimum width.
+3. TC195/10 checks adjacent pixel widths, all rows, a real scrollbar drag,
+   the right edge, returning to a wide window and unchanged gameplay. Existing
+   narrow-window checks assert stable rows and reachable controls through
+   scrolling. Local-production checks reveal each product before retaining
+   their viewport visibility and exact-value assertions. Existing keyboard
+   visibility and gameplay assertions remain. Narrow goods and left/right
+   management screenshots were reviewed in `target/docker-ui/run-NLZnNq/`.
+4. Model completion `20261214T195210Z-320f14d6d545` passed **4,998 tests
+   in 400 reports**, zero failures/errors/skips, in **153.321 s**. All four
+   changed game files match its snapshot at `target/verification/run-7nnual0z/`.
+   This replaces the earlier model pass before the CSS repair.
+5. Layout completion `20261214T195905Z-39e1aa3e201c` passed **13 checks**
+   (10 TC195 scenarios and three source-contract checks), zero failures/errors/
+   skips, in **177.993 s**. Reports: `target/docker-ui/run-NLZnNq/`.
+   Functional neighborhood TC01, TC06, TC19, TC32, TC68, TC106 and TC109 passed
+   **61 scenarios**, zero failures/errors/skips, in **918.042 s** under
+   completion `20261214T200227Z-e81d7fb222e6`. Reports:
+   `target/docker-ui/run-EPsUPc/`. Source hashes remained unchanged.
+6. Failed attempts remain preserved: `20261214T194515Z-1339ba6f0348`
+   (`target/docker-ui/run-laKV17/`, 13 checks, five errors, 157.8 s) exposed
+   the shared zero minimum width and obsolete containment checks.
+   `20261214T195510Z-d5130d6b4116` (`target/docker-ui/run-rtTKGQ/`, 13 checks,
+   two errors, 173.265 s) passed fixed rows, resizing and keyboard visibility,
+   but local-production containment checks still needed explicit scrolling.
+   Neither failed run is reported as passing.
+7. Initial smoke completion `20261214T201810Z-0726ae57f35a` failed after
+   **60.832 s**, during `testCompile`, before tests started. Docker reported a
+   read-only filesystem and could not remove its test container. Host disk
+   exhaustion also prevented a documentation temporary directory and strict
+   MkDocs output; those failed logs are preserved. Generated MkDocs output
+   was removed and Docker Desktop restarted with no unrelated containers
+   present. The following engine query showed no containers and the host had
+   3 GiB free. Source snapshots and reports remain preserved. A fresh smoke
+   run with the fixed 420-second budget and documentation checks are required.
+8. Retry `20261214T202156Z-7b41e122881b` also failed before tests,
+   during game compilation (`target/verification/run-uwkf7ry4/`). Docker's
+   backend log confirms host `no space left on device` at 20:22:21 UTC,
+   triggering engine shutdown; the cleanup then exhausted the step budget.
+   Completion elapsed time was **441.012 s**, outside acceptance. No UI
+   scenario result is claimed for either smoke attempt. The host subsequently
+   reported about 8 GiB free. A regular Docker restart timed out; a forced
+   stop and fresh start completed without deleting images or volumes. With
+   over 10 GiB host space available, a serialized 512 MiB write/fsync probe
+   and its cleanup passed in 1.072 s. New smoke completion
+   `20261214T203431Z-47b8cb9a6c50` passed **24 fixed smoke/support checks**,
+   zero failures/errors/skips, in **297.556 s** including preparation and
+   cleanup, within the unchanged 420-second budget. Reports:
+   `target/verification/run-w2uulmd3/`.
+9. Final review covers the ten changed files based on
+   `9763be3c4faa1c9275a22a6a32e4255ee32e7bb6`, including shared Java formatting,
+   exact goods text/values, scrolling reachability and unchanged gameplay.
+   All seven executable/test files match the accepted smoke snapshot and
+   targeted-run hashes. Documentation acceptance covers **14 consistency
+   tests**, naming audit with zero unexplained occurrences and strict MkDocs.
+   Run records, source hashes and review logs are retained in
+   `target/colony-fixed-rows-20261214/`. No full local regression or remote
+   CI/publication verification is requested.
+
 ## Colony resize rounding — 14 December 2026
 
 1. The management FlowPane now rounds column widths down after subtracting

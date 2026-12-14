@@ -1996,3 +1996,13 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
 2. TC195 ověřuje široké a úzké okno, delší jméno, posuv seznamu a produkce,
    výběr pracovníka i nepracující jednotky a obě jazykové verze.
    [Evidence přejímky](functional-tests.md#colony-unit-activity-columns-2026-12-14).
+
+## UC-025/031/032/033/042/114/119 — pevné řádky kolonie, 14. prosince 2026
+
+1. Zásoby, okolí města a řádek školy/doku/výstavby se nezalamují. Při
+   nedostatku šířky zpřístupní obsah společný vodorovný posuvník stránky.
+   Pravidla práce, přepravy a plánování se nemění.
+2. TC195/10 ověřuje sousední šířky okna, všechny tři pevné řádky, vodorovný
+   posun k pravému okraji a odstranění přesahu po rozšíření. TC195/02 a
+   TC195/09 zachovávají češtinu, dlouhá jména a ovládání jednotek.
+   [Evidence](functional-tests.md#colony-fixed-rows-2026-12-14).

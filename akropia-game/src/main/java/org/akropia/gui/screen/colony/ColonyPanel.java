@@ -31,7 +31,8 @@ import org.akropia.gui.screen.game.components.StatusBarMessageEvent.Source;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.Priority;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
@@ -136,24 +137,18 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         final VBox schoolCard = addSection("school", schoolSummary);
         final VBox constructionCard = addSection("construction",
                 construction.getContent());
-        final FlowPane management = new FlowPane(16, 16, schoolCard, dockDetail,
-                constructionCard);
+        final GridPane management = new GridPane();
         management.setId("colony-management");
-        management.setMinWidth(0);
-        management.setRowValignment(javafx.geometry.VPos.TOP);
-        final var wide = management.widthProperty().greaterThanOrEqualTo(992);
-        // Round down so pixel snapping cannot wrap a full row.
-        final var columnWidth = javafx.beans.binding.Bindings
-                .createDoubleBinding(
-                        () -> Math.floor(
-                                wide.get() ? (management.getWidth() - 32) / 3
-                                        : (management.getWidth() - 16) / 2),
-                        management.widthProperty());
-        schoolCard.prefWidthProperty().bind(columnWidth);
-        dockDetail.prefWidthProperty().bind(columnWidth);
-        constructionCard.prefWidthProperty()
-                .bind(javafx.beans.binding.Bindings.when(wide).then(columnWidth)
-                        .otherwise(management.widthProperty()));
+        management.setHgap(16);
+        management.addRow(0, schoolCard, dockDetail, constructionCard);
+        for (Region card : java.util.List.of(schoolCard, dockDetail,
+                constructionCard)) {
+            final ColumnConstraints column = new ColumnConstraints(320, 320,
+                    Double.MAX_VALUE);
+            column.setPercentWidth(100.0 / 3);
+            management.getColumnConstraints().add(column);
+            GridPane.setValignment(card, javafx.geometry.VPos.TOP);
+        }
         overview.getChildren().addAll(addSection("area", detail), management);
         goodsTitle.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(goodsTitle, Priority.ALWAYS);
@@ -165,7 +160,6 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         mainPanel = new VBox(16, politics, colonyStructures.getContent(), stock,
                 overview);
         mainPanel.getStyleClass().add("colony-layout");
-        mainPanel.setMinWidth(860);
         updateLanguage(i18n);
 
         mainPanel.getStylesheets().add(MainStageBuilder.STYLE_SHEET_AKROPIA);

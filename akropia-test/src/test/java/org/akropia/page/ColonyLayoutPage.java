@@ -918,19 +918,28 @@ public final class ColonyLayoutPage extends AbstractScreen {
                 getNodeFinder().lookup("#colony-card-school").query());
     }
 
-    public void verifyOverviewControlsReachable() {
+    public void revealOverviewControl(final String id) {
+        final Node control = getNodeFinder().lookup("#" + id).query();
+        revealGameContent(
+                control instanceof Label ? control.lookup(".text") : control);
+    }
+
+    public void verifyOverviewControlVisible(final String id) {
         getRobot().interact(() -> {
-            for (String id : List.of("colony-title-area",
-                    "colony-section-construction", "colony-section-school")) {
-                final Region control = getNodeFinder().lookup("#" + id)
-                        .queryAs(Region.class);
-                assertTrue(control.getWidth() > 60, id);
-                final Bounds bounds = control
-                        .localToScene(control.getBoundsInLocal());
-                assertTrue(bounds.getMinX() >= 0, id);
-                assertTrue(bounds.getMaxX() <= control.getScene().getWidth(),
-                        id);
-            }
+            final Region control = getNodeFinder().lookup("#" + id)
+                    .queryAs(Region.class);
+            final Node viewport = getNodeFinder()
+                    .lookup(".screen-scroll > .viewport").query();
+            final Bounds visible = viewport
+                    .localToScene(viewport.getBoundsInLocal());
+            final Node target = control instanceof Label
+                    ? control.lookup(".text")
+                    : control;
+            final Bounds bounds = target
+                    .localToScene(target.getBoundsInLocal());
+            assertTrue(control.getWidth() > 60, id);
+            assertTrue(bounds.getMinX() >= visible.getMinX() - 1, id);
+            assertTrue(bounds.getMaxX() <= visible.getMaxX() + 1, id);
         });
     }
 
@@ -1008,34 +1017,36 @@ public final class ColonyLayoutPage extends AbstractScreen {
         });
     }
 
-    public void verifyNarrowManagementLayout() {
+    public void verifyPageHorizontalScrolling(final boolean expected) {
         getRobot().interact(() -> {
-            final Node area = getNodeFinder().lookup("#colony-card-area")
-                    .query();
-            final Node school = getNodeFinder().lookup("#colony-card-school")
-                    .query();
-            final Node construction = getNodeFinder()
-                    .lookup("#colony-card-construction").query();
-            final Node depot = getNodeFinder().lookup("#colony-cargo-depot")
-                    .query();
-            final Bounds areaBounds = area.localToScene(area.getLayoutBounds());
-            final Bounds schoolBounds = school
-                    .localToScene(school.getLayoutBounds());
-            final Bounds constructionBounds = construction
-                    .localToScene(construction.getLayoutBounds());
-            final Bounds depotBounds = depot
-                    .localToScene(depot.getLayoutBounds());
-            assertEquals(areaBounds.getMaxY() + 16, schoolBounds.getMinY(), 1);
-            assertEquals(schoolBounds.getMinY(), depotBounds.getMinY(), 1);
-            assertEquals(schoolBounds.getMaxX() + 16, depotBounds.getMinX(), 1);
-            assertEquals(schoolBounds.getWidth(), depotBounds.getWidth(), 1);
-            assertEquals(Math.max(schoolBounds.getMaxY(), depotBounds.getMaxY())
-                    + 16, constructionBounds.getMinY(), 1);
-            assertEquals(areaBounds.getMinX(), constructionBounds.getMinX(), 1);
-            assertEquals(areaBounds.getWidth(), constructionBounds.getWidth(),
-                    1);
-            assertTrue(depotBounds.getMaxX() <= depot.getScene().getWidth());
+            final ScrollPane scroll = getNodeFinder().lookup(".screen-scroll")
+                    .queryAs(ScrollPane.class);
+            final javafx.scene.control.ScrollBar bar = getNodeFinder()
+                    .lookup(".screen-scroll > .scroll-bar:horizontal")
+                    .queryAs(javafx.scene.control.ScrollBar.class);
+            assertEquals(expected, bar.isVisible());
+            assertEquals(expected, scroll.getContent().getLayoutBounds()
+                    .getWidth() > scroll.getViewportBounds().getWidth() + 1);
         });
+    }
+
+    public void scrollWorkspaceRight() {
+        final Node thumb = getNodeFinder()
+                .lookup(".screen-scroll > .scroll-bar:horizontal .thumb")
+                .query();
+        final Node track = getNodeFinder()
+                .lookup(".screen-scroll > .scroll-bar:horizontal .track")
+                .query();
+        final Bounds bounds = track.localToScreen(track.getBoundsInLocal());
+        getRobot().drag(thumb, javafx.scene.input.MouseButton.PRIMARY)
+                .dropTo(bounds.getMaxX(), bounds.getCenterY());
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    public void verifyWorkspaceAtRightEdge() {
+        final ScrollPane scroll = getNodeFinder().lookup(".screen-scroll")
+                .queryAs(ScrollPane.class);
+        assertEquals(scroll.getHmax(), scroll.getHvalue(), .01);
     }
 
     public void verifyDetail(final String expectedControl) {
@@ -1167,7 +1178,7 @@ public final class ColonyLayoutPage extends AbstractScreen {
 
     public void verifyFixedFieldLayout(final double leftWidth,
             final double detailWidth, final double minimumRightWidth,
-            final double height, final boolean wrapped) {
+            final double height) {
         getRobot().interact(() -> {
             getContext().getPrimaryStage().getScene().getRoot().layout();
             final Region left = getNodeFinder().lookup("#colony-field-left")
@@ -1199,20 +1210,14 @@ public final class ColonyLayoutPage extends AbstractScreen {
             assertTrue(units.getHeight() >= 240,
                     "Unit selection uses the full column height");
             assertEquals(leftBounds.getMinY(), detailBounds.getMinY(), .1);
-            assertEquals(
-                    wrapped ? leftBounds.getMaxY() + 16 : leftBounds.getMinY(),
-                    rightBounds.getMinY(), .1,
+            assertEquals(leftBounds.getMinY(), rightBounds.getMinY(), .1,
                     () -> "Scene width=" + right.getScene().getWidth()
                             + ", minimum window width="
                             + getContext().getPrimaryStage().getMinWidth()
                             + ", fields width="
                             + right.getParent().getLayoutBounds().getWidth());
             assertTrue(leftBounds.getMaxX() <= detailBounds.getMinX());
-            if (wrapped) {
-                assertEquals(leftBounds.getMinX(), rightBounds.getMinX(), .1);
-            } else {
-                assertTrue(detailBounds.getMaxX() <= rightBounds.getMinX());
-            }
+            assertTrue(detailBounds.getMaxX() <= rightBounds.getMinX());
             final Bounds selectionBounds = selection
                     .localToScene(selection.getLayoutBounds());
             final Bounds activityBounds = activity
@@ -1256,7 +1261,9 @@ public final class ColonyLayoutPage extends AbstractScreen {
     }
 
     public void showFieldDetail(final String id) {
-        revealGameContent(getNodeFinder().lookup("#" + id).query());
+        final Node control = getNodeFinder().lookup("#" + id).query();
+        revealGameContent(
+                control instanceof Label ? control.lookup(".text") : control);
     }
 
     public void verifyFieldDetailVisible(final String id) {

@@ -11,11 +11,10 @@
    návrat do hry a podmíněnou akci pokladu.
 3. Pod zásobami je celé [okolí města](#colony-field-panel-2026-12-04).
    Následuje řádek škola – cargo depot s jednotkami mimo kolonii – výstavba.
-   Při alespoň 992 logických pixelech dostupné šířky jsou všechny tři oblasti
-   stejně široké. V užším podporovaném okně zůstávají škola a dok vedle sebe
-   a výstavba přejde pod ně přes celou šířku. Minimální šířka panelu je 320.
-Šířky sloupců se zaokrouhlují dolů; vpravo mohou zůstat nejvýše dva
-logické pixely, aby zaokrouhlení nevynucovalo další zalomení řádku.
+   Všechny tři oblasti zůstávají v jednom řádku a mají stejnou podílovou
+   šířku, nejméně 320 logických pixelů. Při zúžení se řádek nezalamuje;
+   stránka zpřístupní přesah společným vodorovným posuvníkem. Stejný posun
+   platí pro řádek zásob i okolí města; záhlaví a stavový pruh zůstávají na místě.
 4. Přehledy školy a výstavby mají výšku 360 logických pixelů, aby se vedle
    sebe vešly i skutečné podrobné stavební údaje. Práce a nástroje mají
    samostatné řádky. Škola zachovává vlastní posuvník pro více kurzů.
@@ -99,9 +98,9 @@ logické pixely, aby zaokrouhlení nevynucovalo další zalomení řádku.
    mapku 3 × 3, údaje o vybraném poli, výběr jednotky a její činnost.
    Mapka zachovává šířku 160 a údaje o poli 220 logických pixelů.
    Výběr jednotky a činnost sdílejí zbývající šířku, nejméně 510 pixelů;
-   činnost má více prostoru než seznam. Při šířce okolí pod 910 pixelů
-   se tato dvojice společně přesune pod mapku a údaje o poli.
-   Každá řada má výšku 320 pixelů. Delší údaje, seznam jednotek a výrobní
+   činnost má více prostoru než seznam. Všechny čtyři sloupce zůstávají
+   v jednom řádku i v úzkém okně; přesah zpřístupní společný vodorovný
+   posuvník stránky. Řádek má výšku 320 pixelů. Delší údaje, seznam jednotek a výrobní
    volby mají vlastní posuvníky. Seznam využívá celou výšku svého sloupce,
    jméno a odbornost jsou na samostatných řádcích; řádky se přizpůsobují
    delším jménům. Výběr nemění rozměry sloupců.
@@ -151,7 +150,7 @@ logické pixely, aby zaokrouhlení nevynucovalo další zalomení řádku.
    a pevnou výšku 360 logických pixelů. School má vlastní svislý posuvník
    pro delší obsah; Construction se zobrazuje bez posuvníku.
    Při změně obsahu ani otevření dialogu se jejich rozměry nemění.
-   V užším podporovaném okně se výstavba zalomí pod školu a dok.
+   V užším podporovaném okně zůstává řádek pohromadě a posouvá se vodorovně.
 2. School ukazuje stupeň školy, skutečná místa učitelů, přiřazené studenty,
    odbornost a dokončené/potřebné tahy s ukazatelem průběhu. Rozlišuje chybějící
    školu, volné místo, učitele bez žáka i pozastavený kurz po odchodu učitele.
@@ -278,8 +277,9 @@ logické pixely, aby zaokrouhlení nevynucovalo další zalomení řádku.
    se změnou za tah. Od 22. listopadu 2026 se jejich šířka řídí obsahem
    s minimem 45 logických pixelů. Volná šířka panelu se rovnoměrně rozdělí
    do mezer mezi položkami; při zúžení mezery klesnou na minimum 4 pixely.
-   Název nemá rezervovaný prázdný druhý řádek. Celé buňky se při nedostatku
-   šířky zalomí; krátké názvy nezabírají stejnou šířku jako dlouhé.
+   Název nemá rezervovaný prázdný druhý řádek. Od 14. prosince 2026 zůstávají
+   všechny buňky v jediném řádku; při nedostatku šířky se posouvá celá stránka.
+   Krátké názvy nezabírají stejnou šířku jako dlouhé.
    Sdílené pochodně a sovy nadále zobrazují jen produkci; nulové změny
    a herní pravidla se nemění. Přetažení obchodovatelného zboží zůstává dostupné.
 3. Při otevření kolonie jsou Okolí, Construction a School skryté.
