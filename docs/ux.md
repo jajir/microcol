@@ -1,3 +1,25 @@
+<a id="colony-four-columns-2026-12-14"></a>
+## Detail kolonie ve čtyřech sloupcích — 14. prosince 2026
+
+1. Hráč vidí všech šestnáct rodin budov ve čtyřech sloupcích a čtyřech řadách.
+   Obrázky, názvy, výrobní údaje i pracovní místa zachovávají svou velikost.
+   Cargo depot s vybraným dopravcem, nákladem a jednotkami mimo město je
+   napravo. Když obsah horní řady nemá alespoň 952 logických pixelů,
+   přístav se zalomí pod budovy; počet sloupců budov zůstane čtyři.
+2. Následují zásoby přes celou šířku. Existující tlačítko Vývoz je přímo
+   v jejich záhlaví, pouze pokud kolonie má celnici. Zachovává vysvětlení,
+   klávesovou zkratku i dialog nastavení. Horní lišta nadále obsahuje
+   návrat do hry a podmíněnou akci pokladu.
+3. Pod zásobami je celé [okolí města](#colony-field-panel-2026-12-04).
+   Pod ním sdílejí jeden řádek stejně široké přehledy školy vlevo
+   a výstavby vpravo. Pořadí částí je pevné; přetahování nadpisů jej nemění.
+   Přesouvání jednotek a zboží zachovává dosavadní cíle a modelová pravidla.
+4. Umístění depa napravo je schválenou variantou pro tuto implementaci.
+   Alternativa vedle okolí zůstává možností dalšího návrhu, není nastavením hry.
+   Dialogy, zrušení a návrat popisují jednotlivé oblasti níže.
+5. Jde o schválený návrh a implementaci, nikoli hráčskou studii.
+   Skutečný stav přejímky vlastní [funkční evidence](functional-tests.md#colony-four-columns-2026-12-14).
+
 ## Práce přímo z lodě — doplnění 10. prosince 2026
 
 1. Hráč v detailu kolonie vybere vlastní loď v jejím přístavu a přetáhne
@@ -67,17 +89,16 @@
 ## Okolí města a výběr jednotky — 4.–5. prosince 2026
 
 1. Hráč potřebuje současně vidět okolí města, stav vybraného pole a člověka,
-   kterému nastavuje produkci. Okolí je trvale otevřený blok se dvěma sloupci:
-   vlevo mapka 3 × 3 a pod ní obrázek vybraného pole, jeho název, terén,
-   úpravy a aktuální výnos za tah; vpravo
+   kterému nastavuje produkci. Od 14. prosince je okolí trvale otevřený blok
+   se třemi sloupci: vlevo mapka 3 × 3, uprostřed obrázek vybraného pole,
+   jeho název, terén, úpravy a aktuální výnos za tah; vpravo
    seznam vlastních přítomných jednotek, vybraná jednotka a výrobní volby.
-   Levý sloupec má 220 × 420 a pravý 320 × 420 logických pixelů. Delší údaje,
+   Levý sloupec má šířku 160, prostřední 220 a pravý alespoň 320 logických
+   pixelů; pravý využije zbývající šířku. Všechny mají výšku 320. Delší údaje,
    seznam jednotek a výrobní volby se posouvají uvnitř svých oblastí.
    Nadpis okolí je prostý text stejného stylu jako nadpis výstavby.
-   Výchozí pořadí pod zásobami je okolí, přístav s jednotkami mimo město,
-   výstavba, škola. Přehledy mají šířku nejvýše 928 logických pixelů:
-   v dostatečně širokém okně jsou okolí a přístav v první řadě,
-   výstavba se školou ve druhé. Užší okno zachovává zalamování.
+   Okolí využívá celou šířku pod zásobami; pořadí oblastí vlastní
+   [aktuální rozložení](#colony-four-columns-2026-12-14).
 2. Pokud pole ještě nebylo vybráno, panel vybírá střed a ukazuje jeho
    automatickou produkci.
    Střed nemá běžného pracovníka ani přepínače produkce. Ostatní jednotky,
@@ -102,8 +123,8 @@
 6. Mapka zachovává přetahování a kontextové akce pracovníka. Enter nebo Space
    přesune fokus z mapky na vybranou produkci, šipky ovládají její přepínače;
    zaměřená volba se odhalí ve vlastním posuvníku i na stránce města.
-   Escape dál zavírá město. V menším okně se karty zalamují, pevný pravý
-   sloupec se nezmenšuje podle počtu jednotek či výrobků.
+   Escape dál zavírá město. Šířka pracovního sloupce se nemění podle
+   počtu jednotek či výrobků; zmenšuje se pouze s dostupnou šířkou okna.
 7. Jde o schválené rozložení a implementaci, nikoli hráčskou studii.
    Stav přejímky a použité scénáře vede
    [funkční evidence](functional-tests.md#colony-field-panel-2026-12-04).
@@ -115,15 +136,15 @@
 ## Trvalé přehledy školy a výstavby — 3. prosince 2026
 
 1. Hráč vidí School i Construction současně, bez přepínání. Oba panely mají
-   pevný rozměr 300 × 360 logických pixelů. School má vlastní svislý posuvník
+   od 14. prosince společný řádek, stejnou podílovou šířku a pevnou výšku
+   280 logických pixelů. School má vlastní svislý posuvník
    pro delší obsah; Construction se zobrazuje bez posuvníku.
    Při změně obsahu ani otevření dialogu se jejich rozměry nemění.
-   V úzkém okně se spodní karty zalomí do dalších řad, aby se ovládání
-   okolí ani sklad nevmáčkly do nulové šířky.
+   Šířku sdílejí i v užším podporovaném okně.
 2. School ukazuje stupeň školy, skutečná místa učitelů, přiřazené studenty,
    odbornost a dokončené/potřebné tahy s ukazatelem průběhu. Rozlišuje chybějící
    školu, volné místo, učitele bez žáka i pozastavený kurz po odchodu učitele.
-   Jednotky identifikuje jejich stávající číslo a odbornost.
+   Jednotky identifikuje jejich jméno a odbornost.
 3. Tlačítko Teaching / Výuka otevírá stávající dialog pro přiřazení učitele,
    studenta a odbornosti nebo zrušení kurzu. Učitel obsadí místo ve škole,
    student zůstává na své práci; povolené možnosti i změny ověřuje model.
@@ -131,12 +152,13 @@
    nedostatek, překážku dokončení a odhad. Dole uvádí pouze první čekající
    projekt jako „Další stavba: Povoz“; pokud žádný nečeká (i při prázdné frontě),
    uvádí „Další stavba není naplánována.“ Názvy odpovídají jazyku hry.
-   Plan / Plán otevírá stávající formulář s celou frontou pro přidávání,
+   Kladiva a nástroje mají vedle sebe vlastní ukazatele. Plan / Plán
+   otevírá stávající formulář s celou frontou pro přidávání,
    řazení, odstranění a nákup dokončení.
 5. Zavřít i Escape zavřou dialog a vrátí hráče k přehledům; další Escape
    zavře kolonii. Změny se ihned promítají do přehledů. Přehledy neupravují
    herní pravidla. Okolí má vlastní
-   [trvalý dvousloupcový panel](#colony-field-panel-2026-12-04);
+   [trvalý třísloupcový panel](#colony-field-panel-2026-12-04);
    prázdná plocha rezervovaná pro stavební a školní formuláře odpadá.
 6. Toto zadání nahrazuje starší přepínání těchto dvou karet a školní volby
    přímo ve sloupcích. Jde o implementované chování, nikoli hráčskou studii;

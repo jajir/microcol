@@ -61,9 +61,9 @@ final class PanelColonyStructures implements JavaFxComponent {
         this.i18n = i18n;
         mainPanel.getStyleClass().add("colony-structures");
         mainPanel.setMaxHeight(Region.USE_PREF_SIZE);
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 4; i++) {
             final javafx.scene.layout.ColumnConstraints column = new javafx.scene.layout.ColumnConstraints();
-            column.setPercentWidth(12.5);
+            column.setPercentWidth(25);
             column.setHalignment(javafx.geometry.HPos.LEFT);
             mainPanel.getColumnConstraints().add(column);
         }
@@ -142,7 +142,7 @@ final class PanelColonyStructures implements JavaFxComponent {
             panels[i] = panel;
             content = panel.getContent();
         }
-        GridPane.setConstraints(content, i % 8, i / 8);
+        GridPane.setConstraints(content, i % 4, i / 4);
         return content;
     }
 

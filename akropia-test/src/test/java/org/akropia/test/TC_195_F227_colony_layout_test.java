@@ -34,7 +34,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         town.showSurroundingArea();
         layout.verifyAreaHeading();
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
-        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        layout.verifyFixedFieldLayout(160, 220, 320, 320, 104);
         layout.verifyLayout("New Amsterdam", 7);
         layout.verifyCompactBuildings(46, 22, 32, 12);
         layout.verifyBuildingLevel("id_warehouse",
@@ -106,7 +106,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
         layout.selectTile(0, 1);
         layout.verifyTileClickKeepsScroll();
-        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        layout.verifyFixedFieldLayout(160, 220, 320, 320, 104);
         // Every terrain detail remains readable through local scrolling.
         for (final String detail : java.util.List.of("colony-field-preview",
                 "colony-field-name", "colony-field-info",
@@ -160,10 +160,10 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         town.showSurroundingArea();
         layout.verifyAreaHeading();
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
-        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        layout.verifyFixedFieldLayout(160, 220, 320, 320, 104);
         layout.verifyLayout("Delft", 0);
         layout.verifyConditionalActions(true, false);
-        layout.verifyActionNames(true, "Vývoz", "Zpět do hry");
+        layout.verifyActionNames(true, "Zpět do hry");
         layout.verifyCompactBuildings(46, 22, 32, 12);
         layout.verifyBuildingLevel("id_fort", ConstructionType.FORTRESS);
         layout.verifyBuildingLevel("id_warehouse",
@@ -191,6 +191,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyFieldUnits();
         layout.verifyCenter(1);
         layout.showStock();
+        layout.verifyStockExportAction("Vývoz");
         town.verifyWarehouseGoodsLayout(19, 45);
         new InGameLayoutPage(getContext())
                 .saveEvidence("r0371-colony-czech-upgrades.png");
@@ -199,7 +200,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         // The translated terrain facts stay reachable below the preview.
         layout.selectTile(0, 1);
         layout.verifyMapFocused();
-        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        layout.verifyFixedFieldLayout(160, 220, 320, 320, 104);
         for (final String detail : java.util.List.of("colony-field-preview",
                 "colony-field-name", "colony-field-info",
                 "colony-field-yield")) {
@@ -348,15 +349,16 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyOverviewSectionsVisible();
         jobs.rememberWorld();
         layout.verifySimplifiedCards();
-        layout.verifySectionOrder("colony-card-area", "colony-cargo-depot",
-                "colony-card-construction", "colony-card-school");
+        layout.verifySectionOrder("colony-card-area", "colony-management");
         layout.verifyOverviewRows();
         jobs.verifyWorldUnchanged();
 
-        // Both summaries remain visible and keep their size at smaller widths.
+        // Both summaries share a row; the depot wraps below four building
+        // columns in a narrow window.
         layout.verifySummaryPanels();
         layout.verifyEmptyConstructionMeters();
         new GameBarWidthPage(getContext()).resizeContent(900, 750);
+        layout.verifyNarrowCityLayout();
         layout.revealSummaries();
         layout.verifySummaryPanels();
         layout.verifyOverviewControlsReachable();
@@ -380,7 +382,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         education.close();
         layout.verifySummaryPanels();
         new InGameLayoutPage(getContext())
-                .saveEvidence("colony-fixed-summaries.png");
+                .saveEvidence("colony-four-column-summaries.png");
 
         // Escape closes the planning dialog before it closes the colony.
         construction.open();
@@ -542,7 +544,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         new GameBarWidthPage(getContext()).resizeContent(1440, 1000);
         layout.verifyCenter(0);
         layout.verifyFieldUnits(4);
-        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        layout.verifyFixedFieldLayout(160, 220, 320, 320, 104);
         jobs.rememberWorld();
 
         // The worker is selected among all units, including those below the
@@ -564,7 +566,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyNoProductionChoices();
         layout.verifyFieldYield(
                 org.akropia.model.Goods.of(GoodsType.LUMBER, 2));
-        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        layout.verifyFixedFieldLayout(160, 220, 320, 320, 104);
         layout.captureDialog("colony-fields-panel",
                 "colony-fields-nonworker.png");
         jobs.verifyWorldUnchanged();
@@ -608,7 +610,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         jobs.verifyFieldJob(0, Location.of(23, 16),
                 org.akropia.model.Goods.of(GoodsType.GRAIN, 2));
         new GameBarWidthPage(getContext()).resizeContent(1000, 925);
-        layout.verifyFixedFieldLayout(220, 320, 420, 104);
+        layout.verifyFixedFieldLayout(160, 220, 320, 320, 104);
         layout.verifyFieldUnitsScrollable();
         new InGameLayoutPage(getContext())
                 .saveEvidence("colony-field-unit-selection.png");

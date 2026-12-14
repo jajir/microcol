@@ -67,6 +67,12 @@ final class PanelColonyConstruction implements JavaFxComponent {
         column.setHgrow(Priority.ALWAYS);
         column.setMinWidth(0);
         rows.getColumnConstraints().add(column);
+        final ColumnConstraints secondColumn = new ColumnConstraints();
+        secondColumn.setHgrow(Priority.ALWAYS);
+        secondColumn.setMinWidth(0);
+        column.setPercentWidth(50);
+        secondColumn.setPercentWidth(50);
+        rows.getColumnConstraints().add(secondColumn);
         addResource(rows, 0, "constructionWork", GoodsType.HAMMERS,
                 ConstructionText.work, stats.getHammers());
         addResource(rows, 1, "constructionTools", GoodsType.TOOLS,
@@ -159,7 +165,7 @@ final class PanelColonyConstruction implements JavaFxComponent {
         final javafx.scene.layout.HBox heading = new javafx.scene.layout.HBox(4,
                 name, rate);
         javafx.scene.layout.HBox.setHgrow(rate, Priority.ALWAYS);
-        rows.add(new VBox(2, heading, meter, time), 0, row);
+        rows.add(new VBox(2, heading, meter, time), row, 0);
     }
 
     private Label label(final String id, final String text) {

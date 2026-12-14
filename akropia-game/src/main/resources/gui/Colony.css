@@ -98,6 +98,7 @@
 .colony-overview .button:selected { -fx-background-color: #d8dfb5; }
 .colony-overview .constructionPaneCarpenter { -fx-padding: 0; -fx-border-width: 0; }
 .colony-overview .action-icon { -fx-fit-width: 22; -fx-fit-height: 22; }
+.colony-stock .action-icon { -fx-fit-width: 22; -fx-fit-height: 22; }
 .colony-detail { -fx-padding: 10; -fx-border-width: 0; }
 #colony-politics { -fx-text-fill: #445b36; }
 .panel-colony-goods { -fx-vgap: 5; }

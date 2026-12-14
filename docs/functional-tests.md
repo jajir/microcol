@@ -1,3 +1,62 @@
+<a id="colony-four-columns-2026-12-14"></a>
+## Colony four-column workspace — 2026-12-14
+
+1. UC-025/031/032/033/042/114/119: sixteen buildings use four columns,
+   with the cargo depot on the right or wrapped below in a narrow window.
+   Goods own the conditional custom-house action; the surrounding area
+   has separate map, tile-detail and worker columns. School and construction
+   share one row, preserving teaching, resource meters and planning dialogs.
+   [UX contract](ux.md#colony-four-columns-2026-12-14).
+2. TC195 retains its fixtures, stable scenario IDs and gameplay assertions.
+   Layout checks cover four-column positions, wide/narrow depot placement,
+   three field columns, equal summary widths, localized text and the moved
+   export action. Related passenger, field-work, education, custom-house,
+   construction and cargo scenarios remain part of targeted acceptance.
+3. Based on `12fe1fff283bc32f7776aa6f9616549cf6bed7ad` plus this change,
+   model/JUnit passed **4,998 tests in 400 complete XML reports, zero failures,
+   errors or skips**. Completion `20261214T073148Z-14dc44a87520`, PID 4397,
+   timeout 600 s, took **158.409 s** with no lock wait or cleanup errors.
+   Reports: `target/verification/run-7zsuyqwu/`. All six changed game
+   source/resource files match the accepted snapshot.
+4. Shared Eclipse formatting was applied using the configured profile and
+   the Java runtime bundled with the installed formatter. All seven changed Java
+   files use the shared profile. Fourteen documentation checks, the naming audit
+   and strict MkDocs passed; logs: `target/colony-layout-20261214/`.
+   The initial formatter invocation with host Java 21 was rejected because
+   the installed JDT needs Java 25; using its bundled Java 25 resolved the setup
+   issue without changing the formatter profile or project dependencies.
+5. Initial targeted layout completion `20261214T073502Z-7c87237e997a`
+   (PID 5909, timeout 1,200 s) finished in 149.930 s: 12 tests, two failures,
+   zero errors or skips. TC195/01–02 retained obsolete assertions for the
+   production width and terrain details below the map. The page checks now
+   verify production fits its worker column and terrain details occupy the
+   separate detail column; gameplay assertions remain unchanged. Failed
+   evidence is retained in `target/docker-ui/run-TMEo1I/`.
+6. Targeted layout retry `20261214T073824Z-9e7421b5b783`, PID 6476,
+   timeout 1,200 s, passed **12 tests in two XML reports, zero failures,
+   errors or skips**, in 167.771 s with no lock wait or cleanup errors.
+   Selection: `TC_195_F227_colony_layout_test` and
+   `PageVerificationContractTest`; reports: `target/docker-ui/run-u2wVqp/`.
+   Actual English/Czech, wide and narrow screenshots were inspected there,
+   including `r0371-colony-english.png`, `r0371-colony-czech-upgrades.png`,
+   `colony-four-column-summaries.png` and `colony-fixed-summaries-narrow.png`.
+7. Related UI completion `20261214T074132Z-b6d7141f9e93`, PID 7102,
+   timeout 2,400 s, passed **84 tests in nine XML reports, zero failures,
+   errors or skips**, in 1,149.357 s with no lock wait or cleanup errors.
+   Selection: TC29, TC32, TC39, TC40, TC54, TC55, TC58, TC68 and TC106;
+   reports: `target/docker-ui/run-mF3zIc/`. All eight changed executable
+   source/resource/test hashes remain unchanged since the layout retry.
+8. Fixed smoke/support completion `20261214T080106Z-8b35c747169a`, PID 8533,
+   outer timeout 480 s, passed **24 tests in 14 XML reports, zero failures,
+   errors or skips**, in 287.293 s including cleanup, below the 420-second
+   total budget. There was no lock wait or cleanup error. Reports:
+   `target/verification/run-kwp2haa9/`. All eight changed executable
+   source/resource/test files match both their recorded hashes and this
+   accepted source snapshot. Final review covered layout, moved action,
+   unchanged gameplay handlers and the updated page-object assertions.
+   Full regression and remote publication were not checked; no new
+   distribution is claimed.
+
 <a id="wayfarer-visit-feedback-2026-12-10"></a>
 ## Wayfarer description and refused settlement entry — 2026-12-10
 

@@ -219,12 +219,15 @@ public final class PanelColonyFields implements JavaFxComponent {
         tileScroll.setMinHeight(0);
         tileScroll.getStyleClass().add("colony-summary-scroll");
         VBox.setVgrow(tileScroll, Priority.ALWAYS);
-        final VBox left = new VBox(8, canvas, tileScroll);
+        tileScroll.setMinWidth(220);
+        tileScroll.setPrefWidth(220);
+        tileScroll.setMaxWidth(220);
+        final VBox left = new VBox(8, canvas);
         left.setAlignment(Pos.TOP_CENTER);
         left.setId("colony-field-left");
-        left.setMinSize(220, 420);
-        left.setPrefSize(220, 420);
-        left.setMaxSize(220, 420);
+        left.setMinSize(160, 320);
+        left.setPrefSize(160, 320);
+        left.setMaxSize(160, 320);
 
         units.setId("colony-field-units");
         units.getStyleClass().add("field-unit-list");
@@ -270,9 +273,10 @@ public final class PanelColonyFields implements JavaFxComponent {
         final VBox right = new VBox(6, unitsTitle, units, workerName,
                 workerState, productionScroll);
         right.setId("colony-field-right");
-        right.setMinSize(320, 420);
-        right.setPrefSize(320, 420);
-        right.setMaxSize(320, 420);
+        right.setMinSize(320, 320);
+        right.setPrefSize(320, 320);
+        right.setMaxSize(Double.MAX_VALUE, 320);
+        HBox.setHgrow(right, Priority.ALWAYS);
         tileName.setWrapText(true);
         workerName.setWrapText(true);
         workerState.setWrapText(true);
@@ -288,7 +292,10 @@ public final class PanelColonyFields implements JavaFxComponent {
         workerState.setId("colony-field-worker-state");
         yield.setId("colony-field-yield");
         mainPanel.setId("colony-fields-panel");
-        mainPanel.getChildren().addAll(left, right);
+        mainPanel.getChildren().addAll(left, tileScroll, right);
+        mainPanel.setMinHeight(320);
+        mainPanel.setPrefHeight(320);
+        mainPanel.setMaxHeight(320);
         mainPanel.getStyleClass().add("colony-fields");
     }
 

@@ -80,7 +80,8 @@ public class ColonyButtonsPanel extends AbstractButtonsPanel {
         buttonClose.setOnAction(
                 evnt -> eventBus.post(new ShowScreenEvent(Screen.GAME)));
 
-        getButtonPanel().getChildren().addAll(exports, treasure, buttonClose);
+        getButtonPanel().getChildren().addAll(treasure, buttonClose);
+        exports.accessibleTextProperty().bind(exports.textProperty());
         exports.managedProperty().bind(exports.visibleProperty());
         treasure.managedProperty().bind(treasure.visibleProperty());
         getButtonPanel().getChildren().stream().map(Button.class::cast)
@@ -139,6 +140,10 @@ public class ColonyButtonsPanel extends AbstractButtonsPanel {
         hintActions.put(tradeRoute, ShortcutAction.COLONY_TRADE_ROUTE);
         hintActions.put(tradeRouteCargo, ShortcutAction.COLONY_ROUTE_CARGO);
         hintActions.put(treasure, ShortcutAction.COLONY_TREASURE);
+        exports.setOnMouseEntered(event -> eventBus
+                .post(new StatusBarMessageEvent(hint(exports), Source.COLONY)));
+        exports.setOnMouseExited(event -> eventBus
+                .post(new StatusBarMessageEvent(Source.COLONY)));
         // Disabled buttons do not receive mouse events; their parent does.
         getButtonPanel().addEventFilter(MouseEvent.MOUSE_MOVED, event -> {
             final Button hovered = getButtonPanel().getChildren().stream()
@@ -205,6 +210,10 @@ public class ColonyButtonsPanel extends AbstractButtonsPanel {
      */
     public Button getButtonClose() {
         return buttonClose;
+    }
+
+    Button getExportsButton() {
+        return exports;
     }
 
 }

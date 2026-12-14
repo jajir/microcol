@@ -43,7 +43,7 @@ import javafx.scene.control.ScrollPane;
 public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
 
     private final VBox mainPanel;
-    private final FlowPane overview = new FlowPane(8, 8);
+    private final VBox overview = new VBox(16);
     private final VBox detail = new VBox(8);
     private final VBox dockDetail = new VBox();
     private final VBox schoolSummary = new VBox(4);
@@ -128,22 +128,38 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         dockDetail.getStyleClass().add("colony-depot");
         dockDetail.getStyleClass().add("colony-harbor");
         overview.setId("colony-overviews");
-        overview.setRowValignment(javafx.geometry.VPos.TOP);
-        overview.setMaxWidth(600 + 8 + 320);
         detail.setId("colony-detail");
         detail.getStyleClass().add("colony-detail");
         detail.getChildren().add(colonyFields.getContent());
         politics.setId("colony-politics");
-        addSection("area", detail);
-        overview.getChildren().add(dockDetail);
         dockDetail.setMinWidth(320);
         dockDetail.setPrefWidth(320);
-        addSection("construction", construction.getContent());
-        addSection("school", schoolSummary);
-        final VBox stock = new VBox(2, goodsTitle, goods.getContent());
+        final FlowPane city = new FlowPane(16, 16);
+        city.setId("colony-city");
+        city.setRowValignment(javafx.geometry.VPos.TOP);
+        final Region structures = colonyStructures.getContent();
+        structures.prefWidthProperty()
+                .bind(javafx.beans.binding.Bindings
+                        .when(city.widthProperty().greaterThanOrEqualTo(952))
+                        .then(city.widthProperty().subtract(336))
+                        .otherwise(city.widthProperty()));
+        city.getChildren().addAll(structures, dockDetail);
+        final VBox schoolCard = addSection("school", schoolSummary);
+        final VBox constructionCard = addSection("construction",
+                construction.getContent());
+        final HBox management = new HBox(16, schoolCard, constructionCard);
+        management.setId("colony-management");
+        HBox.setHgrow(schoolCard, Priority.ALWAYS);
+        HBox.setHgrow(constructionCard, Priority.ALWAYS);
+        overview.getChildren().addAll(addSection("area", detail), management);
+        goodsTitle.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(goodsTitle, Priority.ALWAYS);
+        final HBox stockHeader = new HBox(8, goodsTitle,
+                buttons.getExportsButton());
+        stockHeader.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
+        final VBox stock = new VBox(2, stockHeader, goods.getContent());
         stock.getStyleClass().add("colony-stock");
-        mainPanel = new VBox(10, politics, colonyStructures.getContent(), stock,
-                overview);
+        mainPanel = new VBox(16, politics, city, stock, overview);
         mainPanel.getStyleClass().add("colony-layout");
         mainPanel.setMinWidth(860);
         updateLanguage(i18n);
@@ -237,7 +253,7 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         }
     }
 
-    private void addSection(final String key, final Region body) {
+    private VBox addSection(final String key, final Region body) {
         final Label heading = new Label();
         heading.setId("colony-title-" + key);
         heading.setWrapText(true);
@@ -279,47 +295,13 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
                 VBox.setVgrow(scroll, Priority.ALWAYS);
                 card.getChildren().set(1, scroll);
             }
-            card.setMinSize(300, 360);
-            card.setPrefSize(300, 360);
-            card.setMaxSize(300, 360);
+            card.setMinSize(0, 280);
+            card.setPrefSize(400, 280);
+            card.setMaxSize(Double.MAX_VALUE, 280);
         }
         card.setId("colony-card-" + key);
         card.getStyleClass().add("colony-overview");
-        if ("area".equals(key)) {
-            card.setMinWidth(600);
-            card.setPrefWidth(600);
-            card.setMaxWidth(600);
-        }
-        header.setOnDragDetected(event -> {
-            final javafx.scene.input.ClipboardContent clipboard = new javafx.scene.input.ClipboardContent();
-            clipboard.putString("colony-section:" + key);
-            header.startDragAndDrop(javafx.scene.input.TransferMode.MOVE)
-                    .setContent(clipboard);
-            event.consume();
-        });
-        header.setOnDragOver(event -> {
-            if (event.getGestureSource() != header
-                    && event.getDragboard().hasString() && event.getDragboard()
-                            .getString().startsWith("colony-section:")) {
-                event.acceptTransferModes(javafx.scene.input.TransferMode.MOVE);
-                event.consume();
-            }
-        });
-        header.setOnDragDropped(event -> {
-            final String source = event.getDragboard().getString();
-            if (source != null && source.startsWith("colony-section:")) {
-                final javafx.scene.Node moving = overview
-                        .lookup("#colony-card-" + source.substring(15));
-                if (moving != null && moving != card) {
-                    final int target = overview.getChildren().indexOf(card);
-                    overview.getChildren().remove(moving);
-                    overview.getChildren().add(target, moving);
-                    event.setDropCompleted(true);
-                }
-                event.consume();
-            }
-        });
-        overview.getChildren().add(card);
+        return card;
     }
 
     private void refreshOverview() {
