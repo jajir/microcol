@@ -213,10 +213,10 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         developer.verifyNoCoordinates();
         developer.verifyNoIndicator();
         developer.rememberGame();
-        // F3 refreshes the existing hover and preserves the ordinary
-        // description.
+        // F3 refreshes the existing hover with coordinates and unit ID.
         developer.pressF3();
-        developer.verifyHover(ship, true, ordinary);
+        developer.verifyHover(ship, true,
+                ordinary.replace("Galleon.", "Galleon #3."));
         developer.verifyNoIndicator();
         developer.captureDialog(
                 org.akropia.gui.screen.game.components.StatusBarView.STATUS_BAR_LABEL_ID,
@@ -231,7 +231,8 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         developer.setModeInSettings(true);
         developer.backToGame();
         game.hoverTile(ship);
-        developer.verifyHover(ship, true, ordinary);
+        developer.verifyHover(ship, true,
+                ordinary.replace("Galleon.", "Galleon #3."));
         // Toggling diagnostics must not cancel a prepared movement command.
         new FreePlayAuditPage(getContext()).press(KeyCode.M);
         developer.verifyMoveMode(true);

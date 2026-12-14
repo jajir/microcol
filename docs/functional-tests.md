@@ -1,3 +1,76 @@
+## Regression repair run 48067000926 — 14 December 2026
+
+1. [The failed GitHub run](https://github.com/jajir/microcol/actions/runs/48067000926)
+   checked `4e25acc89b1ca2fd524c7aa1d0f5a3a060875251`: **4,986 model/JUnit
+   tests passed**; **892 UI tests contained 23 failures and four errors**, with
+   no skips. This historical result remains failed. The downloaded report is
+   the failure inventory; no full local regression is requested.
+2. Twenty-five reported failures/errors concern the current unit identity or
+   message text: combat reviews, unit context menus, the smithy worker, birth,
+   famine, Czech promotion and developer hover. Page verifications reuse
+   `expectedUnitLabel` with the scenario's expected localized profession and
+   the actual fixture identity. Famine checks retain the deceased worker's
+   recorded identity. Gameplay outcomes, exact labels, cancellation and
+   save/continue checks remain assertions.
+3. TC43/04 now creates and verifies a quick save before opening the Czech
+   catalogue from the main menu. An empty catalogue correctly hides Load;
+   the localization scenario must satisfy that prerequisite.
+4. TC32/11's isolated diagnostic run passed with unchanged queue/count
+   expectations. Temporary event logging recorded click counts `1, 2` for
+   every queue gesture; the historical failure was not reproduced. The
+   logging was removed without changing production code. Final targeted
+   acceptance includes the whole TC32 class without instrumentation.
+   Diagnostic reports: `target/docker-ui/run-7VE23V/`, four checks passed,
+   zero failures/errors/skips, 71.498 seconds including preparation/cleanup.
+5. Targeted coverage includes the complete affected classes TC08, TC11,
+   TC30, TC32, TC33, TC35, TC43, TC62, TC64, TC65, TC66, TC76, TC84, TC107,
+   TC177 and TC186, plus `PageVerificationContractTest`. This covers all 27
+   reported failures and their functional neighborhood. All model/JUnit,
+   targeted Docker/Xvfb and fixed smoke/support gates must pass before commit.
+   Local evidence is retained in `target/regression-48067000926/`.
+6. Model/JUnit acceptance passed **4,998 tests in 400 reports**, zero
+   failures/errors/skips, in **153.735 seconds** including preparation and
+   cleanup, completion `20261214T140718Z-1dff9c6a2ed7`. Reports are in
+   `target/verification/run-s8z9f0zt/`. The tracked `akropia-game` source
+   matches that snapshot.
+7. First complete targeted attempt `20261214T141147Z-44c3f1eccefc` finished
+   **118 checks: 115 passed, three failed, zero errors/skips**, in 1,725.397
+   seconds (limit 3,600). Reports: `target/docker-ui/run-A6ZzH5/`. All 27
+   original failing methods executed; 24 passed. TC32's 14 scenarios passed
+   without instrumentation. The three remaining combat assertions exposed
+   an over-broad test expectation: collective colony defenders must retain
+   their collective label rather than a resident's personal identity.
+8. The repair separates individual and collective review expectations while
+   sharing the exact label, image and declaration checks. Retry coverage is
+   all seven classes calling these combat review methods (TC33, TC35, TC62,
+   TC64, TC65, TC76 and TC186) plus the source-contract checks. Other passing
+   targeted reports remain reusable for unchanged paths; the first attempt
+   itself remains failed.
+9. Retry `20261214T144142Z-77c1e46e9b57` passed **50 checks in eight
+   reports**, zero failures/errors/skips, in **613.860 seconds** (limit 1,800).
+   Reports: `target/docker-ui/run-ldYSnv/`. Combined with the unchanged 68
+   passing checks from the first targeted run, the accepted selection is
+   **118 distinct checks in 17 reports**, zero failures/errors/skips. All
+   **27 originally failed methods** have passing targeted evidence. Report
+   provenance and coverage are recorded in
+   `target/regression-48067000926/accepted-targeted.json`; changed Java
+   source hashes still match the tested candidate. Model and targeted
+   acceptance use base `622281aaa0e85832c6bd3b9e76005160a24901b1` plus this
+   task's test changes.
+10. Fixed smoke/support passed **24 checks in 14 reports**, zero
+    failures/errors/skips, in **289.019 seconds**, within the **420-second**
+    total acceptance budget. Completion `20261214T145229Z-86a579d3282e`,
+    reports `target/verification/run-4b6jh8y9/`. The final executable source
+    matches the smoke snapshot; model source and reused targeted paths are
+    unchanged. Shared Eclipse formatting and diff review preserve scenario
+    IDs, player steps, exact identity checks and all gameplay assertions.
+11. Documentation acceptance: **14 consistency tests**, zero unexplained
+    legacy-name occurrences, and strict MkDocs passed. This change updates
+    tests and their evidence only. No gameplay, runtime assets, fixtures,
+    build configuration or CI was changed. The unrelated `work/` directory
+    is excluded. No full local regression, remote rerun or publication
+    verification was performed; the original failed GitHub run remains failed.
+
 <a id="colony-unit-activity-columns-2026-12-14"></a>
 ## Unit selection beside activity — 2026-12-14
 

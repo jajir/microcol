@@ -267,6 +267,13 @@ public final class ExpertPurchasePage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
+    public void verifyWorkplaceDescription(final String workplace,
+            final int workerId, final String profession) {
+        verifyWorkplaceDescription(workplace + ": "
+                + getModel().getUnitById(workerId).getName().orElseThrow()
+                + " · " + profession);
+    }
+
     public void verifyWorkplaceDescription(String expected) {
         assertEquals(expected, getLabeledById("statusBarLabel").getText());
     }

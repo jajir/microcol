@@ -227,8 +227,8 @@ public class TC_30_F22_expert_purchase_test extends AbstractAkropiaTest {
         purchase.verifyWorkplaceDescription("Blacksmith house");
         purchase.assignToSmithy(103);
         purchase.hoverSmithy();
-        purchase.verifyWorkplaceDescription(
-                "Blacksmith house: Master Blacksmith");
+        purchase.verifyWorkplaceDescription("Blacksmith house", 103,
+                "Master Blacksmith");
         purchase.verifyExpertState(103, 2025, false,
                 PlaceConstructionSlot.class);
         purchase.verifySmithyWorker(103, 0, 90);
@@ -243,8 +243,8 @@ public class TC_30_F22_expert_purchase_test extends AbstractAkropiaTest {
         colony = game.openColonyAt(Location.of(24, 16), "New Amsterdam");
         purchase.verifySmithyWorker(103, 6, 84);
         purchase.hoverSmithy();
-        purchase.verifyWorkplaceDescription(
-                "Blacksmith house: Master Blacksmith");
+        purchase.verifyWorkplaceDescription("Blacksmith house", 103,
+                "Master Blacksmith");
         purchase.captureDialog("id_blacksmith", "expert-smithy.png");
 
         // Leaving the job removes the worker's name from the building

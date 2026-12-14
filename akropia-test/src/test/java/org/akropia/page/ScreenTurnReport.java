@@ -101,6 +101,25 @@ public class ScreenTurnReport extends AbstractScreen {
                 "Famine in colony " + colonyName + " killed " + identity + ".");
     }
 
+    public void verifyColonyArrival(final String colonyName,
+            final org.akropia.model.UnitType profession) {
+        final var player = getContext()
+                .getClassFromGuice(
+                        org.akropia.gui.event.model.GameModelController.class)
+                .getHumanPlayer();
+        final var arrivals = getModel().getTurnEventStore().getForPlayer(player)
+                .stream()
+                .filter(org.akropia.model.turnevent.TurnEventNewUnitInColony.class::isInstance)
+                .map(org.akropia.model.turnevent.TurnEventNewUnitInColony.class::cast)
+                .filter(event -> event.getColonyName().equals(colonyName))
+                .collect(java.util.stream.Collectors.toList());
+        assertEquals(1, arrivals.size());
+        final var arrival = arrivals.get(0);
+        assertEquals(profession, arrival.getUnitType());
+        verifyEventMessageCount("Colony " + colonyName + ": "
+                + expectedUnitLabel(arrival.getUnitId()) + " has arrived.", 1);
+    }
+
     public void verifyFamineLossCount(final int expectedCount) {
         final long actualCount = getEventPanels().stream()
                 .map(panel -> (Label) panel.getChildren().get(1))

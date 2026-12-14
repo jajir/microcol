@@ -70,8 +70,8 @@ public class TC_177_F204_turn_summary_test extends AbstractAkropiaTest {
             final Optional<ScreenTurnReport> report = gamePage.nextTurn();
             gamePage.verifyTurnReportPresent(report);
             report.get().verifyFamineLossCount(1);
-            report.get().verifyThatAtLeastOneEventMessageContains(
-                    "Famine in colony Delft killed one");
+            report.get().verifyFamineWorkerIdentity("Delft",
+                    org.akropia.model.UnitType.COLONIST);
             report.get().close();
         } finally {
             // Restore the defaults even when a step fails, so later scenarios

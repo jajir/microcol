@@ -125,8 +125,8 @@ public class TC_76_F68_colony_defense_test extends AbstractAkropiaTest {
         attack.rememberWorld();
         // The review names the armed worker and the weapons it would use.
         attack.chooseAttack(SOLDIER, QUEBEC);
-        colony.verifyColonyReview("Free Colonist (armed by Paul Revere)",
-                "Base: 2", "Paul Revere arms one worker");
+        colony.verifyMilitiaReview(4, "Free Colonist", "Base: 2",
+                "Paul Revere arms one worker");
         // Cancelling never consumes the stored weapons.
         attack.cancel();
         attack.verifyReviewClosed();
@@ -158,8 +158,8 @@ public class TC_76_F68_colony_defense_test extends AbstractAkropiaTest {
         attack.establishExistingWar();
         colony.chooseColonyOutcome(false);
         attack.chooseAttack(SOLDIER, QUEBEC);
-        colony.verifyColonyReview("Free Colonist (armed by Paul Revere)",
-                "Base: 2", "Paul Revere arms one worker");
+        colony.verifyMilitiaReview(4, "Free Colonist", "Base: 2",
+                "Paul Revere arms one worker");
         attack.confirm();
         colony.verifyColonyHeld(1, 150, 0, SOLDIER, "lost its weapons");
         colony.verifyMilitia(ColonyDefensePage.RESIDENT, false);
@@ -207,7 +207,7 @@ public class TC_76_F68_colony_defense_test extends AbstractAkropiaTest {
         attack.rememberWorld();
         // Attacking the colony asks for the ordinary declaration review.
         attack.chooseAttack(SOLDIER, QUEBEC);
-        attack.verifyReview("Free Colonist", "Colonists of Quebec",
+        attack.verifyColonyAttackReview("Free Colonist", "Colonists of Quebec",
                 "declares war", 0, 4);
         // Cancelling declares nothing.
         attack.cancel();
@@ -288,8 +288,8 @@ public class TC_76_F68_colony_defense_test extends AbstractAkropiaTest {
         colony.verifyResidentRetainsWork(ColonyDefensePage.RESIDENT);
         colony.chooseColonyOutcome(false);
         attack.chooseAttack(SOLDIER, QUEBEC);
-        colony.verifyColonyReview("Free Colonist (armed by Paul Revere)",
-                "Base: 2", "Paul Revere arms one worker");
+        colony.verifyMilitiaReview(4, "Free Colonist", "Base: 2",
+                "Paul Revere arms one worker");
         attack.confirm();
         colony.verifyColonyHeld(2, 400, 0, SOLDIER,
                 "joins the garrison outside");

@@ -186,8 +186,12 @@ public class TC_43_F34_recovery_points_test extends AbstractAkropiaTest {
         setting.verifyAutosaveLabel("Automaticky ukládat hru");
         setting.captureDialog("autosaveEnabled", "recovery-setting-czech.png");
 
-        // Return to the menu and inspect the localized recovery chooser.
-        setting.goBack().verifyMainScreen();
+        // Save a game so the menu offers the localized recovery chooser.
+        final GamePage game = setting.goBack().loadGame();
+        final SavedGamesPage saves = new SavedGamesPage(getContext());
+        saves.quickSave();
+        saves.verifyQuickSave();
+        game.exitToMenu().verifyMainScreen();
         final FreePlayAuditPage audit = new FreePlayAuditPage(getContext());
         audit.openRecoveryChooser();
         audit.verifyRecoveryChooserLabels("Načíst hru", "Načíst hru", "Zpět");

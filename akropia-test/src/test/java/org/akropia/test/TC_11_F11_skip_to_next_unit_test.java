@@ -207,7 +207,7 @@ public class TC_11_F11_skip_to_next_unit_test extends AbstractAkropiaTest {
         final org.akropia.page.ContextMenuPage menu = new org.akropia.page.ContextMenuPage(
                 getContext());
         menu.hoverItem("#unitContextTitle");
-        menu.verifyCompactUnitMenu("Galleon", 4);
+        menu.verifyCompactUnitMenu(3, "Galleon", 4);
         menu.verifyShortcut("#move", "M");
         menu.verifyShortcut("#waitUnit", "Tab");
         menu.verifyShortcut("#skipUnitTurn", "Space");
@@ -264,13 +264,13 @@ public class TC_11_F11_skip_to_next_unit_test extends AbstractAkropiaTest {
         final UnitTurnOrdersPage orders = new UnitTurnOrdersPage(getContext());
         orders.resizeWindow(1000, 700);
         orders.openActionsWithKeyboard();
-        orders.verifyLocalizedMenu("galeona", "Čekat (Tab)",
+        orders.verifyLocalizedMenu(3, "galeona", "Čekat (Tab)",
                 "Vynechat tah jednotky (Mezerník)");
         // Localized keycaps remain separate and readable in a narrow window.
         final org.akropia.page.ContextMenuPage menu = new org.akropia.page.ContextMenuPage(
                 getContext());
         menu.hoverItem("#unitContextTitle");
-        menu.verifyCompactUnitMenu("galeona", 4);
+        menu.verifyCompactUnitMenu(3, "galeona", 4);
         menu.verifyShortcut("#move", "M");
         menu.verifyShortcut("#skipUnitTurn", "Mezerník");
         menu.hoverItem("#waitUnit");
@@ -283,7 +283,7 @@ public class TC_11_F11_skip_to_next_unit_test extends AbstractAkropiaTest {
         // none.
         orders.resizeWindow(1280, 850);
         orders.openActionsWithRightClick();
-        orders.verifyLocalizedMenu("galeona", "Čekat (Tab)",
+        orders.verifyLocalizedMenu(3, "galeona", "Čekat (Tab)",
                 "Vynechat tah jednotky (Mezerník)");
         orders.dismissActions();
         game.selectTile(Location.of(21, 12));
@@ -377,7 +377,7 @@ public class TC_11_F11_skip_to_next_unit_test extends AbstractAkropiaTest {
 
         // Right-click the lone ship; opening and dismissal preserve its state.
         game.openUnitContextAt(sea);
-        orders.verifySingleUnitContext("Galleon");
+        orders.verifySingleUnitContext(3, "Galleon");
         orders.verifyInformationOnly();
         orders.verifySelectedUnit(3);
         orders.dismissActions();
@@ -423,7 +423,7 @@ public class TC_11_F11_skip_to_next_unit_test extends AbstractAkropiaTest {
 
         // Releasing Control first must not turn the release into a move.
         game.controlClickUnitAt(sea, true);
-        orders.verifySingleUnitContext("Galleon");
+        orders.verifySingleUnitContext(3, "Galleon");
         orders.verifyInformationOnly();
         turns.verifyUnitAndMoveMode(3, ship, false);
         orders.dismissActions();

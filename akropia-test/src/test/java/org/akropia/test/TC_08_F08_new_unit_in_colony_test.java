@@ -69,8 +69,8 @@ public class TC_08_F08_new_unit_in_colony_test extends AbstractAkropiaTest {
         // the birth once and offers to open it.
         final Optional<ScreenTurnReport> birth = gamePage.nextTurn();
         gamePage.verifyTurnReportPresent(birth);
-        birth.get().verifyEventMessageCount(
-                "There is a new unit in colony Delft.", 1);
+        birth.get().verifyColonyArrival("Delft",
+                org.akropia.model.UnitType.COLONIST);
         birth.get().verifyOpenColonyActionFor("Delft", "Open colony");
         birth.get().close();
 

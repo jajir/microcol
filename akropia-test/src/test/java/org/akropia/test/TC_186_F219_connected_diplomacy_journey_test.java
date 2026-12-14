@@ -308,8 +308,9 @@ public class TC_186_F219_connected_diplomacy_journey_test
         game.panToTile(SOLDIER_AT);
         attack.rememberWorld();
         attack.chooseAttack(SOLDIER_AT, FORT_AT);
-        attack.verifyReview("Free Colonist", "Colonists of Fort Orleans",
-                DECLARES_WAR, SOLDIER, FORT_WORKER);
+        attack.verifyColonyAttackReview("Free Colonist",
+                "Colonists of Fort Orleans", DECLARES_WAR, SOLDIER,
+                FORT_WORKER);
         attack.cancel();
         attack.verifyReviewClosed();
         attack.verifyGameplayUnchanged();
@@ -328,7 +329,8 @@ public class TC_186_F219_connected_diplomacy_journey_test
         game.panToTile(GALLEON_AT);
         attack.rememberWorld();
         attack.chooseAttack(FRIGATE_AT, GALLEON_AT);
-        attack.verifyOrdinaryAttackReview("Frigate", "Galleon");
+        attack.verifyOrdinaryAttackReview("Frigate", "Galleon", FRIGATE,
+                FRENCH_GALLEON);
         attack.cancel();
         attack.verifyReviewClosed();
         attack.verifyGameplayUnchanged();

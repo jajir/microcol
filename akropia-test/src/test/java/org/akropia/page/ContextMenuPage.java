@@ -55,11 +55,13 @@ public final class ContextMenuPage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
-    public void verifyCompactUnitMenu(final String expectedTitle,
-            final double expectedActionGap) throws Exception {
+    public void verifyCompactUnitMenu(final int unitId,
+            final String expectedTitle, final double expectedActionGap)
+            throws Exception {
         WaitForAsyncUtils.waitForAsyncFx(5000, () -> {
             final ContextMenu popup = menu();
-            assertEquals(expectedTitle, popup.getItems().get(0).getText());
+            assertEquals(expectedUnitLabel(unitId, expectedTitle),
+                    popup.getItems().get(0).getText());
             assertTrue(popup.getItems().get(0).isDisable(),
                     "The unit heading cannot activate a command");
             assertTrue(popup.getItems()

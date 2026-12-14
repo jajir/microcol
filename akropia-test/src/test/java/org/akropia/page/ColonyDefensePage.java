@@ -209,6 +209,12 @@ public final class ColonyDefensePage extends AbstractScreen {
         GamePage.of(getContext()).waitWhileMoving();
     }
 
+    public void verifyMilitiaReview(final int workerId, final String profession,
+            final String strength, final String note) {
+        verifyColonyReview(expectedUnitLabel(workerId, profession)
+                + " (armed by Paul Revere)", strength, note);
+    }
+
     public void verifyColonyReview(final String defender, final String strength,
             final String note) {
         assertEquals(defender, getLabeledById("fightDefender").getText());

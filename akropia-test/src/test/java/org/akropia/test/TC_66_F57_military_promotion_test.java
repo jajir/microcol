@@ -88,7 +88,7 @@ public class TC_66_F57_military_promotion_test extends AbstractAkropiaTest {
         attack.chooseAttack(EXPERT, DEFENDER);
         attack.confirm();
         attack.verifyEquipmentOutcome(2, 6, false, false, EXPERT,
-                "byla povýšena: veterán");
+                "získává povýšení: veterán");
         rank.verifyRank(2, UnitType.MASTER_BLACKSMITH, true, true);
         rank.captureDialog("statusBarLabel", "promotion-czech.png");
         rank.verifyPromotionFeedbackVisible();

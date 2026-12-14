@@ -276,6 +276,21 @@ public final class AttackPage extends AbstractScreen {
     public void verifyReview(final String attacker, final String defender,
             final String declaration, final int attackerId,
             final int defenderId) {
+        verifyReviewLabels(expectedUnitLabel(attackerId, attacker),
+                expectedUnitLabel(defenderId, defender), declaration,
+                attackerId, defenderId);
+    }
+
+    public void verifyColonyAttackReview(final String attacker,
+            final String defenders, final String declaration,
+            final int attackerId, final int defenderId) {
+        verifyReviewLabels(expectedUnitLabel(attackerId, attacker), defenders,
+                declaration, attackerId, defenderId);
+    }
+
+    private void verifyReviewLabels(final String attacker,
+            final String defender, final String declaration,
+            final int attackerId, final int defenderId) {
         assertTrue(review.isShowing());
         assertEquals(attacker, getLabeledById("fightAttacker").getText());
         assertEquals(defender, getLabeledById("fightDefender").getText());
@@ -299,10 +314,12 @@ public final class AttackPage extends AbstractScreen {
      * the participants and carries no declaration of war.
      */
     public void verifyOrdinaryAttackReview(final String attacker,
-            final String defender) {
+            final String defender, final int attackerId, final int defenderId) {
         assertTrue(review.isShowing());
-        assertEquals(attacker, getLabeledById("fightAttacker").getText());
-        assertEquals(defender, getLabeledById("fightDefender").getText());
+        assertEquals(expectedUnitLabel(attackerId, attacker),
+                getLabeledById("fightAttacker").getText());
+        assertEquals(expectedUnitLabel(defenderId, defender),
+                getLabeledById("fightDefender").getText());
         assertFalse(getLabeledById("fightDeclaration").isVisible());
     }
 

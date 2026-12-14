@@ -192,9 +192,9 @@ public final class UnitTurnOrdersPage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
-    public void verifyLocalizedMenu(final String unitName, final String wait,
-            final String skip) {
-        assertEquals(unitName, getNodeFinder()
+    public void verifyLocalizedMenu(final int unitId, final String unitName,
+            final String wait, final String skip) {
+        assertEquals(expectedUnitLabel(unitId, unitName), getNodeFinder()
                 .lookup("#unitContextTitle .label").queryLabeled().getText());
         assertEquals(wait, getButtonById("waitUnit").getText());
         assertEquals(skip, getButtonById("skipUnitTurn").getText());
@@ -270,8 +270,9 @@ public final class UnitTurnOrdersPage extends AbstractScreen {
         verifyMenuVisible(false);
     }
 
-    public void verifySingleUnitContext(final String unitName) {
-        assertEquals(unitName, getNodeFinder()
+    public void verifySingleUnitContext(final int unitId,
+            final String unitName) {
+        assertEquals(expectedUnitLabel(unitId, unitName), getNodeFinder()
                 .lookup("#unitContextTitle .label").queryLabeled().getText());
         assertFalse(isCssIdShown("unitChoices"));
         verifyMenuVisible(true);

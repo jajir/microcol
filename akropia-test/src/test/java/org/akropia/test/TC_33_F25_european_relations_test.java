@@ -97,7 +97,7 @@ public class TC_33_F25_european_relations_test extends AbstractAkropiaTest {
         relations.rememberWorld();
         final AttackPage attack = new AttackPage(getContext());
         attack.chooseAttack(START, COLONY);
-        attack.verifyReview("Free Colonist", "Colonists of Quebec",
+        attack.verifyColonyAttackReview("Free Colonist", "Colonists of Quebec",
                 "declares war", 0, 4);
         attack.cancel();
         attack.verifyReviewClosed();
