@@ -353,12 +353,12 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyOverviewRows();
         jobs.verifyWorldUnchanged();
 
-        // Both summaries share a row; the depot wraps below four building
-        // columns in a narrow window.
+        // School, depot and construction share a row; construction wraps
+        // below school and depot in a narrow window.
         layout.verifySummaryPanels();
         layout.verifyEmptyConstructionMeters();
         new GameBarWidthPage(getContext()).resizeContent(900, 750);
-        layout.verifyNarrowCityLayout();
+        layout.verifyNarrowManagementLayout();
         layout.revealSummaries();
         layout.verifySummaryPanels();
         layout.verifyOverviewControlsReachable();
@@ -382,7 +382,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         education.close();
         layout.verifySummaryPanels();
         new InGameLayoutPage(getContext())
-                .saveEvidence("colony-four-column-summaries.png");
+                .saveEvidence("colony-eight-column-summaries.png");
 
         // Escape closes the planning dialog before it closes the colony.
         construction.open();

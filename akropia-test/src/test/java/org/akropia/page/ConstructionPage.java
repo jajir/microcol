@@ -11,6 +11,7 @@ import org.akropia.model.ConstructionType;
 import org.akropia.model.GoodsType;
 import org.akropia.model.Location;
 import org.testfx.util.WaitForAsyncUtils;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
 import javafx.scene.input.KeyCode;
@@ -392,6 +393,14 @@ public final class ConstructionPage extends AbstractScreen {
         }
 
         assertTrue(bar.getWidth() >= 70);
+        final Node work = getNodeFinder().lookup("#constructionWorkBar")
+                .query();
+        final Node tools = getNodeFinder().lookup("#constructionToolsBar")
+                .query();
+        assertTrue(
+                work.localToScene(work.getLayoutBounds()).getMaxY() < tools
+                        .localToScene(tools.getLayoutBounds()).getMinY(),
+                "Construction resources occupy separate rows");
         assertTrue(bar.getAccessibleText().contains(amount));
         final javafx.scene.image.ImageView icon = (javafx.scene.image.ImageView) getLabeledById(
                 id + "Name").getGraphic();

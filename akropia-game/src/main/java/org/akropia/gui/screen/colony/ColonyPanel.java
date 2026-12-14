@@ -133,24 +133,22 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         detail.getChildren().add(colonyFields.getContent());
         politics.setId("colony-politics");
         dockDetail.setMinWidth(320);
-        dockDetail.setPrefWidth(320);
-        final FlowPane city = new FlowPane(16, 16);
-        city.setId("colony-city");
-        city.setRowValignment(javafx.geometry.VPos.TOP);
-        final Region structures = colonyStructures.getContent();
-        structures.prefWidthProperty()
-                .bind(javafx.beans.binding.Bindings
-                        .when(city.widthProperty().greaterThanOrEqualTo(952))
-                        .then(city.widthProperty().subtract(336))
-                        .otherwise(city.widthProperty()));
-        city.getChildren().addAll(structures, dockDetail);
         final VBox schoolCard = addSection("school", schoolSummary);
         final VBox constructionCard = addSection("construction",
                 construction.getContent());
-        final HBox management = new HBox(16, schoolCard, constructionCard);
+        final FlowPane management = new FlowPane(16, 16, schoolCard, dockDetail,
+                constructionCard);
         management.setId("colony-management");
-        HBox.setHgrow(schoolCard, Priority.ALWAYS);
-        HBox.setHgrow(constructionCard, Priority.ALWAYS);
+        management.setRowValignment(javafx.geometry.VPos.TOP);
+        final var wide = management.widthProperty().greaterThanOrEqualTo(992);
+        final var columnWidth = javafx.beans.binding.Bindings.when(wide)
+                .then(management.widthProperty().subtract(32).divide(3))
+                .otherwise(management.widthProperty().subtract(16).divide(2));
+        schoolCard.prefWidthProperty().bind(columnWidth);
+        dockDetail.prefWidthProperty().bind(columnWidth);
+        constructionCard.prefWidthProperty()
+                .bind(javafx.beans.binding.Bindings.when(wide).then(columnWidth)
+                        .otherwise(management.widthProperty()));
         overview.getChildren().addAll(addSection("area", detail), management);
         goodsTitle.setMaxWidth(Double.MAX_VALUE);
         HBox.setHgrow(goodsTitle, Priority.ALWAYS);
@@ -159,7 +157,8 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         stockHeader.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         final VBox stock = new VBox(2, stockHeader, goods.getContent());
         stock.getStyleClass().add("colony-stock");
-        mainPanel = new VBox(16, politics, city, stock, overview);
+        mainPanel = new VBox(16, politics, colonyStructures.getContent(), stock,
+                overview);
         mainPanel.getStyleClass().add("colony-layout");
         mainPanel.setMinWidth(860);
         updateLanguage(i18n);
@@ -295,9 +294,9 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
                 VBox.setVgrow(scroll, Priority.ALWAYS);
                 card.getChildren().set(1, scroll);
             }
-            card.setMinSize(0, 280);
-            card.setPrefSize(400, 280);
-            card.setMaxSize(Double.MAX_VALUE, 280);
+            card.setMinSize(320, 360);
+            card.setPrefSize(320, 360);
+            card.setMaxSize(Double.MAX_VALUE, 360);
         }
         card.setId("colony-card-" + key);
         card.getStyleClass().add("colony-overview");

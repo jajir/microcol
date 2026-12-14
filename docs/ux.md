@@ -1,24 +1,27 @@
 <a id="colony-four-columns-2026-12-14"></a>
-## Detail kolonie ve čtyřech sloupcích — 14. prosince 2026
+<a id="colony-eight-columns-2026-12-14"></a>
+## Osm sloupců budov a dok mezi školou a výstavbou — 14. prosince 2026
 
-1. Hráč vidí všech šestnáct rodin budov ve čtyřech sloupcích a čtyřech řadách.
+1. Hráč vidí všech šestnáct rodin budov v osmi sloupcích a dvou řadách.
+   Tento následný schválený návrh nahrazuje dnešní čtyřsloupcovou variantu.
    Obrázky, názvy, výrobní údaje i pracovní místa zachovávají svou velikost.
-   Cargo depot s vybraným dopravcem, nákladem a jednotkami mimo město je
-   napravo. Když obsah horní řady nemá alespoň 952 logických pixelů,
-   přístav se zalomí pod budovy; počet sloupců budov zůstane čtyři.
-2. Následují zásoby přes celou šířku. Existující tlačítko Vývoz je přímo
+2. Pod budovami jsou zásoby přes celou šířku. Existující tlačítko Vývoz je
    v jejich záhlaví, pouze pokud kolonie má celnici. Zachovává vysvětlení,
    klávesovou zkratku i dialog nastavení. Horní lišta nadále obsahuje
    návrat do hry a podmíněnou akci pokladu.
 3. Pod zásobami je celé [okolí města](#colony-field-panel-2026-12-04).
-   Pod ním sdílejí jeden řádek stejně široké přehledy školy vlevo
-   a výstavby vpravo. Pořadí částí je pevné; přetahování nadpisů jej nemění.
-   Přesouvání jednotek a zboží zachovává dosavadní cíle a modelová pravidla.
-4. Umístění depa napravo je schválenou variantou pro tuto implementaci.
-   Alternativa vedle okolí zůstává možností dalšího návrhu, není nastavením hry.
-   Dialogy, zrušení a návrat popisují jednotlivé oblasti níže.
+   Následuje řádek škola – cargo depot s jednotkami mimo kolonii – výstavba.
+   Při alespoň 992 logických pixelech dostupné šířky jsou všechny tři oblasti
+   stejně široké. V užším podporovaném okně zůstávají škola a dok vedle sebe
+   a výstavba přejde pod ně přes celou šířku. Minimální šířka panelu je 320.
+4. Přehledy školy a výstavby mají výšku 360 logických pixelů, aby se vedle
+   sebe vešly i skutečné podrobné stavební údaje. Práce a nástroje mají
+   samostatné řádky. Škola zachovává vlastní posuvník pro více kurzů.
+   Pořadí částí je pevné. Přesouvání jednotek a zboží zachovává dosavadní
+   cíle a modelová pravidla; cesta z doků k budovám je delší a může vyžadovat
+   posun stránky. Dialogy, zrušení a návrat popisují jednotlivé oblasti níže.
 5. Jde o schválený návrh a implementaci, nikoli hráčskou studii.
-   Skutečný stav přejímky vlastní [funkční evidence](functional-tests.md#colony-four-columns-2026-12-14).
+   Skutečný stav přejímky vlastní [funkční evidence](functional-tests.md#colony-eight-columns-2026-12-14).
 
 ## Práce přímo z lodě — doplnění 10. prosince 2026
 
@@ -98,7 +101,7 @@
    seznam jednotek a výrobní volby se posouvají uvnitř svých oblastí.
    Nadpis okolí je prostý text stejného stylu jako nadpis výstavby.
    Okolí využívá celou šířku pod zásobami; pořadí oblastí vlastní
-   [aktuální rozložení](#colony-four-columns-2026-12-14).
+   [aktuální rozložení](#colony-eight-columns-2026-12-14).
 2. Pokud pole ještě nebylo vybráno, panel vybírá střed a ukazuje jeho
    automatickou produkci.
    Střed nemá běžného pracovníka ani přepínače produkce. Ostatní jednotky,
@@ -136,11 +139,11 @@
 ## Trvalé přehledy školy a výstavby — 3. prosince 2026
 
 1. Hráč vidí School i Construction současně, bez přepínání. Oba panely mají
-   od 14. prosince společný řádek, stejnou podílovou šířku a pevnou výšku
-   280 logických pixelů. School má vlastní svislý posuvník
+   od 14. prosince společný řádek s dokem uprostřed, stejnou podílovou šířku
+   a pevnou výšku 360 logických pixelů. School má vlastní svislý posuvník
    pro delší obsah; Construction se zobrazuje bez posuvníku.
    Při změně obsahu ani otevření dialogu se jejich rozměry nemění.
-   Šířku sdílejí i v užším podporovaném okně.
+   V užším podporovaném okně se výstavba zalomí pod školu a dok.
 2. School ukazuje stupeň školy, skutečná místa učitelů, přiřazené studenty,
    odbornost a dokončené/potřebné tahy s ukazatelem průběhu. Rozlišuje chybějící
    školu, volné místo, učitele bez žáka i pozastavený kurz po odchodu učitele.
@@ -152,7 +155,7 @@
    nedostatek, překážku dokončení a odhad. Dole uvádí pouze první čekající
    projekt jako „Další stavba: Povoz“; pokud žádný nečeká (i při prázdné frontě),
    uvádí „Další stavba není naplánována.“ Názvy odpovídají jazyku hry.
-   Kladiva a nástroje mají vedle sebe vlastní ukazatele. Plan / Plán
+   Kladiva a nástroje mají pod sebou vlastní ukazatele. Plan / Plán
    otevírá stávající formulář s celou frontou pro přidávání,
    řazení, odstranění a nákup dokončení.
 5. Zavřít i Escape zavřou dialog a vrátí hráče k přehledům; další Escape

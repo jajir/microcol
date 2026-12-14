@@ -1979,10 +1979,10 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
 
 ## UC-025/031/032/033/042/114/119 — rozložení kolonie, 14. prosince 2026
 
-1. Detail kolonie používá [schválené čtyřsloupcové rozložení](ux.md#colony-four-columns-2026-12-14).
+1. Detail kolonie používá [schválené osmisloupcové rozložení](ux.md#colony-eight-columns-2026-12-14).
    Přesuny pracovníků a nákladu, výuka, automatický prodej i stavební plán
    zachovávají pravidla a dosavadní vstupní cesty.
 2. TC195 ověřuje prostorové uspořádání, obě jazykové verze, menší okno,
    školní a stavební dialogy a dostupnost vývozu u zásob.
    Výběr navazujících scénářů a skutečné výsledky vlastní
-   [funkční evidence](functional-tests.md#colony-four-columns-2026-12-14).
+   [funkční evidence](functional-tests.md#colony-eight-columns-2026-12-14).

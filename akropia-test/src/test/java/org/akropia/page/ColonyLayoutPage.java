@@ -106,8 +106,8 @@ public final class ColonyLayoutPage extends AbstractScreen {
                                     .getMaxY());
                 }
             }
-            assertTrue(grid.getHeight() < 500,
-                    "Compact buildings must use less than 500 px");
+            assertTrue(grid.getHeight() < 280,
+                    "Two building rows must use less than 280 px");
         });
     }
 
@@ -313,8 +313,8 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     .count());
             for (int i = 0; i < 16; i++) {
                 final Node cell = grid.getChildren().get(i);
-                assertEquals(i % 4, GridPane.getColumnIndex(cell));
-                assertEquals(i / 4, GridPane.getRowIndex(cell));
+                assertEquals(i % 8, GridPane.getColumnIndex(cell));
+                assertEquals(i / 8, GridPane.getRowIndex(cell));
                 for (int j = i + 1; j < 16; j++) {
                     final Bounds a = cell.localToScene(cell.getLayoutBounds());
                     final Node next = grid.getChildren().get(j);
@@ -902,7 +902,7 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     .localToScene(title.getBoundsInLocal());
             final Bounds depotBounds = depot
                     .localToScene(depot.getBoundsInLocal());
-            assertTrue(titleBounds.getMaxY() <= areaBounds.getMinY());
+            assertTrue(titleBounds.getMinY() >= areaBounds.getMaxY());
             assertEquals(depotBounds.getMinY() + depot.getInsets().getTop(),
                     titleBounds.getMinY(), 2);
             assertTrue(titleBounds.getMaxY() <= depotBounds.getMaxY());
@@ -935,8 +935,8 @@ public final class ColonyLayoutPage extends AbstractScreen {
             for (String section : List.of("construction", "school")) {
                 Region card = getNodeFinder().lookup("#colony-card-" + section)
                         .queryAs(Region.class);
-                assertTrue(card.getWidth() >= 350, "Summary remains readable");
-                assertEquals(280, card.getHeight(), .1);
+                assertTrue(card.getWidth() >= 320, "Summary remains readable");
+                assertEquals(360, card.getHeight(), .1);
             }
             assertTrue(getNodeFinder().lookup("#colony-scroll-construction")
                     .queryAll().isEmpty());
@@ -986,37 +986,50 @@ public final class ColonyLayoutPage extends AbstractScreen {
             final Bounds schoolBounds = school
                     .localToScene(school.getLayoutBounds());
             assertEquals(overviews.getWidth(), areaBounds.getWidth(), 1);
-            assertEquals(320, depotBounds.getWidth(), 1);
-            assertEquals(buildingBounds.getMinY(), depotBounds.getMinY(), 1);
-            assertEquals(buildingBounds.getMaxX() + 16, depotBounds.getMinX(),
-                    1);
-            assertTrue(Math.max(buildingBounds.getMaxY(),
-                    depotBounds.getMaxY()) <= stockBounds.getMinY());
+            assertEquals(areaBounds.getWidth(), buildingBounds.getWidth(), 1);
+            assertTrue(buildingBounds.getMaxY() <= stockBounds.getMinY());
             assertTrue(stockBounds.getMaxY() <= areaBounds.getMinY());
             assertEquals(areaBounds.getMaxY() + 16, schoolBounds.getMinY(), 1);
             assertEquals(schoolBounds.getMinY(), constructionBounds.getMinY(),
                     1);
             assertEquals(areaBounds.getMinX(), schoolBounds.getMinX(), 1);
-            assertEquals(schoolBounds.getMaxX() + 16,
+            assertEquals(schoolBounds.getMinY(), depotBounds.getMinY(), 1);
+            assertEquals(schoolBounds.getMaxX() + 16, depotBounds.getMinX(), 1);
+            assertEquals(depotBounds.getMaxX() + 16,
                     constructionBounds.getMinX(), 1);
+            assertEquals(schoolBounds.getWidth(), depotBounds.getWidth(), 1);
             assertEquals(schoolBounds.getWidth(), constructionBounds.getWidth(),
                     1);
             assertEquals(areaBounds.getMaxX(), constructionBounds.getMaxX(), 1);
         });
     }
 
-    public void verifyNarrowCityLayout() {
+    public void verifyNarrowManagementLayout() {
         getRobot().interact(() -> {
-            final Node buildings = getNodeFinder().lookup(".colony-structures")
+            final Node area = getNodeFinder().lookup("#colony-card-area")
                     .query();
+            final Node school = getNodeFinder().lookup("#colony-card-school")
+                    .query();
+            final Node construction = getNodeFinder()
+                    .lookup("#colony-card-construction").query();
             final Node depot = getNodeFinder().lookup("#colony-cargo-depot")
                     .query();
-            final Bounds buildingBounds = buildings
-                    .localToScene(buildings.getLayoutBounds());
+            final Bounds areaBounds = area.localToScene(area.getLayoutBounds());
+            final Bounds schoolBounds = school
+                    .localToScene(school.getLayoutBounds());
+            final Bounds constructionBounds = construction
+                    .localToScene(construction.getLayoutBounds());
             final Bounds depotBounds = depot
                     .localToScene(depot.getLayoutBounds());
-            assertEquals(buildingBounds.getMinX(), depotBounds.getMinX(), 1);
-            assertTrue(buildingBounds.getMaxY() <= depotBounds.getMinY());
+            assertEquals(areaBounds.getMaxY() + 16, schoolBounds.getMinY(), 1);
+            assertEquals(schoolBounds.getMinY(), depotBounds.getMinY(), 1);
+            assertEquals(schoolBounds.getMaxX() + 16, depotBounds.getMinX(), 1);
+            assertEquals(schoolBounds.getWidth(), depotBounds.getWidth(), 1);
+            assertEquals(Math.max(schoolBounds.getMaxY(), depotBounds.getMaxY())
+                    + 16, constructionBounds.getMinY(), 1);
+            assertEquals(areaBounds.getMinX(), constructionBounds.getMinX(), 1);
+            assertEquals(areaBounds.getWidth(), constructionBounds.getWidth(),
+                    1);
             assertTrue(depotBounds.getMaxX() <= depot.getScene().getWidth());
         });
     }

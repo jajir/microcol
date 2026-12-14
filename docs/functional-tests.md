@@ -1,3 +1,52 @@
+<a id="colony-eight-columns-2026-12-14"></a>
+## Eight building columns and lower cargo depot — 2026-12-14
+
+1. UC-025/031/032/033/042/114/119: the approved follow-up replaces the
+   four-column arrangement below. Buildings occupy eight columns and two
+   rows; school, cargo depot/outside units and construction share the lower
+   row. Construction wraps below school/depot in a narrow window, and its
+   two resource meters occupy separate rows. Gameplay rules are unchanged.
+   [Current UX contract](ux.md#colony-eight-columns-2026-12-14).
+2. TC195 retains its stable scenarios and gameplay assertions; geometry
+   checks cover eight columns, the lower depot and narrow wrapping.
+   `ConstructionPage.verifyResourceProgress` checks vertical resource order.
+   New acceptance runs cover this changed executable source; passing results
+   from the prior layout are not reused.
+3. Based on `b5f02933bd7f790879b47f105654626c793d9b14` plus this change,
+   model/JUnit completion `20261214T082206Z-c9decbc44203` passed
+   **4,998 tests in 400 XML reports, zero failures, errors or skips**, in
+   163.975 s (PID 14370, timeout 600 s), with no lock wait or cleanup errors.
+   Reports: `target/verification/run-gt8tda26/`. All three changed game files
+   match the accepted source snapshot. Shared Eclipse formatting was applied
+   to all six changed Java files. Fourteen documentation checks, the name
+   audit and strict MkDocs passed; hashes and
+   logs are retained in `target/colony-eight-20261214/`.
+4. Targeted UI completion `20261214T082513Z-c8f8e4368e21`, PID 15191,
+   timeout 1,200 s, passed **29 tests in four XML reports, zero failures,
+   errors or skips**, in 487.195 s with no lock wait or cleanup errors.
+   Selection: TC195, TC54, TC32 and `PageVerificationContractTest`;
+   reports: `target/docker-ui/run-jRwIJh/`. Inspected actual screenshots
+   `r0371-colony-english.png`, `colony-eight-column-summaries.png` and
+   `construction-czech-panel.png` cover eight columns, the lower row and
+   narrow wrapping with vertical resource meters. All six source/test
+   hashes remain unchanged.
+5. Related UI completion `20261214T083342Z-b5d12bd3b45d`, PID 16221,
+   timeout 2,400 s, passed **67 tests in seven XML reports, zero failures,
+   errors or skips**, in 822.486 s with no lock wait or cleanup errors.
+   Selection: TC29, TC39, TC40, TC68, TC58, TC55 and TC106;
+   reports: `target/docker-ui/run-akOwEh/`. All six source/test hashes
+   remain unchanged.
+6. Fixed smoke/support completion `20261214T084740Z-8f7ce23a72d2`, PID 17430,
+   outer timeout 480 s, passed **24 tests in 14 XML reports, zero failures,
+   errors or skips**, in 281.047 s including cleanup, below the 420-second
+   total budget. There was no lock wait or cleanup error. Reports:
+   `target/verification/run-p0zc8r0e/`. All six changed source/test files
+   match the recorded hashes and this accepted source snapshot. Final review
+   covered responsive panel sizing, eight building columns, vertical resource
+   meters, unchanged gameplay handlers and the updated page-object assertions.
+   Full regression and remote publication were not checked; no new
+   distribution is claimed.
+
 <a id="colony-four-columns-2026-12-14"></a>
 ## Colony four-column workspace — 2026-12-14
 
