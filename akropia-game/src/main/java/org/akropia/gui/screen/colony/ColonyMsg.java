@@ -34,7 +34,7 @@ public enum ColonyMsg implements MessageKeyResource {
     surroundingSection, selectedSection, tileMovement, tileDefense, tileForest,
     tilePlowed, tileRoad, tileSmallRiver, tileLargeRiver, tileResource,
     localProduction, outputLabel, outputYield, outputHelp, noWorker,
-    yieldSummary, automaticProduction, fieldUnits, fieldWorking,
+    yieldSummary, automaticProduction, fieldUnits, fieldActivity, fieldWorking,
     fieldWorkerMark, fieldNotWorking, fieldSelectUnit, fieldNoUnits,
     fieldSelectProduct, exportsAction, treasureAction, loadAction, unloadAction,
     educationHelp, treasureHelp, tradeRouteHelp, routeCargoHelp, loadHelp,

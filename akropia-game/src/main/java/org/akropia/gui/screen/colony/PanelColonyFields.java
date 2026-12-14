@@ -103,7 +103,8 @@ public final class PanelColonyFields implements JavaFxComponent {
     private final NativeLandGuard nativeLand;
     private final DialogMessage dropMessage;
 
-    private final HBox mainPanel = new HBox(10);
+    private final javafx.scene.layout.FlowPane mainPanel = new javafx.scene.layout.FlowPane(
+            10, 16);
     private final Label detailTitle = new Label();
     private final Canvas preview = new Canvas(TILE_WIDTH_IN_PX,
             TILE_WIDTH_IN_PX);
@@ -111,6 +112,7 @@ public final class PanelColonyFields implements JavaFxComponent {
     private final Label workerName = new Label();
     private final Label workerState = new Label();
     private final Label unitsTitle = new Label();
+    private final Label activityTitle = new Label();
     private final Label noUnits = new Label();
     private final ListView<Unit> units = new ListView<>();
     private Unit selectedUnit;
@@ -216,7 +218,9 @@ public final class PanelColonyFields implements JavaFxComponent {
         tileScroll.setId("colony-field-detail-scroll");
         tileScroll.setFitToWidth(true);
         tileScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        tileScroll.setMinHeight(0);
+        tileScroll.setMinHeight(320);
+        tileScroll.setPrefHeight(320);
+        tileScroll.setMaxHeight(320);
         tileScroll.getStyleClass().add("colony-summary-scroll");
         VBox.setVgrow(tileScroll, Priority.ALWAYS);
         tileScroll.setMinWidth(220);
@@ -231,10 +235,9 @@ public final class PanelColonyFields implements JavaFxComponent {
 
         units.setId("colony-field-units");
         units.getStyleClass().add("field-unit-list");
-        units.setMinHeight(104);
-        units.setPrefHeight(104);
-        units.setMaxHeight(104);
-        units.setFixedCellSize(48);
+        units.setMinHeight(0);
+        units.setPrefHeight(280);
+        VBox.setVgrow(units, Priority.ALWAYS);
         units.setPlaceholder(noUnits);
         units.setCellFactory(view -> new ListCell<>() {
             @Override
@@ -246,14 +249,16 @@ public final class PanelColonyFields implements JavaFxComponent {
                 if (empty || unit == null) {
                     setText(null);
                 } else {
-                    unitLabels.bindText(textProperty(),
-                            () -> unitLabels.getUnitName(unit)
-                                    + (unit == workingUnit
-                                            ? " · " + i18n.get(
-                                                    ColonyMsg.fieldWorkerMark)
-                                            : ""));
+                    unitLabels.bindText(textProperty(), () -> unit.getName()
+                            .map(name -> name + "\n").orElse("")
+                            + unitLabels.getUnitName(null, unit.getType(),
+                                    unit.getId())
+                            + (unit == workingUnit
+                                    ? "\n" + i18n.get(ColonyMsg.fieldWorking)
+                                    : ""));
                 }
                 setWrapText(true);
+                setPrefWidth(0);
             }
         });
         units.getSelectionModel().selectedItemProperty()
@@ -270,18 +275,35 @@ public final class PanelColonyFields implements JavaFxComponent {
         productionScroll.setMinHeight(0);
         productionScroll.getStyleClass().add("colony-summary-scroll");
         VBox.setVgrow(productionScroll, Priority.ALWAYS);
-        final VBox right = new VBox(6, unitsTitle, units, workerName,
+        final VBox selection = new VBox(6, unitsTitle, units);
+        selection.setId("colony-field-selection");
+        selection.setMinWidth(200);
+        selection.setPrefWidth(220);
+        final VBox activity = new VBox(6, activityTitle, workerName,
                 workerState, productionScroll);
+        activity.setId("colony-field-activity");
+        activity.setMinWidth(280);
+        activity.setPrefWidth(320);
+        HBox.setHgrow(selection, Priority.ALWAYS);
+        HBox.setHgrow(activity, Priority.ALWAYS);
+        final HBox right = new HBox(10, selection, activity);
         right.setId("colony-field-right");
-        right.setMinSize(320, 320);
-        right.setPrefSize(320, 320);
+        right.setMinSize(510, 320);
+        right.setPrefHeight(320);
         right.setMaxSize(Double.MAX_VALUE, 320);
-        HBox.setHgrow(right, Priority.ALWAYS);
+        right.prefWidthProperty().bind(javafx.beans.binding.Bindings
+                .when(mainPanel.widthProperty().greaterThanOrEqualTo(910))
+                .then(mainPanel.widthProperty().subtract(400))
+                .otherwise(mainPanel.widthProperty()));
         tileName.setWrapText(true);
         workerName.setWrapText(true);
+        workerName.setMinHeight(Region.USE_PREF_SIZE);
         workerState.setWrapText(true);
         workerState.setMinHeight(Region.USE_PREF_SIZE);
-        unitsTitle.setMinHeight(Region.USE_PREF_SIZE);
+        unitsTitle.setWrapText(true);
+        unitsTitle.setMinHeight(42);
+        activityTitle.setMinHeight(42);
+        activityTitle.setId("colony-field-activity-title");
         yield.setWrapText(true);
         tileInfo.setWrapText(true);
         tileInfo.setId("colony-field-info");
@@ -292,10 +314,10 @@ public final class PanelColonyFields implements JavaFxComponent {
         workerState.setId("colony-field-worker-state");
         yield.setId("colony-field-yield");
         mainPanel.setId("colony-fields-panel");
+        mainPanel.setMinWidth(0);
         mainPanel.getChildren().addAll(left, tileScroll, right);
-        mainPanel.setMinHeight(320);
-        mainPanel.setPrefHeight(320);
-        mainPanel.setMaxHeight(320);
+        mainPanel.setRowValignment(javafx.geometry.VPos.TOP);
+        mainPanel.setMaxHeight(Region.USE_PREF_SIZE);
         mainPanel.getStyleClass().add("colony-fields");
     }
 
@@ -652,6 +674,7 @@ public final class PanelColonyFields implements JavaFxComponent {
         productHeader.setText(i18n.get(ColonyMsg.outputLabel));
         yieldHeader.setText(i18n.get(ColonyMsg.outputYield));
         unitsTitle.setText(i18n.get(ColonyMsg.fieldUnits));
+        activityTitle.setText(i18n.get(ColonyMsg.fieldActivity));
         noUnits.setText(i18n.get(ColonyMsg.fieldNoUnits));
         units.setAccessibleText(unitsTitle.getText());
         tileInfo.setText("");

@@ -89,26 +89,32 @@
 <a id="colony-field-panel-2026-12-04"></a>
 <a id="colony-panel-order-2026-12-05"></a>
 
-## Okolí města a výběr jednotky — 4.–5. prosince 2026
+<a id="colony-unit-activity-columns-2026-12-14"></a>
+## Okolí města a výběr jednotky — aktualizace 14. prosince 2026
 
 1. Hráč potřebuje současně vidět okolí města, stav vybraného pole a člověka,
-   kterému nastavuje produkci. Od 14. prosince je okolí trvale otevřený blok
-   se třemi sloupci: vlevo mapka 3 × 3, uprostřed obrázek vybraného pole,
-   jeho název, terén, úpravy a aktuální výnos za tah; vpravo
-   seznam vlastních přítomných jednotek, vybraná jednotka a výrobní volby.
-   Levý sloupec má šířku 160, prostřední 220 a pravý alespoň 320 logických
-   pixelů; pravý využije zbývající šířku. Všechny mají výšku 320. Delší údaje,
-   seznam jednotek a výrobní volby se posouvají uvnitř svých oblastí.
+   kterému nastavuje produkci. Od 14. prosince má okolí čtyři sloupce:
+   mapku 3 × 3, údaje o vybraném poli, výběr jednotky a její činnost.
+   Mapka zachovává šířku 160 a údaje o poli 220 logických pixelů.
+   Výběr jednotky a činnost sdílejí zbývající šířku, nejméně 510 pixelů;
+   činnost má více prostoru než seznam. Při šířce okolí pod 910 pixelů
+   se tato dvojice společně přesune pod mapku a údaje o poli.
+   Každá řada má výšku 320 pixelů. Delší údaje, seznam jednotek a výrobní
+   volby mají vlastní posuvníky. Seznam využívá celou výšku svého sloupce,
+   jméno a odbornost jsou na samostatných řádcích; řádky se přizpůsobují
+   delším jménům. Výběr nemění rozměry sloupců.
    Nadpis okolí je prostý text stejného stylu jako nadpis výstavby.
    Okolí využívá celou šířku pod zásobami; pořadí oblastí vlastní
    [aktuální rozložení](#colony-eight-columns-2026-12-14).
+
 2. Pokud pole ještě nebylo vybráno, panel vybírá střed a ukazuje jeho
    automatickou produkci.
    Střed nemá běžného pracovníka ani přepínače produkce. Ostatní jednotky,
    které stojí na městském poli, lze prohlížet, ale jejich výběr nemění práci.
 3. Kliknutí na okolní pole nebo výběr šipkami předvolí jeho pracovníka.
-   Seznam identifikuje vlastní přítomné jednotky jménem a typem bez interního ID;
-   pracovníka navíc označuje. Jednotky uvnitř budov a cestující v nákladu
+   Seznam identifikuje vlastní přítomné jednotky jménem a typem; interní ID
+   zobrazuje pouze ve vývojovém režimu.
+   Pracovníka navíc označuje. Jednotky uvnitř budov a cestující v nákladu
    nepatří mezi jednotky stojící na poli. Pole, které využívá jiná kolonie,
    místo nabídky práce vysvětlí svou nedostupnost.
 4. Výběr jiné jednotky zobrazí její typ a text „Na tomto poli nepracuje“.
@@ -130,7 +136,7 @@
    počtu jednotek či výrobků; zmenšuje se pouze s dostupnou šířkou okna.
 7. Jde o schválené rozložení a implementaci, nikoli hráčskou studii.
    Stav přejímky a použité scénáře vede
-   [funkční evidence](functional-tests.md#colony-field-panel-2026-12-04).
+   [funkční evidence sloupců](functional-tests.md#colony-unit-activity-columns-2026-12-14).
    Přeskupení panelů, textový nadpis a přesun obrázku pole mají
    [navazující evidenci](functional-tests.md#colony-panel-order-2026-12-05).
 
@@ -161,7 +167,7 @@
 5. Zavřít i Escape zavřou dialog a vrátí hráče k přehledům; další Escape
    zavře kolonii. Změny se ihned promítají do přehledů. Přehledy neupravují
    herní pravidla. Okolí má vlastní
-   [trvalý třísloupcový panel](#colony-field-panel-2026-12-04);
+   [trvalý panel se čtyřmi sloupci](#colony-field-panel-2026-12-04);
    prázdná plocha rezervovaná pro stavební a školní formuláře odpadá.
 6. Toto zadání nahrazuje starší přepínání těchto dvou karet a školní volby
    přímo ve sloupcích. Jde o implementované chování, nikoli hráčskou studii;

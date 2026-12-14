@@ -1986,3 +1986,13 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
    školní a stavební dialogy a dostupnost vývozu u zásob.
    Výběr navazujících scénářů a skutečné výsledky vlastní
    [funkční evidence](functional-tests.md#colony-eight-columns-2026-12-14).
+
+## UC-031/032/114 — výběr jednotky vedle činnosti, 14. prosince 2026
+
+1. Okolí kolonie odděluje seznam přítomných jednotek a činnost vybrané
+   jednotky do [sousedních sloupců](ux.md#colony-unit-activity-columns-2026-12-14).
+   Prohlížení jednotek, produkční pravidla, přetahování a klávesové ovládání
+   zachovávají své dosavadní účinky.
+2. TC195 ověřuje široké a úzké okno, delší jméno, posuv seznamu a produkce,
+   výběr pracovníka i nepracující jednotky a obě jazykové verze.
+   [Evidence přejímky](functional-tests.md#colony-unit-activity-columns-2026-12-14).

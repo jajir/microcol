@@ -112,6 +112,7 @@
     <entry key="yieldSummary">Yield / turn: %s</entry>
     <entry key="automaticProduction">Town commons · automatic production</entry>
     <entry key="fieldUnits">Your units on this square</entry>
+    <entry key="fieldActivity">Activity</entry>
     <entry key="fieldWorking">Working here</entry>
     <entry key="fieldWorkerMark">worker</entry>
     <entry key="fieldNotWorking">Not working on this square</entry>

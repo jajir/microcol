@@ -1,3 +1,100 @@
+<a id="colony-unit-activity-columns-2026-12-14"></a>
+## Unit selection beside activity — 2026-12-14
+
+1. UC-031/032/114: colony field unit selection and activity occupy adjacent
+   columns, with a taller unit list and multiline identity labels. The pair
+   wraps together below the map and terrain details in a narrow window.
+   Production, read-only selection and model operations retain their rules.
+   [UX contract](ux.md#colony-unit-activity-columns-2026-12-14).
+2. TC195 retains its stable scenarios and gameplay assertions; checks cover
+   geometry, long unit labels, a scrollable nine-unit list, keyboard unit
+   selection, production choices, both languages and narrow wrapping.
+   Fresh acceptance runs cover this source; prior layout results are not reused.
+3. Based on `0c3138f47655c8ce1bcbf4205a05c6d7ef9e163e` plus this change,
+   model/JUnit completion `20261214T115539Z-62f1d6825520` passed
+   **4,998 tests in 400 XML reports, zero failures, errors or skips**, in
+   163.895 s (PID 29585, timeout 600 s), with no lock wait or cleanup errors.
+   Reports: `target/verification/run-y4d23b_7/`. All four changed game
+   source/resource files matched that snapshot before the wrapping repair below.
+   Shared Eclipse formatting
+   was applied to all four changed Java files. Fourteen documentation checks,
+   the name audit and strict MkDocs passed before this evidence update;
+   hashes and logs are retained in `target/colony-activity-20261214/`.
+4. Initial targeted UI completion `20261214T115843Z-a349650b93eb`, PID 30526,
+   timeout 1,200 s, finished in 159.676 s: 12 tests, zero failures, one error,
+   zero skips. TC195/09 expected a unit label without the developer-mode ID.
+   The page verification now reuses the existing mode-aware identity helper;
+   game source is unchanged. Failed reports remain in
+   `target/docker-ui/run-2bvO3h/`.
+5. Targeted retry `20261214T120230Z-0c95068e7f10`, PID 31630,
+   timeout 1,200 s, finished in 166.277 s: 12 tests, zero failures, one error,
+   zero skips. TC195/09 reached the narrow-window check, but the field panel
+   retained its wider minimum width. Screenshot review also found horizontal
+   scrolling for the long unit name. The field FlowPane now permits shrinking,
+   and list cells wrap to their available width; verification rejects a visible
+   horizontal unit-list scrollbar. Failed reports remain in
+   `target/docker-ui/run-Z7ZMyX/`.
+6. Fresh model completion `20261214T120641Z-3e00dde1c9e9` (PID 32958,
+   timeout 600 s) passed **4,998 tests in 400 XML reports, zero failures,
+   errors or skips**, in 153.509 s with no lock wait or cleanup errors.
+   Reports: `target/verification/run-33sr9xta/`. This run covers the repaired
+   source; the six changed source/test hashes remain unchanged.
+7. Targeted retry `20261214T120937Z-d12544c70e5e` (PID 34191,
+   timeout 1,200 s) finished in 167.368 s: 12 tests, zero failures, one error,
+   zero skips. Long labels now wrap without a horizontal scrollbar, confirmed
+   by the page assertions and screenshot. The narrow-window geometry still
+   failed, so reducing the FlowPane minimum alone did not resolve it.
+   Reports: `target/docker-ui/run-AxbTyx/`.
+8. Diagnostic run `20261214T121307Z-823865db664a` (PID 35076,
+   timeout 600 s) finished in 60.501 s: TC195/09 had one error, zero failures
+   or skips. At the assertion the scene was 900 px wide, the stage minimum
+   844 px and the field panel still 914 px, its preceding-window width.
+   Reports: `target/docker-ui/run-JZP2YR/`. The page check now lays out the
+   scene root before measuring geometry after resize. Diagnostic retry
+   `20261214T121508Z-34127a53de36` (PID 35780, timeout 600 s) still failed
+   the same check in 60.890 s (one error, zero failures or skips);
+   reports: `target/docker-ui/run-ug85ou/`. Thus a root layout pass alone
+   did not resolve the width. Diagnostic run `20261214T121633Z-0054df7c1409`
+   (PID 36646, timeout 600 s) failed TC195/09 in 59.645 s (one error, zero
+   failures or skips); reports: `target/docker-ui/run-R5Cnju/`. Ancestor
+   geometry located the constraint: the overview retained a 948 px minimum
+   despite its 880 px parent. Its management FlowPane now also permits
+   shrinking, preventing its bound child widths from fixing the overview's
+   previous width. Temporary geometry logging was removed.
+9. Fresh model completion `20261214T121803Z-ce63cb8e07b6` (PID 37807,
+   timeout 600 s) passed **4,998 tests in 400 XML reports, zero failures,
+   errors or skips**, in 153.321 s with no lock wait or cleanup errors.
+   Reports: `target/verification/run-wxd9f9gn/`. All seven changed source/test
+   files match this snapshot and the retained hashes. All five changed Java
+   files have been formatted with the shared Eclipse profile.
+10. Targeted retry `20261214T122049Z-9c5aa6e580a4` (PID 39227,
+    timeout 1,200 s) passed **12 tests in two XML reports, zero failures,
+    errors or skips**, in 171.281 s with no lock wait or cleanup errors.
+    Selection: TC195 and `PageVerificationContractTest`; reports:
+    `target/docker-ui/run-ufZL2d/`. Actual screenshots
+    `colony-field-columns-narrow.png` and `r0362-production-cs.png` confirm
+    paired columns below the map at 900 px, complete wrapped long names,
+    and the Czech activity/production column. English wide selection and
+    worker/nonworker behavior are covered by TC195. Fourteen documentation
+    tests, the name audit and strict MkDocs passed before this evidence update.
+11. Related UI run `20261214T122403Z-46095d4b2f87` (PID 39768,
+    timeout 1,800 s) passed **59 tests in four XML reports, zero failures,
+    errors or skips**, in 704.878 s with no lock wait or cleanup errors.
+    Selection: TC29 (17), TC39 (13), TC40 (15), TC32 (14), covering passenger
+    transfer, field jobs/choices and construction after the management-width
+    repair. Reports: `target/docker-ui/run-l9E4L9/`; all seven source/test
+    hashes remain unchanged.
+12. Fixed smoke/support run `20261214T123559Z-7541453ebd82` (PID 41622,
+    outer timeout 480 s) passed **24 tests in 14 XML reports, zero failures,
+    errors or skips**, in 288.787 s including cleanup, below the 420-second
+    total budget. There was no lock wait or cleanup error. Reports:
+    `target/verification/run-dwrlu10l/`. All seven changed source/test files
+    match this accepted snapshot and the retained hashes. Final review covers
+    responsive sizing, wrapped identities with developer-mode IDs, unchanged
+    gameplay handlers, selection persistence, keyboard access and page-object
+    assertions. Full regression and remote publication were not checked;
+    no new distribution is claimed.
+
 <a id="colony-eight-columns-2026-12-14"></a>
 ## Eight building columns and lower cargo depot — 2026-12-14
 

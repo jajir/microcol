@@ -636,6 +636,10 @@ public final class ColonyLayoutPage extends AbstractScreen {
             final var unit = source.deepCopy();
             unit.addProperty("id", id);
             org.akropia.test.UnitNameFixture.assign(unit);
+            if (id == 207) {
+                unit.addProperty("name",
+                        "Alexandros Themistokles Nikandros Philon Demetrios Lysandros");
+            }
             final var location = unit.getAsJsonObject("placeMap")
                     .getAsJsonObject("location");
             location.addProperty("x", id == 208 ? 25 : 23);
@@ -1079,14 +1083,32 @@ public final class ColonyLayoutPage extends AbstractScreen {
     }
 
     public void verifyFieldUnitLabel(final int unitId,
-            final String expectedTypeAndWork) {
-        final int marker = expectedTypeAndWork.indexOf(" · ");
-        final String profession = marker < 0 ? expectedTypeAndWork
-                : expectedTypeAndWork.substring(0, marker);
-        final String work = marker < 0 ? ""
-                : expectedTypeAndWork.substring(marker);
-        assertEquals(expectedUnitLabel(unitId, profession) + work,
-                getLabeledById("colony-field-unit-" + unitId).getText());
+            final String expectedProfession, final String expectedWork) {
+        getRobot().interact(() -> {
+            final javafx.scene.control.Labeled cell = getLabeledById(
+                    "colony-field-unit-" + unitId);
+            final String name = getModel().getUnitById(unitId).getName()
+                    .orElseThrow();
+            final String identity = expectedUnitLabel(unitId,
+                    expectedProfession);
+            final String expected = name + "\n"
+                    + identity.substring(name.length() + 3)
+                    + (expectedWork.isEmpty() ? "" : "\n" + expectedWork);
+            assertEquals(expected, cell.getText());
+            final Text rendered = (Text) cell.lookup(".text");
+            assertEquals(expected, rendered.getText(),
+                    "The complete unit label is visible");
+            assertTrue(cell.localToScene(cell.getLayoutBounds()).contains(
+                    rendered.localToScene(rendered.getBoundsInLocal())));
+            final ListView<?> units = getNodeFinder()
+                    .lookup("#colony-field-units").queryAs(ListView.class);
+            assertTrue(units.lookupAll(".scroll-bar").stream()
+                    .map(javafx.scene.control.ScrollBar.class::cast)
+                    .noneMatch(bar -> bar
+                            .getOrientation() == javafx.geometry.Orientation.HORIZONTAL
+                            && bar.isVisible()),
+                    "Long unit labels wrap without horizontal scrolling");
+        });
     }
 
     public void verifyFieldUnitsScrollable() {
@@ -1145,14 +1167,19 @@ public final class ColonyLayoutPage extends AbstractScreen {
 
     public void verifyFixedFieldLayout(final double leftWidth,
             final double detailWidth, final double minimumRightWidth,
-            final double height, final double unitListHeight) {
+            final double height, final boolean wrapped) {
         getRobot().interact(() -> {
+            getContext().getPrimaryStage().getScene().getRoot().layout();
             final Region left = getNodeFinder().lookup("#colony-field-left")
                     .queryAs(Region.class);
             final Region right = getNodeFinder().lookup("#colony-field-right")
                     .queryAs(Region.class);
             final ListView<?> units = getNodeFinder()
                     .lookup("#colony-field-units").queryAs(ListView.class);
+            final Region selection = getNodeFinder()
+                    .lookup("#colony-field-selection").queryAs(Region.class);
+            final Region activity = getNodeFinder()
+                    .lookup("#colony-field-activity").queryAs(Region.class);
             final Node map = getNodeFinder().lookup("#colony-field-map")
                     .query();
             final ScrollPane detail = getNodeFinder()
@@ -1169,11 +1196,41 @@ public final class ColonyLayoutPage extends AbstractScreen {
             assertEquals(height, left.getHeight(), .1);
             assertEquals(height, detail.getHeight(), .1);
             assertEquals(height, right.getHeight(), .1);
-            assertEquals(unitListHeight, units.getHeight(), .1);
+            assertTrue(units.getHeight() >= 240,
+                    "Unit selection uses the full column height");
             assertEquals(leftBounds.getMinY(), detailBounds.getMinY(), .1);
-            assertEquals(leftBounds.getMinY(), rightBounds.getMinY(), .1);
+            assertEquals(
+                    wrapped ? leftBounds.getMaxY() + 16 : leftBounds.getMinY(),
+                    rightBounds.getMinY(), .1,
+                    () -> "Scene width=" + right.getScene().getWidth()
+                            + ", minimum window width="
+                            + getContext().getPrimaryStage().getMinWidth()
+                            + ", fields width="
+                            + right.getParent().getLayoutBounds().getWidth());
             assertTrue(leftBounds.getMaxX() <= detailBounds.getMinX());
-            assertTrue(detailBounds.getMaxX() <= rightBounds.getMinX());
+            if (wrapped) {
+                assertEquals(leftBounds.getMinX(), rightBounds.getMinX(), .1);
+            } else {
+                assertTrue(detailBounds.getMaxX() <= rightBounds.getMinX());
+            }
+            final Bounds selectionBounds = selection
+                    .localToScene(selection.getLayoutBounds());
+            final Bounds activityBounds = activity
+                    .localToScene(activity.getLayoutBounds());
+            assertEquals(selectionBounds.getMinY(), activityBounds.getMinY(),
+                    .1);
+            assertEquals(selectionBounds.getMaxX() + 10,
+                    activityBounds.getMinX(), .1);
+            assertTrue(activity.getWidth() > selection.getWidth(),
+                    "Activity has more room than selection");
+            assertSame(units, selection.lookup("#colony-field-units"));
+            assertNull(activity.lookup("#colony-field-units"));
+            assertNotNull(activity.lookup("#colony-field-worker"));
+            assertNotNull(activity.lookup("#colony-field-production-scroll"));
+            assertEquals(
+                    getContext().getClassFromGuice(I18n.class)
+                            .get(ColonyMsg.fieldActivity),
+                    getLabeledById("colony-field-activity-title").getText());
             assertSame(map, left.lookup("#colony-field-map"));
             assertSame(units, right.lookup("#colony-field-units"));
             final Canvas preview = getNodeFinder()

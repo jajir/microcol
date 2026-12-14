@@ -139,6 +139,7 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         final FlowPane management = new FlowPane(16, 16, schoolCard, dockDetail,
                 constructionCard);
         management.setId("colony-management");
+        management.setMinWidth(0);
         management.setRowValignment(javafx.geometry.VPos.TOP);
         final var wide = management.widthProperty().greaterThanOrEqualTo(992);
         final var columnWidth = javafx.beans.binding.Bindings.when(wide)

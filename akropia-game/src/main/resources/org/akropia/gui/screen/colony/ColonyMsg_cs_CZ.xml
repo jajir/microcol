@@ -112,6 +112,7 @@
     <entry key="yieldSummary">Výnos / tah: %s</entry>
     <entry key="automaticProduction">Střed města · automatická produkce</entry>
     <entry key="fieldUnits">Vlastní jednotky na poli</entry>
+    <entry key="fieldActivity">Činnost</entry>
     <entry key="fieldWorking">Na tomto poli pracuje</entry>
     <entry key="fieldWorkerMark">pracuje</entry>
     <entry key="fieldNotWorking">Na tomto poli nepracuje</entry>
