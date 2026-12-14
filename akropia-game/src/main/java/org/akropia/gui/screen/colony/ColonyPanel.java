@@ -142,9 +142,13 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         management.setMinWidth(0);
         management.setRowValignment(javafx.geometry.VPos.TOP);
         final var wide = management.widthProperty().greaterThanOrEqualTo(992);
-        final var columnWidth = javafx.beans.binding.Bindings.when(wide)
-                .then(management.widthProperty().subtract(32).divide(3))
-                .otherwise(management.widthProperty().subtract(16).divide(2));
+        // Round down so pixel snapping cannot wrap a full row.
+        final var columnWidth = javafx.beans.binding.Bindings
+                .createDoubleBinding(
+                        () -> Math.floor(
+                                wide.get() ? (management.getWidth() - 32) / 3
+                                        : (management.getWidth() - 16) / 2),
+                        management.widthProperty());
         schoolCard.prefWidthProperty().bind(columnWidth);
         dockDetail.prefWidthProperty().bind(columnWidth);
         constructionCard.prefWidthProperty()

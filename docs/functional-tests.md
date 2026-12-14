@@ -1,3 +1,19 @@
+## Colony resize rounding — 14 December 2026
+
+1. The management FlowPane now rounds column widths down after subtracting
+   the actual gaps: 32 logical pixels for three columns, 16 for two. This
+   prevents pixel snapping from exceeding the row width. The deliberate
+   narrow layout below 992 logical pixels remains; at most two logical
+   pixels remain unused at the right edge.
+2. Before the change, an isolated JavaFX 25.0.5 layout calculation reproduced
+   Construction moving down when the available width increased from 1199
+   to 1200, then returning at 1202. This was diagnosis, not game acceptance.
+3. The user explicitly requested immediate commit/push without tests.
+   Model/JUnit, targeted UI, smoke and documentation consistency tests are
+   therefore not run for this change. Continuous resizing in the game and
+   the modified layout remain unverified. Shared Java formatting is applied;
+   remote CI and publication are not inspected.
+
 ## Regression repair run 48067000926 — 14 December 2026
 
 1. [The failed GitHub run](https://github.com/jajir/microcol/actions/runs/48067000926)

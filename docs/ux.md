@@ -14,6 +14,8 @@
    Při alespoň 992 logických pixelech dostupné šířky jsou všechny tři oblasti
    stejně široké. V užším podporovaném okně zůstávají škola a dok vedle sebe
    a výstavba přejde pod ně přes celou šířku. Minimální šířka panelu je 320.
+Šířky sloupců se zaokrouhlují dolů; vpravo mohou zůstat nejvýše dva
+logické pixely, aby zaokrouhlení nevynucovalo další zalomení řádku.
 4. Přehledy školy a výstavby mají výšku 360 logických pixelů, aby se vedle
    sebe vešly i skutečné podrobné stavební údaje. Práce a nástroje mají
    samostatné řádky. Škola zachovává vlastní posuvník pro více kurzů.
