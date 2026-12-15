@@ -20,7 +20,7 @@
 5. Export a kontrola: `python3 scripts/graphics/export-graphics.py knowledge-small --install`
    a tentýž příkaz s `--check`. Manifest obsahuje samostatnou skupinu
    `knowledge-small`. Skutečné výsledky přejímky vlastní
-   [funkční evidence](functional-tests.md#knowledge-help-layout-2026-12-06).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L809).
 
 ## Herní pravidla
 
@@ -131,5 +131,5 @@ prokázaná technickým exportem.
    240 logických px; od 6. prosince používá menší variantu popsanou výše.
    Karty přizpůsobují velikost dostupnému místu.
 5. Ověření nákupu, bonusů a nápovědy je vedeno v
-   [aktuální funkční evidenci](functional-tests.md#knowledge-2026-11-17).
+   [aktuální funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21300).
    Starší výsledky zůstávají historickou evidencí původních pravidel.

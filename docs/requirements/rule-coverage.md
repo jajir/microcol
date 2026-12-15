@@ -92,7 +92,7 @@
 | COL-009 | [R-0058](done/R-0058.md), [R-0057](done/R-0057.md) | Bounded ownership; full acceptance remains with the rule and linked use-case owners. |
 | COL-010 | [R-0024](done/R-0024.md) | Bounded ownership; full acceptance remains with the rule and linked use-case owners. |
 | COL-011 | [R-0027](done/R-0027.md), [R-0149](done/R-0149.md) | Founding terrain/role validation already owned; convert prohibition belongs convert role. |
-| COL-012 | [Z02 naming/founding contract](../functional-tests.md#z02-pojmenovani-a-identita-kolonie) | Bounded ownership; full acceptance remains with the rule and linked use-case owners. |
+| COL-012 | [Z02 naming/founding contract](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11733) | Bounded ownership; full acceptance remains with the rule and linked use-case owners. |
 | PROD-001 | [R-0061](done/R-0061.md), [R-0079](done/R-0079.md), [R-0215](done/R-0215.md) | Bounded ownership; full acceptance remains with the rule and linked use-case owners. |
 | PROD-002 | [R-0061](done/R-0061.md), [R-0215](done/R-0215.md) | Bounded ownership; full acceptance remains with the rule and linked use-case owners. |
 | PROD-003 | [R-0061](done/R-0061.md) | Bounded ownership; full acceptance remains with the rule and linked use-case owners. |

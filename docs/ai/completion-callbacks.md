@@ -149,7 +149,7 @@ Agreed on **2026-11-10**, [R-0449](../requirements/done/R-0449.md).
    cleanup, verify that other runs were left intact. If replacing this task's
    already queued run, cancel only that identified waiting job and retain its
    cancellation evidence.
-7. The successful [R-0332 run](../functional-tests.md#r-0332-congress-screen-2026-10-28)
+7. The successful [R-0332 run](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6601)
    demonstrated isolated model, targeted UI and smoke execution alongside an
    existing UX test. This is evidence that concurrency is possible, not a measured
    speedup guarantee or evidence of unlimited capacity. This instruction change

@@ -8,7 +8,7 @@ kurzy nadále vyžadují skutečné obyvatele kolonie.
 Dotazy `canAccept` i zobrazené důvody používají stejnou kontrolu.
 `gui.screen.colony` pouze překládá výsledek; nepřebírá pravidla pohybu,
 profese ani skladové kapacity. Odpovědnosti balíčků se nemění.
-[Přejímka](functional-tests.md#passenger-work-reasons-2026-12-10).
+[Přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L456).
 
 ## Identita pojmenovaných jednotek — 6. prosince 2026
 
@@ -25,7 +25,7 @@ Individuální události v `model.turnevent` uchovávají také jméno a profesi
 v okamžiku události; `TurnEventPo` je ukládá a načtení je validuje.
 Hlášení nepotřebuje dohledávat již zaniklou jednotku. Balíčky ani směr závislostí se nemění.
 [Pravidla](gap-analysis.md#unit-personal-names),
-[přejímka](functional-tests.md#worker-labels-2026-12-06).
+[přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L671).
 
 ## Správa běžné partie bez kampaní — 26. listopadu 2026
 
@@ -79,7 +79,7 @@ koloniemi a prací; UI a AI čtou stejné dotazy. `store.NativeFriendshipPo` a
 `store.LandOwnershipPo` ukládají tento stav bez migrace starších hráčských save.
 Starší popisy rušených mechanismů níže jsou historické; aktuální kontrakt je v
 [pravidlech vztahů](gap-analysis.md#native-and-european-relations).
-Lokální přejímku dokládá [testová evidence](functional-tests.md#native-redesign-2026-11-20); plná regrese je samostatná.
+Lokální přejímku dokládá [testová evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L2510); plná regrese je samostatná.
 
 ## Dokončení stavebního projektu — 23. listopadu 2026
 
@@ -94,7 +94,7 @@ kartu dokončené rodiny budov a obnoví produkční údaje ostatních karet.
 `ColonyPanel` obnoví související zásoby, pole, jednotky, přehledy a otevřenou
 frontu. Pokladna nadále používá `GoldWasChangedEvent`. Model nezná GUI;
 odpovědnosti balíčků se nemění. Přejímku zaznamenává
-[funkční evidence](functional-tests.md#project-completion-events-2026-11-23).
+[funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L2127).
 
 ## Kam patří nová změna
 
@@ -270,7 +270,7 @@ před změnou porovná náhled s živým stavem; zastaralé nebo opakované potv
 vyvolá výjimku bez zápisu. Živé ukončení zmrazí jediný `GameResult` se stavem
 `FINAL` a důvodem `REASON_RETIRED`; pokračování zachová zmrazený výsledek. Odchod
 (Exit) zůstává beze změny a nezapisuje žádné skóre. Ověření je vedené v
-[R-0194](requirements/done/R-0194.md) a [evidenci](functional-tests.md#r-0194-retirement-implementation-2026-10-23-not-verified).
+[R-0194](requirements/done/R-0194.md) a [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17438).
 
 ### Kruhové automatické ukládání (R-0432)
 
@@ -291,7 +291,7 @@ výměnou rozehrané hry. `GameController` převádí chyby čtení, JSON a odm�
 data na existující lokalizovaný dialog a neúspěšný výsledek. Načíst/Pokračovat
 pak ponechají předchozí obrazovku a umožní další pokus. Chyby spuštění již
 sestaveného kandidáta leží mimo tento blok; nejsou hlášené jako vadný soubor.
-[Evidence R-0067](functional-tests.md#r-0067-load-recovery-2026-10-16) odlišuje
+[Evidence R-0067](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14021) odlišuje
 ověřené případy od úplné přejímky.
 
 ### Referenční výpravy (R-0066)
@@ -306,7 +306,7 @@ Tři autorské scénáře se načítají dál beze změny. R-0063 předává z n
 Autorské scénáře přijímají pouze Nizozemsko; nekompatibilní volba se odmítne
 před výměnou rozehrané hry. Referenční profil přijímá všechny čtyři národy.
 Jméno hráče zůstává nezávislé na interním národním klíči. Stav ověření uvádí
-[evidence R-0066](functional-tests.md#r-0066-reference-expeditions-2026-10-16).
+[evidence R-0066](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13940).
 
 ### Kandidáti a placená cesta do kolonií (R-0075)
 
@@ -367,7 +367,7 @@ mapový příděl lodí získá +1, ale běžná délka stále používá zákla
 Pouze nový odjezd ze západního okraje do Evropy půlí vypočtenou délku nahoru.
 Již probíhající plavba si zachová původní délku i po příchodu otce; načítání
 musí přijmout takovou dřívější běžnou délku. Stav nové přejímky vede
-[evidence integrace](functional-tests.md#r-0104-magellan-integration-2026-10-17).
+[evidence integrace](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L15934).
 
 ### Obrácení plavby (R-0072)
 
@@ -399,7 +399,7 @@ klávesnici a další tah; při zamítnutí uložení přes `TurnPreparationExce
 zachová starý soubor a umožní návrat do menu. `AbstractUnit` dokončuje běžící
 práci interně, odděleně od veřejného příkazu pro novou práci.
 Ověření a rozsah jsou vedené v [R-0052](requirements/done/R-0052.md);
-[evidence hranice přípravy](functional-tests.md#r-0052-preparation-boundary-2026-10-15)
+[evidence hranice přípravy](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13413)
 odlišuje cílené ověření a úplnou regresi.
 
 ### Jednotkové příkazy Čekat a Vynechat tah (R-0053)
@@ -463,7 +463,7 @@ pouhým Save/Continue nemění; regresi sleduje
    ani nepřijímá jako cíl přetažení. Počáteční umístění zakladatele nepřebírá
    pole již obhospodařované jinou kolonií; toto není tvrzení, že jsou
    vyřešené všechny ruční přesuny mezi sdílenými poli. Výsledky a zbývající
-   práci vlastní [evidence R-0027](functional-tests.md#rival-first-colony-preparation-2026-10-14).
+   práci vlastní [evidence R-0027](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12811).
 
 ### První kolonie soupeře (R-0027)
 
@@ -489,7 +489,7 @@ Každý průchod vidí stabilní seznam v původním pořadí i při souběžné
 nebo odebrání jednotky královskou AI. Toto omezené řešení neopravňuje k
 souběžnému provádění celých herních akcí a nezajišťuje konzistentní snapshot
 měnitelných atributů jednotlivých jednotek. Herní validace zůstává v modelu.
-Regresní důkaz a stav úplné sady uvádí [evidence R-0023](functional-tests.md#expert-purchase-implementation-2026-10-13).
+Regresní důkaz a stav úplné sady uvádí [evidence R-0023](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12295).
 
 ## Model a rozhodování počítače
 
@@ -518,7 +518,7 @@ Implementace R-0014 odděluje `Player.getDisplayName()` od neměnného
 `Player.getName()` používaného jako klíč národa/vlastnictví. Zobrazované jméno
 se ukládá v existujícím `extraData`; validaci vlastní model a nastavení ji
 používá před spuštěním. Náhled národa nepřepisuje identitu Nizozemska.
-Modelové a hráčské cesty prošly úplnou Docker regresí; viz [evidence](functional-tests.md#free-play-implementation-2026-10-13).
+Modelové a hráčské cesty prošly úplnou Docker regresí; viz [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11906).
 
 
 Kontrakt [Z02](implementation-plan.md#z02-zalozeni-pojmenovane-kolonie)
@@ -614,7 +614,7 @@ příjezd v tahu vlastníka; `AbstractUnit` ověřuje odplutí před spotřebou 
 `UnitPo` ukládá oba údaje společně a `UnitFactory` odmítá chybějící původ
 rozpluté lodi. Evropa pouze zobrazuje zbývající tahy či čekání na uvolnění cíle.
 Úplná regrese i publikace buildu `dev-49-88573a85ac03` byly ověřeny
-13. října 2026. Příkazy a výsledky vlastní [testová evidence](functional-tests.md#atlantic-voyage-implementation-2026-10-13).
+13. října 2026. Příkazy a výsledky vlastní [testová evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12076).
 
 Následující vazby jsou **pozorované ve zdrojích k uvedené revizi**, nikoli
 doklad čistého oddělení nebo seznam oprav nutných před každou další funkcí.
@@ -663,7 +663,7 @@ kostelem či katedrálou, bez aktivního rozkazu a bez práce uvnitř kolonie.
 `UnitFreeColonist.hasEffectiveMissionaryExpertise` je jediný dotaz odbornosti
 pro budoucí misijní, sporné a podněcovací akce; konverzi a ostatní akce
 nevlastní. GUI pouze čte dotaz a zobrazuje důvod. Stav ověření vede
-[evidence R-0163](functional-tests.md#r-0163-missionary-ordination-2026-10-19).
+[evidence R-0163](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11469).
 
 ## Jak udržet popis platný
 
@@ -692,7 +692,7 @@ nevlastní. GUI pouze čte dotaz a zobrazuje důvod. Stav ověření vede
    Konkrétní změnu stále provádí existující modelová operace. Přesun do pracovního
    místa musí ověřit cíl před automatickým vrácením vybavení.
 3. Tato změna je součástí [R-0017](requirements/done/R-0017.md). Modelové hranice a hráčské cesty prošly
-   [úplnou regresí](functional-tests.md#free-play-implementation-2026-10-13).
+   [úplnou regresí](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11906).
 
 ### Individuální přeprava pasažérů (R-0022)
 
@@ -707,7 +707,7 @@ nevlastní. GUI pouze čte dotaz a zobrazuje důvod. Stav ověření vede
    model znovu kontroluje živé objekty, místo, vlastnictví a kapacitu. Zápis
    obou stran vazby předchází události nalodění. Úplná regrese prošla
    lokálně i v CI (781 modelových a 98 funkčních/podpůrných případů).
-   Po opravě synchronizace testovacího gesta vyšel build `dev-51-b3ba0efcf67e`. Výsledky vlastní [testová evidence](functional-tests.md#individual-passenger-transfers-2026-10-13).
+   Po opravě synchronizace testovacího gesta vyšel build `dev-51-b3ba0efcf67e`. Výsledky vlastní [testová evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12135).
 4. [R-0379](requirements/done/R-0379.md) (lokálně přijato 31. října 2026) mění jen
    výběr na mapě: `GamePanelPresenter` vylodí jediného způsobilého pasažéra
    přímo, `ChoosePassengerDialog` vrací seznam zaškrtnutých pasažérů a
@@ -726,7 +726,7 @@ nevlastní. GUI pouze čte dotaz a zobrazuje důvod. Stav ověření vede
    a kovárny včetně jejího stavového popisu i nahrazení hry během nabídky
    prošly. Úplná regrese lokálně i v CI ověřila 794 modelových a 105
    funkčních/kontrolních případů; build `dev-52-2a464170c54d` je zveřejněný. Důkazy vlastní
-   [záznam testů](functional-tests.md#expert-purchase-implementation-2026-10-13).
+   [záznam testů](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12295).
 
 
 ### Sdílené vykládání vozů a lodí (R-0024)
@@ -743,7 +743,7 @@ nevlastní. GUI pouze čte dotaz a zobrazuje důvod. Stav ověření vede
    Po opravě obnovení popisu mapového pole prošlo úplné CI 802 modelovými
    a 114 funkčními/kontrolními případy; build `dev-54-13001e6ac6b8` je publikovaný.
    Aktuální důkazy vlastní
-   [evidence R-0024](functional-tests.md#wagon-unloading-implementation-2026-10-13).
+   [evidence R-0024](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12430).
 
 ### Hlídka a nalodění při odjezdu
 
@@ -754,7 +754,7 @@ rozkaz neruší. `AbstractUnit` propojuje odjezd lodě se stávajícími pravidl
 nastoupení; kapacita, pořadí podle ID i cena pohybu zůstávají modelové operace.
 Model také probouzí hlídku při viditelném cizím pohybu do sousedního pole.
 Mapa a evropské molo pouze nabízejí platný příkaz a zobrazují jeho výsledek.
-Stav ověření je v [evidenci](functional-tests.md#r-0073-sentry-and-automatic-boarding-2026-10-16).
+Stav ověření je v [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14299).
 
 ### Chov koní a pořadí produkce (R-0078)
 
@@ -904,7 +904,7 @@ pouze překládá jednotlivé členy a zaokrouhluje jejich zobrazení. Metrika
 jej vyžaduje i při načtení. Počasí plaveb zůstává nezávislé. Prohra obyčejného
 vojáka či dragouna mění vybavení, nikoli jeho identitu či polohu. Událost
 rozlišuje poraženou a skutečně zničenou jednotku. Lokální přejímku a nezávislý stav publikace vede
-[evidence R-0093/R-0094](functional-tests.md#r-0093r-0094-ordinary-land-combat-2026-10-16).
+[evidence R-0093/R-0094](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L15326).
 
 ### Dělostřelectvo (R-0095)
 
@@ -985,7 +985,7 @@ vyúčtovaný výstup stabilním pořadím pracovníků. Nová odbornost zachov�
 identitu objektu a vojenskou hodnost. `model.store` ukládá kurzy a historii
 práce; `TurnEventEducationCompleted` uchovává dokončený výsledek pro hlášení
 bez opakování výuky při zobrazení či Continue.
-Implementace a skutečné kontroly jsou odděleny v [evidenci](functional-tests.md#r-0107-education-work-2026-10-17).
+Implementace a skutečné kontroly jsou odděleny v [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L15741).
 
 
 ### Dohled po příchodu De Sota (R-0069)
@@ -997,7 +997,7 @@ skutečném příchodu otce ihned odhalí okolí všech vlastních jednotek př�
 na mapě. Pasažéři, pracovníci a jednotky mimo mapu neodhalují samostatně.
 Nevzniká další uložený bonus: členství a již objevený terén používají stávající
 uložení. `MapManager` po přípravě lidského tahu obnoví vykreslené okraje
-mlhy, aby nezůstaly na nově odkrytých polích. Výsledky přejímky vede [evidence R-0069](functional-tests.md#r-0069-de-soto-sight-integration-2026-10-17).
+mlhy, aby nezůstaly na nově odkrytých polích. Výsledky přejímky vede [evidence R-0069](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L15834).
 
 
 ### Brewster a přerušená příprava přistěhovalectví
@@ -1016,7 +1016,7 @@ jen rozhodnutí. Ostatní herní příkazy zůstávají zablokované. Uložení 
 zachytit celou čekající volbu, nikoli mezistav účtování či probíhající přípravu.
 GUI používá stejné náborové okno, odlišuje bezplatnou volbu od placené cesty
 a umožňuje odložení s návratem přes Evropu. Skutečné ověření vede
-[evidence](functional-tests.md#r-0075r-0076-brewster-integration-2026-10-17).
+[evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L15881).
 
 ### Hlášení stavby čekající na nástroje (R-0086)
 
@@ -1059,7 +1059,7 @@ Neobsazená výroba ani chov nejsou pracovním místem. Náhledy počítají če
 hodnoty; `ColonyJobChoice` zahrne přírůstek obyvatel při příchodu pracovníka
 zvenčí. GUI pouze zobrazí společný rozpis. Ukládají se vstupy podpory,
 nikoli opakovaně přičítaný bonus. Stav ověření vede
-[evidence R-0101](functional-tests.md#r-0101-political-production-2026-10-18).
+[evidence R-0101](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16370).
 
 ### Nezávislost a vojenské role
 
@@ -1071,7 +1071,7 @@ Vstup do kolonijní práce obnoví civilní roli před oznámením přesunu.
 `AttackOrder` a obrana kolonie zahrnují roli do kontroly aktuálnosti boje;
 `AbstractUnit` provádí zničení a `ColonyBattleOutcome` rozlišuje zničení od
 ztráty výstroje. GUI používá modelový výhled mobilizace, potvrzení a stejné
-bojové výsledky. [Cílené ověření](functional-tests.md#r-0105-independence-and-military-roles-2026-10-18)
+bojové výsledky. [Cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16558)
 nenahrazuje dosud čekající přijetí celé druhé dávky.
 
 
@@ -1090,46 +1090,46 @@ změnou dovedností a odečte jej právě jednou; celá mapa odběrů se validuj
 změnou zásob. Spotřeba vytěžené rudy v navazující výrobě není důvodem zásobu
 vrátit. Vyčerpané ložisko zachová identitu i běžnou produkci podkladu.
 
-[Průběžné ověření z 20. října 2026](functional-tests.md#r-0128-mineral-depletion-2026-10-20)
+[Průběžné ověření z 20. října 2026](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16918)
 prošlo; úplná přejímka dávky zůstává samostatným krokem.
 
 ## Trvalý přesun jednotky (R-0130)
 
 1. `Model` ověřuje zadání a zrušení rozkazu, živou identitu, vlastníka a dostupný pojmenovaný cíl. `AbstractUnit` drží cíl a stav přerušení; používá společný `PathFinder` a pravidla jednoho kroku. `GameManager` pokračuje po dokončení přípravy tahu právě aktuálního vlastníka. Načtení přes `UnitPo` pouze obnovuje a ověřuje stav; jednotkou nepohybuje.
-2. GUI používá nabídku modelu a společné ovládání. Přesun z GUI běží mimo FX vlákno kvůli animacím; při dokončení přípravy tahu přímo ve FX vlákně posluchač nečeká na animaci téhož vlákna. Oznámení přerušení a zrušení používají existující turnové události. [Cílené ověření z 2026-10-20](functional-tests.md#r-0130-persistent-go-to-2026-10-20) nenahrazuje úplnou akceptaci dávky.
+2. GUI používá nabídku modelu a společné ovládání. Přesun z GUI běží mimo FX vlákno kvůli animacím; při dokončení přípravy tahu přímo ve FX vlákně posluchač nečeká na animaci téhož vlákna. Oznámení přerušení a zrušení používají existující turnové události. [Cílené ověření z 2026-10-20](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16925) nenahrazuje úplnou akceptaci dávky.
 
 ## Rozpuštění jednotky a čtení mapy (R-0131)
 
 1. `Model` poskytuje důvod odmítnutí a neměnnou nabídku rozpuštění. Před změnou znovu ověří jednotku, vlastníka, fázi tahu, umístění, prázdný náklad a přesné vrácené či ztracené vybavení. Skutečnou výbavu poskytuje kolonista, kapacitu skladu `ColonyWarehouse`. GUI pouze potvrzuje nabídku a ztrátu přebytku; bojové zničení používá původní samostatnou cestu.
-2. `UnitStorage` při mapových dotazech čte jedno zachycené umístění jednotky. Tím zamezuje chybě, kdy mezi ověřením mapového umístění a čtením souřadnic jednotka nastoupí do nákladu. Nejde o úplný transakční snímek světa. [Lokální regresní evidence](functional-tests.md#r-0131-disband-and-regression-repairs-2026-10-20) uvádí rozsah ověření a zbývající akceptaci dávky.
+2. `UnitStorage` při mapových dotazech čte jedno zachycené umístění jednotky. Tím zamezuje chybě, kdy mezi ověřením mapového umístění a čtením souřadnic jednotka nastoupí do nákladu. Nejde o úplný transakční snímek světa. [Lokální regresní evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16932) uvádí rozsah ověření a zbývající akceptaci dávky.
 
 ## Přistěhovalci na molu (R-0135)
 
 1. `Player` označuje nové přistěhovalce pouze při placeném náboru a příchodu získaném pochodněmi. Jednotka uchovává ochotu a případnou přednost, `Model` ověřuje změny a jedinou přednost na vlastníka. `EuropePier` poskytuje stejné pořadí jako společný sběr cestujících při odjezdu v `AbstractUnit`; GUI nevytváří vlastní pořadí ani další cestu změny nákladu.
-2. `UnitPo` ukládá volby a načtení je pouze ověřuje. Nástup zruší čekající přistěhovalecký stav, takže navrácený cestující není automaticky novým přistěhovalcem. [Cílené testy](functional-tests.md#r-0135-immigrant-boarding-2026-10-20) nenahrazují úplnou akceptaci dávky.
+2. `UnitPo` ukládá volby a načtení je pouze ověřuje. Nástup zruší čekající přistěhovalecký stav, takže navrácený cestující není automaticky novým přistěhovalcem. [Cílené testy](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16940) nenahrazují úplnou akceptaci dávky.
 
 ## Rychlé převody nákladu (R-0137)
 
 1. `Model` vytváří a znovu ověřuje nabídku jednoho převodu podle živé kolonie, dopravce, prostoru, množství a aktuální prodejní nabídky. Pořadí nakládky i vykládky určuje model; `CargoSlot` a `ColonyWarehouse` zůstávají vlastníky skutečné změny zásob. Nabídka nepředstavuje prodej ani nákup.
-2. Ovládání kolonie ukazuje přesné podmínky a důvody odmítnutí. Rychlé příkazy mají vlastní řádek, aby neposouvaly zavírání pod název kolonie. [Lokální evidence](functional-tests.md#r-0137-quick-cargo-2026-10-20) uvádí cílené testy a zbývající akceptaci dávky.
+2. Ovládání kolonie ukazuje přesné podmínky a důvody odmítnutí. Rychlé příkazy mají vlastní řádek, aby neposouvaly zavírání pod název kolonie. [Lokální evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16946) uvádí cílené testy a zbývající akceptaci dávky.
 
 
 ## Vyhození nákladu přes palubu (R-0138)
 
 1. `Model` vlastní způsobilost lodi a nabídku `JettisonOffer`, která váže konkrétní nákladový prostor, množství a polohu či stav plavby. Před odebráním přes `CargoSlot.removeCargo` znovu ověří nabídku; běžné vykládání a obchod nadále používají vlastní omezení.
-2. Sdílený `JettisonFlow` propojuje mapu a atlantické ovládání s výběrem množství a potvrzením. GUI nemění náklad přímo. Dotaz na trasu používá zachycenou polohu, aby souběžné odplutí nepřerušilo obnovu ovládání. [Cílené ověření](functional-tests.md#r-0138-jettison-2026-10-20) nenahrazuje úplnou akceptaci dávky.
+2. Sdílený `JettisonFlow` propojuje mapu a atlantické ovládání s výběrem množství a potvrzením. GUI nemění náklad přímo. Dotaz na trasu používá zachycenou polohu, aby souběžné odplutí nepřerušilo obnovu ovládání. [Cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16954) nenahrazuje úplnou akceptaci dávky.
 
 
 ## Evropské obchodní účty (R-0145)
 
 1. `Europe` ukládá neměnné `EuropeTradeAccount` podle národa a komodity. `Player` započítává skutečně vypořádaný obchod, `Colony` vývoz celnice a `ColonyBuildingQueue` pouze dovezené nástroje při dokončení stavby. Nové hodnoty se vypočítají před změnou zásob či zlata; přetečení nesmí způsobit částečný obchod.
-2. `EuropeanTradePanel` čte účty v existující obrazovce statistik. Revoluční celnice je označená podmnožina prodejů, nikoli další příjem. Ukládání neprovádí obchod znovu a report neodhaluje cizí náklad. [Cílená evidence](functional-tests.md#r-0145-european-trade-accounts-2026-10-20) rozlišuje modelové kontroly, skutečnou UI cestu a kontrolu snímků.
+2. `EuropeanTradePanel` čte účty v existující obrazovce statistik. Revoluční celnice je označená podmnožina prodejů, nikoli další příjem. Ukládání neprovádí obchod znovu a report neodhaluje cizí náklad. [Cílená evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16962) rozlišuje modelové kontroly, skutečnou UI cestu a kontrolu snímků.
 
 
 ## Produkce středu kolonie (R-0146)
 
 1. `TownCommons` vybírá druhou surovinu ze sdíleného terénního základu a určuje její uloženou identitu. `Terrain` poskytuje základ a oprávněný bonus, `Colony` připojuje výstup k existujícímu výpočtu jídla, výroby a skladů. Střed není další pracovní místo; UI čte `getTownCommonsProduction()`.
-2. Výběr suroviny se při načtení neopakuje. Náhled nečerpá ložisko; při skutečné aktualizaci se čerpá pouze konečný minerální bonus. Obnovitelné zdroje ani Prime Timber nevstupují do čerpání rezerv. [Pravidlo a tabulka](gap-analysis.md#r-0146-refinement) a [cílené ověření](functional-tests.md#r-0146-town-commons-2026-10-20) rozlišují přijaté chování od dosud čekající úplné regrese dávky.
+2. Výběr suroviny se při načtení neopakuje. Náhled nečerpá ložisko; při skutečné aktualizaci se čerpá pouze konečný minerální bonus. Obnovitelné zdroje ani Prime Timber nevstupují do čerpání rezerv. [Pravidlo a tabulka](gap-analysis.md#r-0146-refinement) a [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16971) rozlišují přijaté chování od dosud čekající úplné regrese dávky.
 
 
 ### Domorodá sídla a znalost mapy
@@ -1143,7 +1143,7 @@ sídla. `store.NativeSettlementPo` a `NativeSettlementKnowledgePo` nesou povinn�
 data aktuálního formátu. Základní obranný bonus a počáteční bohatství jsou
 atributy pro navazující pravidla; tento základ ještě neprovádí nativní boj,
 obchod ani pravidelné doplňování pokladny. Viz [R-0150](requirements/done/R-0150.md)
-a [cílené ověření](functional-tests.md#r-0150-native-settlement-identity-2026-10-20).
+a [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17008).
 
 
 `NativeRelations` je společným vlastníkem kmenového hněvu a místního poplachu
@@ -1153,69 +1153,69 @@ vynulování při příchodu Pocahontas. Ukládání samo vztahy nemění. Trans
 s půdou dodávají vstup za nezaplacené užívání podle [R-0152](requirements/done/R-0152.md);
 ostatní pravidla vlastní [R-0153](requirements/done/R-0153.md).
 
-`NativeLandRights` vlastní trvalé platby a jednorázové zabrání půdy podle evropského národa a souřadnice. `Model` poskytuje neměnnou nabídku, validuje platbu před změnou zlata, práv a pokladnice sídla a sdílí výběr prvního pole mezi náhledem a založením kolonie. Platby při zakládání se provedou až společně s potvrzením jména. Dokončené využití půdy dodává vstup do `NativeRelations`; Minuit ruší pouze budoucí nezaplacené pozemkové vlivy. GUI pouze zobrazuje známé nabídky a volá model; dialog po přesunu pracovníka čeká na konec tažení. Aktuální formát ukládá povinné `nativeLandRights`, `nativeLandTakings` a pokladnici sídla. Viz [R-0152](requirements/done/R-0152.md) a [ověření](functional-tests.md#r-0152-native-homeland-purchase-2026-10-20).
+`NativeLandRights` vlastní trvalé platby a jednorázové zabrání půdy podle evropského národa a souřadnice. `Model` poskytuje neměnnou nabídku, validuje platbu před změnou zlata, práv a pokladnice sídla a sdílí výběr prvního pole mezi náhledem a založením kolonie. Platby při zakládání se provedou až společně s potvrzením jména. Dokončené využití půdy dodává vstup do `NativeRelations`; Minuit ruší pouze budoucí nezaplacené pozemkové vlivy. GUI pouze zobrazuje známé nabídky a volá model; dialog po přesunu pracovníka čeká na konec tažení. Aktuální formát ukládá povinné `nativeLandRights`, `nativeLandTakings` a pokladnici sídla. Viz [R-0152](requirements/done/R-0152.md) a [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17021).
 
-`PlayerNative` je explicitní domorodý účastník společného pořadí tahů a `UnitNativeBrave` používá společnou identitu, umístění a pohyb jednotek. Domov je uložené ID sídla téhož národa, případně explicitní stav bez domova. Nativní příprava obnovuje jednotky, ne evropskou ekonomiku; `NativeRobotPlayer` přijme vlastní oznámení tahu a vybírá legální nájezd nebo domovskou hlídku přes společné operace modelu; klidný bojovník neútočí. `GameManager` řadí domorodé národy před Evropany, zachovává společnou hranici kalendáře a uložení. Model vylučuje domorodé hráče z evropské diplomacie, obchodu a zakládání kolonií; vytvoření volné hry jim nepřidává evropské ekonomické záznamy. GUI používá znalost domovského sídla z modelu, nikoli skryté souřadnice. Viz [R-0151](requirements/done/R-0151.md) a [cílené ověření](functional-tests.md#r-0151-native-actors-and-home-linked-braves-2026-10-20).
+`PlayerNative` je explicitní domorodý účastník společného pořadí tahů a `UnitNativeBrave` používá společnou identitu, umístění a pohyb jednotek. Domov je uložené ID sídla téhož národa, případně explicitní stav bez domova. Nativní příprava obnovuje jednotky, ne evropskou ekonomiku; `NativeRobotPlayer` přijme vlastní oznámení tahu a vybírá legální nájezd nebo domovskou hlídku přes společné operace modelu; klidný bojovník neútočí. `GameManager` řadí domorodé národy před Evropany, zachovává společnou hranici kalendáře a uložení. Model vylučuje domorodé hráče z evropské diplomacie, obchodu a zakládání kolonií; vytvoření volné hry jim nepřidává evropské ekonomické záznamy. GUI používá znalost domovského sídla z modelu, nikoli skryté souřadnice. Viz [R-0151](requirements/done/R-0151.md) a [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17027).
 
-`TradeRoutes` vlastní jednu uloženou kolekci tras se stabilními ID a názvy jedinečnými pro vlastníka. `TradeRouteRules` ověřuje navazující dosažitelné úseky podle známé mapy; `MovementPolicy` sdílí pravidla vstupu na políčko se skutečnými jednotkami. Náhled nevytváří živého dopravce. `Model` validuje vytvoření před změnou kolekce nebo čítače ID. Editor drží pouze rozpracované volby, které při každém novém otevření vynuluje. Aktuální formát vyžaduje `tradeRoutes` a `nextTradeRouteId`; automatické přesuny a náklad vlastní navazující požadavky. Viz [R-0139](requirements/done/R-0139.md) a [ověření](functional-tests.md#r-0139-named-trade-route-creation-2026-10-20).
+`TradeRoutes` vlastní jednu uloženou kolekci tras se stabilními ID a názvy jedinečnými pro vlastníka. `TradeRouteRules` ověřuje navazující dosažitelné úseky podle známé mapy; `MovementPolicy` sdílí pravidla vstupu na políčko se skutečnými jednotkami. Náhled nevytváří živého dopravce. `Model` validuje vytvoření před změnou kolekce nebo čítače ID. Editor drží pouze rozpracované volby, které při každém novém otevření vynuluje. Aktuální formát vyžaduje `tradeRoutes` a `nextTradeRouteId`; automatické přesuny a náklad vlastní navazující požadavky. Viz [R-0139](requirements/done/R-0139.md) a [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17033).
 
-`TradeRouteStopProcessor` provádí vykládku a nakládku v uloženém pořadí prostřednictvím existujících atomických skladových a evropských transakcí. `Model` ověřuje vlastníka, dopravce a zastávku před změnou; `TradeRouteVisit` uchovává zpracovanou návštěvu přes uložení a načtení. UI pouze konfiguruje seznamy a zobrazuje výsledky. [R-0140](requirements/done/R-0140.md), [ověření](functional-tests.md#r-0140-ordered-trade-route-cargo-2026-10-20).
+`TradeRouteStopProcessor` provádí vykládku a nakládku v uloženém pořadí prostřednictvím existujících atomických skladových a evropských transakcí. `Model` ověřuje vlastníka, dopravce a zastávku před změnou; `TradeRouteVisit` uchovává zpracovanou návštěvu přes uložení a načtení. UI pouze konfiguruje seznamy a zobrazuje výsledky. [R-0140](requirements/done/R-0140.md), [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17039).
 
-`TradeRouteNavigator` pokračuje v uloženém přiřazení dopravce na hranici přípravy vlastníkova tahu. Používá sdílený `PathFinder` po prozkoumaných polích, běžné kroky jednotky, skutečnou plavbu přes Atlantik a existující zpracování zastávky. `TradeRouteAssignment` ukládá cíl a důvod přerušení; načtení nepřesouvá jednotku. UI čte stav a zadává modelové operace. Viz [R-0141](requirements/done/R-0141.md) a [ověření](functional-tests.md#r-0141-assigned-repeating-routes-2026-10-20).
+`TradeRouteNavigator` pokračuje v uloženém přiřazení dopravce na hranici přípravy vlastníkova tahu. Používá sdílený `PathFinder` po prozkoumaných polích, běžné kroky jednotky, skutečnou plavbu přes Atlantik a existující zpracování zastávky. `TradeRouteAssignment` ukládá cíl a důvod přerušení; načtení nepřesouvá jednotku. UI čte stav a zadává modelové operace. Viz [R-0141](requirements/done/R-0141.md) a [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17045).
 
 Mapový náhled tras ([R-0395](requirements/done/R-0395.md)) vlastní model. `MovementProfile` nese pravidlo vstupu a cenu kroku buď živé jednotky, nebo typu a vlastníka bez jednotky; `PathFinder` s profilem bez jednotky hledá nejlevnější cestu bez tahového limitu stejným deterministickým Dijkstrovým algoritmem. Jízda po trase používá `PathFinder.cheapestOverall` s profilem živého dopravce: vybírá nejnižší celkovou cenu vstupů a pohyb platí až jednotlivé kroky; ruční pohyb a jdi-na dál preferují cestu dokončitelnou v tomto tahu. Mezi dvěma poli rozhoduje tento hledač (náhled i jízda po trase) shodu ceny pravidlem nezávislým na směru: nejméně šikmých kroků, pak přesné pořadí množin neorientovaných kroků, v němž prohrává cesta s největším rozdílným krokem (R-0425). Cesta zpět tak použije stejná pole, pokud jsou i v tomto směru nejlevnější; `TradeRoutePreview.getConnections` z ní dá jedno spojení, které `TradeRoutePlanningPainter.lines` kreslí jednou čarou. Hledání nejbližšího odjezdu a běžné jdi-na původní volbu nemění. `TradeRoutePlanner` z něj skládá neměnný `TradeRoutePreview` pro úseky trasy včetně návratu na první zastávku: přiřazený dopravce s nejnižším ID určuje druh, bez dopravce se použije profil vozu pro pozemní trasu nebo galeony pro námořní trasu. Odjezd do Evropy a návratové místo sdílí s navigátorem; náhled nic nemění, nevytváří jednotku ani ID. GUI (`gamepanel.TradeRoutePlanning`, `TradeRoutePlanningPainter`, `components.TradeRoutePlanningPanel`) si náhled jen načte, uloží do vyrovnávací paměti do změny tras, jednotek nebo mapy a vykreslí; úpravy volá přes stávající dialogy tras.
 
-Přiřazení trasy uchovává přijaté zastávky každého dopravce samostatně. Změna plánu nemění probíhající úsek ani odpočet plavby; navigátor přebírá nový plán na další hranici zastávky nebo při opravě přerušené trasy. Modelové zrušení a smazání odstraňuje příkazy a související odkazy bez přesunu nákladu nebo obnovení pohybu. Viz [R-0142](requirements/done/R-0142.md) a [ověření](functional-tests.md#r-0142-route-editing-and-cancellation-2026-10-21).
+Přiřazení trasy uchovává přijaté zastávky každého dopravce samostatně. Změna plánu nemění probíhající úsek ani odpočet plavby; navigátor přebírá nový plán na další hranici zastávky nebo při opravě přerušené trasy. Modelové zrušení a smazání odstraňuje příkazy a související odkazy bez přesunu nákladu nebo obnovení pohybu. Viz [R-0142](requirements/done/R-0142.md) a [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17051).
 
-`RivalTradeCycle` volí omezený zásobovací cíl soupeře a používá běžné modelové přesuny, plavbu, náklad a evropské nabídky. `Player` ukládá `RivalTradeObjective` s ID kolonie, dopravce a fází; AI před akcí ověřuje aktuální vlastnictví a podmínky. Neplatné cíle vyřadí, blokované ponechá pro příští tah. GUI neřídí obchodní rozhodování. Viz [R-0091](requirements/done/R-0091.md) a [ověření](functional-tests.md#r-0091-rival-trade-and-supplies-2026-10-21).
+`RivalTradeCycle` volí omezený zásobovací cíl soupeře a používá běžné modelové přesuny, plavbu, náklad a evropské nabídky. `Player` ukládá `RivalTradeObjective` s ID kolonie, dopravce a fází; AI před akcí ověřuje aktuální vlastnictví a podmínky. Neplatné cíle vyřadí, blokované ponechá pro příští tah. GUI neřídí obchodní rozhodování. Viz [R-0091](requirements/done/R-0091.md) a [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17057).
 
-`RivalPlayerFactory` ponechává produkční volbu `SimpleAiPlayer` a umožňuje testu lidské expedice TC101 izolovat nesouvisející náhodné pohyby evropských soupeřů. Královské a domorodé roboty tato volba nemění. `ListenerManager` doručuje události nad snímkem posluchačů, takže souběžná registrace či odebrání nenaruší probíhající oznámení. Odebraný posluchač může obdržet již zahájené oznámení. Viz [regresní ověření](functional-tests.md#second-batch-regression-repairs-2026-10-21).
+`RivalPlayerFactory` ponechává produkční volbu `SimpleAiPlayer` a umožňuje testu lidské expedice TC101 izolovat nesouvisející náhodné pohyby evropských soupeřů. Královské a domorodé roboty tato volba nemění. `ListenerManager` doručuje události nad snímkem posluchačů, takže souběžná registrace či odebrání nenaruší probíhající oznámení. Odebraný posluchač může obdržet již zahájené oznámení. Viz [regresní ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17063).
 
-R-0092 přidává `RivalExpansionCycle` pro jedinou druhou kolonii soupeře. AI vybírá známý legální cíl a volného zakladatele podle zásob a obyvatel původní kolonie; pohyb, nalodění a založení provádí sdílený model. `Player` ukládá stabilní identitu cíle, zakladatele a případné lodi; pěší cesta loď nepotřebuje. Obchodní a zakládací úkol nesdílejí loď. Vhodná loď čekající na dostatečné zásoby neopouští přístav náhodným pohybem. Viz [cílené ověření](functional-tests.md#r-0092-rival-second-colony-expansion-2026-10-21); úplná regrese dávky dosud čeká.
+R-0092 přidává `RivalExpansionCycle` pro jedinou druhou kolonii soupeře. AI vybírá známý legální cíl a volného zakladatele podle zásob a obyvatel původní kolonie; pohyb, nalodění a založení provádí sdílený model. `Player` ukládá stabilní identitu cíle, zakladatele a případné lodi; pěší cesta loď nepotřebuje. Obchodní a zakládací úkol nesdílejí loď. Vhodná loď čekající na dostatečné zásoby neopouští přístav náhodným pohybem. Viz [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17077); úplná regrese dávky dosud čeká.
 
-Rozpracované R-0065 přidává balíček `model.generation` pro validované nastavení a deterministické sestavení terénu, řek, zdrojů a domorodých osad/jednotek v současném modelovém schématu. GUI pouze sbírá volby a zobrazuje chyby; modelová vrstva připraví kandidáta před nahrazením hry. Integrace používá stávající `ReferenceExpedition` a `GameModelDao`. Cílené testy a vizuální kontrola prošly: [evidence](functional-tests.md#r-0065-generated-new-world-2026-10-21). Úplná regrese dávky čeká.
+Rozpracované R-0065 přidává balíček `model.generation` pro validované nastavení a deterministické sestavení terénu, řek, zdrojů a domorodých osad/jednotek v současném modelovém schématu. GUI pouze sbírá volby a zobrazuje chyby; modelová vrstva připraví kandidáta před nahrazením hry. Integrace používá stávající `ReferenceExpedition` a `GameModelDao`. Cílené testy a vizuální kontrola prošly: [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17084). Úplná regrese dávky čeká.
 
-[R-0221](requirements/done/R-0221.md) přidává do stejného balíčku `NorthAmericaWorld`: čte editovatelný autorský zdroj `maps/north-america.txt` (řádky terénu, řeky, domorodé osady) a skládá svět 100 × 80 přes `ReferenceExpedition`, `GeneratedNatives`, `GeneratedWorldResources`, `GeneratedRumors` a kontrolu legálních startů `GeneratedWorld`. Pomocné třídy proto pracují s rozměrem předané mapy; generovaný svět 50 × 30 zůstává beze změny. Ověření: [evidence](functional-tests.md#r-0221-north-america-world-2026-11-01).
+[R-0221](requirements/done/R-0221.md) přidává do stejného balíčku `NorthAmericaWorld`: čte editovatelný autorský zdroj `maps/north-america.txt` (řádky terénu, řeky, domorodé osady) a skládá svět 100 × 80 přes `ReferenceExpedition`, `GeneratedNatives`, `GeneratedWorldResources`, `GeneratedRumors` a kontrolu legálních startů `GeneratedWorld`. Pomocné třídy proto pracují s rozměrem předané mapy; generovaný svět 50 × 30 zůstává beze změny. Ověření: [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5952).
 
-Základ R-0154 ponechává výpočet domorodých vztahů v `NativeRelations`. Balíčkový modelový vstup přijímá typované dokončené výsledky `NativeRelationOutcome`; GUI a AI nesmějí měnit hněv přímo. Ukládají se zbytky prodaných zbraní a identita započtených akcí. Skutečné modelové transakce musejí před změnou ověřit své podmínky a dodat jedinečnou uloženou identitu; jejich napojení zatím čeká. Viz [ověřený rozsah](functional-tests.md#r-0154-native-relation-outcome-foundation-2026-10-21).
+Základ R-0154 ponechává výpočet domorodých vztahů v `NativeRelations`. Balíčkový modelový vstup přijímá typované dokončené výsledky `NativeRelationOutcome`; GUI a AI nesmějí měnit hněv přímo. Ukládají se zbytky prodaných zbraní a identita započtených akcí. Skutečné modelové transakce musejí před změnou ověřit své podmínky a dodat jedinečnou uloženou identitu; jejich napojení zatím čeká. Viz [ověřený rozsah](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17091).
 
-R-0129 ukládá značky ztracených měst v mapě a vyhodnocuje je ve společném modelu po legálním vstupu průzkumníka. Model vlastní náhodu, odměny, ztrátu jednotky a pohřebiště přes `NativeRelationOutcome`; GUI pouze vykresluje viditelnou značku a uložené hlášení. Generátor přidává reprodukovatelné značky, editor je při uložení zachovává. Viz [cílené ověření](functional-tests.md#r-0129-lost-city-rumors-2026-10-21); další producenti domorodých událostí zatím čekají.
+R-0129 ukládá značky ztracených měst v mapě a vyhodnocuje je ve společném modelu po legálním vstupu průzkumníka. Model vlastní náhodu, odměny, ztrátu jednotky a pohřebiště přes `NativeRelationOutcome`; GUI pouze vykresluje viditelnou značku a uložené hlášení. Generátor přidává reprodukovatelné značky, editor je při uložení zachovává. Viz [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17097); další producenti domorodých událostí zatím čekají.
 
-Rozpracované R-0155 přidává `gui.screen.nativesettlements` pro klávesnicově přístupný přehled známých osad. Dialog a stavový řádek čtou `NativeRelationView` poskytovaný modelem; pravidla postoje, změny alarmu a oprávnění k údajům zůstávají v modelu. Oznámení změny obnovuje prezentaci bez zápisu do vztahů. Cílené ověření prošlo; úplná regrese třetí dávky čeká. Viz [evidence R-0155](functional-tests.md#r-0155-native-alarm-display-2026-10-21).
+Rozpracované R-0155 přidává `gui.screen.nativesettlements` pro klávesnicově přístupný přehled známých osad. Dialog a stavový řádek čtou `NativeRelationView` poskytovaný modelem; pravidla postoje, změny alarmu a oprávnění k údajům zůstávají v modelu. Oznámení změny obnovuje prezentaci bez zápisu do vztahů. Cílené ověření prošlo; úplná regrese třetí dávky čeká. Viz [evidence R-0155](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17104).
 
-R-0201 přidává `NativeAdvisorReport`, který `Model.getNativeAdvisorReport` sestavuje pro jednoho hráče: známé národy podle kontaktu nebo naučeného sídla a u každého naučeného sídla `NativeRelationView` a informace náčelníka až po výsledku INFORMATION nebo potvrzené opakované návštěvě (uložený příznak `informed`, původní výsledek se nemění). `gui.screen.nativesettlements` report jen čte; tlačítko mapy vycentruje sídlo až po ověření v živém modelu. Zápis je napsaný, nespuštěný; viz [evidence R-0201](functional-tests.md).
+R-0201 přidává `NativeAdvisorReport`, který `Model.getNativeAdvisorReport` sestavuje pro jednoho hráče: známé národy podle kontaktu nebo naučeného sídla a u každého naučeného sídla `NativeRelationView` a informace náčelníka až po výsledku INFORMATION nebo potvrzené opakované návštěvě (uložený příznak `informed`, původní výsledek se nemění). `gui.screen.nativesettlements` report jen čte; tlačítko mapy vycentruje sídlo až po ověření v živém modelu. Zápis je napsaný, nespuštěný; viz [evidence R-0201](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1).
 
-R-0173 rozšiřuje společné `CombatStrengths`, `AttackOrder` a vyhodnocení boje o domorodé role, terénní léčku a obranu dělostřelectva proti skutečnému domorodému útočníkovi. Model vlastní síly, validaci před mutací, náhodu, následky porážky a jednorázový vztahový účinek. GUI pouze překládá společný rozpis. Uložená role bojovníka je povinná; AI volba nájezdu zůstává R-0156. Viz [cílené ověření](functional-tests.md#r-0173-native-land-combat-2026-10-21).
+R-0173 rozšiřuje společné `CombatStrengths`, `AttackOrder` a vyhodnocení boje o domorodé role, terénní léčku a obranu dělostřelectva proti skutečnému domorodému útočníkovi. Model vlastní síly, validaci před mutací, náhodu, následky porážky a jednorázový vztahový účinek. GUI pouze překládá společný rozpis. Uložená role bojovníka je povinná; AI volba nájezdu zůstává R-0156. Viz [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17111).
 
-R-0156 ponechává volbu cíle a hlídky v `ai.NativeRobotPlayer`; `Model` poskytuje domov a postoj bojovníka, pravidla znalosti, pohybu a boje. Běžný nájezd respektuje dva čtverce a znalost vlastního národa. Placené cílení R-0166 ještě není zapojené. Viz [ověřený rozsah](functional-tests.md#r-0156-ordinary-native-raids-and-patrol-2026-10-21).
+R-0156 ponechává volbu cíle a hlídky v `ai.NativeRobotPlayer`; `Model` poskytuje domov a postoj bojovníka, pravidla znalosti, pohybu a boje. Běžný nájezd respektuje dva čtverce a znalost vlastního národa. Placené cílení R-0166 ještě není zapojené. Viz [ověřený rozsah](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17118).
 
-Základ R-0157 používá `NativeVisitRules` a neměnné možnosti modelu pro přehled návštěvy v `gui.screen.nativesettlements`. `MovementPolicy` brání běžnému evropskému průchodu přes sídlo; zrušení nabídky neprovádí akci. `NativeTeachableSkills` vybírá uloženou dovednost z přirozených místních výnosů, bez evropských profesí či staveb. Vlastníci jednotlivých návštěvních akcí zatím čekají. Viz [cílené ověření](functional-tests.md#r-0157-native-visit-chooser-foundation-2026-10-21).
+Základ R-0157 používá `NativeVisitRules` a neměnné možnosti modelu pro přehled návštěvy v `gui.screen.nativesettlements`. `MovementPolicy` brání běžnému evropskému průchodu přes sídlo; zrušení nabídky neprovádí akci. `NativeTeachableSkills` vybírá uloženou dovednost z přirozených místních výnosů, bez evropských profesí či staveb. Vlastníci jednotlivých návštěvních akcí zatím čekají. Viz [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17125).
 
-R-0148 vlastní kurz v `NativeSettlement` a umístění žáka v `PlaceNativeCourse`. `Model` validuje přijetí a zrušení; evropská příprava tahu posouvá kurz a uděluje dovednost stejné osobě. Dokončený či zrušený kurz zachová žáka při blokovaném výstupu, bez dalšího udělení nebo obnovení výuky. GUI pouze nabízí potvrzení, průběh a zrušení; uložené hlášení oznamuje výsledek. Viz [cílené ověření](functional-tests.md#r-0148-native-teaching-2026-10-21).
+R-0148 vlastní kurz v `NativeSettlement` a umístění žáka v `PlaceNativeCourse`. `Model` validuje přijetí a zrušení; evropská příprava tahu posouvá kurz a uděluje dovednost stejné osobě. Dokončený či zrušený kurz zachová žáka při blokovaném výstupu, bez dalšího udělení nebo obnovení výuky. GUI pouze nabízí potvrzení, průběh a zrušení; uložené hlášení oznamuje výsledek. Viz [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17132).
 
-Základ R-0159 ponechává přirozenou nabídku a poptávku v `NativeMarketRules`, stav zásob v sídle a kontakt v `NativeContacts`. Výpravy jsou oddělené podle přepravce; ukládání zapisuje pouze skutečně otevřené výpravy bez změny živého stavu. Nativní příprava tahu doplňuje zásoby a pokladnu. `Model` validuje kontakt a vstup; GUI provádí další akci až po uzavření předchozího modálního dialogu. Skutečné převody R-0160/0161 zatím čekají. Viz [ověření](functional-tests.md#r-0159-native-market-foundation-2026-10-21).
+Základ R-0159 ponechává přirozenou nabídku a poptávku v `NativeMarketRules`, stav zásob v sídle a kontakt v `NativeContacts`. Výpravy jsou oddělené podle přepravce; ukládání zapisuje pouze skutečně otevřené výpravy bez změny živého stavu. Nativní příprava tahu doplňuje zásoby a pokladnu. `Model` validuje kontakt a vstup; GUI provádí další akci až po uzavření předchozího modálního dialogu. Skutečné převody R-0160/0161 zatím čekají. Viz [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17139).
 
-R-0160 přidává neměnné `NativeSaleQuote` a uloženou revizi obchodu. Model kontroluje aktuální podmínky i kapacitu před změnou nákladu, zlata a vztahů; smlouvání losuje až po ověření potvrzované nabídky a výsledek ukládá do výpravy. Přijaté zboží sídla je oddělené od přirozeně doplňované nabídky. GUI zobrazuje modelové množství a cenu a potvrzuje akci až po uzavření přehledu. Viz [cílené ověření](functional-tests.md#r-0160-native-sale-and-gifts-2026-10-21).
+R-0160 přidává neměnné `NativeSaleQuote` a uloženou revizi obchodu. Model kontroluje aktuální podmínky i kapacitu před změnou nákladu, zlata a vztahů; smlouvání losuje až po ověření potvrzované nabídky a výsledek ukládá do výpravy. Přijaté zboží sídla je oddělené od přirozeně doplňované nabídky. GUI zobrazuje modelové množství a cenu a potvrzuje akci až po uzavření přehledu. Viz [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17146).
 
-R-0161 ukládá nákupní fázi a výsledek slevy do skutečné výpravy přepravce. Model dovolí po prodeji nakoupit i právě vyprázdněnému přepravci, aniž by povolil prázdnou první obchodní návštěvu. `NativePurchaseQuote` váže cenu, kapacitu, zásoby a revizi; potvrzení nejprve ověří všechny podmínky a pak převede zboží a zlato jednou. Návrat z potvrzení zachovává výběr pouze v prezentaci, potvrzený výsledek smlouvání se ukládá. Viz [ověření](functional-tests.md#r-0161-native-purchases-2026-10-21).
+R-0161 ukládá nákupní fázi a výsledek slevy do skutečné výpravy přepravce. Model dovolí po prodeji nakoupit i právě vyprázdněnému přepravci, aniž by povolil prázdnou první obchodní návštěvu. `NativePurchaseQuote` váže cenu, kapacitu, zásoby a revizi; potvrzení nejprve ověří všechny podmínky a pak převede zboží a zlato jednou. Návrat z potvrzení zachovává výběr pouze v prezentaci, potvrzený výsledek smlouvání se ukládá. Viz [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17153).
 
-R-0158 ukládá výsledek návštěvy náčelníka podle evropského národa a sídla. `Model` kontroluje podmínky před losem a převodem; `NativeChiefRules` vlastní pravděpodobnosti. Informační výsledek rozšiřuje pouze prozkoumaný terén přes `Visibility`, nikoli aktuální dohled na cizí jednotky. GUI potvrzuje riziko a zobrazuje skutečný výsledek. Viz [cílené ověření](functional-tests.md#r-0158-chief-encounter-2026-10-21).
+R-0158 ukládá výsledek návštěvy náčelníka podle evropského národa a sídla. `Model` kontroluje podmínky před losem a převodem; `NativeChiefRules` vlastní pravděpodobnosti. Informační výsledek rozšiřuje pouze prozkoumaný terén přes `Visibility`, nikoli aktuální dohled na cizí jednotky. GUI potvrzuje riziko a zobrazuje skutečný výsledek. Viz [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17174).
 
-Základ R-0164 ukládá misionáře v `PlaceNativeMission`, se stejnou identitou a vazbou na sídlo. `Model` vlastní založení, validaci a aktualizaci vztahů; evropská příprava tahu posouvá jediný uložený časovač. Účinná odbornost se čte živě z role a otců zakladatelů. Pátá nehostilní aktualizace čeká na integraci konverze R-0149. GUI pouze potvrzuje podmínky a čte stav mise. Viz [ověření](functional-tests.md#r-0164-mission-foundation-2026-10-21).
+Základ R-0164 ukládá misionáře v `PlaceNativeMission`, se stejnou identitou a vazbou na sídlo. `Model` vlastní založení, validaci a aktualizaci vztahů; evropská příprava tahu posouvá jediný uložený časovač. Účinná odbornost se čte živě z role a otců zakladatelů. Pátá nehostilní aktualizace čeká na integraci konverze R-0149. GUI pouze potvrzuje podmínky a čte stav mise. Viz [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17181).
 
-R-0149 spotřebovává pátou aktualizaci mise ve stejné přípravě tahu. Model vlastní los, legální pozemní cestu k nejbližší kolonii, původ konvertity a kumulativní nečinnost. Při návratu uvolní umístění i vazby mise/výuky; pravidla práce a výroby používají společné modelové operace. GUI čte označení a zobrazuje uložená hlášení. Viz [ověření integrace](functional-tests.md#r-0149-native-converts-2026-10-21).
+R-0149 spotřebovává pátou aktualizaci mise ve stejné přípravě tahu. Model vlastní los, legální pozemní cestu k nejbližší kolonii, původ konvertity a kumulativní nečinnost. Při návratu uvolní umístění i vazby mise/výuky; pravidla práce a výroby používají společné modelové operace. GUI čte označení a zobrazuje uložená hlášení. Viz [ověření integrace](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17188).
 
-R-0165 drží výpočet soupeření misionářů v `NativeContestRules`; `Model` před losem ověřuje neměnnou nabídku včetně obou identit a revize mise. Přes společné umístění odstraní pouze poraženého a při vítězství převede stejného návštěvníka do mise. GUI pouze potvrzuje riziko a zobrazuje výsledek. Viz [cílené ověření](functional-tests.md#r-0165-rival-mission-contest-2026-10-22).
+R-0165 drží výpočet soupeření misionářů v `NativeContestRules`; `Model` před losem ověřuje neměnnou nabídku včetně obou identit a revize mise. Přes společné umístění odstraní pouze poraženého a při vítězství převede stejného návštěvníka do mise. GUI pouze potvrzuje riziko a zobrazuje výsledek. Viz [cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17195).
 
 ### Zahraniční srovnání a znalost kontaktů (R-0168)
 
-`Player` uchovává evropské kontakty získané skutečným dohledem nad jednotkou nebo kolonií; `PlayerPo` je ukládá. Čtení přehledu kontakt nevytváří. `Model.getForeignPowerComparisons` omezuje souhrny podle hráče, kontaktu a de Wittova členství, používá základní síly ze společného `CombatStrengths` a aktuální kolonie. `Europe` vlastní desetitahové okno čistých příjmů z evropských prodejů, uložené v `EuropePo`; okno se posouvá podle tahů příslušného národa. GUI vykresluje modelový výsledek a lokalizuje čísla, nepočítá pravidla ani neuchovává druhý zdroj ekonomických hodnot. Cílené ověření z 22. října 2026 je v [evidenci](functional-tests.md#r-0168-foreign-power-comparison-2026-10-22); úplná regrese dávky ještě čeká.
+`Player` uchovává evropské kontakty získané skutečným dohledem nad jednotkou nebo kolonií; `PlayerPo` je ukládá. Čtení přehledu kontakt nevytváří. `Model.getForeignPowerComparisons` omezuje souhrny podle hráče, kontaktu a de Wittova členství, používá základní síly ze společného `CombatStrengths` a aktuální kolonie. `Europe` vlastní desetitahové okno čistých příjmů z evropských prodejů, uložené v `EuropePo`; okno se posouvá podle tahů příslušného národa. GUI vykresluje modelový výsledek a lokalizuje čísla, nepočítá pravidla ani neuchovává druhý zdroj ekonomických hodnot. Cílené ověření z 22. října 2026 je v [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17261); úplná regrese dávky ještě čeká.
 
 ### Výkup pokladů (R-0175)
 
-Model vytváří nabídku čistého výnosu a provádí jednorázový výkup. `UnitTreasure` ukládá potvrzený královský odvoz (identitu kolonie a částku); vlastníkova aktualizace znovu ověří polohu, vlastnictví a přístup do Evropy. Sdílený dialog v `gui.dialog` pouze zobrazuje nabídku a předává potvrzení. Obrazovky kolonie a Evropy zpřístupňují odpovídající cestu. Implementace z 22. října 2026 prošla [cíleným ověřením](functional-tests.md#r-0175-treasure-redemption-2026-10-22); úplná regrese dávky zůstává otevřená.
+Model vytváří nabídku čistého výnosu a provádí jednorázový výkup. `UnitTreasure` ukládá potvrzený královský odvoz (identitu kolonie a částku); vlastníkova aktualizace znovu ověří polohu, vlastnictví a přístup do Evropy. Sdílený dialog v `gui.dialog` pouze zobrazuje nabídku a předává potvrzení. Obrazovky kolonie a Evropy zpřístupňují odpovídající cestu. Implementace z 22. října 2026 prošla [cíleným ověřením](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17291); úplná regrese dávky zůstává otevřená.
 
-Obchod s cizí kolonií (R-0167) používá modelovou nabídku a atomický převod skutečného nákladu, skladu a zlata. Balíček `gui.screen.foreigncolony` zobrazuje modelové limity a potvrzení; pravidla cen a oprávnění zůstávají v modelu. [Cílené ověření](functional-tests.md#r-0167-foreign-colony-trade-2026-10-22) nenahrazuje úplnou regresi.
+Obchod s cizí kolonií (R-0167) používá modelovou nabídku a atomický převod skutečného nákladu, skladu a zlata. Balíček `gui.screen.foreigncolony` zobrazuje modelové limity a potvrzení; pravidla cen a oprávnění zůstávají v modelu. [Cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17285) nenahrazuje úplnou regresi.
 
 
 ### Evidence královské armády (R-0185)
@@ -1226,7 +1226,7 @@ přes `model.store`; produkce koloniálního hráče ji rozšiřuje pouze před 
 nezávislosti. Načtení ověřuje složení podle obtížnosti a cyklu růstu, nepřidává
 náhrady za zničené členy. Kongres pouze čte a zobrazuje stav. Skutečnou přepravu
 a propojení členů s bojovými jednotkami vlastní R-0186. Dílčí ověření je uvedeno
-v [testové evidenci](functional-tests.md#r-0185-targeted-roster-verification-2026-10-22).
+v [testové evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17310).
 
 
 ### Revoluční bojové bonusy (R-0178)
@@ -1237,7 +1237,7 @@ používá náhled i rozhodnutí boje; GUI pouze zobrazuje jeho pojmenované bon
 `UnitFreeColonist` a `UnitPo` uchovávají původ doručeného intervenčního vojáka;
 načtení odmítá příznak na nesprávné roli nebo vlastníkovi. Převzetí jednotky
 a přechod do civilní práce původ ruší. Samotné doručení zůstává v R-0190.
-[Dílčí ověření](functional-tests.md#r-0178-targeted-revolutionary-combat-verification-2026-10-22)
+[Dílčí ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17318)
 nenahrazuje úplnou akceptaci dávky.
 
 
@@ -1249,7 +1249,7 @@ nenahrazuje úplnou akceptaci dávky.
 používá sdílenou plavbu, pohyb, náklad a boj. Převzatí obyvatelé kolonie nejsou
 novými členy REF. Kongres zobrazuje i zajaté členy. Uložená hra zachovává vazby,
 cíl a počet neúspěšných tahů; přehled výsledků je v
-[testové evidenci](functional-tests.md#r-0186-targeted-ref-deployment-verification-2026-10-23).
+[testové evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17326).
 
 
 ### Podpora příčiny při útoku na kolonii (R-0188)
@@ -1259,15 +1259,15 @@ příslušnost kolonie. Přidává jediný útočný bonus pro příslušného p
 Korunu; náhled i výsledek používají stejný výpočet. Snapshot uchovává identitu
 vlastníků, příslušnost i zlomek, takže změna zaokrouhleně stejné podpory také
 zneplatní potvrzení. GUI pouze formátuje samostatný bonus; pravidla politické
-produkce se nemění. Viz [ověření](functional-tests.md#r-0188-targeted-cause-support-verification-2026-10-23).
+produkce se nemění. Viz [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17335).
 
 
 ### Cíl zahraniční pomoci po vyhlášení nezávislosti
 
-`model.InterventionTarget` vlastní pevný cíl, skutečně vyrobené sovy a jednorázově získaný nárok. `Player` jej zahajuje před produkcí prvního povstaleckého tahu a ukládá přes `store.InterventionPo`; načtení ani zobrazení nepřičítá produkci. Kongres a hlášení tahu pouze zobrazují modelový stav. Fyzická dodávka patří do R-0190, následné skórování do R-0196. [Cílené ověření R-0189](functional-tests.md#r-0189-targeted-intervention-target-verification-2026-10-23) nenahrazuje úplnou přejímku dávky.
+`model.InterventionTarget` vlastní pevný cíl, skutečně vyrobené sovy a jednorázově získaný nárok. `Player` jej zahajuje před produkcí prvního povstaleckého tahu a ukládá přes `store.InterventionPo`; načtení ani zobrazení nepřičítá produkci. Kongres a hlášení tahu pouze zobrazují modelový stav. Fyzická dodávka patří do R-0190, následné skórování do R-0196. [Cílené ověření R-0189](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17356) nenahrazuje úplnou přejímku dávky.
 
 
-`Model.deliverInterventionForces` nyní ověřuje získaný a dosud nevyužitý nárok, příslušnost hráče, přístupnost zvoleného přístavu a kapacitu ID před vytvořením osmi jednotek. Výběr nejnižšího ID používá geografickou dostupnost; blokace zachovává čekající stav místo přesunu do dalšího přístavu. Úspěch ukládá příznak doručení spolu s hlášením, načtení samo dodávku neprovádí. [Ověření R-0190](functional-tests.md#r-0190-targeted-intervention-delivery-verification-2026-10-23) zatím nezahrnuje následnou integraci přednosti porážky R-0192.
+`Model.deliverInterventionForces` nyní ověřuje získaný a dosud nevyužitý nárok, příslušnost hráče, přístupnost zvoleného přístavu a kapacitu ID před vytvořením osmi jednotek. Výběr nejnižšího ID používá geografickou dostupnost; blokace zachovává čekající stav místo přesunu do dalšího přístavu. Úspěch ukládá příznak doručení spolu s hlášením, načtení samo dodávku neprovádí. [Ověření R-0190](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17363) zatím nezahrnuje následnou integraci přednosti porážky R-0192.
 
 ### Kalendář a výsledky volné hry
 
@@ -1276,11 +1276,11 @@ Dohoda z 16. listopadu 2026 ruší kalendářní omezení freegame. Pole
 s vlastním koncem; uložený `endYear` volnou hru neukončuje. `GameManager`
 uchovává jediné skóre při výsledku a nemění ho při pokračování bez bodování.
 Pravidla a odpovědnosti popisují [cíle freegame](#volitelne-cile-freegame-2026-11-16).
-Historická přejímka původních lhůt zůstává v [evidenci R-0193](functional-tests.md#r-0193-targeted-date-boundary-verification-2026-10-23).
+Historická přejímka původních lhůt zůstává v [evidenci R-0193](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17420).
 
 ### Placené skupiny veteránů (R-0169, 2026-10-23)
 
-`Player` uchovává intervaly, nabídku a zaplacené skupiny. `Model` vybírá kontaktovaného mírového vydavatele, ověřuje potvrzení před platbou a doručuje veterány pomocí společných pravidel přístavu a blokády používaných intervencí. `MercenaryOfferDialog` zobrazuje modelovou nabídku na aktuální obrazovce; přehled evropských vztahů umožňuje návrat k nevyřízené nabídce. Modelová událost oznamuje skutečné doručení v přehledu tahu. Počítačové národy sdílejí stav nabídky, nová nákupní strategie AI není součástí změny. [Cílené ověření](functional-tests.md#r-0169-targeted-mercenary-verification-2026-10-23); úplná akceptace dávky čeká.
+`Player` uchovává intervaly, nabídku a zaplacené skupiny. `Model` vybírá kontaktovaného mírového vydavatele, ověřuje potvrzení před platbou a doručuje veterány pomocí společných pravidel přístavu a blokády používaných intervencí. `MercenaryOfferDialog` zobrazuje modelovou nabídku na aktuální obrazovce; přehled evropských vztahů umožňuje návrat k nevyřízené nabídce. Modelová událost oznamuje skutečné doručení v přehledu tahu. Počítačové národy sdílejí stav nabídky, nová nákupní strategie AI není součástí změny. [Cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17384); úplná akceptace dávky čeká.
 
 ## Říční koridory a produkce (R-0290)
 
@@ -1302,7 +1302,7 @@ Historická přejímka původních lhůt zůstává v [evidenci R-0193](function
 `gui.screen.game.components.StatusBar`. Jednotlivé obrazovky a dialogy dál
 vlastní svůj obsah, životní cyklus, navigaci a modelové příkazy. Rám čte stav
 přes stávající presenter; nevytváří herní pravidla ani závislost modelu na GUI.
-Viz [R-0307](requirements/done/R-0307.md) a [evidence](functional-tests.md#r-0307-in-game-screen-frame-2026-10-27).
+Viz [R-0307](requirements/done/R-0307.md) a [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18581).
 
 ### Společná tlačítka a ikony (R-0316)
 
@@ -1312,7 +1312,7 @@ sdílené atlasy, zatímco `gui/ToolbarControls.css` určuje jediný vzhled ovl�
 prvku. Obrazovky vybírají význam ikony a dál vlastní své akce. Jde o stávající
 odpovědnost prezentačních utilit a poskytování obrázků, bez nové modelové nebo
 AI závislosti. [Vizuální pravidlo](graphics.md#jednotna-papirova-tlacitka-2026-10-27)
-a [evidence](functional-tests.md#r-0316-shared-paper-buttons-and-action-icons-2026-10-27)
+a [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19004)
 jsou autoritativní pro vzhled a přijetí.
 
 ## Průzkumný hráč mimo herní vrstvy
@@ -1338,7 +1338,7 @@ jsou autoritativní pro vzhled a přijetí.
    a rozkazů; přímý krok a nový rozkaz go-to nesmějí automaticky zrušit práci.
 
 4. Jde o popis rozpracovaného zdroje z 2026-11-03, nikoli potvrzenou přejímku.
-   Výsledky vlastní [funkční evidence](functional-tests.md#r-0402r-0403r-0405-local-acceptance-2026-11-03).
+   Výsledky vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19701).
 
 
 ### Změny R-0406–R-0409 — lokálně ověřeno 2026-11-04
@@ -1357,19 +1357,19 @@ jsou autoritativní pro vzhled a přijetí.
    sousedního pole ponechává vybranou jednotku pro náhled kroku.
 4. `Model.isColonyFoundingWaitingForMovement` sdílí všechny ostatní podmínky
    skutečného založení; GUI podle něj nabízí pouze vysvětlení. Nový uložený
-   příznak nevzniká. [Přejímka](functional-tests.md#r-0406-r-0409-local-acceptance-2026-11-03)
+   příznak nevzniká. [Přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19915)
    byla dokončena 2026-11-04.
 
 
 ### Kamera hlavního pohledu (R-0412)
 
-1. `gui.screen.game.gamepanel.VisibleAreaService` a `CanvasArea` omezují herní kameru jejím středem na hranice světa; editor zachovává původní omezení celého výřezu. `Area` převádí i záporné pixely bez výběru krajního pole. `MinimapProjection` zobrazuje průnik výřezu se světem. Modelová velikost světa, pohyb, průzkum a uložená data se nemění. [Přejímka](functional-tests.md#r-0411-r-0412-menu-and-camera-2026-11-04).
+1. `gui.screen.game.gamepanel.VisibleAreaService` a `CanvasArea` omezují herní kameru jejím středem na hranice světa; editor zachovává původní omezení celého výřezu. `Area` převádí i záporné pixely bez výběru krajního pole. `MinimapProjection` zobrazuje průnik výřezu se světem. Modelová velikost světa, pohyb, průzkum a uložená data se nemění. [Přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20117).
 
 
 ### Přiřazení trasy vybranému dopravci — R-0415
 
 1. Implementace přijatá 2026-11-05: `Model.getNearestTradeRouteStop` vybírá legální zastávku přes sdílené ceny `TradeRouteNavigator.approachCost` a `PathFinder`. Stejnou volbu používá nové i původní přiřazovací UI. `Model.changeTradeRoute` ověří původní přiřazení a všechny podmínky před jeho výměnou; nezahajuje pohyb ani převody a odmítá přechod Atlantiku.
-2. `DialogCarrierTradeRoute` drží pouze rozpracovaný výběr. `ButtonsGamePanel` zpřístupní stejnou operaci z karty vybraného dopravce a kontextu; `RightPanelPresenter` obnoví zobrazení po změně rozkazu. Odpovědnosti balíčků se nemění. [R-0415](requirements/done/R-0415.md) vlastní chování, [funkční evidence](functional-tests.md#r-0415-carrier-route-assignment-2026-11-05) přejímku.
+2. `DialogCarrierTradeRoute` drží pouze rozpracovaný výběr. `ButtonsGamePanel` zpřístupní stejnou operaci z karty vybraného dopravce a kontextu; `RightPanelPresenter` obnoví zobrazení po změně rozkazu. Odpovědnosti balíčků se nemění. [R-0415](requirements/done/R-0415.md) vlastní chování, [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20153) přejímku.
 
 ## Nastavení generovaného světa (R-0437)
 1. `model.generation` vlastní rozměry, rozložení pevniny a stabilní převod textového seedu. Verze 2 používá nastavitelný svět; existující numerický referenční profil zůstává verzí 1 pro přímé modelové volání. Nejde o migraci uložených her.
@@ -1391,12 +1391,12 @@ slouží deterministickým testům bez čekání.
 
 Změna odstraňuje zachycenou blokující cestu přes Swing `Timer.start()`
 a inicializaci macOS AppKit. Neprokazuje absenci jiných příčin zamrznutí.
-Lokální ověření popisuje [funkční evidence](functional-tests.md#fps-counter-2026-11-12).
+Lokální ověření popisuje [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5193).
 
 ### Výběr cíle dopravce — 2026-11-17
 
 1. `Model.getTradeRouteDestinationProblem` ověřuje vlastníka dopravce, přiřazení, aktuální trasu, dostupnost a dosažitelnost cíle prostřednictvím existujících pravidel přiřazení. `changeTradeRouteDestination` po validaci mění pouze přijaté zastávky, cíl a důvod čekání; zachovává polohu, náklad i záznam již zpracované návštěvy. `updateTradeRoute` při odebrání cíle vybere následující zbývající zastávku v cyklickém pořadí. UI z tohoto modelového kontraktu odvozuje dostupnost voleb.
-2. Odpovědnosti balíčků se nemění. Editor trasy poskytuje dropdown pro každého dopravce a standardní modální potvrzení smazání. Navigace v tahu a obsluha nákladu zůstávají v modelu. [Chování](gap-analysis.md#carrier-destination-and-route-deletion-agreed-2026-11-17), [lokální evidence](functional-tests.md#trade-route-destination-2026-11-17).
+2. Odpovědnosti balíčků se nemění. Editor trasy poskytuje dropdown pro každého dopravce a standardní modální potvrzení smazání. Navigace v tahu a obsluha nákladu zůstávají v modelu. [Chování](gap-analysis.md#carrier-destination-and-route-deletion-agreed-2026-11-17), [lokální evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21284).
 
 
 ## Populace, přetažení a zánik města — 23. listopadu 2026
@@ -1404,7 +1404,7 @@ Lokální ověření popisuje [funkční evidence](functional-tests.md#fps-count
 1. `ColonyBuildingQueue` ověřuje populační práh při zadání i dokončení stavby; stejnou překážku čte nabídka placeného dokončení. Kladiva zůstávají společnou zásobou a čekající první projekt se nepřeskakuje.
 2. `Colony.populationChanged` po odchodu obyvatele upraví politické body bez zničení města. `Model.getEmptyColoniesBeforeEndTurn` vybírá prázdná města aktuálního hráče; `endTurn` znovu ověří přesný potvrzený seznam před jejich odstraněním. AI potvrdí vlastní prázdná města automaticky. Save/load zachovává prázdné město bez nového schématu.
 3. `GameModelController` před výpočtem tahu zobrazí stávající `DialogDestroyColony` se seznamem prázdných měst. Zrušení nic nezmění; potvrzení předá seznam modelu. Jednotlivé přesuny již neotevírají okamžité potvrzení zániku.
-4. Přímé pracovní přesuny nadále validuje `AbstractUnit`; UI čte jeho dotaz na chybějící pohyb a odloží modální vysvětlení až za nativní konec tažení. Původní práce se při odmítnutí nemění. Vlastníci balíčků ani vazby model/UI se nemění. [Pravidla](gap-analysis.md#population-during-construction-and-empty-colonies-2026-11-21), [ověření](functional-tests.md#colony-worker-drop-2026-11-21).
+4. Přímé pracovní přesuny nadále validuje `AbstractUnit`; UI čte jeho dotaz na chybějící pohyb a odloží modální vysvětlení až za nativní konec tažení. Původní práce se při odmítnutí nemění. Vlastníci balíčků ani vazby model/UI se nemění. [Pravidla](gap-analysis.md#population-during-construction-and-empty-colonies-2026-11-21), [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21669).
 
 ## Přehrávání ukázek menu — 25. listopadu 2026
 
@@ -1415,7 +1415,7 @@ bez připojení ke controlleru aktivní partie, ukládání nebo AI.
 vrstvy s vlastními instancemi mapových cache. Kreslicí služby přijímají
 zdroj modelu a pozorovatele; běžná mapa zachovává dosavadní controller.
 První scéna prošla místní přejímkou 25. listopadu 2026; viz
-[funkční evidence](functional-tests.md).
+[funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1).
 
 
 ### Ladicí okno scén — 25. listopadu 2026
@@ -1430,7 +1430,7 @@ uvedený v `initialState`: scénář JSON nebo uloženou hru `.akropia`.
 Studio nabízí výběr scény, přehrávání/pauzu, stop, posuvník, sousední kroky,
 rychlost, smyčku a reload. Reload obnoví oba vstupy a zachová čas v mezích
 nové délky; chyba ponechá poslední načtený náhled. Panel jednotek uvádí ID
-pro autorské mapování aktérů. Lokální přejímka je doložena ve [funkční evidenci](functional-tests.md#demo-studio-2026-11-25).
+pro autorské mapování aktérů. Lokální přejímka je doložena ve [funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21807).
 
 
 Pro běžné spuštění z kořene repozitáře stačí:
@@ -1469,11 +1469,11 @@ Akce `animate` používá `actor`, `from`, `to` a `durationMs`. Pouze vizuálně
 přesune jednotku z `from` na její již platnou modelovou polohu `to`; jiný cíl
 odmítne. První scéna ji používá bezprostředně po `found`: zakladatel ID 0
 plynule přejde z [25,15] na přidělené pole [25,14] během 1 200 ms. Herní
-přiřazení práce zůstává součástí založení kolonie. Lokální přejímku dokládá [funkční evidence](functional-tests.md#demo-studio-hover-identity-and-founder-walk-2026-11-25).
+přiřazení práce zůstává součástí založení kolonie. Lokální přejímku dokládá [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21879).
 
 
 ## Jediný seznam zastávek obchodní trasy — 2. prosince 2026
 
 1. `model.TradeRoute` a `model.store.TradeRoutePo` ukládají jen cyklický seznam zastávek; samostatný `startColonyId` byl odstraněn. `Model.createTradeRoute` zahrne město vybrané při založení jako běžnou zastávku, pokud v seznamu ještě není. Validace úprav i `TradeRoutePlanner` vycházejí ze sousedních zastávek tohoto seznamu, včetně návratu z poslední na první. Připravené scénáře používají aktuální schéma; migrace hráčských uložených her se nepřidává.
 2. `gui.screen.game.gamepanel.TradeRoutePlanningPainter` sdílí geometrii tahů mezi kresbou a detekcí zásahu. `TradeRoutePlanning` vybírá a zvýrazňuje podle bodu na canvasu a skutečné šířky tahu včetně obrysu a námořního čárkování. Modelová políčka nadále určují cestu dopravce, nikoli klikací oblast.
-3. Odpovědnosti balíčků zůstávají stejné. [Chování hráče](ux.md#planovani-obchodnich-tras), [funkční evidence](functional-tests.md#trade-route-stops-and-stroke-selection-2026-12-02).
+3. Odpovědnosti balíčků zůstávají stejné. [Chování hráče](ux.md#planovani-obchodnich-tras), [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L22025).

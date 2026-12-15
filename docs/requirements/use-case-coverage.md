@@ -36,7 +36,7 @@
 | UC-028 | Hra | Obrátit loď během plavby | [R-0072](done/R-0072.md) |
 | UC-029 | Hra | Zadat a projet obchodní trasu | [R-0139](done/R-0139.md), [R-0140](done/R-0140.md), [R-0141](done/R-0141.md) |
 | UC-030 | Hra | Změnit a zrušit trasu | [R-0142](done/R-0142.md) |
-| UC-031 | Hra | Založit, otevřít a prohlédnout kolonii | [R-0146](done/R-0146.md), [R-0149](done/R-0149.md), [R-0205](done/R-0205.md); [Z02 founding](../functional-tests.md#z02-pojmenovani-a-identita-kolonie) |
+| UC-031 | Hra | Založit, otevřít a prohlédnout kolonii | [R-0146](done/R-0146.md), [R-0149](done/R-0149.md), [R-0205](done/R-0205.md); [Z02 founding](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11733) |
 | UC-032 | Hra | Rozdělit pracovníky na pole a do dílen | [R-0055](done/R-0055.md) |
 | UC-033 | Hra | Vybrat práci podle výnosu | [R-0056](done/R-0056.md) |
 | UC-034 | Hra | Nakrmit kolonii a rozšířit populaci | [R-0057](done/R-0057.md), [R-0058](done/R-0058.md) |

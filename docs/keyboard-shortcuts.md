@@ -11,7 +11,7 @@ evidence. Obecná pravidla ovládání vlastní [UX](ux.md), vstupy hlavní mapy
 
 1. Každá akce v konfliktu má vedle své zkratky ručně kreslený žlutý výstražný trojúhelník. Najetí myší zobrazí ve společném stavovém řádku „Klávesová zkratka je použita už u jiné akce.“ (v angličtině „This keyboard shortcut is already used by another action.“).
 2. Změna či odstranění zkratky a obnovení výchozích hodnot označení znovu vyhodnotí. Uložení zůstává při konfliktu zakázané; Zrušit ponechá aktivní nastavení. Stejné klávesy v nepřekrývajících se kontextech nejsou konfliktem.
-3. Ověření vlastní [funkční evidence](functional-tests.md#shortcut-conflict-warning-2026-11-10).
+3. Ověření vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5542).
 
 ## 1. Stav
 
@@ -26,7 +26,7 @@ evidence. Obecná pravidla ovládání vlastní [UX](ux.md), vstupy hlavní mapy
 1. Vybraná varianta „Názvy doprava“ navazuje na [R-0452](requirements/done/R-0452.md): názvy akcí jsou zarovnané doprava ke společnému sloupci zkratek. Nadpisy i řádky používají běžný řez Playpen Sans; hierarchii zachovává velikost a rozestupy.
 2. Každá akce má nejvýše jednu kombinaci. Jednotlivé klávesy mají vlastní kreslený rámeček, mezi nimi je plus. Na macOS se modifikátory vypisují `control`, `option`, `shift`, `command`; jiné platformy používají `Ctrl`, `Alt`, `Shift`, `Meta`. Interpunkce zůstává samostatnou klávesou, například `[command] + [,]`.
 3. Kliknutí na kombinaci nebo `[none]` (česky `[žádná]`) zahájí zadávání. Pole střídá dvě jednobarevné výplně po 600 ms a obsahuje výzvu ke stisku; stavový text pojmenuje akci a Escape. Křížek smaže jedinou kombinaci a u prázdné akce je zakázaný. Přidávání další kombinace není dostupné.
-4. Kolize, Escape, obnovení výchozích hodnot a transakční uložení či zrušení konceptu zůstávají. Implementace a skutečné výsledky jsou oddělené: přejímku vede [funkční evidence](functional-tests.md#shortcut-keycaps-2026-11-10).
+4. Kolize, Escape, obnovení výchozích hodnot a transakční uložení či zrušení konceptu zůstávají. Implementace a skutečné výsledky jsou oddělené: přejímku vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20610).
 
 ## 2. Model a uložení
 
@@ -261,7 +261,7 @@ Rozhodnutí 8. listopadu 2026:
     Posuvná plocha má stejnou šířku a pravý okraj jako Nastavení, Nová hra
     a Načtení podle [společného rámu](ux.md#light-coast-2026-12-01).
     Ověření obou vstupů a návratů vlastní
-    [funkční evidence](functional-tests.md#menu-forms-shortcuts-2026-12-01).
+    [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L1413).
 
 ## 7. Kód
 
@@ -298,5 +298,5 @@ Rozhodnutí 8. listopadu 2026:
 4. Zpracování respektuje spotřebovanou událost, zaměřené textové pole a
    aktuálně zobrazenou stránku. Psaní závorek do pole ani klávesy v modálním
    dialogu nepřepínají podkladový detail. Escape zachovává dosavadní návrat.
-5. [Přejímka a testy](functional-tests.md#detail-navigation-2026-12-05)
+5. [Přejímka a testy](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L912)
    rozlišují lokálně ověřené chování a úplnou regresi.

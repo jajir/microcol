@@ -130,7 +130,7 @@ The shared logger now uses `Throwable.printStackTrace` directly and stores UTF-8
 Local acceptance passed 5,132 model/JUnit tests, 43 targeted checks (including
 seven TC_42/TC_99 UI scenarios), and 23 fixed smoke/support checks, all without
 failures, errors or skips. Smoke took 287.914 seconds within its 420-second budget.
-See [the selections and retained failure evidence](functional-tests.md#standard-diagnostic-stack-traces-2026-11-18).
+See [the selections and retained failure evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21358).
 Native distributions and remote publication were not verified.
 
 ## Evidence

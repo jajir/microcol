@@ -160,7 +160,7 @@
 ## R-0422 Claude header implementation — 2026-11-06
 
 1. The user selected Claude Code for the trade-route header. Existing model/effort settings were preserved. Handoff: `~/Library/Logs/Akropia/claude/2026-11-06-r0421/`; isolated worktree `claude-r0421`, baseline `48fa9bea45f3aa7dbdb35229623ae65fc0dff7f7`.
-2. Completion `20261106T062936Z-d2fa68a9d606` exited 0 in 331.642 seconds. Claude changed one screen, two style sheets, its page object and TC119; compilation succeeded. The caller reviewed the changes and applied the shared formatter. This is implementation evidence, not runtime acceptance or measured token savings. [Functional evidence](../functional-tests.md#r-0422-trade-route-header-2026-11-06) owns acceptance results.
+2. Completion `20261106T062936Z-d2fa68a9d606` exited 0 in 331.642 seconds. Claude changed one screen, two style sheets, its page object and TC119; compilation succeeded. The caller reviewed the changes and applied the shared formatter. This is implementation evidence, not runtime acceptance or measured token savings. [Functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5752) owns acceptance results.
 3. Initial targeted acceptance found two keyboard-helper failures: opening the menu with Down did not establish the assumed first-entry focus, so selection landed one entry early. Repair 1 resumes the same Claude session with exact TC119 failures and preserves expectations; it also explicitly verifies the existing 64-code-point name. Full reports remain under `target/docker-ui/run-bMCAih`.
 4. Repair 1 (`20261106T064955Z-281c500f587a`, 50.093 seconds, exit 0) reused the existing popup-focus keyboard pattern. No runtime source changed and no gameplay assertions were removed; caller review and formatter completed before acceptance retry.
 
@@ -546,7 +546,7 @@ retains configuration evidence; publication is verified for the resulting commit
    each attempt unloaded before caller Docker checks. Full evidence is in
    `$PRE_R0389_LOGS/local-qwen/jobs/2026-10-13-r23-unit-registry/`.
    Actual red/green and integration checks remain caller-owned and are recorded
-   in the [functional test evidence](../functional-tests.md#expert-purchase-implementation-2026-10-13).
+   in the [functional test evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12295).
    No savings or successful test-authoring claim follows from this attempt.
 
 
@@ -577,7 +577,7 @@ This failure does not establish that more time would help. A new interface
 absent from the baseline must be explicitly identified in the initial handoff;
 repeat source discovery was unnecessary. Tests, not exit code 0, determine
 acceptance. Integration verification is recorded in the
-[Z02 evidence](../functional-tests.md#z02-pojmenovani-a-identita-kolonie).
+[Z02 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11733).
 
 | Source | Responsibility |
 | --- | --- |
@@ -637,7 +637,7 @@ installation, configuration changes or a cloud fallback when the worker fails.
    raw responses, elapsed times, reviews and caller corrections. Qwen was unloaded
    before Maven; Ollama remains running as requested. The final native CI passed 683 game tests and all 64 functional/control tests
    at `64927cde`, including all 12 new scenarios. Actual player evidence and
-   publication belong to the [functional audit](../functional-tests.md#free-play-audit-2026-10-13).
+   publication belong to the [functional audit](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11836).
 
 ## R-0012–R-0018 implementation — 2026-10-13
 
@@ -650,7 +650,7 @@ installation, configuration changes or a cloud fallback when the worker fails.
 | `2026-10-13-r14-player-name` | 162.190 / 300.198 / 114.569 | First draft used incorrect whitespace trimming and did not validate saved text. First repair ignored the text-only scope, repeatedly searched files and timed out. Final focused repair reused `ColonyNames.normalize` and validated stored display names. Caller’s first test run had one setup error from mocking final `PlayerStore`; using its real constructor fixed that test setup. All six unchanged boundary/persistence expectations then passed. |
 
 3. These accepted results required review and repairs; CLI exit zero alone did not establish correctness. The first two tasks consumed 480.810 and 576.957 worker seconds respectively. No token-saving or autonomous-completion claim is made.
-4. Equipment, unloading and complete integration checks passed. Final acceptance counts and delivery evidence are in the [functional record](../functional-tests.md#free-play-implementation-2026-10-13).
+4. Equipment, unloading and complete integration checks passed. Final acceptance counts and delivery evidence are in the [functional record](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11906).
 5. Prompts, responses, runtime samples, rejected results and caller evidence are retained under `$PRE_R0389_LOGS/local-qwen/jobs/` using the task IDs above. Production changes were not accepted until their assigned caller checks passed.
 
 ### R-0012–R-0018 additional local assignments — 2026-10-13
@@ -1760,7 +1760,7 @@ delegation, not measured token savings.
 Logs, commands, runtime samples and exit reports remain under
 `$PRE_R0389_LOGS/local-qwen/jobs/` in the directories above. Actual
 model and functional verification is recorded in the
-[Z01 test evidence](../functional-tests.md#z01-bezpecne-vylozeni-nakladu).
+[Z01 test evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11507).
 
 ## PR #44 dock assertion migration — 2026-10-12
 
@@ -1798,7 +1798,7 @@ an assertion-free dock component, three explicit count checks in TC01/TC06
 and 18 immediate selection checks in TC19, with unchanged scenario IDs,
 comments, fixtures, conditional click and FX wait. The shared formatter checked
 all six changed Java files with unchanged tokens/comments and idempotent output.
-Actual test evidence is recorded in the [functional contract](../functional-tests.md#pr-44-presun-aserci-doku).
+Actual test evidence is recorded in the [functional contract](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11639).
 Inputs, rejected results, runtime samples and exit reports remain under
 `$PRE_R0389_LOGS/local-qwen/jobs/2026-10-12-pr44-dock-selection/`.
 
@@ -1831,7 +1831,7 @@ the checks without changing fixture files or scenario IDs. The initial caller
 compile exposed one missed TC09 caller after splitting a mixed action/verifier;
 it was updated and the same check rerun successfully. The source-contract tests
 then passed 2/2. Final functional evidence is kept in the
-[test contract](../functional-tests.md#pr-44-pojmenovane-verifikace).
+[test contract](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11675).
 Inputs, raw results, token reports, model samples and process evidence remain in
 `$PRE_R0389_LOGS/local-qwen/jobs/` under the two task IDs above.
 
@@ -1944,7 +1944,7 @@ Acceptance and publication belong to [R-0033](../requirements/done/R-0033.md).
 6. After restoration of the worker changes, the final targeted run passed
    one visibility model test, three TC26 scenarios and three page-contract
    checks. Full-regression acceptance belongs to the
-   [functional record](../functional-tests.md#fog-implementation-2026-10-13).
+   [functional record](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11962).
    Prompts, responses, runtime samples and reviews remain in
    `$PRE_R0389_LOGS/local-qwen/jobs/2026-10-13-r19-fog-rendering/`;
    caller logs are in `target/r19-r31/`. No token-saving claim is made.
@@ -2190,7 +2190,7 @@ Acceptance and publication belong to [R-0033](../requirements/done/R-0033.md).
    among 18 cases (incorrect assumed return location). That failure remains
    separate from the bounded worker acceptance. Additional caller inputs are
    recorded in `integration-inputs.json`; they are not worker-authored changes.
-   Actual results belong to the [passenger evidence](../functional-tests.md#individual-passenger-transfers-2026-10-13).
+   Actual results belong to the [passenger evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12135).
 
 ### R-0023 specialist type — 2026-10-13
 
@@ -2391,7 +2391,7 @@ Acceptance and publication belong to [R-0033](../requirements/done/R-0033.md).
    `$PRE_R0389_LOGS/local-qwen/jobs/2026-10-13-r25-completion-prerequisites/`.
    The caller subsequently ran the broader model selection and repaired two
    stale passenger tests with nonstandard discovery names; those results belong
-   to the [construction evidence](../functional-tests.md#construction-model-implementation-2026-10-13).
+   to the [construction evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12514).
    The construction UI and player journeys remain unfinished; this result
    alone does not complete R-0025.
 
@@ -2419,7 +2419,7 @@ Acceptance and publication belong to [R-0033](../requirements/done/R-0033.md).
    passed on 27 changed Java files in the isolated checkout. The repaired controller passed six caller tests; the selected model cases and
    source contract also passed. After a separate caller Escape fix, all seven
    TC32 scenarios and the five TC22 scenarios passed. Exact runs and the earlier
-   UI failures are in the [construction evidence](../functional-tests.md#construction-ui-implementation-2026-10-14). Full prompts, responses and
+   UI failures are in the [construction evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12567). Full prompts, responses and
    diagnoses remain under `$PRE_R0389_LOGS/local-qwen/jobs/2026-10-14-r25-queue-controller/`.
 5. Caller procedure correction: inspect the application result before dispatching
    the dependent formatter. Twice formatting ran after a parser rejection;
@@ -2557,7 +2557,7 @@ Acceptance and publication belong to [R-0033](../requirements/done/R-0033.md).
    The subsequent `run-sFAN9W` passed all seven TC33 player scenarios and three
    source-contract checks, including actual English/Czech confirmation, keyboard
    cancellation and stale-state rejection. Broader acceptance remains in the
-   [functional evidence](../functional-tests.md#european-hostility-and-political-report-2026-10-14).
+   [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12696).
 6. Full prompts, generated text, diagnoses, runtime samples and caller application
    records remain in `$PRE_R0389_LOGS/local-qwen/jobs/2026-10-14-r26-declaration-dialog/`.
    Valid JSON and exact anchors alone do not prove compilable Java: inspect inserted
@@ -2644,7 +2644,7 @@ Acceptance and publication belong to [R-0033](../requirements/done/R-0033.md).
    wait. These were caller test integration repairs, not further worker attempts.
    The latest selected class reports prove **52 model and 15 UI/control cases**
    passing across the recorded runs. Original red/green counts and commands
-   belong to the [functional evidence](../functional-tests.md#rival-first-colony-preparation-2026-10-14).
+   belong to the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12811).
 5. Accepted sources were copied to main and the owned lock released. Prompts,
    failed outputs, runtime samples, diagnoses and `acceptance.json` remain in
    `$PRE_R0389_LOGS/local-qwen/jobs/2026-10-14-r27-founding-query/`.
@@ -2670,7 +2670,7 @@ Acceptance and publication belong to [R-0033](../requirements/done/R-0033.md).
    context **32768**. Each attempt unloaded before verification. The caller
    implementation passed shared formatting and `run-tYgNmS` (**44 model and
    3 source-contract cases**); later real-turn and UI acceptance is recorded
-   in the [functional evidence](../functional-tests.md#rival-first-colony-preparation-2026-10-14).
+   in the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12811).
    The job's `acceptance.json` explicitly distinguishes failed delegation from
    accepted caller implementation. The owned lock was released after those checks.
 4. Evidence, original and repair prompts, runtime samples, cancellation diagnosis
@@ -2846,7 +2846,7 @@ should reuse existing validation and a focused audit before proposing new toolin
    5 existing hover tests, 3 page-contract checks and 4 player scenarios**, all
    without failures/errors/skips. The worker did not run tests or change application
    code. The reviewed test was integrated; wider R-0112 acceptance remains recorded
-   in the [functional evidence](../functional-tests.md#r-0112-map-input-repair-2026-10-15).
+   in the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13201).
    Full logs and `acceptance.json` remain under the job directory. No measured
    cloud-token savings are inferred from these runtimes.
 
@@ -2924,7 +2924,7 @@ should reuse existing validation and a focused audit before proposing new toolin
 5. Runtime logs and rejected output remain under
    `$PRE_R0389_LOGS/local-qwen/jobs/2026-10-15-r52-national-order/`.
    Caller before/after checks are in `target/r52/`; accepted results are recorded
-   in [functional evidence](../functional-tests.md#r-0052-partial-turn-order-delivery-2026-10-15).
+   in [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13321).
    No token savings are inferred. R-0052 remains open for preparation-time
    save/action exclusion and failure recovery.
 
@@ -2956,7 +2956,7 @@ should reuse existing validation and a focused audit before proposing new toolin
    `$PRE_R0389_LOGS/local-qwen/jobs/2026-10-15-r52-preparation-boundary/`;
    caller checks remain in `target/r52/boundary-*.log`. No token saving is
    inferred from these measurements. Verification is recorded with the
-   [functional evidence](../functional-tests.md).
+   [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1).
 
 
 ## Unit turn orders worker — 2026-10-15
@@ -2991,7 +2991,7 @@ should reuse existing validation and a focused audit before proposing new toolin
    GUI integration into that checkout and ran combined model/UI acceptance after
    unloading and formatting. This is caller-completed work, not an independently
    accepted worker implementation. The job retains `disposition.json` and both
-   attempts; actual check results belong in [functional evidence](../functional-tests.md).
+   attempts; individual test results stay in the [automated reports](../functional-tests.md#kde-hledat-vysledky).
 
 6. First caller-completed run compiled and executed **40 model cases**, with
    **one error** and no failures/skips. The not-started fixture tried `Model.save`,
@@ -3082,7 +3082,7 @@ should reuse existing validation and a focused audit before proposing new toolin
     worker generation plus the explicitly recorded caller corrections; full
     CI regression/publication of the added model tests subsequently passed in
     `df25024d` / `dev-94-df25024d4b3e`; see the
-    [complete evidence](../functional-tests.md#r-0054-coastal-port-movement-2026-10-15).
+    [complete evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13570).
 
 ## Shared-field persistence worker — 2026-10-16
 
@@ -3106,7 +3106,7 @@ should reuse existing validation and a focused audit before proposing new toolin
 
 13. The independent live-boundary worker's medium attempt 0 completed in **1057.247 seconds**, exit 0 and unload 0. Replacement application rejected the wrong `content` key; static review additionally found DTO/live-unit confusion, invented imports/accessors, cyclic live-object serialization and a false before/after comparison. **No worker source was applied and zero worker tests ran.** The caller renamed its scaffold's DTO helper to `savedUnit` and prepared a targeted high/64k repair with exact live-unit APIs and unchanged six-test acceptance. This repair retains the same worktree, baseline and cumulative budget. Caller-owned persistence/UI verification runs while the model is unloaded, before redispatch.
 
-14. The user requested another publication checkpoint before dispatch of the prepared high repair. No second live-boundary attempt was started; its existing job, cumulative time and remaining repair allowance are preserved. Caller acceptance passed 108 model/controller and 12 UI-module checks as recorded in [functional evidence](../functional-tests.md#r-0055-completion-work-2026-10-16). Worker-generated coverage remains unfinished and is excluded from this checkpoint.
+14. The user requested another publication checkpoint before dispatch of the prepared high repair. No second live-boundary attempt was started; its existing job, cumulative time and remaining repair allowance are preserved. Caller acceptance passed 108 model/controller and 12 UI-module checks as recorded in [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13679). Worker-generated coverage remains unfinished and is excluded from this checkpoint.
 
 15. After verified checkpoint publication, the caller dispatched the prepared live-boundary repair with high/64k in the same job/worktree, retaining 1057.247 seconds of prior inference and both original limits. The recorded escalation reason is the diagnosed DTO/live-unit confusion and missing semantic assertions. The full local Docker regression had finished before dispatch; no Maven/Docker work runs concurrently with inference. Application, review and tests for this repair remain pending.
 
@@ -3293,7 +3293,7 @@ patch; a short review repair centralized the input calculation. This supports
 trying bounded Sol low assignments with explicit APIs, acceptance and limited
 repair context; it does not establish that every new task will be cheaper.
 
-[Functional evidence and diagnosed failures](../functional-tests.md#r-0057r-0061-cloud-sol-batch-2026-10-16)
+[Functional evidence and diagnosed failures](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13823)
 own the acceptance results. Full integrated regression passed (1325 game and 187 UI checks, zero failures/errors/skips); the same counts passed in CI, and [dev-109-0b0cb0593df4](https://github.com/jajir/microcol/releases/tag/dev-109-0b0cb0593df4) was published and verified. Raw counters and CLI call evidence are retained
 locally in `target/r57-r61/`; no new worker infrastructure or default setting was
 committed for this experiment.
@@ -3312,7 +3312,7 @@ committed for this experiment.
    Two targeted review follow-ups strengthened worker-count, upgrade, national
    boundary and exact bell assertions; no execution failure occurred in the
    selected model checks. Actual caller verification is in the
-   [functional evidence](../functional-tests.md#r-0062-automatic-cross-production-2026-10-16).
+   [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13850).
 3. Token/quota savings for this run have not been measured. The workflow choice
    is an economy hypothesis, not a verified percentage saving.
 
@@ -3321,7 +3321,7 @@ committed for this experiment.
    A targeted review follow-up made queued UI text use a captured model value
    and added bundled-default coverage. Worker model tests passed; caller test
    failures and repairs are separately recorded in the
-   [R-0064 evidence](../functional-tests.md#r-0064-difficulty-profile-2026-10-16).
+   [R-0064 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13876).
 
 5. After the user confirmed the switch on 2026-10-16, the current session's
    `turn_context` was inspected and reported `gpt-6-astra`/`medium`. R-0108
@@ -3334,7 +3334,7 @@ committed for this experiment.
    applied the terrain and exercised the model command; the complete model
    rerun passed. The caller separately repaired its unsupported UI parameter
    annotations. Details and remaining acceptance belong to the
-   [R-0108 evidence](../functional-tests.md#r-0108-six-ship-roster-2026-10-16).
+   [R-0108 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13911).
 7. The R-0062 full-CI failure received one bounded `gpt-6-sol`/`low`
    diagnosis in `2026-10-16-ci-colony-jobs`, based on `db946d43`. The worker
    identified the first missing native drag completion and subsequent failures,
@@ -3358,7 +3358,7 @@ committed for this experiment.
    ocean-neighbor restriction. Failed test attempts were returned for targeted
    repairs (start before save, preserve canonical England-first turn order).
    Main corrected its UI helper type and a misspelled test selector. Results are
-   in the [R-0066 evidence](../functional-tests.md#r-0066-reference-expeditions-2026-10-16).
+   in the [R-0066 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13940).
    No measured quota saving is claimed.
 
 9. R-0063 reused one Sol low worker in isolated `2026-10-16-r63` based on
@@ -3368,7 +3368,7 @@ committed for this experiment.
    targeted compatibility repair. Its next fixture tried to mock a final DAO;
    the targeted retry used the real DAO, preserving production boundaries.
    Main review kept AI-turn evolution separate from initial-roster assertions.
-   See [actual results](../functional-tests.md#r-0063-nation-selection-2026-10-16).
+   See [actual results](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13967).
 
 10. Full CI at `57d0db52` confirmed all TC40 cases pass, but exposed two R-0108
     test integration omissions: the old TC22 purchase roster and TC26 frontier
@@ -3376,7 +3376,7 @@ committed for this experiment.
     bounded Sol low repair owns fog-fixture geometry in `2026-10-16-ci-fog`.
     This independent review is for concrete regression correctness, without
     duplicating the R-0067 worker's load-boundary implementation. See the
-    [full-regression follow-up](../functional-tests.md#full-regression-follow-up-after-r-0108-2026-10-16).
+    [full-regression follow-up](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13997).
 
 11. R-0067 reused Sol low in `2026-10-16-r67` for the load boundary and focused
     recovery tests. Main review requested explicit empty-root/nested-location
@@ -3384,7 +3384,7 @@ committed for this experiment.
     executed model test failed in fixture setup (no on-map unit); the targeted
     repair created that malformed placement. Main also required an actually
     active-game UI check instead of checking after the menu had stopped it.
-    [Evidence](../functional-tests.md#r-0067-load-recovery-2026-10-16) records
+    [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14021) records
     actual results; no measured cloud-token saving is claimed.
 
     Further targeted probes found two actual loader gaps (null cargo row and
@@ -3399,7 +3399,7 @@ committed for this experiment.
     then menu/settings/listener integration and UI scenarios. Main reviewed
     and executed the first-stage checks (18 passing), and requested FX-thread
     dispatch for save-failure feedback before continuing integration. Actual
-    verification is recorded in the [R-0068 evidence](../functional-tests.md#r-0068-recovery-checkpoints-2026-10-16).
+    verification is recorded in the [R-0068 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14086).
 
     Main review also corrected failed menu-exit handling to preserve the active
     game, required full saved-state comparisons for both slots, and added Czech
@@ -3413,7 +3413,7 @@ committed for this experiment.
     bounded sight/role changes and related tests. Main execution exposed stale
     expedition-route assertions, a warehouse-full test setup and an incomplete
     diagnostic-signature update; targeted repairs went back to the worker.
-    [Evidence](../functional-tests.md#r-0069-explicit-sight-2026-10-16) distinguishes
+    [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14138) distinguishes
     the observed new AI route from passing acceptance. No token savings are
     claimed without measurement.
 
@@ -3452,7 +3452,7 @@ committed for this experiment.
 
     Both review issues were corrected and verified in model/UI checks. The
     Czech UI navigation failure was repaired by using the localized port title;
-    its rerun passed. [R-0072 evidence](../functional-tests.md#r-0072-voyage-reversal-2026-10-16)
+    its rerun passed. [R-0072 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14247)
     records test counts; no quota-saving percentage was measured.
 
 16. R-0073 uses one bounded Sol low model/test assignment in
@@ -3466,7 +3466,7 @@ committed for this experiment.
     while retaining rejection checks, then strengthened the sole-candidate
     selection test after review. Main verified 1401 full model tests and eight
     focused cases. Main-owned UI fixture/helper failures and the final 31-pass
-    Docker regression are recorded in [R-0073 evidence](../functional-tests.md#r-0073-repair-and-model-acceptance-2026-10-16).
+    Docker regression are recorded in [R-0073 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14330).
 
 
 17. R-0074 uses one bounded Sol low model/test assignment in
@@ -3478,7 +3478,7 @@ committed for this experiment.
     run; main verified the complete 1464-test rerun, 12 TC30 scenarios and
     three page-contract checks. Missing non-production role integration
     and full acceptance remain separately tracked in
-    [R-0074 evidence](../functional-tests.md#r-0074-specialist-roster-2026-10-16).
+    [R-0074 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14393).
     No measured cloud-token saving is claimed.
 
 
@@ -3494,7 +3494,7 @@ committed for this experiment.
     contract passed 21 checks; the final arithmetic revision passed TC46 again.
     Main repaired stale TC22 menu/roster expectations and verified all five
     scenarios plus three source-contract cases. CI and dependent
-    integration evidence remains in [R-0075](../functional-tests.md#r-0075-persistent-recruitment-2026-10-16).
+    integration evidence remains in [R-0075](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14575).
     No token-saving percentage is inferred from these results.
 
 19. R-0076 reuses the same Sol low worker in `2026-10-16-r76`, based on
@@ -3508,7 +3508,7 @@ committed for this experiment.
     passed 1488 tests; main-owned Docker selection passed 11 after repairing
     its own unsupported JUnit assertion. Review added worker-authored unit-ID,
     prospective target-overflow and computer/closed-Europe boundaries.
-    [Execution evidence](../functional-tests.md#r-0076-national-cross-immigration-2026-10-16)
+    [Execution evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14630)
     retains full CI/publication gates; no token saving is claimed.
 
 20. R-0077 reuses Sol low in `2026-10-16-r77` at `2a5dbac6` for the
@@ -3532,7 +3532,7 @@ committed for this experiment.
     famine precondition. The same worker repaired the fixture; full rerun
     passed 1522. Main repaired its own UI setup compilation (package-private
     setter) with existing public stock operations; Docker then passed 17.
-    [Execution evidence](../functional-tests.md#r-0078-horse-breeding-2026-10-16)
+    [Execution evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14713)
     distinguishes these repairs from the remaining CI/publication gates.
 
 
@@ -3556,7 +3556,7 @@ committed for this experiment.
    worker repaired TC21's canvas-to-screen coordinate conversion after full CI
    evidence, preserving the original assertions. These outcomes show usable
    bounded work plus necessary caller review, not measured quota savings.
-   Counts and publication status belong to [execution evidence](../functional-tests.md#r-0095-artillery-lifecycle-2026-10-17).
+   Counts and publication status belong to [execution evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L15381).
 
 ### Cloud Sol follow-up R-0098 — 2026-10-17
 
@@ -3574,7 +3574,7 @@ committed for this experiment.
    from a carrier to `Ship` rejected their `UnitWithCargo` test doubles. The same
    worker received the exact failing checks for targeted repair; this attempt
    is not recorded as passing. Final results belong in the
-   [R-0098 evidence](../functional-tests.md#r-0098-ship-repair-2026-10-17).
+   [R-0098 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L15424).
 4. Main-owned UI preparation also needed a caller correction: the Czech test
    used the English default Europe-screen expectation. The existing explicit
    Czech-name overload fixes the test without relaxing its assertions. A shell
@@ -3604,7 +3604,7 @@ committed for this experiment.
 3. Main's GUI acceptance caught its own invalid fixture goods identity,
    unescaped percent message and incorrect price-order expectation. These were
    corrected without blaming or rerunning the model implementation. Detailed
-   attempts and publication status remain in [R-0097 evidence](../functional-tests.md#r-0097-naval-combat-2026-10-17).
+   attempts and publication status remain in [R-0097 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L15476).
 
 
 ### Cloud Sol follow-up R-0099 — 2026-10-17
@@ -3618,7 +3618,7 @@ committed for this experiment.
    Java formatter and package passed. The first GUI attempt exposed an off-FX
    TestFX visibility/layout race while closing the result. Main fixed that
    test helper and reran the affected journeys. Actual results and publication
-   remain in [R-0099 evidence](../functional-tests.md#r-0099-privateer-hostilities-2026-10-17).
+   remain in [R-0099 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L15526).
 3. No comparative token savings have been measured for this individual task.
 
 ## Claude Code subscription trial — 2026-10-17
@@ -3691,7 +3691,7 @@ committed for this experiment.
    implementation or test repair; caller-authored work is refinement, docs,
    diagnosis, review, formatting, acceptance and integration.
 10. Full-suite acceptance and publication are recorded in the
-    [R-0086 functional evidence](../functional-tests.md#r-0086-construction-waiting-notice-2026-10-17).
+    [R-0086 functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16028).
 
 11. While caller full regression `run-rYyVo5` was running, concurrent main commits
     `54fb81bc`/`f10e3f49` published other requirement decisions, including a
@@ -3726,7 +3726,7 @@ committed for this experiment.
     The accepted code was committed to main as `3c0342c4` and published as
     `dev-158-3c0342c4260b`; the release and checksum verification, unchanged
     automatic channel and separate documentation closure are recorded in the
-    [functional evidence](../functional-tests.md#r-0086-construction-waiting-notice-2026-10-17).
+    [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16028).
     The managed worktree was archived after preserving all trial reports in the
     primary checkout. This completes one supervised Claude Pro handoff through
     implementation, repair, review, full acceptance and publication.
@@ -3772,7 +3772,7 @@ committed for this experiment.
 
 7. R-0118: actual `claude-sonnet-5-5`, medium, one attempt, 57.762 seconds,
    no requested repair. Caller review/formatting and all 54 targeted checks passed
-   ([evidence](../functional-tests.md#claude-batch-20-targeted-acceptance-2026-10-17));
+   ([evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16102));
    full batch acceptance is pending. Usage: 24 uncached input, 35,083 cache-create,
    321,295 cache-read, 7,670 output tokens (1,044 thinking reported); list-price
    estimate $0.2492095, not subscription charges or measured quota savings.
@@ -3816,7 +3816,7 @@ committed for this experiment.
     invalid-restore assertions; then rerun the same targeted acceptance.
 12. R-0132 final Sonnet-high repair took 84.176 seconds; total worker time
     is 344.865 seconds across three attempts. All 115 selected checks now pass
-    ([evidence](../functional-tests.md#claude-batch-20-targeted-acceptance-2026-10-17));
+    ([evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16102));
     full batch acceptance remains pending. Final cumulative resumed-session
     totals: 84 input, 130,411 cache-create, 3,298,761 cache-read and 42,124 output
     tokens (12,783 thinking reported), list-price estimate $1.2729281. Do not
@@ -4074,7 +4074,7 @@ committed for this experiment.
     Rerun TC13 and the source-contract check after this correction.
 44. First-batch local acceptance is complete across full `run-hSFnT1`,
     corrected-scenario `run-Km1yji` and final TC13 `run-jfk9pd`; see the
-    [integrated evidence](../functional-tests.md#claude-batch-1-integrated-acceptance-2026-10-17).
+    [integrated evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16231).
     All nine original full-run failures have passing reruns. Production code
     was unchanged during those legacy corrections. Complete requirement
     archival/link checks and publish on main; CI/publication remain pending.
@@ -4107,7 +4107,7 @@ committed for this experiment.
     session. The worker balanced diagnostic movement events, explored owned
     colony surroundings and required both foreign fighters in sight. Docker
     `run-9WkN2C` passes all 142 selected checks; see
-    [acceptance](../functional-tests.md#r-0070-current-sight-2026-10-17).
+    [acceptance](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16261).
     No caller implementation takeover or Opus was needed.
 
 49. R-0089 starts with Sonnet high after R-0070 targeted acceptance. Shared
@@ -4651,7 +4651,7 @@ committed for this experiment.
    Report `run-P5uABi` contains 3 `PageVerificationContractTest` checks and 7
    `TC_18_F01_plow_field_test` checks, all passing with no errors or skips.
    No game source, fixture, page object or scenario assertion changed. The
-   [functional evidence](../functional-tests.md#r-0243-completion-runner-2026-10-18)
+   [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16544)
    separates this targeted check from the unchanged full CI gate.
 9. Live active-container timeout `20261018T185033Z-c6f3b02ec2d4` exposed a
    cleanup race: Docker's automatic removal was already in progress when explicit
@@ -4677,7 +4677,7 @@ committed for this experiment.
 12. Development #174 passes 32 launcher/publication tests and 2,332 tests on each
     of three native platforms, all without failures/errors/skips. Full Docker
     regression finds five older-fixture failures described in
-    [R-0101's evidence](../functional-tests.md#r-0101-political-production-2026-10-18).
+    [R-0101's evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16370).
     CI correctly skips publication. The downloaded channel manifest still names
     `dev-171-333de9b6bf8f`; no #174 release exists. Codex owns the bounded fixture
     repair and reruns; no local worker is restarted and no gate is weakened.
@@ -4702,7 +4702,7 @@ committed for this experiment.
 ## Claude twenty-requirement conclusion — 2026-10-18
 
 1. All twenty selected requirements have local acceptance, including the
-   [second-batch regression](../functional-tests.md#claude-second-batch-acceptance-2026-10-18).
+   [second-batch regression](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16600).
    Publication of the final batch is checked separately. No Opus attempt was
    needed in this batch. The worker wrote implementation and targeted tests;
    caller-owned fixture repairs, review, formatting and actual verification
@@ -4787,45 +4787,45 @@ committed for this experiment.
 7. Main sent the same Haiku session a bounded second attempt to diagnose the marker/render ordering, retain the marker and gameplay assertions on an unobstructed legal path, preserve unrelated fixture resources, and correct the model-test ordering comment. Completion `20261020T041301Z-d2e97543eb5a`, supervisor PID 78489, retains the 7,300-second outer timeout and original task budget. After review/formatting, rerun every model test and the affected UI selection, adding TC89 because it shares RoadFixture. Actual repair verification remains pending.
 8. R-0122 Haiku attempt 2 completed in 53.641 seconds, exit 0, no permission denials. It moved the marker assertion before the unit occupied the square and preserved existing fixture resources. Formatter again checked four Java files with no changes and token/idempotence passing. Docker `20261020T041413Z-bc91569414ba` (PID 78875, 237.096 seconds) exported `run-gzcGqm`: 2,592 model tests passed; 29 UI/support checks included one error, no failures/skips. TC88_05 had selected an empty square before asking the colony unit panel for index 2; the marker assertion now passed. This remains failed evidence.
 9. After two unsuccessful authoring attempts, the same session escalated to Sonnet medium. Attempt 3 completed in 71.488 seconds, exit 0, no permission denials, with 366.714 cumulative worker seconds. It removed the unnecessary empty-square selection; the preceding verification methods do not need selection. All marker/road/job/warehouse/Save/Continue assertions remain. Formatter checked four Java files without changes, with token/idempotence passing.
-10. Docker `20261020T042026Z-1cd97e439c10` (PID 80413) passed all **2,592 model and 29 selected UI/support checks**, zero failures/errors/skips, in 252.391 seconds. Raw reports are `target/docker-ui/run-QI21QE/`; the [functional evidence](../functional-tests.md#r-0122-road-production-2026-10-20) records exact selection and immutable source snapshot. R-0122 has per-change verification and awaits full batch acceptance; it is not marked done and no push has occurred.
+10. Docker `20261020T042026Z-1cd97e439c10` (PID 80413) passed all **2,592 model and 29 selected UI/support checks**, zero failures/errors/skips, in 252.391 seconds. Raw reports are `target/docker-ui/run-QI21QE/`; the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16910) records exact selection and immutable source snapshot. R-0122 has per-change verification and awaits full batch acceptance; it is not marked done and no push has occurred.
 11. Main refined R-0128 against the actual `Colony.startTurn()` snapshot path and started Haiku medium attempt 1 with the shared formatter/functional contracts and explicit reserve, persistence and player-test boundaries. Completion directory `$PRE_R0389_LOGS/completions/20261020T042740Z-aeb2cc0ccd81/`, supervisor PID 80826, outer timeout 7,300 seconds; handoff and execution evidence stay under the same batch log root. R-0122's uncommitted changes must be preserved. No R-0128 implementation or test result is claimed at dispatch.
 12. R-0128 Haiku attempt 1 completed in 848.603 seconds, exit 0, no permission denials, session `010f63eb-7dd1-4c7e-99b5-45bb300bb4f1`. Main reviewed map/store validation, capped field production and the post-famine extraction hook, then formatted 19 Java files (12 changed), preserving exact code tokens/idempotence. Docker `20261020T044206Z-55f4440f7484` (PID 81787) failed after 65.292 seconds: `run-wiQ03B` contains 2,614 model checks with five errors in old `ColonyFieldTest` mocks and no failures/skips. UI did not run. The new mineral checks passed, but the change was not accepted.
 13. Haiku attempt 2 completed in 33.443 seconds, exit 0, no permission denials, with 882.046 cumulative worker seconds. It changed only the two old mock setup paths to supply both branches of the new shared terrain-production API, keeping original assertions and amounts; no production fallback was added. Main formatter checked 20 Java files, zero changed, exact tokens/idempotence passing.
-14. Docker `20261020T044506Z-837c4502e4c5` (PID 84371) passed in 347.758 seconds: **2,614 model and 36 UI/support checks**, zero failures/errors/skips, exported to `target/docker-ui/run-TiSChg/`. The [functional evidence](../functional-tests.md#r-0128-mineral-depletion-2026-10-20) records the full selection and immutable source snapshot. R-0128 awaits full batch acceptance; R-0122/R-0128 remain uncommitted on main.
+14. Docker `20261020T044506Z-837c4502e4c5` (PID 84371) passed in 347.758 seconds: **2,614 model and 36 UI/support checks**, zero failures/errors/skips, exported to `target/docker-ui/run-TiSChg/`. The [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16918) records the full selection and immutable source snapshot. R-0128 awaits full batch acceptance; R-0122/R-0128 remain uncommitted on main.
 15. Dependency review moved R-0129 later because its native prerequisites R-0150/R-0153/R-0154 are active; it remains authorized. Main refined R-0130 against the existing full-route PathFinder and owner-turn/event boundaries, then dispatched Haiku medium attempt 1. Completion `20261020T045409Z-f10eef7bc55c`, supervisor PID 84970, has the existing 7,300-second outer timeout. It must preserve R-0122/R-0128 while implementing persistent go-to with model validation, UI selection/cancellation, saved state and named TC103 player coverage. No R-0130 result is claimed at dispatch.
 
-16. R-0130 used Haiku twice (600.072 and 181.136 seconds), Sonnet once (1,343.882 seconds), then Opus once (304.952 seconds), retaining session `13c367a7-2309-4a61-8723-c8dcbfd52f15` and Headroom. Partial authoring and failed fixture expectations were diagnosed before escalation. The final [targeted run](../functional-tests.md#r-0130-persistent-go-to-2026-10-20) passed 2,631 model and 32 UI/support tests; full batch acceptance remains pending. No measured token savings are claimed.
+16. R-0130 used Haiku twice (600.072 and 181.136 seconds), Sonnet once (1,343.882 seconds), then Opus once (304.952 seconds), retaining session `13c367a7-2309-4a61-8723-c8dcbfd52f15` and Headroom. Partial authoring and failed fixture expectations were diagnosed before escalation. The final [targeted run](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16925) passed 2,631 model and 32 UI/support tests; full batch acceptance remains pending. No measured token savings are claimed.
 
-17. R-0131 used Haiku twice (838.474 and 172.301 seconds), Sonnet (214.803 seconds) and Opus (90.092 seconds), with Headroom and session `f8f264e6-5099-4f41-a5d3-06bf11b7599e`. After four attempts, Codex took over a confirmed boarding/read race in the regression suite and a nondeterministic R-0128 famine fixture. All failed runs and actual repairs are recorded in [local evidence](../functional-tests.md#r-0131-disband-and-regression-repairs-2026-10-20). Final targeted verification passed 2,648 model and 38 UI/support tests; full batch and publication remain pending. No token-savings measurement is claimed.
+17. R-0131 used Haiku twice (838.474 and 172.301 seconds), Sonnet (214.803 seconds) and Opus (90.092 seconds), with Headroom and session `f8f264e6-5099-4f41-a5d3-06bf11b7599e`. After four attempts, Codex took over a confirmed boarding/read race in the regression suite and a nondeterministic R-0128 famine fixture. All failed runs and actual repairs are recorded in [local evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16932). Final targeted verification passed 2,648 model and 38 UI/support tests; full batch and publication remain pending. No token-savings measurement is claimed.
 
-18. R-0135 used Haiku medium once, 720.320 seconds, session `e8c93f6d-a0e6-4123-97be-dd66da382350`, with Headroom. Main formatted/reviewed the changes and verified [2,657 model plus 35 UI/support tests](../functional-tests.md#r-0135-immigrant-boarding-2026-10-20). Full batch acceptance remains pending. The preceding R-0131 documentation check had a transient half-second completion-runner test failure; the repeated complete documentation checks and strict MkDocs build passed, with both logs retained externally.
+18. R-0135 used Haiku medium once, 720.320 seconds, session `e8c93f6d-a0e6-4123-97be-dd66da382350`, with Headroom. Main formatted/reviewed the changes and verified [2,657 model plus 35 UI/support tests](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16940). Full batch acceptance remains pending. The preceding R-0131 documentation check had a transient half-second completion-runner test failure; the repeated complete documentation checks and strict MkDocs build passed, with both logs retained externally.
 
-19. R-0137 used Haiku medium twice (767.349 and 249.324 seconds), session `74b856aa-fb7a-493c-bd8b-accdcd019e6e`, with Headroom. A shared colony-button placement regression was diagnosed and repaired without weakening navigation assertions. [Final targeted verification](../functional-tests.md#r-0137-quick-cargo-2026-10-20) passed 2,669 model and 52 UI/support tests. Full batch remains pending. The completion-runner test-only startup allowance was raised from 0.5 to 2 seconds after two reproduced startup races; its 20-second stub still must time out and the exact view-only command assertion remains. All documentation checks and strict build passed after that repair; production timeout behavior is unchanged.
+19. R-0137 used Haiku medium twice (767.349 and 249.324 seconds), session `74b856aa-fb7a-493c-bd8b-accdcd019e6e`, with Headroom. A shared colony-button placement regression was diagnosed and repaired without weakening navigation assertions. [Final targeted verification](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16946) passed 2,669 model and 52 UI/support tests. Full batch remains pending. The completion-runner test-only startup allowance was raised from 0.5 to 2 seconds after two reproduced startup races; its 20-second stub still must time out and the exact view-only command assertion remains. All documentation checks and strict build passed after that repair; production timeout behavior is unchanged.
 
-20. R-0138 used Haiku twice, then Sonnet and Opus through Headroom (session `c1aee0cd-eac1-4366-8678-f00ba89034ce`). Main retained review, shared formatting and Docker verification; [actual successes and failed runs](../functional-tests.md#r-0138-jettison-2026-10-20) remain distinct. Final targeted run passes 2,689 model and 33 UI/support tests; full batch pending. No measured token-savings claim.
+20. R-0138 used Haiku twice, then Sonnet and Opus through Headroom (session `c1aee0cd-eac1-4366-8678-f00ba89034ce`). Main retained review, shared formatting and Docker verification; [actual successes and failed runs](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16954) remain distinct. Final targeted run passes 2,689 model and 33 UI/support tests; full batch pending. No measured token-savings claim.
 
-21. R-0145 used Haiku twice and Sonnet once through Headroom; Sonnet supplied the keyboard/EN/CS visual-verification gap left by Haiku. Main reviewed settlement ownership including rushed tool imports, applied formatting, ran Docker and inspected four report images. [Failed and passing evidence](../functional-tests.md#r-0145-european-trade-accounts-2026-10-20) is retained; final targeted result is 2,702 model plus 34 UI/support tests, full batch pending. No measured token-saving claim.
+21. R-0145 used Haiku twice and Sonnet once through Headroom; Sonnet supplied the keyboard/EN/CS visual-verification gap left by Haiku. Main reviewed settlement ownership including rushed tool imports, applied formatting, ran Docker and inspected four report images. [Failed and passing evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16962) is retained; final targeted result is 2,702 model plus 34 UI/support tests, full batch pending. No measured token-saving claim.
 
-22. R-0146 followed Haiku/Haiku/Sonnet/Opus through Headroom. Main completed deterministic fixture conversion when the first worker left it incomplete, diagnosed renewable-resource extraction and UI layout gaps, reviewed, formatted and tested every coherent attempt. [Evidence](../functional-tests.md#r-0146-town-commons-2026-10-20) retains the failed runs; final targeted result is 2,740 model and 38 UI/support tests, with EN/CS image review. Full batch remains pending; no token-savings measurement is claimed.
+22. R-0146 followed Haiku/Haiku/Sonnet/Opus through Headroom. Main completed deterministic fixture conversion when the first worker left it incomplete, diagnosed renewable-resource extraction and UI layout gaps, reviewed, formatted and tested every coherent attempt. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16971) retains the failed runs; final targeted result is 2,740 model and 38 UI/support tests, with EN/CS image review. Full batch remains pending; no token-savings measurement is claimed.
 
-23. R-0181 reused the existing production effect. Haiku/Haiku/Sonnet supplied missing model and player-path checks, including another nation's debt and complete stock comparison. Main diagnosed invalid test debt and a nonadvancing turn helper, formatted and verified. [Actual evidence](../functional-tests.md#r-0181-fugger-debt-forgiveness-2026-10-20): 2,742 model plus 22 UI/support tests pass; first ten requirements now await the complete local regression. No CI or publication verification is implied.
+23. R-0181 reused the existing production effect. Haiku/Haiku/Sonnet supplied missing model and player-path checks, including another nation's debt and complete stock comparison. Main diagnosed invalid test debt and a nonadvancing turn helper, formatted and verified. [Actual evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16981): 2,742 model plus 22 UI/support tests pass; first ten requirements now await the complete local regression. No CI or publication verification is implied.
 
-24. R-0183 used Haiku/Haiku/Sonnet through Headroom. Main diagnosed invalid fixture warehouse and incorrect cargo identity, requested missing boundary tests, reviewed and formatted changes, and verified [2,748 model plus 21 UI/support checks](../functional-tests.md#r-0183-coronado-discovery-2026-10-20). First batch is locally accepted and pushed as `4e15d475`; R-0183 awaits the second batch. No measured token-saving or remote publication claim.
+24. R-0183 used Haiku/Haiku/Sonnet through Headroom. Main diagnosed invalid fixture warehouse and incorrect cargo identity, requested missing boundary tests, reviewed and formatted changes, and verified [2,748 model plus 21 UI/support checks](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17001). First batch is locally accepted and pushed as `4e15d475`; R-0183 awaits the second batch. No measured token-saving or remote publication claim.
 
-25. R-0150 used Haiku/Haiku/Sonnet via Headroom. Main retained deterministic fixture updates, reviewed native occupancy and remembered-identity gaps, inspected rendered evidence and verified [2,767 model plus 20 UI/support checks](../functional-tests.md#r-0150-native-settlement-identity-2026-10-20). Final strict schema rejects missing identity/knowledge rather than migrating saves. Full second-batch acceptance remains pending.
+25. R-0150 used Haiku/Haiku/Sonnet via Headroom. Main retained deterministic fixture updates, reviewed native occupancy and remembered-identity gaps, inspected rendered evidence and verified [2,767 model plus 20 UI/support checks](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17008). Final strict schema rejects missing identity/knowledge rather than migrating saves. Full second-batch acceptance remains pending.
 
-26. R-0153 used Haiku/Haiku/Sonnet through Headroom. Main retained deterministic JSON updates, diagnosed synthetic table setup, requested exact live-state coverage and verified [2,800 model plus 15 UI/support checks](../functional-tests.md#r-0153-native-anger-and-alarm-2026-10-20). No token savings measured. Unpaid-land integration is next under R-0152; complete batch acceptance remains pending.
+26. R-0153 used Haiku/Haiku/Sonnet through Headroom. Main retained deterministic JSON updates, diagnosed synthetic table setup, requested exact live-state coverage and verified [2,800 model plus 15 UI/support checks](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17015). No token savings measured. Unpaid-land integration is next under R-0152; complete batch acceptance remains pending.
 
-27. R-0152 used Haiku/Haiku/Sonnet/Opus through Headroom, then authorized Codex repair after four attempts. Main owned schema fixture conversion, formatter, review and actual Docker checks. [Evidence](../functional-tests.md#r-0152-native-homeland-purchase-2026-10-20) records all failures and final 2,841 model plus 32 UI/support passes. Full second-batch acceptance remains pending; no measured token savings claimed.
+27. R-0152 used Haiku/Haiku/Sonnet/Opus through Headroom, then authorized Codex repair after four attempts. Main owned schema fixture conversion, formatter, review and actual Docker checks. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17021) records all failures and final 2,841 model plus 32 UI/support passes. Full second-batch acceptance remains pending; no measured token savings claimed.
 
-28. R-0151 used Haiku/Haiku/Sonnet/Opus through Headroom. Main clarified reuse of shared Player/Unit ownership, removed the superseded detached registry and temporary schema, reviewed, formatted and verified [2,863 model plus 25 UI/support checks](../functional-tests.md#r-0151-native-actors-and-home-linked-braves-2026-10-20), including rendered evidence. Full batch remains pending; no measured token-saving claim.
+28. R-0151 used Haiku/Haiku/Sonnet/Opus through Headroom. Main clarified reuse of shared Player/Unit ownership, removed the superseded detached registry and temporary schema, reviewed, formatted and verified [2,863 model plus 25 UI/support checks](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17027), including rendered evidence. Full batch remains pending; no measured token-saving claim.
 
-29. R-0139 followed Haiku/Haiku/Sonnet/Opus through Headroom. Main converted required fixture fields deterministically, diagnosed failed checks, formatted and reviewed [2,873 model plus 41 UI/support passes](../functional-tests.md#r-0139-named-trade-route-creation-2026-10-20), including EN/CS rendered evidence. Full second-batch acceptance remains pending; no measured token-saving claim.
+29. R-0139 followed Haiku/Haiku/Sonnet/Opus through Headroom. Main converted required fixture fields deterministically, diagnosed failed checks, formatted and reviewed [2,873 model plus 41 UI/support passes](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17033), including EN/CS rendered evidence. Full second-batch acceptance remains pending; no measured token-saving claim.
 
-30. R-0140 used Haiku/Haiku/Sonnet/Opus through Headroom. Main diagnosed incomplete coverage, six-hold fixture assumptions and missing restore validation, then repaired truncated UI labels after the four attempts. [Evidence](../functional-tests.md#r-0140-ordered-trade-route-cargo-2026-10-20) records failed runs and the final 2,892 model plus 31 UI/support pass, including EN/CS image review. Full batch acceptance remains pending; no measured token-saving claim.
+30. R-0140 used Haiku/Haiku/Sonnet/Opus through Headroom. Main diagnosed incomplete coverage, six-hold fixture assumptions and missing restore validation, then repaired truncated UI labels after the four attempts. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17039) records failed runs and the final 2,892 model plus 31 UI/support pass, including EN/CS image review. Full batch acceptance remains pending; no measured token-saving claim.
 
-31. R-0141 used Haiku/Haiku/Sonnet/Opus through Headroom. Main retained evidence of incomplete slices and failed fixture/turn checks, then took over after four attempts to fix a shared UI wait race. [Evidence](../functional-tests.md#r-0141-assigned-repeating-routes-2026-10-20) records 2,917 model plus 35 UI/support passes and EN/CS image review. Full batch acceptance remains pending; no measured token-saving claim.
+31. R-0141 used Haiku/Haiku/Sonnet/Opus through Headroom. Main retained evidence of incomplete slices and failed fixture/turn checks, then took over after four attempts to fix a shared UI wait race. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17045) records 2,917 model plus 35 UI/support passes and EN/CS image review. Full batch acceptance remains pending; no measured token-saving claim.
 
-32. R-0142 used Haiku/Haiku/Sonnet/Opus through Headroom. Main verified each coherent slice and diagnosed the spent-movement expectation; Opus fixed test expectations and modal cleanup. [Evidence](../functional-tests.md#r-0142-route-editing-and-cancellation-2026-10-21) records 2,934 model plus 36 UI/support passes and reviewed EN/CS images. Full batch acceptance remains pending; no measured token-saving claim.
+32. R-0142 used Haiku/Haiku/Sonnet/Opus through Headroom. Main verified each coherent slice and diagnosed the spent-movement expectation; Opus fixed test expectations and modal cleanup. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17051) records 2,934 model plus 36 UI/support passes and reviewed EN/CS images. Full batch acceptance remains pending; no measured token-saving claim.
 
-33. R-0091 used Haiku/Haiku/Sonnet/Opus through Headroom. Main verified slices, diagnosed the actual game-end callback and requested nonzero-tax and deterministic colony selection coverage before acceptance. [Evidence](../functional-tests.md#r-0091-rival-trade-and-supplies-2026-10-21) records 2,962 model plus 38 UI/support passes. All ten second-batch requirements now have targeted checks; full local acceptance remains pending. No measured token-saving claim.
+33. R-0091 used Haiku/Haiku/Sonnet/Opus through Headroom. Main verified slices, diagnosed the actual game-end callback and requested nonzero-tax and deterministic colony selection coverage before acceptance. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17057) records 2,962 model plus 38 UI/support passes. All ten second-batch requirements now have targeted checks; full local acceptance remains pending. No measured token-saving claim.

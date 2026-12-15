@@ -248,13 +248,13 @@ The legacy [release guide](../akropia-site/src/site/apt/release.apt) describes
 Java 8 and historical outputs. Keep it as a development reference; use the
 current distribution page for the Maven packaging commands and outputs.
 
-Native actors remain within `akropia-game`: the shared model owns native player/unit identity and turn boundaries, AI handles actionless native turns, and GUI renders only known identities. `akropia-test` covers the player-visible turn and Continue paths. No new module or build output is introduced; see the [package responsibility map](architecture.md) and [R-0151 evidence](functional-tests.md#r-0151-native-actors-and-home-linked-braves-2026-10-20).
+Native actors remain within `akropia-game`: the shared model owns native player/unit identity and turn boundaries, AI handles actionless native turns, and GUI renders only known identities. `akropia-test` covers the player-visible turn and Continue paths. No new module or build output is introduced; see the [package responsibility map](architecture.md) and [R-0151 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17027).
 
-Rival trade remains in `akropia-game`: AI selects the bounded objective, while the model owns persistent identity, voyage and trade transactions. `akropia-test` verifies the real rival cycle and Continue. No module or build output was added; see [R-0091 evidence](functional-tests.md#r-0091-rival-trade-and-supplies-2026-10-21).
+Rival trade remains in `akropia-game`: AI selects the bounded objective, while the model owns persistent identity, voyage and trade transactions. `akropia-test` verifies the real rival cycle and Continue. No module or build output was added; see [R-0091 evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17057).
 
-The production rival factory stays in `akropia-game`; the passive replacement exists only in `akropia-test` for TC101 human-expedition isolation. Default gameplay and AI-specific tests retain real rivals. See [regression evidence](functional-tests.md#second-batch-regression-repairs-2026-10-21).
+The production rival factory stays in `akropia-game`; the passive replacement exists only in `akropia-test` for TC101 human-expedition isolation. Default gameplay and AI-specific tests retain real rivals. See [regression evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17063).
 
-R-0065 work in progress (2026-10-21): `akropia-game` owns generated-world settings and geography/native population in `model.generation`, assembled through the existing scenario-loading path. `akropia-test` owns the setup/start/Continue scenario TC122. Targeted tests and visual review passed ([evidence](functional-tests.md#r-0065-generated-new-world-2026-10-21)); full batch regression remains pending. Build output responsibilities are unchanged.
+R-0065 work in progress (2026-10-21): `akropia-game` owns generated-world settings and geography/native population in `model.generation`, assembled through the existing scenario-loading path. `akropia-test` owns the setup/start/Continue scenario TC122. Targeted tests and visual review passed ([evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17084)); full batch regression remains pending. Build output responsibilities are unchanged.
 
 
 ## Main regression report outputs

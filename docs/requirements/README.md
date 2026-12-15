@@ -41,7 +41,7 @@ with new outcomes numbered from R-0050; old IDs retain their history.
    moving one, retain its old heading and replace the body with a link. Do not
    maintain two copies of the same contract or copy shared project guidelines.
    Shared rules remain in the rule catalogue, whole-UC acceptance
-   in the use-case catalogue, and functional results in the test contract.
+   in the use-case catalogue, and individual run results in automated reports.
    Completing one R requirement does not close a whole UC or work package.
 
 ## File locations
@@ -72,7 +72,7 @@ file when its status changes. Each ID has exactly one authoritative file.
 
 `Status` is required. Use exactly one of these lowercase values, with no progress
 comment appended to the value. Record the date in `Updated`; put a short current
-progress note and evidence links in chapter 3.
+progress note and links to the relevant coverage in chapter 3.
 
 | Status | Meaning and condition |
 | --- | --- |
@@ -142,9 +142,10 @@ required before a small delivery.
    under the [execution-choice policy](../ai/local-qwen.md#execution-choice-2026-10-18);
    requirements, review and actual acceptance remain caller-owned. Keep worker
    limits and run history out of the requirement. Follow the [functional test contract](../functional-tests.md).
-6. **Complete and deliver:** record a short current result in chapter 3 and link
-   dated acceptance evidence and delivery. Detailed test runs belong in the
-   test record, worker failures in [worker evidence](../ai/local-qwen.md).
+6. **Complete and deliver:** record a short current result in chapter 3 and
+   link the relevant use cases and verified delivery when available. Keep test
+   runs in automatic reports and summarize the results in the final response.
+   Follow the [worker recovery process](../ai/local-qwen.md) for worker failures.
    Check the whole selected outcome, not just the latest successful subtask.
    Select the next requirement explicitly; IDs are not an implementation queue.
 
@@ -224,7 +225,7 @@ for an infrastructure requirement may be part of its observable operator contrac
 3. Verification plan: map chapter 2 examples to named existing/proposed TC scenarios
    and model checks, or appropriate documentation/build checks for technical work.
 4. Current result: not implemented. After work, replace with a short accurate
-   summary and links to dated acceptance evidence and delivery; do not append a run diary.
+   summary and links to coverage and verified delivery when available.
 
 ## 4. Open questions
 
@@ -297,7 +298,7 @@ accepted rule. See the old numbered records for preserved decisions and evidence
 
 Retained as completed scope in the [coverage map](migration-2026-10-14.md).
 R-0001/R-0012 share one menu-gate implementation. The [combined regression
-record](../functional-tests.md#free-play-implementation-2026-10-13) remains authoritative
+record](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11906) remains authoritative
 for that delivery, without implying complete nation profiles or economic AI.
 
 ## Implementation from R-0019 — authorized 2026-10-13

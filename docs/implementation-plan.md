@@ -4,7 +4,7 @@ Aktuální úprava přehledu uložených her: [R-0436](requirements/done/R-0436.
 
 Rozšíření CI rozpočtu a ruční spouštění regrese řeší [R-0375](requirements/done/R-0375.md).
 Konfigurace je v [development delivery](development-builds.md#run-full-tests-manually),
-stav lokální přejímky ve [funkčních testech](functional-tests.md#r-0375-manual-regression-budget-and-durable-reports-2026-10-31).
+stav lokální přejímky ve [funkčních testech](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6054).
 
 Follow-up closure: [R-0256](requirements/done/R-0256.md) records the final three accepted answers without changing gameplay readiness.
 
@@ -43,7 +43,7 @@ proto do dílčího zadání vždy patří konkrétní UC a jeho kategorie.
 
 Dokončeno 28. října 2026: [R-0330](requirements/done/R-0330.md) odstraňuje kolmé
 čárky na spojích pobřeží. Implementace a povinná místní přejímka jsou hotové;
-status `done`. [Evidence](functional-tests.md#r-0330-coast-joins-2026-10-28)
+status `done`. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6667)
 rozlišuje výsledky testů od samostatně ověřované publikace.
 
 Všech čtyřicet původních R prošlo [migrací](requirements/migration-2026-10-14.md).
@@ -131,7 +131,7 @@ Nemění geografii, pravidla ani uložená data světa.
    s odtokem do moře. Jezero si zachovává svou identitu i při přímém sousedství
    oceánu podle [pravidla jezer](gap-analysis.md#terrain-reference-data-audit).
    Nová krajina se použije při založení nové hry; rozehrané uložené mapy se nepřepisují.
-   Aktuální výsledky vede [funkční evidence](functional-tests.md#r-0287-original-world-enrichment-2026-10-25).
+   Aktuální výsledky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18407).
    Samostatná geografická Amerika [R-0221](requirements/done/R-0221.md) a generovaný svět
    [R-0065](requirements/done/R-0065.md) si zachovávají vlastní rozsah.
 
@@ -367,8 +367,8 @@ tří herních zadání zatím nebylo předáno k implementaci.
 
 | Zadání | Stav a konkrétní podmínka předání | Nejmenší práce pro workera |
 | --- | --- | --- |
-| Z01 Vyložení do skladu | Kontrakt přijat: pravidla a výjimky v modelu, UI používá náhled a ověří změnu před potvrzením. Samostatný PR do main. | [Implementace a konkrétní ověření Z01](functional-tests.md#z01-bezpecne-vylozeni-nakladu). |
-| Z02 Pojmenování kolonie | Kontrakt přijat 12. října 2026: neměnná ID, modální pojmenování/přejmenování a aktuální JSON bez zpětné kompatibility. | [Kontrakt Z02](#z02-zalozeni-pojmenovane-kolonie) a [ověření](functional-tests.md#z02-pojmenovani-a-identita-kolonie). |
+| Z01 Vyložení do skladu | Kontrakt přijat: pravidla a výjimky v modelu, UI používá náhled a ověří změnu před potvrzením. Samostatný PR do main. | [Implementace a konkrétní ověření Z01](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11507). |
+| Z02 Pojmenování kolonie | Kontrakt přijat 12. října 2026: neměnná ID, modální pojmenování/přejmenování a aktuální JSON bez zpětné kompatibility. | [Kontrakt Z02](#z02-zalozeni-pojmenovane-kolonie) a [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11733). |
 | Z03 Průchod tahem | [Kalendář a počáteční výpravy](gap-analysis.md#calendar-and-starting-expeditions) jsou pro vývoj rozhodnuté (1490 a popsaný kalendář); hlavní agent ještě stanoví rozhraní fází a persistence. Plné národní pořadí navíc čeká na příslušné části P02/P18. | Použít přijatý [kalendář a počáteční výpravy](gap-analysis.md#calendar-and-starting-expeditions); po individuálním upřesnění jedna fáze/přechod a její testy. |
 
 Před spuštěním každého řezu hlavní agent doplní konkrétní revizi `main`, vstupy,
@@ -445,7 +445,7 @@ Vstupní kód: [PanelColonyGoods](../akropia-game/src/main/java/org/akropia/gui/
 a [CargoSlotTest](../akropia-game/src/test/java/org/akropia/model/CargoSlotTest.java).
 
 **Stav 11. října 2026:** realizace v samostatném PR do `main`; [evidence modelu,
-UI scénářů a přejímky](functional-tests.md#z01-bezpecne-vylozeni-nakladu).
+UI scénářů a přejímky](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11507).
 UC-023 ani UC-036 se tímto dílčím řezem neuzavírá.
 
 ### Z02 Založení pojmenované kolonie
@@ -487,7 +487,7 @@ opakovaně otevírat otázku kompatibility. Chybějící nebo chybná povinná d
 se odmítnou, nikoli tiše doplní. Načtení samo nepřepisuje původní soubor.
 Pravidlo textových vstupů platí i pro další úkoly; Z02 není plošný audit všech
 starších formulářů. Národní seznamy jmen a atomické zapisování souborů jsou
-mimo tento řez. Výsledky ověření patří do [funkčního kontraktu](functional-tests.md#z02-pojmenovani-a-identita-kolonie).
+mimo tento řez. Výsledky ověření patří do [funkčního kontraktu](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11733).
 
 **Balíky:** P10/P28. **Pravidlo:** COL-012; zachovat platné podmínky COL-011.
 
@@ -651,7 +651,7 @@ Rozdělení práce a akceptace výše jsou návrhy pro následující zadání.
 2. Model vlastní jméno hráče, herní obsah map a úplnou validaci vybavení.
    Obrazovky využívají jeho náhledy; nevzniká druhý systém pravidel nebo nový
    univerzální systém příkazů. Francii řídí dosavadní AI.
-3. Stav implementace a dílčí důkazy jsou v [funkčním záznamu](functional-tests.md#free-play-implementation-2026-10-13).
+3. Stav implementace a dílčí důkazy jsou v [funkčním záznamu](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L11906).
    Závěrečná regrese prošla; publikaci potvrzuje vývojové workflow. Žádný další požadavek se tím
    automaticky neposouvá do implementace; R-0019 a vyšší zůstávají samostatné.
 
@@ -670,11 +670,11 @@ Rozdělení práce a akceptace výše jsou návrhy pro následující zadání.
 
 1. [R-0263](requirements/done/R-0263.md) now uses the separate `original-world.akropia` resource. The reference expedition continues to use `free-play.akropia`; Original World retains its existing Dutch-only start, French colonies and seed 134.
 2. The fixed natural landscape contains every base terrain and resource kind, northern tundra attached to the continent, a southern ice shelf without tundra, and a small-to-large river reaching (25,13). The ordinary Dutch approach from (45,15) reaches sea square (26,14), reveals the mouth, and allows landing/founding at (25,14). Initial mineral reserves follow the shared rules: silver 100, ore 200, mixed 200 of each.
-3. The actual setup, sea journey, river rendering, landing, founding and Continue passed targeted tests. [Execution evidence](functional-tests.md#r-0263-fixed-original-world-2026-10-24) records counts and the passed smoke gate. The subsequent map palette/pen-outline change is not part of these content results.
+3. The actual setup, sea journey, river rendering, landing, founding and Continue passed targeted tests. [Execution evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17648) records counts and the passed smoke gate. The subsequent map palette/pen-outline change is not part of these content results.
 
 ## Jednodušší návrhy budov — 30. října 2026
 
-Uživatel následně vybral návrh 8 — Lehký nadhled a zadal jeho implementaci v [R-0361](requirements/done/R-0361.md). Všech 41 produkčních SVG a exportů sdílí kolonie i nápověda. [Funkční evidence](functional-tests.md#r-0361-light-overhead-buildings-2026-10-30) odděluje modelové a cílené UI ověření od výslovně vynechané smoke fáze.
+Uživatel následně vybral návrh 8 — Lehký nadhled a zadal jeho implementaci v [R-0361](requirements/done/R-0361.md). Všech 41 produkčních SVG a exportů sdílí kolonie i nápověda. [Funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6208) odděluje modelové a cílené UI ověření od výslovně vynechané smoke fáze.
 
 Návrhy budov z 30. října 2026 řeší [R-0357](requirements/done/R-0357.md), oblast A03 se závislostí na identitách a počtech úrovní v A07. Pět dalších úplných sad navazuje jednoduchými obrysy a plochými barvami na hlavní mapu. Jde o výběrové předlohy; integrace herních SVG a funkční přejímka nejsou součástí této návrhové práce. [Galerie](graphics.md#budovy-pet-jednodussich-navrhu-podle-hlavni-mapy-30-rijna-2026).
 
@@ -687,7 +687,7 @@ Návrhy budov z 30. října 2026 řeší [R-0357](requirements/done/R-0357.md), 
 1. [R-0322](requirements/done/R-0322.md), oblast A03, převádí vnější okraj všech
    aplikačních modalů na schválenou variantu 01. Tlačítka a herní akce zůstávají
    zachované. Přesný tvar a průhlednost vlastní [grafické zadání](graphics.md#rucne-kreslena-modalni-okna-27-rijna-2026),
-   skutečné výsledky [funkční evidence](functional-tests.md#r-0322-hand-drawn-modal-silhouettes-2026-10-27).
+   skutečné výsledky [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7138).
 
 
 ## R-0364 — Noční regrese a přehled výsledků na main
@@ -736,10 +736,10 @@ Návrhy budov z 30. října 2026 řeší [R-0357](requirements/done/R-0357.md), 
 
 ## Samostatný editor klávesových zkratek — 2026-11-10
 
-1. [R-0439](requirements/done/R-0439.md), A03 s vazbou A01, převádí editor do samostatné obrazovky se stálými horními akcemi a návratem do Nastavení. Pravidla vlastní [kontrakt editoru](keyboard-shortcuts.md#6-editor-v-nastaveni), lokální přejímku [funkční evidence](functional-tests.md#r-0439-full-page-shortcut-editor-2026-11-10).
+1. [R-0439](requirements/done/R-0439.md), A03 s vazbou A01, převádí editor do samostatné obrazovky se stálými horními akcemi a návratem do Nastavení. Pravidla vlastní [kontrakt editoru](keyboard-shortcuts.md#6-editor-v-nastaveni), lokální přejímku [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20516).
 
 ## Zjednodušení popisků Nastavení — 2026-11-10
 
 1. [R-0441](requirements/done/R-0441.md), UC-119/SUPPORT-001: odstranit vedlejší hodnotu Efektů, samostatný nadpis Developer a vysvětlení diagnostiky; rychlost posunu mapy označit pouze krajními lokalizovanými popisky. Rozsah a aktuální stav vlastní požadavek; přejímku vede funkční evidence.
 
-Společný vzhled radiobuttonů včetně Goto: [R-0450](requirements/done/R-0450.md); přejímka ve [funkční evidenci](functional-tests.md#r-0450-shared-radio-buttons-2026-11-10).
+Společný vzhled radiobuttonů včetně Goto: [R-0450](requirements/done/R-0450.md); přejímka ve [funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20602).

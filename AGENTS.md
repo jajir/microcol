@@ -76,7 +76,8 @@ explicitly requests that execution. Use the GitHub report as the failure
 inventory, group failures by shared cause, and verify each repair with the
 affected tests and their functional neighborhood. Cover every reported failure
 without searching for failures by running the whole suite locally. Keep the
-required model/JUnit and smoke gates, and record targeted selections and results.
+required model/JUnit and smoke gates, and report targeted selections and results
+in the final response.
 See the [local acceptance policy](docs/publishing.md#local-acceptance-policy).
 
 Pushes to `main` publish documentation; conditional nightly full regression or
@@ -92,7 +93,16 @@ Maintain project documentation in `docs/` alongside relevant code and configurat
 changes. Keep one authoritative page per topic and link to it; use the existing
 page's language. Update `docs/modules.md` when module responsibilities or build
 outputs change. Distinguish proposed settings, configured behavior, and verified
-results, with dates for environment observations and test evidence.
+results. Date environment observations and decisions when they matter.
+
+Keep test methodology in `docs/functional-tests.md` and durable coverage
+(use case, scenario, expected outcome and remaining gaps) in `docs/use-cases.md`.
+Update these only when the methodology or coverage changes. Keep individual
+run results, logs, screenshots and failed attempts in the runner's reports.
+Summarize the checked revision, selection, counts, duration, report locations
+and limitations in the final response. Do not maintain a manual run history
+in Markdown, including for documentation checks, retries or smoke runs.
+This changes reporting only. Always inspect the actual reports before acceptance.
 
 Follow [the documentation workflow](docs/publishing.md) for new pages, relative
 links, local preview, and validation. Run the documented strict MkDocs build after
@@ -128,8 +138,8 @@ identifiers, not an automatic implementation order.
 Keep its four chapters: summary, behavior, implementation steps and open
 questions. Summary and behavior describe the need and observable acceptance;
 gameplay requirements must be understandable without reading Java code.
-Keep technical design in chapter 3, detailed worker assignments in the handoff,
-and execution history in the existing evidence pages, linked rather than copied.
+Keep technical design and a concise outcome in chapter 3, detailed worker
+assignments in the handoff and execution history in automatic reports.
 Use the required `Status` field with exactly `new`, `waiting for refinement`,
 `ready for development`, `done`, `deferred`, or `canceled`, following the
 [status meanings and transitions](docs/requirements/README.md#status-and-transitions).
@@ -272,7 +282,7 @@ in model/JUnit tests; an unavailable or locked Mac must not block routine work.
 Follow [the functional test contract](docs/functional-tests.md) for every behavior
 change and every change to graphics, CSS, layout, controls or shared UI helpers.
 Select affected [use cases](docs/use-cases.md), preserve their stable IDs, and
-update implementation and verification evidence alongside the change.
+update the affected coverage and expectations alongside the change.
 Map changed behavior to named `TC_...` scenarios in `akropia-test`; add or update
 the scenario and relevant rule tests in the same change. Preserve the existing
 fixture, `@Start`, linear commented player steps, page objects and explicit
@@ -284,8 +294,8 @@ through local assertion helpers. Follow the functional contract, including its
 source-contract test, for the main agent and every worker.
 Keep stable scenario IDs and English test prose. Visual
 changes must preserve gameplay assertions and expected outcomes; fix selectors
-and interaction details in page objects instead of weakening tests. Record actual
-test selection, counts and results; a skipped or failing scenario is an open
+and interaction details in page objects instead of weakening tests. Report actual
+test selection, counts and results in chat. A skipped or failing scenario is an open
 blocker, not a verified change. Use the contract's completion checklist.
 
 # Completion callbacks

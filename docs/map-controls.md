@@ -348,6 +348,5 @@ Podklady k systémovým faktům:
 5. Před implementací doplnit konkrétní scénáře kolonie s běžnou jednotkou,
    go-to, hlídkou a opevněním, vyčerpané jednotky ve skupině a dvojice rybář/loď.
    Ověřit myš i klávesnici, zrušení, nechtěné vydání rozkazu při dvojkliku,
-   více dopravců a výběr při změně režimu. Výsledky patří do
-   [funkční evidence](functional-tests.md), dokumentační přejímka do
-   [publikační evidence](publishing.md).
+   více dopravců a výběr při změně režimu. Výsledky zkontrolovat podle
+   [pravidel přejímky](publishing.md#local-acceptance-policy).

@@ -22,7 +22,7 @@
    karty Poznání zachovávají dosavadní velké ilustrace.
 3. Opakovatelný export a jeho ověření popisuje [stránka poznání](knowledge.md).
    Výsledek ve hře a přejímka patří do
-   [funkční evidence](functional-tests.md#knowledge-help-layout-2026-12-06).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L809).
 
 <a id="trade-route-paper-tabs-2026-12-05"></a>
 ## Kartotékové záložky obchodní trasy — 5. prosince 2026
@@ -39,7 +39,7 @@
    `python3 scripts/graphics/export-graphics.py controls --install`, kontrola
    stejným příkazem s `--check`. Uzavřený `trade-route-frame.svg` zůstává
    rámečkem rozbalovacích sekcí. Skutečné výsledky a kontrolu zobrazení vede
-   [funkční evidence](functional-tests.md#trade-route-paper-tabs-2026-12-05).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L1002).
 
 <a id="light-coast-2026-12-01"></a>
 
@@ -59,7 +59,7 @@
    `menu-boundary.svg` i jejich stávající exporty; mění se pouze rozmístění
    a ořez při vykreslení. Pero zůstává černé a 2 px, výplně jednobarevné.
 4. [UX pravidlo](ux.md#light-coast-2026-12-01) vlastní návraty a čitelnost;
-   [funkční evidence](functional-tests.md#light-coast-2026-12-01) vlastní
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21944) vlastní
    skutečnou přejímku. Schválený vzhled sám není výsledkem testů.
 
 5. Doplnění z 1. prosince 2026 zarovnává celé formuláře k levému okraji
@@ -94,7 +94,7 @@
    produkčními podklady.
 4. Zůstává šířkový limit 1440 px, pravý odstup slunce 16 px a náhled vlevo
    od tlačítek. Nastavení a načítání využívají celou výšku moře mezi pevnými
-   pásy. Skutečné ověření vede [funkční evidence](functional-tests.md#compact-menu-2026-11-30).
+   pásy. Skutečné ověření vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L1495).
 
 ## Náhled vlevo, tlačítka vpravo — 26. listopadu 2026
 
@@ -102,7 +102,7 @@ Schválené pořadí je náhled a poté menu. Levá hrana rámečku navazuje
 na nadpis Akropia, tlačítka začínají 24 px napravo od něj a mají stejnou
 horní hranu. Rozměry, světlý podklad a černý kreslený obrys zůstávají
 zachované; grafické zdroje ani exporty se nemění.
-[Funkční evidence](functional-tests.md#menu-preview-first-2026-11-26)
+[Funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L1618)
 vede kontrolu skutečného rozložení ve dvou velikostech okna.
 
 ## Umístění slunce v menu — 26. listopadu 2026
@@ -117,7 +117,7 @@ rámečku. Výplň je jednobarevná, bez textur, stínů a přechodů.
 Opakovatelný export ověřuje
 `python3 scripts/graphics/export-graphics.py trade-route-name --check`;
 nový obrázek ani export nevzniká. Výsledky patří do
-[funkční evidence](functional-tests.md#menu-preview-frame-2026-11-26).
+[funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L1662).
 
 Menu používá nezměněný vektorový zdroj
 [sunset2.svg](../akropia-game/src/graphics/sunset2.svg) a jeho stávající PNG.
@@ -128,7 +128,7 @@ Nevzniká nová ilustrace ani změna exportu. Navazující Docker/Xvfb kontrola
 26. listopadu 2026 ověřila snímky v rozměrech 1600 × 900 a 1000 × 800:
 slunce je vpravo, nadpis u levé hrany menu a ukázka u horní hrany Pokračovat.
 Editor map zůstává celý viditelný vedle Nastavení; viz
-[evidence](functional-tests.md#main-menu-cleanup-2026-11-26).
+[evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L1776).
 
 <a id="food-artwork-2026-11-24"></a>
 
@@ -147,7 +147,7 @@ Editor map zůstává celý viditelný vedle Nastavení; viz
    `python3 scripts/graphics/export-graphics.py food --install` a
    `python3 scripts/graphics/export-graphics.py food --check`.
    Skupina používá stávající renderer a manifest bez nové závislosti.
-   Skutečnou přejímku a snímky uvádí [funkční evidence](functional-tests.md#food-presentation-2026-11-24).
+   Skutečnou přejímku a snímky uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L1846).
 
 ## Zjemnění ikony poznání — 19. listopadu 2026
 
@@ -159,7 +159,7 @@ Editor map zůstává celý viditelný vedle Nastavení; viz
    dalšího černého prstence, větvička je oddělená a nohy tvoří jednoduché tahy.
    Cílem je omezit slévání černých kontur při skutečné velikosti 32 px.
 3. Zdroj i export zůstávají `game-toolbar.svg` / skupina `controls`.
-   [Evidence opravy](functional-tests.md#knowledge-owl-soft-2026-11-19)
+   [Evidence opravy](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L2685)
    odděluje kontrolu zdrojů, automatické testy a vizuální posouzení.
 4. Snímky opravy ze skutečného Docker/Xvfb zobrazení: [letní lišta](graphics-assets/knowledge-owl-soft-2026-11-19/toolbar.png)
    a [zimní lišta](graphics-assets/knowledge-owl-soft-2026-11-19/winter.png).
@@ -177,7 +177,7 @@ Editor map zůstává celý viditelný vedle Nastavení; viz
    Význam akce, klávesa K a návrat do hry se nemění.
 3. Opakovatelný export: `python3 scripts/graphics/export-graphics.py controls --install`;
    kontrola: `python3 scripts/graphics/export-graphics.py controls --check`.
-   Výsledky přejímky vlastní [funkční evidence](functional-tests.md#knowledge-owl-2026-11-19).
+   Výsledky přejímky vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L2714).
 4. Ověřené Docker/Xvfb snímky: [letní lišta](graphics-assets/knowledge-owl-2026-11-19/toolbar.png)
    a [zimní lišta](graphics-assets/knowledge-owl-2026-11-19/winter.png).
 
@@ -187,7 +187,7 @@ Editor map zůstává celý viditelný vedle Nastavení; viz
 SVG, jejich 25 použití, vybrané motivy a zdroje. Skupina exportu `knowledge`
 převádí 240 × 180 logických px na 480 × 360 PNG. Obrysy jsou černé 2 px,
 výplně ploché a pohledy 2D. Ověření skutečného zobrazení a přejímka jsou
-vedeny v [evidenci](functional-tests.md#knowledge-2026-11-17).
+vedeny v [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21300).
 Zkontrolované snímky: [česká nápověda](graphics-assets/knowledge-2026-11-17/help-cs.png),
 [anglická nápověda](graphics-assets/knowledge-2026-11-17/help-en.png)
 a [výběr poznání](graphics-assets/knowledge-2026-11-17/knowledge-en.png).
@@ -216,7 +216,7 @@ a [výběr poznání](graphics-assets/knowledge-2026-11-17/knowledge-en.png).
 3. Opakovatelný export: `python3 scripts/graphics/export-graphics.py turn-rowers --install`;
    ověření shody: `python3 scripts/graphics/export-graphics.py turn-rowers --check`.
    Používá existující manifest a renderer, bez nové runtime závislosti.
-4. [Chování čekání](ux.md) a [funkční evidence](functional-tests.md#turn-waiting-2026-11-17)
+4. [Chování čekání](ux.md) a [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L3203)
    popisují minimální dobu, uzavření a kontrolu skutečně vykresleného výsledku.
 5. Původní zobrazení před sjednocením modré, z Docker/Xvfb (`run-wZ9lsW`):
    [anglická verze](graphics-assets/turn-rowers-2026-11-17/turn-wait-rowers.png)
@@ -239,11 +239,11 @@ a [výběr poznání](graphics-assets/knowledge-2026-11-17/knowledge-en.png).
 3. Opakovatelný export: `python3 scripts/graphics/export-graphics.py help-topics --install`;
    ověření `python3 scripts/graphics/export-graphics.py help-topics --check`.
    Atlas PNG má buňky 96 × 96, `ButtonIcon` je zobrazuje při 32 × 32.
-   [Funkční evidence](functional-tests.md#help-topic-menu-2026-11-14) uvádí skutečnou přejímku.
+   [Funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L4049) uvádí skutečnou přejímku.
 4. Obsahový panel článku používá stejný černý tah `#000000` o šířce
    2 logické px. Jeho stávající editovatelná vektorová CSS kontura má jemně
    nepravidelné křivky; tloušťka tahu se při změně velikosti okna nemění.
-   [Ověření rámečku](functional-tests.md#help-article-frame-2026-11-14).
+   [Ověření rámečku](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21151).
 5. Snímek implementace z Docker/Xvfb; nejde o návrhový mockup:
 
 ![Menu nápovědy s jednotlivými kartami a ikonami](graphics-assets/help-topic-menu-2026-11-14/implemented.png)
@@ -254,39 +254,39 @@ a [výběr poznání](graphics-assets/knowledge-2026-11-17/knowledge-en.png).
 
 1. Schválený třetí návrh stavebního panelu používá dva kompaktní pruhy s plnými olivovými/okrovými výplněmi a jemně nepravidelnou černou konturou širokou 2 logické px. Geometrie ovládacího prvku je SVG cesta v `Colony.css`, bez gradientů, stínů a textur; nejde o rastrovou ilustraci.
 2. Malé ikony zachovávají motivy existujícího kladiva a nástrojů. Jejich samostatné skutečné vektorové zdroje [hammer.svg](../akropia-game/src/graphics/construction/hammer.svg) a [tools.svg](../akropia-game/src/graphics/construction/tools.svg) používají černé pero přibližně 2 px při zobrazení 22 × 22. Skupina `construction-panel` ve společném manifestu exportuje 44px PNG pro ostré zobrazení. Původní ikony zboží se nemění.
-3. Opakovatelný export: `python3 scripts/graphics/export-graphics.py construction-panel --install`, kontrola shody `python3 scripts/graphics/export-graphics.py construction-panel --check`. Skutečné zobrazení a přejímka jsou v [evidenci](functional-tests.md#construction-progress-panel-2026-11-10); koncept z ImageGen není runtime zdroj.
+3. Opakovatelný export: `python3 scripts/graphics/export-graphics.py construction-panel --install`, kontrola shody `python3 scripts/graphics/export-graphics.py construction-panel --check`. Skutečné zobrazení a přejímka jsou v [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5531); koncept z ImageGen není runtime zdroj.
 
 
 ## Výstraha duplicitní zkratky — 10. listopadu 2026
 
 1. Zdroj `akropia-game/src/graphics/shortcut-warning.svg` je editovatelná vektorová kresba bez rastrů: mírně nepravidelný trojúhelník, černá linka `#000000` o 2 logických pixelech a jednolitá žlutá výplň; bez stínování a textur.
 2. Skupina `controls` exportuje `shortcut-warning.png` 96 × 96 px, který `ButtonIcon.WARNING` zobrazuje při 32 × 32 logických pixelech. Opakování: `python3 scripts/graphics/export-graphics.py controls --install`, kontrola `--check`.
-3. Skutečné zobrazení a přejímku vede [funkční evidence](functional-tests.md#shortcut-conflict-warning-2026-11-10).
+3. Skutečné zobrazení a přejímku vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5542).
 
 ## Rámečky klávesových zkratek — 10. listopadu 2026
 
 1. `shortcut-key-frame.svg` přebírá nepravidelnou geometrii sdíleného papírového rámečku, ale používá černý tah `#000000` o šířce 2 logické pixely. Obsahuje pouze vektorovou cestu; plochou výplň kláves a zvýraznění kreslí CSS. Používají jej jen klávesy a křížky editoru zkratek.
-2. Manifest skupiny `controls` exportuje `shortcut-key-frame.png` v měřítku 2× (192 × 96); CSS používá řezy 12 px v logické šířce 6. Opakování: `python3 scripts/graphics/export-graphics.py controls --install`, ověření `--check`. Zobrazený výsledek a přejímku vlastní [funkční evidence](functional-tests.md#shortcut-keycaps-2026-11-10).
+2. Manifest skupiny `controls` exportuje `shortcut-key-frame.png` v měřítku 2× (192 × 96); CSS používá řezy 12 px v logické šířce 6. Opakování: `python3 scripts/graphics/export-graphics.py controls --install`, ověření `--check`. Zobrazený výsledek a přejímku vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20610).
 
 
 ## Zelené značky potvrzení a zrušení — 10. listopadu 2026
 
 1. [R-0445](requirements/done/R-0445.md) přebírá vybraný návrh „1 — Soft corners“: samostatná zelená fajfka a křížek, bez papírových podkladů i bez nápisů přidaných do výtvarného náhledu. Existující lokalizované texty tlačítek zůstávají zachované.
 2. Skutečné vektorové cesty jsou v prvních dvou buňkách [action-icons.svg](../akropia-game/src/graphics/action-icons.svg), černý obrys `#000000` má 3 jednotky na plátně 48, tedy 2 logické px při zobrazení 32 × 32. Výplň je jediná olivová `#71864B`; rohy jsou měkké, geometrie jemně nepravidelná. Žádná textura, stínování ani vložený bitmapový podklad.
-3. Export: `python3 scripts/graphics/export-graphics.py controls --install`, ověření `--check`. Ostatních 42 buněk atlasu se nemění. Skutečnou hráčskou přejímku a snímek vlastní [funkční evidence](functional-tests.md#r-0445-confirmation-signs-2026-11-10).
+3. Export: `python3 scripts/graphics/export-graphics.py controls --install`, ověření `--check`. Ostatních 42 buněk atlasu se nemění. Skutečnou hráčskou přejímku a snímek vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20577).
 
 
 ## Rámeček záložek přepravní cesty — 6. listopadu 2026
 
 1. R-0421 používá pro nové záložky a rozbalovací sekce vlastní `akropia-game/src/graphics/trade-route-frame.svg`: skutečná vektorová nepravidelná kontura s černou linkou `#000000`, šířkou 2 jednotky na plátně 96 × 48, bez bitmap. Sdílený starší rámeček ostatních obrazovek se nemění.
 2. Recept ve skupině `controls` v exportním manifestu vytváří `trade-route-frame.png` 192 × 96. Opakovatelná kontrola `python3 scripts/graphics/export-graphics.py controls --check` prošla pro všech šest exportů. CSS používá stejnou velikost rohů a devítidílné vykreslení jako existující ovládací prvky.
-3. Nový export je zkontrolovaný ve zdrojích i na skutečných Docker/Xvfb snímcích všech tří záložek; vykreslení a konečnou přejímku zachycuje [funkční evidence](functional-tests.md#r-0421-tabbed-trade-route-editor-2026-11-06). Kontrola všech šesti exportů a cílená UI přejímka prošly.
+3. Nový export je zkontrolovaný ve zdrojích i na skutečných Docker/Xvfb snímcích všech tří záložek; vykreslení a konečnou přejímku zachycuje [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20171). Kontrola všech šesti exportů a cílená UI přejímka prošly.
 
 <a id="menu-hamburger-2026-11-04"></a>
 ## Ikona herního Menu — výběr 2026-11-04
 
 1. Uživatel z pěti návrhů vybral **01 — hamburger**, tři černé vodorovné linky. Nahradí dveře se šipkou v pravém krajním tlačítku herní lišty; název Menu a jeho funkce zůstávají. Rozsah a přejímku vlastní [R-0411](requirements/done/R-0411.md).
-2. [Vektorový podklad](graphics-assets/menu-icon-2026-11-04/hamburger.svg) obsahuje pouze cesty, černou linku 2 px v návrhovém plátně 48 × 48 a jemně nepravidelnou geometrii. Platí [trvalý vizuální brief](#soucasne-zadani-vzhledu) a [SVG kontrakt](#zdrojovy-format-herni-grafiky). Výběr návrhu sám nebyl přijetím runtime assetu. Implementace používá samostatný `menu-hamburger.svg`, export `menu-hamburger.png` a `ButtonIcon.MENU`; sdílené ikony odchodu se nemění. Zdrojová linka 3 px na plátně 48 × 48 dává při zobrazení 32 × 32 linku 2 logické pixely. Export a kontrola: `python3 scripts/graphics/export-graphics.py controls --install`, poté `--check`. Skutečnou přejímku a snímky vlastní [funkční evidence](functional-tests.md#r-0411-r-0412-menu-and-camera-2026-11-04).
+2. [Vektorový podklad](graphics-assets/menu-icon-2026-11-04/hamburger.svg) obsahuje pouze cesty, černou linku 2 px v návrhovém plátně 48 × 48 a jemně nepravidelnou geometrii. Platí [trvalý vizuální brief](#soucasne-zadani-vzhledu) a [SVG kontrakt](#zdrojovy-format-herni-grafiky). Výběr návrhu sám nebyl přijetím runtime assetu. Implementace používá samostatný `menu-hamburger.svg`, export `menu-hamburger.png` a `ButtonIcon.MENU`; sdílené ikony odchodu se nemění. Zdrojová linka 3 px na plátně 48 × 48 dává při zobrazení 32 × 32 linku 2 logické pixely. Export a kontrola: `python3 scripts/graphics/export-graphics.py controls --install`, poté `--check`. Skutečnou přejímku a snímky vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20117).
 3. [Původní porovnání pěti návrhů](graphics-assets/menu-icon-2026-11-04/proposals.png) a [orientační vizualizace v liště](graphics-assets/menu-icon-2026-11-04/toolbar-mockup.png) uchovávají podklad výběru. Vizualizace vznikla pomocí ImageGen a není přesným screenshotem hry; okolní ikony ani její rozložení nejsou zadáním dalších změn.
 
 
@@ -347,7 +347,7 @@ a [výběr poznání](graphics-assets/knowledge-2026-11-17/knowledge-en.png).
 1. Uživatel vybral [B5](graphics-assets/ships-2026-11-02/selected-b5.png) pro všech šest lodí, s karavelou nahrazenou variantou [K5](graphics-assets/ships-2026-11-02/selected-caravel-k5.png). Výběr a přejímku vlastní [R-0397](requirements/done/R-0397.md). PNG návrhy jsou vizuální předlohy, nikoli produkční zdroje.
 2. Produkční [units.svg](../akropia-game/src/graphics/units.svg) má samostatně editovatelné tvary ve skupinách U30–U35. Pět otevřených plachet je velkých, karavela má jednu trojúhelníkovou plachtu K5; válečná loď má svinutou plachtu na vysokém ráhně. Tmavé obrysy mají 1,5 logického px a omezenou vnitřní kresbu. Ostatní jednotky a jejich vybavení zůstávají beze změny.
 3. Obnovit PNG příkazem `python3 scripts/graphics/export-graphics.py units --install`; shodu ověřit `python3 scripts/graphics/export-graphics.py units --check`. Atlas stále měří 360 × 225 px, jednotlivé obrázky 45 × 45 px s průhledným okrajem 2 px. Zrcadlení dopravních lodí zůstává v existujícím loaderu.
-4. Přímý přepočet runtime exportu dal pro frigatu/galeonu/karavelu/obchodní loď/korzára/válečnou loď 261/280/222/219/268/332 tmavých neprůhledných pixelů podle prahu `UnitArtworkTest` (nejméně 100). To je kontrola assetu; skutečné modelové a UI výsledky uvádí [funkční evidence](functional-tests.md#r-0397-ships-b5-and-caravel-k5-2026-11-02).
+4. Přímý přepočet runtime exportu dal pro frigatu/galeonu/karavelu/obchodní loď/korzára/válečnou loď 261/280/222/219/268/332 tmavých neprůhledných pixelů podle prahu `UnitArtworkTest` (nejméně 100). To je kontrola assetu; skutečné modelové a UI výsledky uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5899).
 
 ![Runtime lodě: původní velikost a zvětšený výřez](graphics-assets/ships-2026-11-02/runtime-preview.png)
 
@@ -363,7 +363,7 @@ a [výběr poznání](graphics-assets/knowledge-2026-11-17/knowledge-en.png).
    rsvg-convert -w 1586 -h 992 -o akropia-game/src/main/resources/images/europe-harbor.png akropia-game/src/graphics/europe-harbor.svg
    ```
 
-5. Vektorový zdroj, opakovatelný export a herní snímky byly zkontrolovány 1. listopadu 2026. Cílené UI a smoke prošly; modelové testy mají pouze uživatelem povolené původní selhání fregaty. Viz [přesné výsledky a vizuální evidence](functional-tests.md#r-0390-greek-sanctuary-harbor-2026-11-01).
+5. Vektorový zdroj, opakovatelný export a herní snímky byly zkontrolovány 1. listopadu 2026. Cílené UI a smoke prošly; modelové testy mají pouze uživatelem povolené původní selhání fregaty. Viz [přesné výsledky a vizuální evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5959).
 
 
 ## Řecké jednotky — první návrh, 1. listopadu 2026
@@ -388,7 +388,7 @@ a [výběr poznání](graphics-assets/knowledge-2026-11-17/knowledge-en.png).
 
 1. [R-0394](requirements/done/R-0394.md) přejmenovává zdroje i runtime obrázky podle závazného mapování: `production-goods/good-grain.svg`, `good-olives`, `good-grapes`, `good-wool` (ovce), `good-clay`, `good-olive-oil`, `good-wine`, `good-cloth`, `good-amphorae`, `good-weapons`, `good-torches` a `good-owls`; samostatné runtime soubory jsou `good-torches.png` a `good-owls.png`. Budovy mají soubory `SMALL_WINERY`/`WINERY`/`LARGE_WINERY`, `SMALL_OIL_PRESS`/`OIL_PRESS`/`LARGE_OIL_PRESS` a `SMALL_POTTERY`/`POTTERY`/`LARGE_POTTERY`. Přesunuté soubory mají bajtově shodný obsah; [manifest exportu](../akropia-game/src/graphics/export-manifest.json) zachovává 62 položek.
 2. Výrobní symboly, které stále ukazovaly nahrazené zboží, nahradily beze změny cest schválené vektory R-0384: hrozny místo tabákového listu u tří vinařských dílen, amfora místo napnuté kůže u tří hrnčířských dílen, džbán olivového oleje místo destilačního kotle u malé lisovny a v `terrain-symbols.svg` hlína, ovce, hrozny a olivy místo kůže, bavlny, tabáku a cukrové třtiny. Sudy obou větších lisoven zůstávají. Přesunuté, ale nezměněné SVG si ponechávají původní text `title`/`desc`; změněné soubory mají nové názvy.
-3. Stav: zdroje upraveny, **runtime PNG sedmi budov a `terrain-symbols.png` ještě nejsou znovu exportované** a vzhled ve hře v 45/22 px není ověřen. Evidence patří do [funkčních testů](functional-tests.md#r-0394-mediterranean-goods-terminology-2026-11-02).
+3. Stav: zdroje upraveny, **runtime PNG sedmi budov a `terrain-symbols.png` ještě nejsou znovu exportované** a vzhled ve hře v 45/22 px není ověřen. Evidence patří do [funkčních testů](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5944).
 
 ## Řecké zboží — výrazná linka, 1. listopadu 2026
 
@@ -500,7 +500,7 @@ PY
 
 1. Uživatel pro implementaci vybral prostřední variantu srovnání R-0370. [R-0371](requirements/done/R-0371.md) přenáší levé zarovnání obrázku, názvu a pracovníků do stávající čtyřsloupcové mřížky. Produkce je hned napravo od ilustrace, ikona nad hodnotami.
 2. Řádek ilustrace má 46 px, název nejméně 22 px a pracovní pozice 32 px. Dlouhé názvy se zalamují; buňka se podle nich zvětší. Průhledný okraj původního exportu se vynechává pouze při zobrazení pomocí výřezu, SVG zdroje a odvozené PNG zůstávají beze změny.
-3. Jde o uživatelem zvolený návrh, nikoli závěr uživatelské studie. [Lokální přejímka](functional-tests.md#r-0371-compact-colony-buildings-2026-10-30) ověřila rozložení i okolní funkce; následující snímky pocházejí ze skutečné hry v Dockeru/Xvfb.
+3. Jde o uživatelem zvolený návrh, nikoli závěr uživatelské studie. [Lokální přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6186) ověřila rozložení i okolní funkce; následující snímky pocházejí ze skutečné hry v Dockeru/Xvfb.
 
 ![Implementovaná varianta Trochu těsnější v anglické kolonii](assets/compact-buildings-implemented-2026-10-30/english.png)
 
@@ -524,7 +524,7 @@ PY
    done
    ```
 
-4. Ikony nemění význam produktu, výrobu, stav zásob ani rozložení. Kolonie je kreslí v dosavadním poli **22 × 22 px** vedle skutečné produkce; čísla zůstávají textem UI. [Přejímka a skutečný screenshot](functional-tests.md#r-0365-production-icons-variant-three-2026-10-30) odlišují nasazení od návrhových listů. Smoke testy jsou pro tuto dodávku výslovně vynechány podle pokynu uživatele; vzdálená publikace se tím neověřuje.
+4. Ikony nemění význam produktu, výrobu, stav zásob ani rozložení. Kolonie je kreslí v dosavadním poli **22 × 22 px** vedle skutečné produkce; čísla zůstávají textem UI. [Přejímka a skutečný screenshot](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19526) odlišují nasazení od návrhových listů. Smoke testy jsou pro tuto dodávku výslovně vynechány podle pokynu uživatele; vzdálená publikace se tím neověřuje.
 
 ## Zvony, kříže a kladiva — tři návrhy, 30. října 2026
 
@@ -557,7 +557,7 @@ PY
 1. Uživatel vybral **návrh 8 — Lehký nadhled** z [pěti jednodušších sad](#budovy-pet-jednodussich-navrhu-podle-hlavni-mapy-30-rijna-2026) a požádal o jeho nasazení v [R-0361](requirements/done/R-0361.md). Všech 41 podob je překreslených do skutečných SVG: jednoduché tvary, úzká boční stěna, mírně nepravidelná tmavá linka a jednolité krémové, cihlové, olivové a tyrkysové plochy. Nejde o vložení rastrového návrhu do SVG ani o jeho automatické trasování.
 2. Přístřešky, přízemní dílny a patrové manufaktury zachovávají profesní atributy i skutečné počty úrovní. Stáje začínají ohradou; sklady, škola, církev, opevnění a přístav používají odpovídající tvary vybrané předlohy. Zjednodušení a přesné proporce jsou přizpůsobené pevnému hernímu rámu.
 3. Jediným produkčním zdrojem zůstává `akropia-game/src/graphics/colony-buildings/TYPE.svg`; názvy, rozměry 320 × 160 a [export](#vektorove-zdroje-budov-30-rijna-2026) se nemění. Pojmenované skupiny oddělují stavbu, střechu a vybavení tam, kde se v kresbě používají. Z těchto zdrojů vznikají průhledné PNG sdílené kolonií a nápovědou. Všechny okraje plátna zůstávají průhledné.
-4. Následující přehledy jsou vykreslené z produkčních SVG, ne z ImageGenu. Podrobnosti místní přejímky a výslovnou výjimku uživatele **bez smoke testů pouze pro tuto dodávku** zaznamenává [funkční evidence](functional-tests.md#r-0361-light-overhead-buildings-2026-10-30). Publikace distribuce se neposuzuje podle samotného pushnutí.
+4. Následující přehledy jsou vykreslené z produkčních SVG, ne z ImageGenu. Podrobnosti místní přejímky a výslovnou výjimku uživatele **bez smoke testů pouze pro tuto dodávku** zaznamenává [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6208). Publikace distribuce se neposuzuje podle samotného pushnutí.
 
 | A — řemesla, 22 podob | B — ostatní budovy, 19 podob |
 | --- | --- |
@@ -615,7 +615,7 @@ PY
 
 ## Minimapa — nadpis a hladkost pobřeží, 30. října 2026
 
-1. [R-0356](requirements/done/R-0356.md) zachycuje tři návrhy podle dodaného výřezu. Všechny odstraňují přerušovaný vnější rámeček i spodní vysvětlivku, přidávají nadpis **Minimap** rukopisným písmem a zachovávají silný obrys mapy i bílý obdélník výřezu. Uživatel 30. října 2026 vybral **prostřední variantu 2, jemné vyhlazení**, a požádal o realizaci; [implementace a přejímka](functional-tests.md#r-0356-minimap-heading-and-rounded-coasts-2026-10-30) se evidují odděleně od návrhů.
+1. [R-0356](requirements/done/R-0356.md) zachycuje tři návrhy podle dodaného výřezu. Všechny odstraňují přerušovaný vnější rámeček i spodní vysvětlivku, přidávají nadpis **Minimap** rukopisným písmem a zachovávají silný obrys mapy i bílý obdélník výřezu. Uživatel 30. října 2026 vybral **prostřední variantu 2, jemné vyhlazení**, a požádal o realizaci; [implementace a přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6230) se evidují odděleně od návrhů.
 2. Druhý a třetí obrázek vznikly úpravou prvního. Mění se míra vyhlazení obrysů známé mapy: první má původní schůdky, druhý zaoblené rohy, třetí plynulé křivky. Barvy terénu, šedé neznámo a rozložení zůstávají vizuálně odpovídající předloze. Jde o generované výtvarné reference, nikoli přesnou geometrii herního světa.
 
 | 1 — Původní pobřeží | 2 — Jemné vyhlazení | 3 — Výrazné vyhlazení |
@@ -681,7 +681,7 @@ PY
 
 1. Uživatel 31. října 2026 vybral **variantu C**: obě sekce plavby mírně níže pod horizontem a nejmenší navržená mezera mezi nadpisem a řádkem lodí. Písmo, velikost lodí, barvy a společné ovládání zůstávají podle R-0380. Autoritativní rozsah zaznamenává [R-0381](requirements/done/R-0381.md), stav `done`.
 2. [Uložená varianta C](graphics-assets/europe-voyage-spacing-2026-10-31/variant-c.png) je rastrová návrhová reference vytvořená vestavěným ImageGen z uživatelova snímku. Není herním assetem, pixelově závazným měřením ani důkazem implementace. Přesné odsazení bylo doladěno při implementaci; reference zachovává vybraný návrh.
-3. Lokálně přijatá implementace z 31. října 2026 mění jen rozvržení JavaFX: skupiny se umísťují pod namalovaný horizont (čtvrtina výšky moře nad molem) a horní konce obou tras se posouvají s nimi. SVG zdroje a PNG exporty tras i přístavu zůstávají beze změny, nový export není potřeba. Shoda s variantou C byla zkontrolována na runtime snímcích TC194 a TC06; výsledky vede [funkční evidence](functional-tests.md#r-0381-compact-europe-voyage-spacing-2026-10-31).
+3. Lokálně přijatá implementace z 31. října 2026 mění jen rozvržení JavaFX: skupiny se umísťují pod namalovaný horizont (čtvrtina výšky moře nad molem) a horní konce obou tras se posouvají s nimi. SVG zdroje a PNG exporty tras i přístavu zůstávají beze změny, nový export není potřeba. Shoda s variantou C byla zkontrolována na runtime snímcích TC194 a TC06; výsledky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6036).
 
 ## Evropský přístav — objevitelné odplutí (R-0380)
 
@@ -696,7 +696,7 @@ PY
     rsvg-convert -w 2000 -h 600 -o akropia-game/src/main/resources/images/europe-departure-route.png akropia-game/src/graphics/europe-departure-route.svg
     ```
 
-5. Exporty byly vytvořeny ze SVG a ilustrace přístavu prohlédnuta. Výsledek uvnitř běžící hry nebyl v tomto kroku ověřen; uživatel výslovně požadoval push bez testů. Přesný rozsah a omezení uvádí [funkční evidence](functional-tests.md#r-0380-discoverable-europe-departure-2026-10-31). Historické screenshoty níže nejsou snímky této změny.
+5. Exporty byly vytvořeny ze SVG a ilustrace přístavu prohlédnuta. Výsledek uvnitř běžící hry nebyl v tomto kroku ověřen; uživatel výslovně požadoval push bez testů. Přesný rozsah a omezení uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6046). Historické screenshoty níže nejsou snímky této změny.
 
 ## Zdrojový formát herní grafiky
 
@@ -723,7 +723,7 @@ PY
    ```
 
    Export vyžaduje `rsvg-convert`; převodní VTracer ani Pillow nejsou závislostí exportu či hry. Kontrola nic nepřepisuje a porovnává exporty po bajtech. Referenční export 30. října 2026 používá librsvg 2.61.4 a Cairo 1.18.4; jiné verze rendereru mohou změnit bajty PNG a vyžadují vědomou obnovu a kontrolu celé sady. Od R-0225 je skript zkratkou skupiny `buildings` v [manifestu exportu](#manifest-exportu-r-0225). Export odmítne runtime PNG bez SVG zdroje (nový zdroj bez PNG kontrola ohlásí jako chybějící) a při chybě rendereru zachová všechny dosavadní exporty.
-6. `BuildingArtworkTest` kontroluje přesně všech 41 modelových typů, SVG s povolenou vektorovou strukturou, průhledné rozměrově shodné a navzájem odlišné PNG. `TC_195_F227_colony_layout_test` kontroluje kolonii a vylepšené budovy; `TC_100_F91_colonizopedia_test` kontroluje všechny obrázky v anglické i české nápovědě. Výsledky a vizuální posouzení zaznamenává [funkční evidence](functional-tests.md#r-0352-vector-building-sources-2026-10-30); místní přejímka je dokončená, vzdálená publikace nebyla ověřována.
+6. `BuildingArtworkTest` kontroluje přesně všech 41 modelových typů, SVG s povolenou vektorovou strukturou, průhledné rozměrově shodné a navzájem odlišné PNG. `TC_195_F227_colony_layout_test` kontroluje kolonii a vylepšené budovy; `TC_100_F91_colonizopedia_test` kontroluje všechny obrázky v anglické i české nápovědě. Výsledky a vizuální posouzení zaznamenává [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6309); místní přejímka je dokončená, vzdálená publikace nebyla ověřována.
 
 ![Přehled všech 41 vektorových budov, náhledy odvozené ze SVG](assets/building-vectors-2026-10-30/all-buildings.png)
 
@@ -731,7 +731,7 @@ PY
 ## Budovy v nápovědě — 30. října 2026
 
 1. [R-0351](requirements/done/R-0351.md) používá stávající ilustrace všech 41 úrovní budov v přehledu **Budovy**. Obrázek a název stojí vlevo, stručný přínos, cena a předpoklady vpravo; jednotlivé řady vylepšení drží společné pořadí. Přehled přebírá papírový rám, sdílené písmo a posuvník nápovědy.
-2. Skutečné screenshoty z Docker/Xvfb: [anglické široké okno](graphics-assets/buildings-help-2026-10-30/r0351-buildings-en.png), [české okno](graphics-assets/buildings-help-2026-10-30/r0351-buildings-cs.png) a [konec českého přehledu](graphics-assets/buildings-help-2026-10-30/r0351-buildings-end-cs.png). Vizuální kontrola ověřila čitelnost, poměr stran ilustrací, zalamování a dostupný návrat do hry; automatická akceptace je v [evidenci](functional-tests.md#r-0351-buildings-help-2026-10-30).
+2. Skutečné screenshoty z Docker/Xvfb: [anglické široké okno](graphics-assets/buildings-help-2026-10-30/r0351-buildings-en.png), [české okno](graphics-assets/buildings-help-2026-10-30/r0351-buildings-cs.png) a [konec českého přehledu](graphics-assets/buildings-help-2026-10-30/r0351-buildings-end-cs.png). Vizuální kontrola ověřila čitelnost, poměr stran ilustrací, zalamování a dostupný návrat do hry; automatická akceptace je v [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6322).
 
 ![Český přehled budov s obrázky a přínosy](graphics-assets/buildings-help-2026-10-30/r0351-buildings-cs.png)
 
@@ -744,7 +744,7 @@ PY
 
 ![Implementovaná minimapa v hlavním herním okně](assets/minimap-implementation-2026-10-30/world-minimap.png)
 
-5. Původní galerie níže jsou historie návrhů. Skutečné ověření funkce a snímků patří do [funkční evidence](functional-tests.md#r-0350-world-minimap-2026-10-30).
+5. Původní galerie níže jsou historie návrhů. Skutečné ověření funkce a snímků patří do [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6392).
 
 
 ## Minimapa — sedm měřítek, 30. října 2026
@@ -825,13 +825,13 @@ Pro další porovnání jsou zajímavé zejména 4–6 (cílově 6×–10×); je
 
 ## Městská obrazovka „Čistá linka“ — 30. října 2026
 
-Okolí kolonie podle [R-0358](requirements/done/R-0358.md) používá stejné měřítko jako hlavní mapa: políčko 45 × 45 logických pixelů a celá mapa 3 × 3 má pevně 135 × 135. Při změně šířky okna se nezvětšuje. Tato změna využívá současnou kresbu bez nových ilustrací a exportů; přejímku zaznamenává [funkční evidence](functional-tests.md#r-0358-native-colony-map-scale-2026-10-30).
+Okolí kolonie podle [R-0358](requirements/done/R-0358.md) používá stejné měřítko jako hlavní mapa: políčko 45 × 45 logických pixelů a celá mapa 3 × 3 má pevně 135 × 135. Při změně šířky okna se nezvětšuje. Tato změna využívá současnou kresbu bez nových ilustrací a exportů; přejímku zaznamenává [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6263).
 
-Vybrané políčko okolí kolonie používá podle [R-0354](requirements/done/R-0354.md) stejný šedý rámeček `Color.GREY` (`#808080`), 2 px, jako hlavní mapa. Nahrazuje původní dvojitý krémový a olivový výběr; barva jemné mřížky zůstává zachovaná. Výsledky ověření jsou ve [funkční evidenci](functional-tests.md#r-0354-colony-tile-selection-2026-10-30).
+Vybrané políčko okolí kolonie používá podle [R-0354](requirements/done/R-0354.md) stejný šedý rámeček `Color.GREY` (`#808080`), 2 px, jako hlavní mapa. Nahrazuje původní dvojitý krémový a olivový výběr; barva jemné mřížky zůstává zachovaná. Výsledky ověření jsou ve [funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6299).
 
 1. Vybraný návrh a rozsah implementace jsou v [R-0349](requirements/done/R-0349.md). Světlý krémový podklad, tenké olivové dělicí čáry a tyrkysová plocha přístavu navazují na Evropu. Budovy jsou samostatné průhledné ilustrace v pevné mřížce 4 × 4; postavená úroveň určuje kresbu, nepostavená rodina je zesvětlená a označená.
 2. Původní generování použilo vestavěný Imagegen se schváleným návrhem jako stylovou referencí. Tři původní listy, přesné prompty (`generation.json`) a souřadnice výřezů (`sprites.json`) jsou nyní archivované v `akropia-game/src/graphics/colony-buildings/reference/`. Původních 41 PNG bylo přímo odvozeno z rastrů; tento chybějící vektorový krok napravuje [současný zdroj a export budov](#vektorove-zdroje-budov-30-rijna-2026).
-3. Mapa používá existující terény a jednotky. Nová kresba nepředstavuje změnu kapacity, bonusů, povolání ani stavebních nákladů. Implementace prošla místní přejímkou; skutečné výsledky a vizuální kontrola jsou v [evidenci](functional-tests.md#r-0349-colony-workspace-2026-10-30).
+3. Mapa používá existující terény a jednotky. Nová kresba nepředstavuje změnu kapacity, bonusů, povolání ani stavebních nákladů. Implementace prošla místní přejímkou; skutečné výsledky a vizuální kontrola jsou v [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6333).
 
 
 ## Minimapa — sedm návrhů, 30. října 2026
@@ -917,20 +917,20 @@ příchozí lodě, přístav a náklad s levým okrajem nadpisu Evropy a obsahu 
 Krajní ikony zboží dosahují k oběma okrajům; mezery mezi ikonami jsou rovnoměrné
 a ceny zůstávají uprostřed pod nimi. Pozadí zůstává celoplošné, pravé skupiny
 ve druhém sloupci. Červená vodítka z náhledu nejsou součástí hry.
-Stav ověření uvádí [funkční evidence](functional-tests.md#r-0348-harbor-alignment-2026-10-29).
+Stav ověření uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19498).
 
 Od 29. října 2026 platí pro všechny obrazovky [pravidlo bez vyskakovacích bublin](ux.md#zadne-vyskakovaci-bubliny-2026-10-29). Starší zmínky tooltipů níže popisují historický stav.
 
 ## Nadpisy herních pohledů, 29. října 2026
 
 1. [R-0341](requirements/done/R-0341.md) používá společný Playpen Sans Regular 28 v levé části horní lišty, existující tlačítka zarovnává doprava a ponechává jejich vzhled. Horní výška 72, boční odsazení 16 a společný limit obsahu 1 440 logických pixelů mají jediného vlastníka v `GameScreenBars.css`.
-2. Skutečný běh Docker/Xvfb zachycuje [Mappa Mundi s nápovědou](graphics-assets/game-headings-2026-10-29/mappa-mundi.png), [Evropu na širokém okně](graphics-assets/game-headings-2026-10-29/europe-wide.png) a [českou nápovědu na širokém okně](graphics-assets/game-headings-2026-10-29/help-czech-wide.png). Jde o implementaci, nikoli návrhovou vizualizaci. Snímky byly vizuálně zkontrolovány; [evidence přejímky](functional-tests.md#r-0341-shared-game-headings-2026-10-29) rozlišuje výsledky modelu, cíleného UI a smoke.
+2. Skutečný běh Docker/Xvfb zachycuje [Mappa Mundi s nápovědou](graphics-assets/game-headings-2026-10-29/mappa-mundi.png), [Evropu na širokém okně](graphics-assets/game-headings-2026-10-29/europe-wide.png) a [českou nápovědu na širokém okně](graphics-assets/game-headings-2026-10-29/help-czech-wide.png). Jde o implementaci, nikoli návrhovou vizualizaci. Snímky byly vizuálně zkontrolovány; [evidence přejímky](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6449) rozlišuje výsledky modelu, cíleného UI a smoke.
 
 ## Teplý přístav — vybraná paleta 7, 29. října 2026
 
 1. Uživatel vybral sedmý návrh „Teplý přístav“. [R-0343](requirements/done/R-0343.md) nahrazuje pouze `images/europe-harbor.png`: tlumená zelenomodrá voda, světlé šedozelené nebe, teplý kámen, olivová zeleň a několik cihlových střech. Rozměr 1586 × 992 a rozdělení čela mola na 82,5 % výšky zůstávají stejné.
 2. Ukazatel přistěhovalectví má průhledné pozadí a dosavadní tmavý text `#27271f` přímo na nebi. Lodě, lidé, nákladové bedny, zboží i společné lišty a ovládání používají dosavadní grafiku a barvy. Hlavní mapa se nemění.
-3. Samostatnou ilustraci upravil vestavěný ImageGen podle vybraného návrhu; [přesné zadání a původ](../akropia-game/src/graphics/europe-harbor-palette-07.json) jsou součástí zdrojů. Pozadí neobsahuje UI ani herní data. Stav přejímky a skutečné snímky patří do [funkční evidence](functional-tests.md#r-0343-warm-harbor-2026-10-29); historické návrhy níže zůstávají referencí.
+3. Samostatnou ilustraci upravil vestavěný ImageGen podle vybraného návrhu; [přesné zadání a původ](../akropia-game/src/graphics/europe-harbor-palette-07.json) jsou součástí zdrojů. Pozadí neobsahuje UI ani herní data. Stav přejímky a skutečné snímky patří do [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6439); historické návrhy níže zůstávají referencí.
 4. Skutečné Docker/Xvfb snímky: [český přístav](graphics-assets/harbor-palette-07-2026-10-29/r0343-harbor-czech.png), [anglický přístav s konci seznamů](graphics-assets/harbor-palette-07-2026-10-29/r0343-harbor-full.png), [prázdný přístav](graphics-assets/harbor-palette-07-2026-10-29/r0343-harbor-empty.png), [menší okno posunuté k nákladu](graphics-assets/harbor-palette-07-2026-10-29/r0343-harbor-small.png) a [víceřádkové oznámení přistěhovalce](graphics-assets/harbor-palette-07-2026-10-29/immigration-pending-english.png). Běžný i delší text zůstává čitelný na světlém nebi; zboží a ovládání zachovávají původní barvy.
 
 ## Barevné varianty přístavu podle hlavní mapy — 29. října 2026
@@ -954,7 +954,7 @@ Od 29. října 2026 platí pro všechny obrazovky [pravidlo bez vyskakovacích b
 ## Široké herní lišty — 29. října 2026
 
 1. [R-0342](requirements/done/R-0342.md) ponechává souvislé krémové pozadí a kreslené hrany přes celé okno, ale omezuje vycentrovaný obsah podle [společného pravidla šířky](ux.md#sirka-obsahu-hernich-list-r-0342). Nevznikají plovoucí panely ani nové obrázky.
-2. Limit i oba styly zůstávají v `GameScreenBars.css`; jednotlivé obrazovky je nepřepisují. Skutečné ověření zachycuje [funkční evidence](functional-tests.md#r-0342-bar-content-width-2026-10-29).
+2. Limit i oba styly zůstávají v `GameScreenBars.css`; jednotlivé obrazovky je nepřepisují. Skutečné ověření zachycuje [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6472).
 3. Skutečné snímky z úspěšné cílené přejímky při 2 560 × 900: [Evropa](graphics-assets/game-bar-width-2026-10-29/europe.png) a [česká nápověda](graphics-assets/game-bar-width-2026-10-29/help-czech.png). Nejde o návrhové makety; vnitřní oblast lišt má 1 440 pixelů, pozadí a hlavní obsah pokračují přes celé okno.
 
 ## Společné kreslené posuvníky — 29. října 2026
@@ -962,11 +962,11 @@ Od 29. října 2026 platí pro všechny obrazovky [pravidlo bez vyskakovacích b
 1. [R-0338](requirements/done/R-0338.md) přebírá uživatelem zvolený svislý posuvník nápovědy jako společný výchozí vzhled. Vodorovná podoba má stejné barvy a otočené ručně kreslené tvary.
 2. Jediný zdroj je `gui/ScrollBars.css`, importovaný z `Akropia.css` i `dialogs.css`: krémová `#FFF9EC`, obrys dráhy `#716858`, pískový jezdec `#DEC79B` s obrysem `#302D27` a stavem najetí/stisku `#CBB17F`. Oba směry jsou široké/vysoké 20 bodů a používají nativní JavaFX ScrollBar; Slider pro množství či nastavení se nemění.
 3. Nápověda už nepotřebuje vlastní svislé pravidlo, Evropa nepoužívá původní olivový jezdec. Čtyři přístavní lišty se zobrazí jen při přetečení. Řádky jednotek drží stejnou výšku nad molem, i když lišta chybí. Původní snímky přístavu níže jsou historií před touto úpravou.
-4. Skutečné JavaFX snímky z cílených testů v Docker/Xvfb: [prázdný přístav bez lišt](graphics-assets/shared-scrollbars-2026-10-29/r0337-harbor-empty.png), [český přístav se 43 jednotkami](graphics-assets/shared-scrollbars-2026-10-29/r0337-harbor-czech.png), [všechny seznamy na konci](graphics-assets/shared-scrollbars-2026-10-29/r0337-harbor-full.png), [menší okno s oběma směry posouvání](graphics-assets/shared-scrollbars-2026-10-29/r0337-harbor-small.png) a [zachovaný vzhled nápovědy](graphics-assets/shared-scrollbars-2026-10-29/r0325-help-units-en.png). Výsledek přejímky zaznamenává [funkční evidence](functional-tests.md#r-0338-shared-scrollbars-2026-10-29).
+4. Skutečné JavaFX snímky z cílených testů v Docker/Xvfb: [prázdný přístav bez lišt](graphics-assets/shared-scrollbars-2026-10-29/r0337-harbor-empty.png), [český přístav se 43 jednotkami](graphics-assets/shared-scrollbars-2026-10-29/r0337-harbor-czech.png), [všechny seznamy na konci](graphics-assets/shared-scrollbars-2026-10-29/r0337-harbor-full.png), [menší okno s oběma směry posouvání](graphics-assets/shared-scrollbars-2026-10-29/r0337-harbor-small.png) a [zachovaný vzhled nápovědy](graphics-assets/shared-scrollbars-2026-10-29/r0325-help-units-en.png). Výsledek přejímky zaznamenává [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6549).
 
 ## Evropský přístav — Námořní skicář (28. října 2026)
 
-Aktuální zarovnání podle výběru uživatele z 29. října 2026, [R-0346](requirements/done/R-0346.md): dvojice cen prodej/nákup má společný vodorovný střed s ikonou příslušného zboží. Platí pro všech 16 položek i řádky s označením bojkotu. Pořadí cen, písmo, velikost ikon a jejich atlas zůstávají zachované. Obsah zboží včetně nadpisu má podle následného zadání stejné nejméně 16pixelové boční odsazení a vystředěnou maximální šířku 1 440 pixelů jako horní a spodní lišta; krémový podklad zůstává přes celou šířku. Stav skutečné přejímky uvádí [funkční evidence](functional-tests.md#r-0346-centered-goods-prices-2026-10-29).
+Aktuální zarovnání podle výběru uživatele z 29. října 2026, [R-0346](requirements/done/R-0346.md): dvojice cen prodej/nákup má společný vodorovný střed s ikonou příslušného zboží. Platí pro všech 16 položek i řádky s označením bojkotu. Pořadí cen, písmo, velikost ikon a jejich atlas zůstávají zachované. Obsah zboží včetně nadpisu má podle následného zadání stejné nejméně 16pixelové boční odsazení a vystředěnou maximální šířku 1 440 pixelů jako horní a spodní lišta; krémový podklad zůstává přes celou šířku. Stav skutečné přejímky uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6404).
 
 Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 × 1 000](graphics-assets/europe-goods-2026-10-29/r0346-goods-wide.png) a [užší okno 1 000 × 1 000](graphics-assets/europe-goods-2026-10-29/r0346-goods-narrow.png).
 
@@ -975,10 +975,10 @@ Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 
 2. Pozadí `akropia-game/src/main/resources/images/europe-harbor.png` je samostatná ilustrace bez ovládání, jednotek a čísel. Moře se přizpůsobuje výšce, čelo mola si ponechává 112 bodů pro skutečný náklad. Původní obrázky lodí a lidí zůstávají 45 × 45; čtyři seznamy mají samostatné vodorovné posuvníky, nikoli limit 42 jednotek.
 3. Vybraný pás **09 — Olivové pobřeží** převádí šestnáct obchodovatelných druhů do společného atlasu `images/goods-olive.png` (180 × 180, čtyři řádky po čtyřech buňkách 45 × 45). Stejné obrázky používá trh, náklad, kolonie a dialogy. Zvony, kladiva a kříže zůstávají původní.
 4. Produkční ilustrace a průhledná zdrojová sada byly vytvořeny nástrojem ImageGen 28. října 2026 podle vybraného návrhu. Zdroj ikon je `akropia-game/src/graphics/goods-olive-source.png`; přesné výřezy a mechanický export popisuje sousední `goods-olive-crops.json`. Export odstranil téměř průhledné pozadí (alfa pod 16), ořízl podle alfy a vepsal obrázky do 43 × 43 uprostřed buňky se zachováním poměru stran. Žádný text ani herní údaj není součástí atlasu.
-5. Historické JavaFX snímky původního R-0335 z TC194 v Docker/Xvfb zachycují [anglický přístav](graphics-assets/europe-harbor-2026-10-28/r0335-harbor-full.png), [menší okno](graphics-assets/europe-harbor-2026-10-28/r0335-harbor-small.png) a [český přístav R-0335](graphics-assets/europe-harbor-2026-10-28/r0335-harbor-czech.png). Každá skupina má v této testovací partii 43 jednotek. Přesný stav přejímky patří do [funkční evidence](functional-tests.md#r-0335-europe-harbor-2026-10-28).
+5. Historické JavaFX snímky původního R-0335 z TC194 v Docker/Xvfb zachycují [anglický přístav](graphics-assets/europe-harbor-2026-10-28/r0335-harbor-full.png), [menší okno](graphics-assets/europe-harbor-2026-10-28/r0335-harbor-small.png) a [český přístav R-0335](graphics-assets/europe-harbor-2026-10-28/r0335-harbor-czech.png). Každá skupina má v této testovací partii 43 jednotek. Přesný stav přejímky patří do [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6581).
 
 6. Upřesnění z 28. října: průhledné okolí lodí bez čísel pod obrázky, ruční rámeček výběru, světle modré nebe a ploché kamenné čelo. Trh používá krémovou `#FFF9EC` jako lišty. Jednotkové přepínače jsou výslovně vybranou výjimkou z papírových akčních tlačítek. Příkazy plavby jsou v místní nabídce.
-7. Vybraná varianta 2 má šest plochých okrových čel: ruční obvod, svislé spáry prken nebo kříž pro nedostupné místo. `dock.PanelCrateView` kreslí evropská čela pomocí SVGPath v nativní velikosti; kolonie zachovává původní obrázky. Množství leží nad nákladem na malé okrové ploše, nikoli na světlé kartičce. Pozadí bylo upraveno nástrojem ImageGen; stále neobsahuje ovládání ani herní data. Stav přejímky R-0336 uvádí [funkční evidence](functional-tests.md#r-0336-flat-harbor-cargo-2026-10-28).
+7. Vybraná varianta 2 má šest plochých okrových čel: ruční obvod, svislé spáry prken nebo kříž pro nedostupné místo. `dock.PanelCrateView` kreslí evropská čela pomocí SVGPath v nativní velikosti; kolonie zachovává původní obrázky. Množství leží nad nákladem na malé okrové ploše, nikoli na světlé kartičce. Pozadí bylo upraveno nástrojem ImageGen; stále neobsahuje ovládání ani herní data. Stav přejímky R-0336 uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6566).
 
 8. Aktuální snímky R-0336 z Docker/Xvfb: [anglický přístav](graphics-assets/europe-harbor-2026-10-28/r0336-harbor-full.png), [menší okno](graphics-assets/europe-harbor-2026-10-28/r0336-harbor-small.png) a český přístav níže. Zachycují původní velikost jednotek, průhledné okolí, ruční výběr a šest plochých čel beden.
 
@@ -990,7 +990,7 @@ Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 
    linky, ikony, písmo a barvy popsané níže. Kongres nově vyplní hlavní okno
    bez vnějšího modálního rámu. Horní návrat má sdílenou šipku `ButtonIcon.BACK`.
 2. Dřívější snímky R-0331 níže dokumentují původní modalitu. Aktuální ověření
-   a snímky uvádí [evidence R-0332](functional-tests.md#r-0332-congress-screen-2026-10-28).
+   a snímky uvádí [evidence R-0332](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6601).
 3. Skutečné snímky z Docker/Xvfb zachycují širokou obrazovku níže,
    [menší okno s označenou kartou](graphics-assets/congress-screen-2026-10-28/congress-small-en.png)
    a [českou obrazovku](graphics-assets/congress-screen-2026-10-28/congress-small-cs.png).
@@ -1017,7 +1017,7 @@ Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 
    [český přehled](graphics-assets/congress-cards-2026-10-28/congress-small-cs.png)
    a [rozbalené královské síly](graphics-assets/congress-cards-2026-10-28/congress-roster-cs.png).
    Přesný výběr testů a jejich výsledky uvádí
-   [funkční evidence](functional-tests.md#r-0331-congress-cards-2026-10-28).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6752).
 
 ![Kongres s pěti kartami v širokém okně](graphics-assets/congress-cards-2026-10-28/congress-wide-en.png)
 
@@ -1034,7 +1034,7 @@ Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 
    Dlouhé názvy témat se v menším okně zalamují, aby seznam nepotřeboval vodorovný posuvník.
 4. [Původní návrhy](publishing.md#r-0329-help-border-proposals-2026-10-28)
    zůstávají historickou evidencí. Volba uživatele není výsledkem hráčské studie;
-   [přejímka skutečné hry](functional-tests.md#r-0329-help-frames-without-stripes-2026-10-28)
+   [přejímka skutečné hry](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19369)
    se zaznamenává samostatně. Vizuální kontrola běhu hry potvrdila obrysy,
    čitelné zalamování a zachovaný výběr v angličtině i češtině.
 
@@ -1064,14 +1064,14 @@ Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 
    navazuje na schválenou siluetu mincí a kreslené herní postavičky.
    [Runtime PNG](../akropia-game/src/main/resources/images/status-gold.png)
    má 64×52 px; export: `rsvg-convert -w 64 -h 52 -o akropia-game/src/main/resources/images/status-gold.png akropia-game/src/graphics/status-gold.svg`.
-4. Skutečné ověření a snímky vede [funkční evidence](functional-tests.md#r-0327-clean-status-line-2026-10-27).
+4. Skutečné ověření a snímky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6963).
 
 
 ## Odlehčení nápovědy — 27. října 2026
 
 1. Pro [R-0325](requirements/done/R-0325.md) uživatel vybral **Přímou úpravu**: název v horní liště, odstraněný společný vnější rám, hledání nad levým rejstříkem a článek začínající vedle hledání. Jemné rámečky seznamu a článku zůstávají.
 2. Hledání a svislé posuvníky mají nepravidelný obrys pera; používají nativní ovládání JavaFX. Pískový výběr tématu s podtržením, původní ilustrace a Playpen Sans Regular 14 navazují na návrh. Spodní stavová lišta a společné tlačítko OK se nemění.
-3. [Evidence návrhů](publishing.md#r-0325-help-refinement-proposals-2026-10-27) zachovává porovnání tří variant. [Funkční evidence](functional-tests.md#r-0325-help-refinement-2026-10-27) vede skutečné kontroly a opravu fokusu při prvním otevření. Snímky implementace: [plná plocha](graphics-assets/help-refinement-2026-10-27/r0325-help-full-en.png), [menší okno](graphics-assets/help-refinement-2026-10-27/r0325-help-small-en.png), [čeština](graphics-assets/help-refinement-2026-10-27/r0325-help-czech.png), [jednotky a posuvník](graphics-assets/help-refinement-2026-10-27/r0325-help-units-en.png).
+3. [Evidence návrhů](publishing.md#r-0325-help-refinement-proposals-2026-10-27) zachovává porovnání tří variant. [Funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6895) vede skutečné kontroly a opravu fokusu při prvním otevření. Snímky implementace: [plná plocha](graphics-assets/help-refinement-2026-10-27/r0325-help-full-en.png), [menší okno](graphics-assets/help-refinement-2026-10-27/r0325-help-small-en.png), [čeština](graphics-assets/help-refinement-2026-10-27/r0325-help-czech.png), [jednotky a posuvník](graphics-assets/help-refinement-2026-10-27/r0325-help-units-en.png).
 
 ## Nápověda přes celou herní plochu — 27. října 2026
 
@@ -1080,7 +1080,7 @@ Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 
    stav, papírový panel, stávající ilustrace a Playpen Sans Regular 14 zůstávají.
 2. Seznam témat a obsah rostou s oknem; nepoužívají rozměry samostatného dialogu.
    Přejímku při 1280×850 a 900×700 a české texty vede
-   [funkční evidence](functional-tests.md#r-0324-full-window-help-2026-10-27).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7001).
 
 3. Skutečné snímky hry: [plná plocha](graphics-assets/full-window-help-2026-10-27/help-full-en.png),
    [menší okno](graphics-assets/full-window-help-2026-10-27/help-small-en.png) a
@@ -1097,7 +1097,7 @@ Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 
    vodorovné linky a pojmenované osy. Nadpisy i hodnoty zachovávají Playpen Sans
    Regular 14; návrhová galerie nezavádí výjimku z dohodnuté typografie.
 3. Stav implementace a skutečnou přejímku uvádí
-   [funkční evidence](functional-tests.md#r-0323-statistics-atlas-2026-10-27).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7074).
    Skutečné snímky implementace: [graf zlata](graphics-assets/statistics-atlas-2026-10-27/r0323-atlas-gold-en.png),
 [loďstvo v malém okně](graphics-assets/statistics-atlas-2026-10-27/r0323-atlas-fleet-small.png)
 a [česká prázdná historie](graphics-assets/statistics-atlas-2026-10-27/r0323-atlas-empty-cs.png).
@@ -1123,7 +1123,7 @@ Tento krok neupravuje další obrazovky z galerie.
    s velikostí okna, aby zvlněný tah nezasahoval do ovládání. Nativní systémový výběr
    souboru zůstává ve správě operačního systému.
 4. Stav skutečné přejímky a snímky vlastní
-   [funkční evidence](functional-tests.md#r-0322-hand-drawn-modal-silhouettes-2026-10-27).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7138).
    Tento popis sám nepotvrzuje dokončení testů ani publikaci.
 
 ## Prolínání vody v ústí — 27. října 2026
@@ -1138,7 +1138,7 @@ Tento krok neupravuje další obrazovky z galerie.
 3. [R-0326](requirements/done/R-0326.md) realizuje tento navazující krok k R-0320.
    [Vybraný obrázek](graphics-assets/river-mixing-2026-10-27/selected.png)
    je výtvarná reference; skutečné výsledky ověření patří do
-   [funkční evidence](functional-tests.md#r-0326-river-mouth-mixing-2026-10-27).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19312).
 
 4. [Mapa](graphics-assets/river-mixing-2026-10-27/implemented-map.png),
    [náhled pevniny](graphics-assets/river-mixing-2026-10-27/preview-land.png)
@@ -1162,7 +1162,7 @@ Tento krok neupravuje další obrazovky z galerie.
 3. [Vybraný návrh](graphics-assets/river-banks-2026-10-27/selected-1.png)
    je výtvarná reference. Následující čtyřnásobný náhled pochází ze skutečného
    rendereru nad Original World; není to náhrada hráčských testů. Výsledky
-   kontrol vede [funkční evidence](functional-tests.md#r-0320-ink-river-banks-2026-10-27).
+   kontrol vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19252).
 4. [Snímek skutečné hry](graphics-assets/river-banks-2026-10-27/implemented-map.png)
    pochází z úspěšného cíleného testu v Dockeru/Xvfb dne 27. října 2026.
 
@@ -1179,7 +1179,7 @@ Tento krok neupravuje další obrazovky z galerie.
 2. Náhled používá pouze prozkoumané říční spoje a známé pobřeží. Neobjevená pole
    zachovávají šedobéžovou mlhu a případný otazník. Statické dekorace náhledu,
    pravidla dohledu a model řek se nemění.
-3. Ověření a skutečné snímky zaznamenává [funkční evidence](functional-tests.md#r-0319-river-tile-previews-2026-10-27).
+3. Ověření a skutečné snímky zaznamenává [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7277).
    Cílené testy, vizuální kontrola snímků níže i závěrečná smoke přejímka prošly.
 
 ![Skutečný náhled říčního ústí na pevnině](graphics-assets/river-preview-2026-10-27/mouth-land.png)
@@ -1197,7 +1197,7 @@ Tento krok neupravuje další obrazovky z galerie.
    obsah. Při změně vybraného pole se odstraní i přesahy předchozí kresby.
 2. Statické kresby známého terénu a pravidla dohledu zůstávají zachované.
    Úplné sjednocení všech vrstev známé mapy není součástí této opravy.
-   Lokální přejímku a skutečné snímky vede [funkční evidence](functional-tests.md#r-0318-unknown-tile-preview-2026-10-27). Cílené testy,
+   Lokální přejímku a skutečné snímky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7368). Cílené testy,
    vizuální kontrola níže uvedených snímků i závěrečná smoke přejímka prošly.
 
 ![Skutečný náhled vybraného neobjeveného pole s otazníkem](graphics-assets/unknown-preview-2026-10-27/marked.png)
@@ -1220,7 +1220,7 @@ Tento krok neupravuje další obrazovky z galerie.
    snímek 50 se třemi viditelnými kruhy. Export používá stávající `rsvg-convert`
    a soubor `terrain-symbols.png`; za běhu se SVG nepočítá.
 4. Břehy, barva jezera, lodní pohyb, rybolov a mořské animace se nemění.
-   Stav místního přijetí vede [funkční evidence](functional-tests.md#r-0314-k3-lake-ripples-2026-10-27);
+   Stav místního přijetí vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19191);
    návrhový GIF sám neprokazuje běh hry ani publikaci.
 
 ## Animace jezera — návrhy 27. října 2026
@@ -1277,7 +1277,7 @@ Tento krok neupravuje další obrazovky z galerie.
    zachované. Šipka dalekého moře, jezera, terénní barvy, četnost, priorita
    bonusů a skrytá mapa se nemění.
 4. SVG a herní PNG jsou upravené. Uživatel pro tuto změnu výslovně požádal
-   o push bez testů; [evidence](functional-tests.md#r-0305-black-wave-contours-2026-10-27)
+   o push bez testů; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7774)
    rozlišuje kontrolu podkladů od neprovedeného ověření hry. Přiložený
    schválený obrázek je návrh, nikoli nový snímek běžící hry.
 
@@ -1306,7 +1306,7 @@ Tento dřívější výběr a jeho náhledy jsou historické; nahrazuje je
 6. Níže je statický výřez skutečného rendereru nad daty Original World,
    bez uživatelského rozhraní a mlhy. Kompilace a vizuální kontrola výřezu
    nejsou ověřením celé hráčské cesty; testy na přání uživatele nebyly spuštěny.
-   Podrobnosti obsahuje [evidence](functional-tests.md#r-0315-two-arm-river-mouth-2026-10-27).
+   Podrobnosti obsahuje [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18973).
 
 ![Vybraná dvouramenná delta B s drobným protáhlým ostrůvkem](graphics-assets/river-mouths-2026-10-27/selected-b.png)
 
@@ -1345,7 +1345,7 @@ Tento dřívější výběr a jeho náhledy jsou historické; nahrazuje je
    podle koryta. Přijatý vzhled nemění říční spojení, pohyb ani produkci.
 4. [Skutečný snímek hry](graphics-assets/rivers-2026-10-26/hand-drawn-map.png)
    z cíleného Docker/Xvfb běhu ukazuje zakřivené koryto a rudu nad mostem.
-   [Evidence](functional-tests.md#r-0300-hand-drawn-rivers-2026-10-26) rozlišuje
+   [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7812) rozlišuje
    cílené testy, povinnou lokální přejímku a historické neúspěšné pokusy.
 
 ## Nepravidelné hranice terénů — 26. října 2026
@@ -1354,7 +1354,7 @@ Tento dřívější výběr a jeho náhledy jsou historické; nahrazuje je
 2. Nové vykreslení se automaticky vztahuje i na rozehrané hry. Středy políček, pravidla pohybu, výnosy a uložená mapa se nemění. Seed mapy a světové souřadnice určují stabilní tvary přes posun i Save/Continue; otevření uložený soubor nepřepisuje.
 3. Společná hrana používá stejnou kubickou křivku z obou stran. Posun uzlu je nejvýše 8 % šířky políčka v každé ose a řídicí body zůstávají v pásu do 18 % kolem původní hrany; střední část políčka zůstává původnímu terénu. Stejné barvy splývají, také u úzkých pásů a vícečetných spojů. Čísla jsou počáteční výtvarné nastavení této implementace, nikoli nové herní pravidlo.
 4. Okraj mapy, voda a neprozkoumané sousedství omezují deformaci. Barvy pobřeží vybírá stejná geometrie pouze ze známé souše; alfa a inkoust původní pobřežní masky zůstávají zachované. Geometrie nesmí prozradit skrytý typ terénu. Mřížka, dekorace, lesy, řeky, bonusy, kolonie a jednotky používají dosavadní pořadí a pravidla.
-5. `TerrainBoundaryImages` v `gui.image` vlastní geometrii a obrázky, `MapManager` dodává aktuální prozkoumané okolí a `PaintService` kreslí podklad před dekoracemi. Pomocná geometrie se po vytvoření obrázku uvolní. Mezipaměť se obnoví při změně známého okolí; nevzniká nové schéma uložených her ani nová knihovna. [Evidence](functional-tests.md#r-0294-terrain-boundaries-2026-10-26) odděluje ověření od publikace.
+5. `TerrainBoundaryImages` v `gui.image` vlastní geometrii a obrázky, `MapManager` dodává aktuální prozkoumané okolí a `PaintService` kreslí podklad před dekoracemi. Pomocná geometrie se po vytvoření obrázku uvolní. Mezipaměť se obnoví při změně známého okolí; nevzniká nové schéma uložených her ani nová knihovna. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7880) odděluje ověření od publikace.
 
 ![Skutečná mapa s nepravidelnými hranicemi](graphics-assets/terrain-boundaries-2026-10-26/implemented-map.png)
 
@@ -1364,7 +1364,7 @@ Tento dřívější výběr a jeho náhledy jsou historické; nahrazuje je
 2. Smyčka trvá šest sekund a obsahuje 120 průhledných snímků 45 × 45 px. Používá stávající 30Hz hodiny a rozdílné fáze podle seedu a souřadnic. Časování odpovídá schválenému návrhu; pohyb se za běhu nepočítá ze SVG.
 3. Vhodné daleké moře má 100% účast v animaci. Úplné rozplynutí vlny je záměrná fáze, nikoli náhodné vynechání políčka. Bílá směrová značka zůstává přítomná. Statické náhledy a nápověda zobrazují převis (snímek 53), takže se nezastaví na prázdné hladině.
 4. Zachované jsou barvy terénů, tmavá kresba oceánu `#152f31`, světlá kresba dalekého moře `#6ec9cf`, 5% četnost oceánu, jezera, priorita atributů a skrytí neprozkoumaných políček. Tah hlavní vlny má podle schváleného náhledu 0,6 logického px, doznívající stopa přibližně 0,47 px; ostatní kontury se nemění. Výběr oceánských políček se mění pouze na hranici jejich šestisekundové smyčky, aby se nepřerušil dopad; jezera zachovávají čtyřsekundový interval.
-5. [SVG atlas](../akropia-game/src/graphics/terrain-symbols.svg) má 14 sloupců a 21 řádků: první tři řádky zachovávají původní význam, následuje 120 oceánských a 120 dalekomořských snímků. Export: `rsvg-convert -o akropia-game/src/main/resources/images/terrain-symbols.png akropia-game/src/graphics/terrain-symbols.svg`. [Skutečný snímek hry v Dockeru](graphics-assets/wide-wash-2026-10-26/implemented-map.png); stav ověření vede [funkční evidence](functional-tests.md#r-0293-wide-wash-2026-10-26).
+5. [SVG atlas](../akropia-game/src/graphics/terrain-symbols.svg) má 14 sloupců a 21 řádků: první tři řádky zachovávají původní význam, následuje 120 oceánských a 120 dalekomořských snímků. Export: `rsvg-convert -o akropia-game/src/main/resources/images/terrain-symbols.png akropia-game/src/graphics/terrain-symbols.svg`. [Skutečný snímek hry v Dockeru](graphics-assets/wide-wash-2026-10-26/implemented-map.png); stav ověření vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7898).
 
 
 Akropia používá SVG jako editovatelné výtvarné podklady. Za běhu načítá rastrové soubory z `akropia-game/src/main/resources/images`, z některých vyřezává malé obrázky a další skládá do pozadí obrazovek. Změna SVG se ve hře projeví až po exportu a zařazení odpovídajícího rastrového souboru mezi resources.
@@ -1416,7 +1416,7 @@ odlišný vzhled sám o sobě není výjimkou z nového cíle.
 1. Uživatel vybral [druhou variantu](graphics-assets/map-outline-2026-10-26/selected-02.png); realizaci vlastní [R-0291](requirements/done/R-0291.md). Obrázek je orientační návrh vytvořený ImageGenem, nikoli snímek implementované hry. Zadání sjednocuje sílu mapových kontur s horními ikonami při zachování původních tvarů a barev.
 2. Referenční ikony mají tah 2,4 v buňce 48 a zobrazují se ve 32 logických px: výsledný tah je 1,6 px. Lesy a vnitřní pobřežní/průzkumné křivky v `background.svg` přecházejí na 0,47 SVG jednotky, tedy přibližně 1,6 px při stávajícím exportu. Domky a vlajky v `colonies.svg` používají 1,6; bonusy v `terrain-symbols.svg` 12 při měřítku 0,135, tedy 1,62 px.
 3. Stávající terénní kresby mají přibližně 1,69 px a vybrané rastrové jednotky již výrazné tmavé kontury. Jejich kresba zůstává zachována. Mřížka a běžné otazníky zůstávají podružné; šířky řek si zachovávají význam. Samostatná volba tvaru a animace vln není touto úpravou nahrazena.
-4. Exporty zachovávají rozměry a průhlednost atlasů. Pro `background.png` platí [stávající výřez](#paleta-a-kontury-hlavni-mapy-r-0265); ostatní atlasové SVG se exportují přímo pomocí `rsvg-convert -o <výstup.png> <zdroj.svg>`. Změna sdílených atlasů se projeví také v existujících náhledech a nápovědě. [Snímek implementace](graphics-assets/map-outline-2026-10-26/implemented-map.png) byl prohlédnut po úspěšných cílených testech; závěrečná smoke brána prošla. Podrobnosti vede [funkční evidence](functional-tests.md#r-0291-map-outline-weight-2026-10-26).
+4. Exporty zachovávají rozměry a průhlednost atlasů. Pro `background.png` platí [stávající výřez](#paleta-a-kontury-hlavni-mapy-r-0265); ostatní atlasové SVG se exportují přímo pomocí `rsvg-convert -o <výstup.png> <zdroj.svg>`. Změna sdílených atlasů se projeví také v existujících náhledech a nápovědě. [Snímek implementace](graphics-assets/map-outline-2026-10-26/implemented-map.png) byl prohlédnut po úspěšných cílených testech; závěrečná smoke brána prošla. Podrobnosti vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18428).
 
 ## Vybrané terény a bonusy — 25. října 2026
 
@@ -1440,7 +1440,7 @@ odlišný vzhled sám o sobě není výjimkou z nového cíle.
    motivy nestřídají; existující variace lesa zůstává samostatnou vrstvou.
 5. Reprodukce exportu: `rsvg-convert -o akropia-game/src/main/resources/images/terrain-symbols.png akropia-game/src/graphics/terrain-symbols.svg`.
    Zdroj neobsahuje text ani externí obrázky. Aktuální přejímku a vizuální kontrolu
-   eviduje [funkční ověření](functional-tests.md#r-0274-selected-terrain-artwork-2026-10-25).
+   eviduje [funkční ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18170).
 
 
 ## Řidší značky terénu a živá voda — 25. října 2026
@@ -1486,7 +1486,7 @@ odlišný vzhled sám o sobě není výjimkou z nového cíle.
    bez lesa / s lesem nadále představuje dva herní stavy, ne náhodné varianty.
    Název terénu ve stavovém panelu zůstává dostupný i bez dekorace.
 7. Jde o schválené výchozí nastavení; případné ladění četností patří sem.
-   Aktuální stav ověření uvádí [funkční evidence](functional-tests.md#r-0277-sparse-terrain-2026-10-25),
+   Aktuální stav ověření uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18240),
    nikoli samotný zápis této dohody.
 
 ## Nízká přelévající se vlna — 26. října 2026
@@ -1510,7 +1510,7 @@ odlišný vzhled sám o sobě není výjimkou z nového cíle.
    Dřívější řádky zůstávají na původních souřadnicích.
 5. [Skutečný snímek hry z Dockeru](graphics-assets/waves-2026-10-26/implemented-map.png)
    ukazuje převod návrhu do mapy. Samotný obrázek nepotvrzuje celou přejímku; výsledky vede
-   [funkční evidence](functional-tests.md#r-0289-rolling-waves-2026-10-26).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7918).
 
 ## Minimalistický grafický manuál
 
@@ -1588,7 +1588,7 @@ použitím v běžném UI.
    `Typography.css` platí pro hlavní scénu i dialogy; konkrétní ovládání
    dědí rodinu. Zachovat černé obrysy, paletu a individuální skiny tlačítek.
    Kontrolovat především kratší popisky bez ořezu, překlady a husté dialogy.
-   Skutečné výsledky a omezení vede [funkční evidence](functional-tests.md#r-0250-playpen-sans-2026-10-19).
+   Skutečné výsledky a omezení vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L10721).
 
 ### Volba silnějšího řezu v CSS
 
@@ -1641,7 +1641,7 @@ Pro společný výchozí font změňte rodinu v `Typography.css`; výslovné rod
 ve stupnici nebo jiných pravidlech je nutné změnit také. Uvedených 14 px odpovídá
 nově dohodnutému základu; jeho zavedení do hry tento dokument neprovádí. Canvas a vložené SVG
 se změnou CSS nepřepnou. Dostupnost v JavaFX ověřuje TC85/02; výsledky vede
-[funkční evidence](functional-tests.md#r-0252-additional-font-weights-2026-10-20).
+[funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16868).
 
 ### Přibalený font v SVG a exportu
 
@@ -1691,7 +1691,7 @@ python3 scripts/graphics/with-fonts.py rsvg-convert --width 200 --height 200 \
 
 Poslední příkaz vyžaduje `fc-match` a `rsvg-convert`. Nový testovací/exportní
 postup doplňuje starší `images.groovy`; nespouští jeho nesouvisející exporty.
-Před publikací zkontrolovat obraz i [funkční přejímku](functional-tests.md#r-0250-playpen-sans-2026-10-19).
+Před publikací zkontrolovat obraz i [funkční přejímku](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L10721).
 
 ### Výchozí paleta
 
@@ -1734,7 +1734,7 @@ spoji dílů hranice jsou odstraněné ze zdrojového `background.svg`; export
 podle [stávajícího postupu](#paleta-a-kontury-hlavni-mapy-r-0265) mění pouze
 příslušné díly mlhy a nevyužité mezery atlasu. Samostatné náhledy políček
 zachovávají totéž překrytí. Výsledek se kontroluje v měřítku 1×/2× a po změně
-velikosti okna; [evidence](functional-tests.md#r-0268-grid-frontier-and-button-font-2026-10-25)
+velikosti okna; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17761)
 rozlišuje reprodukci chyby a dokončené ověření.
 
 
@@ -1742,7 +1742,7 @@ rozlišuje reprodukci chyby a dokončené ověření.
 mapa má mít méně výraznou přerušovanou čtvercovou síť pouze na prozkoumaných
 políčkách. Implementace používá tlumenou přerušovanou čáru a plnou šedou mlhu.
 Cílené testy a kontrola snímků v Linux/Xvfb prošly 24. října 2026;
-[průběh ověření](functional-tests.md#r-0261-explored-grid-2026-10-24) rozlišuje
+[průběh ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17628) rozlišuje
 renderování 2× od dosud neprovedené kontroly na fyzickém HiDPI displeji.
 
 ![Reference jemné přerušované mřížky na mapě; síť v šedé oblasti se podle zadání nepřebírá](graphics-assets/tabletop-map-grid-reference.png)
@@ -1778,14 +1778,14 @@ Regular 14. Rok nemá vlastní rámeček; od zlata jej odděluje jediná svislá
 kolonií a značky činností vykreslované přímo do mapy. Sdílený výchozí font
 pláten je Regular; velikost produkčních údajů v kolonii se touto změnou nemění.
 Přechody mezi obrazovkami, jejich zavření a herní hodnoty zůstávají stejné.
-Skutečné výsledky jsou vedené v [evidenci ověření](functional-tests.md#r-0267-shared-status-panel-2026-10-25).
+Skutečné výsledky jsou vedené v [evidenci ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17711).
 
 
 **Dohoda 24. října 2026, [R-0262](requirements/done/R-0262.md):** hlavní obrazovka
 s mapou má působit jako skutečně jednotná ručně kreslená a vybarvená obrazovka
 podle obou dodaných návrhů. Implementace hlavní obrazovky nyní sjednocuje
 papírové pozadí, oddělení panelů a Regular 14 na jejích tlačítkách; původní
-mapové a příkazové ilustrace zůstávají. [Cílená kontrola](functional-tests.md#r-0262-main-screen-paper-layout-2026-10-24)
+mapové a příkazové ilustrace zůstávají. [Cílená kontrola](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17639)
 ověřila anglické 1280×850 a české 1000×700 okno; předcommitový gate i dokumentační kontroly prošly.
 
 1. Horní ovládání, mapa, pravý informační panel a spodní stavový panel tvoří
@@ -1828,7 +1828,7 @@ Následuje záznam dosavadní implementace. Při převodu na dohodu z 24. říjn
 3. Implementace přidává kresbu k nativním skinům a jejich skutečným oblastem;
    původní vstup, rozsahy, ukládání hodnot a překlady zůstávají. CSS se
    vztahuje pouze na `.settings-controls`; jiné obrazovky nejsou převzaté
-   touto dohodou. Výsledky ověření patří do [funkční evidence](functional-tests.md).
+   touto dohodou. Výsledky ověření patří do [automatických reportů](functional-tests.md#kde-hledat-vysledky).
 
 ### Dřevěná tlačítka bez bočních zářezů
 
@@ -1840,7 +1840,7 @@ Následuje záznam dosavadní implementace. Při převodu na dohodu z 24. říjn
 [paleta](#vychozi-paleta) a [tloušťka tahu](#stejna-tloustka-car-na-obrazovce).
 
 
-**Dohoda 19. října 2026 — [R-0251](requirements/done/R-0251.md):** varianta „Mírné zvětšení“ používá text 18 px a odsazení nahoře 12, dole 14 a po stranách 24 logických px. Platí pro všechna standardní dřevěná tlačítka; dosavadní výjimky vlastních skinů zůstávají. Mezi tlačítky se rozestupy nemění. Implementaci a skutečné ověření rozlišuje [evidence](functional-tests.md#r-0251-button-spacing-2026-10-19).
+**Dohoda 19. října 2026 — [R-0251](requirements/done/R-0251.md):** varianta „Mírné zvětšení“ používá text 18 px a odsazení nahoře 12, dole 14 a po stranách 24 logických px. Platí pro všechna standardní dřevěná tlačítka; dosavadní výjimky vlastních skinů zůstávají. Mezi tlačítky se rozestupy nemění. Implementaci a skutečné ověření rozlišuje [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L10669).
 
 
 1. **Dohoda 18. října 2026, [R-0246](requirements/done/R-0246.md):** vybrána
@@ -1868,7 +1868,7 @@ Následuje záznam dosavadní implementace. Při převodu na dohodu z 24. říjn
    Jejich dosavadní grafika zůstává zachována. Ostatní kontroly, systémový
    výběr souboru, obsah dialogů a herní pravidla nejsou předmětem změny.
 6. Konkrétní přejímku a omezení uvádí
-   [evidence R-0246](functional-tests.md#r-0246-drevena-tlacitka-2026-10-18).
+   [evidence R-0246](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L10942).
    Dohoda ani přítomnost skinu samy neprokazují úspěšnou regresi či publikaci.
 
 ### Materiály a jejich význam
@@ -2113,7 +2113,7 @@ python3 -m unittest discover -s scripts/graphics -p 'test_*export.py'
 | Bez zdroje | `icon-steps.png` | Odkaz ani původ nenalezen. |
 
 7. Stav: nástroj, manifest a testy nástrojů jsou připravené. Skutečný export
-   a jeho výsledky patří do [funkční evidence](functional-tests.md); tento
+   a jeho výsledky patří do [automatických reportů](functional-tests.md#kde-hledat-vysledky); tento
    zápis je nedokládá.
 
 ### Co dnes provádí exportní skript
@@ -2233,7 +2233,7 @@ Všechny buňky dostanou souřadnicový klíč, i prázdné nebo pracovní. Dost
    a používá nový export stejného atlasu. Výplně, vlastní pobřežní křivky,
    tloušťka kontury a mřížka zůstávají stejné. Sdílené náhledy přebírají
    opravené dílky. Nejde o změnu herních pravidel. Skutečné výsledky a snímky
-   vede [funkční přejímka](functional-tests.md#r-0330-coast-joins-2026-10-28).
+   vede [funkční přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6667).
 5. Srovnání níže používá skutečné 45px výřezy původního a upraveného
    atlasu, otočené o 180°, přebarvené jako travnaté pobřeží a zvětšené 4×.
    Mřížka přebírá barvu, tah, přerušení a drobné prohnutí z rendereru.
@@ -2392,7 +2392,7 @@ Ostatní buňky zůstávají přístupné pouze svým souřadnicovým klíčem. 
 
 [AbstractPanelConstruction](../akropia-game/src/main/java/org/akropia/gui/screen/colony/AbstractPanelConstruction.java) dostane typ stavby, požádá o obrázek a vykreslí jej v původní velikosti. Tento konkrétní spotřebitel při chybějícím obrázku vyvolá chybu. [PanelConstructionBasic](../akropia-game/src/main/java/org/akropia/gui/screen/colony/PanelConstructionBasic.java) umisťuje stavbu na `(15,0)` do samostatného rámu, [PanelConstructionSimple](https://github.com/jajir/microcol/blob/75a75a4e/microcol-game/src/main/java/org/microcol/gui/screen/colony/PanelConstructionSimple.java) na `(0,0)` bez něj.
 
-Karta stavby není jediná bitmapa: rám přidává CSS, samotnou stavbu canvas, pracovníky a produkci další kreslení/UI. Aktualizace R-0025 z 14. října 2026: [QueueDialog](../akropia-game/src/main/java/org/akropia/gui/screen/colony/buildingqueue/QueueDialog.java) používá textové seznamy s cenami a důvody nedostupnosti; původní přetahovací panely s obrázkem kolonisty byly odstraněny. Viditelná karta tesaře zachovává atlas i pracovní místa a přidává tlačítko stavění a stav projektu. Existující rastry se nemění. [Cílené ověření](functional-tests.md#construction-ui-implementation-2026-10-14) zahrnuje anglický/český dialog i skutečný stav čekání na nástroje.
+Karta stavby není jediná bitmapa: rám přidává CSS, samotnou stavbu canvas, pracovníky a produkci další kreslení/UI. Aktualizace R-0025 z 14. října 2026: [QueueDialog](../akropia-game/src/main/java/org/akropia/gui/screen/colony/buildingqueue/QueueDialog.java) používá textové seznamy s cenami a důvody nedostupnosti; původní přetahovací panely s obrázkem kolonisty byly odstraněny. Viditelná karta tesaře zachovává atlas i pracovní místa a přidává tlačítko stavění a stav projektu. Existující rastry se nemění. [Cílené ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12567) zahrnuje anglický/český dialog i skutečný stav čekání na nástroje.
 
 ## Atlas tlačítek
 
@@ -2592,7 +2592,7 @@ Existující [ImageCacheTest](../akropia-game/src/test/java/org/akropia/gui/Imag
 2. Cílené TC22/TC_04 ověřilo obrázek typu i obou směrů instance; osm TC31
    ověřilo skutečné ovládání vozu a zásoby. Snímek `wagon-colony.png`
    potvrzuje rozpoznatelný vůz vedle lodi. Úplnou regresi a publikaci vede
-   [testová evidence](functional-tests.md#wagon-unloading-implementation-2026-10-13).
+   [testová evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12430).
 
 ### Zobrazení zbrojního řetězce (R-0079)
 
@@ -2601,7 +2601,7 @@ kovozpracujících staveb `(1,3)`, `(2,3)` a `(3,3)`. Doplněné aliasy opravuj�
 pád při otevření kolonie s těmito budovami. Vlastní vojenská kresba zůstává
 výtvarným omezením; název a ikona produkovaných mušket rozlišují funkci.
 Rastrové podklady se nemění; hráčské ověření vede
-[evidence R-0079](functional-tests.md#r-0079-industrial-production-2026-10-16).
+[evidence R-0079](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L14744).
 
 ### Zobrazení opevnění — R-0082, 2026-10-16
 
@@ -2637,7 +2637,7 @@ Reprodukce exportu: zkopírovat SVG do dočasného souboru, nastavit kořenový
 720 × 480 zdrojových pixelů), potom použít
 `python3 scripts/graphics/with-fonts.py rsvg-convert -o akropia-game/src/main/resources/images/background.png <dočasné.svg>`.
 Nespouštět celý historický `images.groovy` kvůli jedinému atlasu. Stav ověření
-patří do [funkční evidence](functional-tests.md), nikoli do tohoto popisu barev.
+patří do [automatických reportů](functional-tests.md#kde-hledat-vysledky), nikoli do tohoto popisu barev.
 
 ### Úvodní menu — sjednocení palety R-0266
 
@@ -2655,11 +2655,11 @@ kořen dočasné kopie má tento `viewBox`, `preserveAspectRatio="none"` a rozm�
 odpovídajícím výřezům `(0,65,65,90)` a `(0,555,48,75)` v těchto výsledných
 pixelech. U zdrojů se nemění souřadnice kresby. TC_83 TC_01 kontroluje shodu
 barev uvnitř i vně ilustrace při dvou velikostech skutečného okna a zachovává
-ověření tlačítek a návratu z nastavení. Výsledky patří do funkční evidence.
+ověření tlačítek a návratu z nastavení. Výsledky jsou v automatických reportech.
 
 ## Obrazová nápověda terénů a bonusů
 
-[R-0269](requirements/done/R-0269.md) přidává do Colonizopedie tabulky terénů a zvláštních zdrojů. Používají existující herní dlaždice, les a stejné barevné značky jako mapa; názvy rozlišují terény se sdílenou grafikou. Text zachovává Playpen Sans Regular, zalamuje se v tabulce a obsah lze rolovat. Číselné vlastnosti a přípustné terény čte nápověda přímo z modelu. Výsledky ověření vede [funkční evidence](functional-tests.md#r-0269-illustrated-terrain-help-2026-10-25).
+[R-0269](requirements/done/R-0269.md) přidává do Colonizopedie tabulky terénů a zvláštních zdrojů. Používají existující herní dlaždice, les a stejné barevné značky jako mapa; názvy rozlišují terény se sdílenou grafikou. Text zachovává Playpen Sans Regular, zalamuje se v tabulce a obsah lze rolovat. Číselné vlastnosti a přípustné terény čte nápověda přímo z modelu. Výsledky ověření vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17826).
 
 
 ## Kontextové nabídky — R-0271
@@ -2680,7 +2680,7 @@ ověření tlačítek a návratu z nastavení. Výsledky patří do funkční ev
 3. JavaFX nadále vlastní rozvržení, polohu u okraje obrazovky, klávesovou navigaci,
    potvrzení a zavření. Původní rozsah vlastní [R-0271](requirements/done/R-0271.md),
    vybraný kreslený obrys [R-0276](requirements/done/R-0276.md). Skutečné výsledky
-   patří do [funkční evidence](functional-tests.md#r-0276-single-stroke-menu-selection-2026-10-25).
+   patří do [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18209).
 
 4. [R-0279](requirements/done/R-0279.md) zpřesňuje nabídku jednotky podle
    [vybraného kompaktního náhledu](graphics-assets/context-menus-2026-10-25/compact-menu-proposal.png):
@@ -2689,7 +2689,7 @@ ověření tlačítek a návratu z nastavení. Výsledky patří do funkční ev
    vysvětlení nedostupnosti, rámečky kláves a kreslený fokus zůstávají.
    Podnabídka výběru jednotky patří pod dělicí čáru mezi ovladatelné položky.
    Náhled je návrhová předloha; ověřené snímky patří do
-   [funkční evidence](functional-tests.md#r-0279-compact-unit-menu-2026-10-25).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18285).
 
 ## Návrhy horní lišty — R-0273
 
@@ -2708,14 +2708,14 @@ rsvg-convert -o akropia-game/src/main/resources/images/game-toolbar.png akropia-
 rsvg-convert -o akropia-game/src/main/resources/images/game-toolbar-frame.png akropia-game/src/graphics/game-toolbar-frame.svg
 ```
 
-5. Přejímka 07B a snímky skutečného UI patří do [funkční evidence](functional-tests.md#r-0273-toolbar-07b-2026-10-25); samotný export není důkazem přijetí ani publikace.
+5. Přejímka 07B a snímky skutečného UI patří do [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18183); samotný export není důkazem přijetí ani publikace.
 
 ## Vodorovná horní lišta — R-0278
 
 1. Dne 25. října 2026 uživatel vybral [první zobrazený návrh](graphics-assets/top-menu-2026-10-25/toolbar-horizontal-proposal.png): ikona vlevo a název vedle ní. Jde o výtvarný návrh, nikoli snímek běžící hry. [R-0278](requirements/done/R-0278.md) navazuje na 07B z R-0273; motivy ikon, jejich pořadí, sezónní barvy a Playpen Sans 14 Regular zůstávají.
 2. Podle uživatelova porovnání skutečné hry s návrhem z 25. října 2026 jsou linky zesílené a rozestupy menší. Ikony mají 32 × 32 logických px, zdrojový tah 2,4 jednotky (1,6 logického px). Názvy zůstávají vedle ikon; mezera mezi ikonou a textem i mezi tlačítky je 3 px. Užší okno zalamuje celá tlačítka. Výběr kolonií zachovává oddělenou šipku s menším odsazením.
 3. [Rámeček SVG](../akropia-game/src/graphics/game-toolbar-frame.svg) má souřadnice 96 × 48, tah 2 px, nestejné rohy a lehce zvlněné hrany. Oba rastry se exportují ve dvojnásobném rozlišení: atlas 1152 × 192 px s buňkami 96 px a rámeček 192 × 96 px. Dvanáctipixelový řez rámečku se zobrazuje v šířce šesti logických px. Zaměření klávesnicí zachovává kreslený rámeček a označuje název podtržením i výplní.
-4. Ověření EN/CZ rozložení, klávesnice, nabídky kolonií a skutečné snímky vede [funkční evidence](functional-tests.md#r-0278-horizontal-toolbar-2026-10-25). Úprava provedení sama není důkazem přijetí ani publikace.
+4. Ověření EN/CZ rozložení, klávesnice, nabídky kolonií a skutečné snímky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18252). Úprava provedení sama není důkazem přijetí ani publikace.
 
 Aktuální export (nahrazuje jednonásobný export R-0273):
 
@@ -2726,7 +2726,7 @@ rsvg-convert --zoom 2 -o akropia-game/src/main/resources/images/game-toolbar-fra
 
 ## Titulkový pruh macOS — 2026-10-25
 
-[R-0281](requirements/done/R-0281.md) připravuje sjednocení systémového titulku hlavního okna s papírovou barvou `#FFF9EC`. Zachovává systémový název, ovládací tlačítka a změnu velikosti okna. Jde o titulek okna, nikoli horní lištu nabídek celého macOS. Kontrola na odemčeném Macu dne 27. října 2026 neprošla: uživatel potvrdil jinou barvu titulku. Nastavení scény a stylu JavaFX samo o sobě požadovaný vzhled nedokazuje; R-0281 byl na pokyn uživatele 2. listopadu 2026 zrušen a přesunut do `done/`; nejde o potvrzení úspěšné vizuální přejímky. Viz [aktuální funkční evidence](functional-tests.md#requirement-closure-2026-10-27).
+[R-0281](requirements/done/R-0281.md) připravuje sjednocení systémového titulku hlavního okna s papírovou barvou `#FFF9EC`. Zachovává systémový název, ovládací tlačítka a změnu velikosti okna. Jde o titulek okna, nikoli horní lištu nabídek celého macOS. Kontrola na odemčeném Macu dne 27. října 2026 neprošla: uživatel potvrdil jinou barvu titulku. Nastavení scény a stylu JavaFX samo o sobě požadovaný vzhled nedokazuje; R-0281 byl na pokyn uživatele 2. listopadu 2026 zrušen a přesunut do `done/`; nejde o potvrzení úspěšné vizuální přejímky. Viz [aktuální funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7584).
 
 ## Kompaktní kolonie a počet domků — R-0280
 
@@ -2740,7 +2740,7 @@ kreslený tvar A má nově černou čáru `#000000` o šířce 2 logické px, v�
 tečky. Mírné zesílení z 1,6 px a změna tmavě šedé na černou navazují na
 schválené vlny. Geometrie, rozmístění a mizení po objevení se nemění.
 Změna je implementovaná bez spuštění testů podle uživatelova pokynu;
-[evidence](functional-tests.md#r-0306-black-question-marks-2026-10-27)
+[evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7749)
 neprohlašuje ověření hry ani publikace.
 
 
@@ -2749,7 +2749,7 @@ neprohlašuje ověření hry ani publikace.
 3. Implementaci a přejímku sleduje [R-0282](requirements/done/R-0282.md); tato změna nepřidává uložená data ani nové herní pravidlo.
 ## Jednořádkové horní menu — 2026-10-25
 
-[R-0283](requirements/done/R-0283.md) mění dohodu o zalamování herního menu: při nedostatku místa se všechny názvy současně skryjí a po rozšíření zase zobrazí. Ikony, rámečky, mezery i šipka kolonií zůstávají. Rozhoduje skutečná šířka přeložených názvů a dostupných akcí. Nejmenší šířka okna pojme celý řádek ikon. Implementace je místně ověřená; výsledky a snímky vede [funkční evidence](functional-tests.md#r-0283-one-row-toolbar-2026-10-25).
+[R-0283](requirements/done/R-0283.md) mění dohodu o zalamování herního menu: při nedostatku místa se všechny názvy současně skryjí a po rozšíření zase zobrazí. Ikony, rámečky, mezery i šipka kolonií zůstávají. Rozhoduje skutečná šířka přeložených názvů a dostupných akcí. Nejmenší šířka okna pojme celý řádek ikon. Implementace je místně ověřená; výsledky a snímky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18313).
 
 ## Vybraná podoba kolonie — 2026-10-25
 
@@ -2760,7 +2760,7 @@ Zdroj runtime atlasu je [`colonies.svg`](../akropia-game/src/graphics/colonies.s
 
 ## Vybrané jednotky — 25. října 2026
 
-1. Uživatel vybral **09 — Lehký pohyb** z [deseti návrhů](graphics-unit-proposals.md) a požádal o implementaci se zřetelnou, nepříliš tenkou linkou; [R-0285](requirements/done/R-0285.md). Implementace prošla lokální přejímkou; [výsledky a snímek ze hry](functional-tests.md#r-0285-walking-unit-artwork-2026-10-25) rozlišují přijatou změnu od samostatně ověřovaného vydání.
+1. Uživatel vybral **09 — Lehký pohyb** z [deseti návrhů](graphics-unit-proposals.md) a požádal o implementaci se zřetelnou, nepříliš tenkou linkou; [R-0285](requirements/done/R-0285.md). Implementace prošla lokální přejímkou; [výsledky a snímek ze hry](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18386) rozlišují přijatou změnu od samostatně ověřovaného vydání.
 2. Sada rozlišuje 35 typů, čtyři stavy výbavy kolonisty a poškozené dělo. Výbava podle modelu přebíjí profesní obrázek; po odebrání výbavy se vrací profese. Rekvizita profese nedává jednotce výbavu ani novou schopnost. Národní/action značka se kreslí samostatně a výběr ani pravidla se nemění.
 3. Historický zdroj (nahrazený [řeckou vektorovou sadou](#recke-jednotky-prvni-navrh-1-listopadu-2026)) [units-walking-source.png](../akropia-game/src/graphics/units-walking-source.png) je průhledný rastr odvozený ImageGenem z vybraného listu; [zadání úprav](../akropia-game/src/graphics/units-walking-prompts.json) je zachované. Tehdejší `units.svg` skládal jeho výřezy do atlasu 360 × 225 px, osm sloupců a pět řad v pořadí U01–U35, E01–E05. Jde o rastrové podklady a editovatelnou kompozici, nikoli o vektorové kontury.
 4. Každá 45px buňka má průhledný okraj a obrázek se vejde do 41px prostoru. Výraznější tmavý tah se posuzuje v konečné mapové velikosti, s cílem přibližně 2 px. Obrázek už nepotřebuje starý posun o 2/4 px; mapa jej kotví přímo na začátek políčka. Sdílený poskytovatel vybírá obrázky také pro Evropu, kolonii, boj a nápovědu.
@@ -2771,13 +2771,13 @@ Zdroj runtime atlasu je [`colonies.svg`](../akropia-game/src/graphics/colonies.s
 
 1. Uživatel schválil druhý návrh: tenké, mírně nepravidelné linky se stejným optickým tahem a barvou jako obrysy tlačítek. Silnější první návrh se nepoužije. Oddělují horní menu, pravý panel a spodní stavový řádek včetně jeho tří polí.
 2. [R-0286](requirements/done/R-0286.md) používá existující `game-toolbar-frame.png`: stejný výřez 12 px a cílovou šířku okraje 6 logických px jako tlačítka. Tento pás obsahuje přibližně 2px inkoustovou linku; šířka pásu není tloušťka tahu. Zobrazuje se pouze potřebná hrana, původní rovná čára je průhledná. Obrázek ani tlačítka se nemění.
-3. Styl je omezen na hlavní obrazovku. Skutečné snímky, vybrané scénáře a stav přejímky vede [funkční evidence](functional-tests.md#r-0286-main-screen-separators-2026-10-25).
+3. Styl je omezen na hlavní obrazovku. Skutečné snímky, vybrané scénáře a stav přejímky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18397).
 
 
 ## Mapa bez mezery u linek — 2026-10-25
 
 1. [R-0288](requirements/done/R-0288.md) navazuje na schválené linky R-0286: mapa má dosahovat přímo k jejich inkoustu, bez světlého pásku pod menu, vedle pravého panelu a nad stavovým řádkem. Zachovává se stejný obrázek, měřítko, barva i ruční tvar.
-2. Pouze tyto tři hrany překrývají průhledný vnější okraj rámečku pomocí záporného odsazení obrázku. Vnitřní oddělovače stavových údajů ani tlačítka se nemění. Skutečné výsledky a snímky vede [funkční evidence](functional-tests.md#r-0288-map-separator-seams-2026-10-25).
+2. Pouze tyto tři hrany překrývají průhledný vnější okraj rámečku pomocí záporného odsazení obrázku. Vnitřní oddělovače stavových údajů ani tlačítka se nemění. Skutečné výsledky a snímky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18418).
 
 ## Říční koridory — 2026-10-26
 
@@ -2791,20 +2791,20 @@ Zdroj runtime atlasu je [`colonies.svg`](../akropia-game/src/graphics/colonies.s
 3. Pixelové a hráčské ověření mostku, toku a pokračování hry patří do TC-90;
    [skutečný snímek z Dockeru](graphics-assets/rivers-2026-10-26/implemented-map.png)
    ukazuje příčný mostek a oddělenou značku stříbra. Výsledky eviduje
-   [funkční přejímka](functional-tests.md#r-0290-river-corridors-2026-10-26).
+   [funkční přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7908).
 
 ## Ručně kreslené otazníky — návrhy 26. října 2026
 
 1. Podnět: na uživatelském screenshotu má současný textový otazník slabší a světlejší stopu než kresby mapy. [R-0296](requirements/done/R-0296.md) zachycuje návrhy a následně vybranou implementaci A; [R-0282](requirements/done/R-0282.md) nadále určuje rozmístění a mizení.
 2. Návrhy používají vlastní křivku, kulaté konce, krátkou nepravidelnou tečku a barvu terénních kontur `#292824`. Čára **1,6 px** odpovídá [sjednocené síle kontur](#sjednocena-sila-kontur-mapy-26-rijna-2026). Výška kresby kolem **20–22 px** nahrazuje přibližně 11 px inkoustové výšky původního textového znaku; nejde o změnu typografického pravidla Playpen Sans 14.
-3. **Vybráno A — Oblý tah:** uživatel 26. října 2026 zvolil kompaktní oblouk a zadal jeho implementaci. **B — Lehký náklon** a **C — Rychlá skica** zůstávají nevybranými alternativami. A nahrazuje textový otazník původní R-0282; stav skutečné přejímky vede [funkční evidence](functional-tests.md#r-0296-hand-drawn-question-marks-2026-10-26).
+3. **Vybráno A — Oblý tah:** uživatel 26. října 2026 zvolil kompaktní oblouk a zadal jeho implementaci. **B — Lehký náklon** a **C — Rychlá skica** zůstávají nevybranými alternativami. A nahrazuje textový otazník původní R-0282; stav skutečné přejímky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18439).
 
 ![Současný otazník a tři kreslené návrhy: detail čtyřikrát zvětšený a schematický výřez mapy](graphics-assets/question-marks-2026-10-26/comparison.png)
 
 4. Horní řada porovnává kresbu při 4× zvětšení. Spodní řada používá 45 px na políčko a stejné pozice otazníků; skutečné kresby kopců a trávy jsou převzaté z herního atlasu. Jde o schéma pro porovnání, nikoli screenshot implementace. Při zmenšení celé stránky se zmenší i náhled; nativní měřítko je v otevřeném PNG při 100 %.
 5. Editovatelné zdroje: [porovnání SVG](graphics-assets/question-marks-2026-10-26/comparison.svg), [A](graphics-assets/question-marks-2026-10-26/variant-a.svg), [B](graphics-assets/question-marks-2026-10-26/variant-b.svg), [C](graphics-assets/question-marks-2026-10-26/variant-c.svg). PNG vzniklo pomocí `rsvg-convert`. Implementace zachovává četnost přibližně 4 %, stálou polohu i vybraný tvar a trvalé zmizení otazníku po objevení políčka.
 
-6. [Skutečný snímek ze hry](graphics-assets/question-marks-2026-10-26/implemented-map.png) zachycuje variantu A po zapojení do vykreslování. Varianta A prošla cílenými testy i povinnou lokální přejímkou; přesné výsledky a její rozsah vede [funkční evidence](functional-tests.md#r-0296-hand-drawn-question-marks-2026-10-26).
+6. [Skutečný snímek ze hry](graphics-assets/question-marks-2026-10-26/implemented-map.png) zachycuje variantu A po zapojení do vykreslování. Varianta A prošla cílenými testy i povinnou lokální přejímkou; přesné výsledky a její rozsah vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18439).
 
 ## Opening menu R-0297
 
@@ -2815,13 +2815,13 @@ Levý okraj, výška, mezery, písmo a rámeček zůstávají společné. Při z
 jazyka se šířky přepočítají; širší okno krátká tlačítka neroztahuje. Pokud
 se celý název nevejde, zachovává se režim samotné ikony s tooltipem a
 přístupným názvem; po rozšíření se text obnoví. Stav ověření vede
-[funkční evidence](functional-tests.md#r-0308-opening-menu-content-width-2026-10-27).
+[funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7703).
 
 
 1. **Dohoda 26. října 2026:** uživatel vybral [návrh s jedním sloupcem vlevo](graphics-assets/opening-menu-2026-10-26/approved-proposal.png), nikoli dřívější dva sloupce. Pod názvem Akropia jsou dvě krátké ručně kreslené vlnky. Obrázek je výtvarný návrh, nikoli snímek běžící hry; spodní vzorník ikon není další herní lišta.
 2. [R-0297](requirements/done/R-0297.md) přebírá přímo `game-toolbar-frame.png` a společný `ToolbarControls.css`. Menu a herní lišta mají stejné odsazení, ikony 32 × 32 a Playpen Sans Regular 14; tlačítka menu nejsou vyšší. Sloupec má výchozí šířku 300 px, mezery 8 px a levý okraj 80 px i v širším okně. Pozadí, animace a dostupnost původních akcí zůstávají.
 3. Nové ikony vlastní [menu-icons.svg](../akropia-game/src/graphics/menu-icons.svg), osm buněk 48 × 48, tah 2,4 jednotky a stejný inkoust/olivový akcent jako herní lišta. Export `rsvg-convert -w 768 -h 96 -o akropia-game/src/main/resources/images/menu-icons.png akropia-game/src/graphics/menu-icons.svg` se přes existující obrazovou cache řeže po 96 px a zobrazuje po 32 px. [menu-title-waves.svg](../akropia-game/src/graphics/menu-title-waves.svg) se exportuje přímo na 120 × 18 příkazem `rsvg-convert -o akropia-game/src/main/resources/images/menu-title-waves.png akropia-game/src/graphics/menu-title-waves.svg`.
-4. Text tlačítka se zobrazí jen při dostatku místa vedle ikony. Jinak se skryje celý; nezalamuje se ani nezkracuje výpustkou. Přístupný název a tooltip zůstávají. Skutečné testy a snímky vlastní [funkční evidence](functional-tests.md#r-0297-opening-menu-2026-10-26).
+4. Text tlačítka se zobrazí jen při dostatku místa vedle ikony. Jinak se skryje celý; nezalamuje se ani nezkracuje výpustkou. Přístupný název a tooltip zůstávají. Skutečné testy a snímky vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18450).
 
 ## Rám herních obrazovek — 2026-10-27
 
@@ -2832,7 +2832,7 @@ přístupným názvem; po rozšíření se text obnoví. Stav ověření vede
 2. Přehledy používají běžné rozložení a posouvání bez absolutních posunů.
    Kolonie a Evropa zachovávají své ilustrace uvnitř prostřední plochy.
    [UX pravidla](ux.md#jednotny-ram-hernich-obrazovek-2026-10-27) popisují
-   navigaci; [evidence](functional-tests.md#r-0307-in-game-screen-frame-2026-10-27)
+   navigaci; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18581)
    odlišuje implementaci od ověřených výsledků.
 
 3. Snímky skutečné hry z cíleného Docker/Xvfb ověření, 27. října 2026:
@@ -2869,7 +2869,7 @@ přístupným názvem; po rozšíření se text obnoví. Stav ověření vede
    rsvg-convert -w 4224 -h 96 -o akropia-game/src/main/resources/images/action-icons.png akropia-game/src/graphics/action-icons.svg
    ```
 
-5. [Funkční evidence](functional-tests.md#r-0316-shared-paper-buttons-and-action-icons-2026-10-27)
+5. [Funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19004)
    odlišuje implementaci od skutečného ověření. Historické snímky zůstávají
    záznamem tehdejšího stavu, nikoli výjimkou z tohoto pravidla.
 6. Snímky skutečné hry z úspěšného cíleného Docker/Xvfb běhu:
@@ -2893,7 +2893,7 @@ přístupným názvem; po rozšíření se text obnoví. Stav ověření vede
    existenci úkolu. Rybář používá malý člun jako zobrazení místního rybolovu, nikoli
    samostatně ovladatelnou loď či další herní jednotku.
 4. Vizuální kontrola exportu i skutečného herního zobrazení, rozlišitelnost
-   a úplná [lokální přejímka](functional-tests.md#r-0402r-0403r-0405-local-acceptance-2026-11-03)
+   a úplná [lokální přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19701)
    jsou dokončené (2026-11-03).
 
 ## Papírové pole názvu obchodní trasy — 2026-11-08
@@ -2904,7 +2904,7 @@ přístupným názvem; po rozšíření se text obnoví. Stav ověření vede
    `.paper-input` v `ToolbarControls.css`. Seznam souborů používá podtržení
    kreslené vektorovou geometrií CSS, koše bez rámečků a papírové pozadí.
    [Pravidla a vzhled](save-load-navigation.md#rucne-kreslene-ovladani-souboru-11-listopadu-2026)
-   a [ověření](functional-tests.md#save-browser-paper-controls-2026-11-11).
+   a [ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5331).
 
 ### Společné radiobuttony v celé hře — 2026-11-10
 
@@ -2915,14 +2915,14 @@ přístupným názvem; po rozšíření se text obnoví. Stav ověření vede
 2. Obrazovky nepřidávají vlastní varianty stylu. Nativní ovládání klávesnicí,
    výlučný výběr, fokus a odezva na stav zůstávají zachované. Rozšíření se
    týká radiobuttonů; původní dohoda o ostatních prvcích Nastavení se nemění.
-3. Přejímku dokládá [funkční evidence](functional-tests.md#r-0450-shared-radio-buttons-2026-11-10).
+3. Přejímku dokládá [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20602).
 
 ## Mlha v plánovači tras — 10. listopadu 2026
 
 1. Plánovač používá pro neobjevená pole i navazující zaoblené okraje jednolitou tmavě šedou `#464647`, shodnou s pozadím nad mapou podle dodané reference. Běžná mapa zachovává své šedobéžové pozadí.
 2. Otazníky používají společný výběr podle souřadnic a stejnou kresbu černým perem o šířce 2 logické pixely. Přepnutí přes Trade routes a návrat přes Back to map tak zachovává orientační body; průzkum ani herní stav se nemění.
 3. Okraje dál vycházejí z vektorového `background.svg` a opakovatelného exportu skupiny `terrain-fog` v grafickém manifestu. Plánovač mění pouze barvu exportované masky, zachovává průhlednost a obrysy. Nevzniká nový rastrový zdroj.
-4. Ověření UC-029/030 vede [funkční evidence](functional-tests.md#planner-fog-2026-11-10); popis implementace sám není potvrzením přejímky.
+4. Ověření UC-029/030 vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20626); popis implementace sám není potvrzením přejímky.
 
 ![Ověřený plánovač se sjednocenou mlhou a otazníky](graphics-assets/planner-fog-2026-11-10/planner-fog.png)
 
@@ -2944,13 +2944,13 @@ přístupným názvem; po rozšíření se text obnoví. Stav ověření vede
 
 3. Behavior and positioning follow [modal UX](ux.md#tlacitka-modalnich-oken-14-listopadu-2026).
    Displayed-result verification is recorded with the
-   [functional evidence](functional-tests.md#modal-actions-2026-11-14).
+   [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L4091).
 
 ## Ikony nákladu obchodní trasy — 16. listopadu 2026
 
 1. Uživatel vybral variantu 5B: jednoduchý povoz a širší oblouková šipka dovnitř pro nakládání, po zrcadlení schváleném 17. listopadu 2026 zleva dole doprava nahoru pro vykládání. [Vektorový zdroj](../akropia-game/src/graphics/trade-route-cargo-icons.svg) obsahuje pouze editovatelné cesty, černou linku a ploché okrové/olivové výplně, bez bitmap, stínování a textur.
 2. Dvě buňky 48 × 48 jednotek mají linku 3 jednotky; ButtonIcon je zobrazuje ve společné velikosti 32 × 32 logických px, tedy s linkou 2 px. Manifest exportuje atlas 192 × 96: `python3 scripts/graphics/export-graphics.py trade-route-cargo --install`; opakovatelnost ověří `--check`.
-3. [UX kontrakt](ux.md#trade-route-direct-editing) určuje velikost tabulky a dostupnost při menší šířce. Kontrolu skutečného zobrazení a testy zaznamenává [evidence](functional-tests.md#trade-route-direct-editing-2026-11-16).
+3. [UX kontrakt](ux.md#trade-route-direct-editing) určuje velikost tabulky a dostupnost při menší šířce. Kontrolu skutečného zobrazení a testy zaznamenává [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21269).
 
 ## Barva jezer — 5. prosince 2026
 

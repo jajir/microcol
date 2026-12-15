@@ -43,7 +43,7 @@ Nezávislost. Volba je součástí uložené partie a během hraní se nemění.
    partie tento stav zachová.
 
 Implementace a přejímka: změna je rozpracovaná; ověření bude zaznamenáno ve
-[funkční evidenci](functional-tests.md#free-play-objectives-2026-11-16).
+[funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21190).
 
 
 
@@ -72,7 +72,7 @@ Implementace a přejímka: změna je rozpracovaná; ověření bude zaznamenáno
 6. Řádek **Národ** je viditelný jen při zapnutém runtime **developer mode**
    v Nastavení; jinak je hráčem Korint. Připravené scénáře s pevně určeným
    národem jej nadále nepovolují měnit. Vysvětlující řádek pod národem je odstraněn.
-7. Ověření a rozsah přejímky uvádí [funkční evidence](functional-tests.md#new-game-gallery-2026-12-05).
+7. Ověření a rozsah přejímky uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L22155).
 
 ## Editor map
 
@@ -98,7 +98,7 @@ Implementace a přejímka: změna je rozpracovaná; ověření bude zaznamenáno
 3. Samotná volba nástroje návrh nemění. Model odmítne nepovolenou kombinaci
    bez částečných změn a panel vypíše důvod. Odchod dál chrání neuložený návrh.
    Jde o implementované ovládání, nikoli hráčskou studii; skutečné výsledky
-   ověření vlastní [funkční evidence](functional-tests.md#map-editor-controls-2026-11-18).
+   ověření vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21405).
 
 ### Implementační volby editoru (R-0435, 9. listopadu 2026, místní přejímka dokončená)
 
@@ -129,7 +129,7 @@ horním rohu. Jde o datové diagramy, nikoli snímky herní grafiky.
 mapy. Řeka nesmí vést přes kopce ani hory nebo sousedit s vodou, a to ani
 rohem. Jezera jsou oddělená od oceánu souvislou pevninou. Oprava platí pro nově
 zahájené hry; uložené rozehrané pozice se nepřepisují. Ověření je vedené v
-[testové evidenci](functional-tests.md#r-0302-bundled-map-geography-2026-10-26).
+[testové evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18567).
 
 Výjimka z 27. října 2026: [R-0313](requirements/done/R-0313.md) prodlužuje velkou
 řeku Původního světa z (24, 13) na pobřežní (25, 13), aby bylo možné posuzovat

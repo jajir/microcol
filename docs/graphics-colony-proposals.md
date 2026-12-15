@@ -74,7 +74,7 @@
 ## Podklady a ověření
 
 1. [Původní screenshot](graphics-assets/colony-2026-10-25/reference-game.png) je společný podklad; `NN-map.svg` a `comparison.svg` jej odkazují relativně. SVG kompozice jsou dokumentační podklady. Export lze zopakovat například `python3 scripts/graphics/with-fonts.py rsvg-convert -o docs/graphics-assets/colony-2026-10-25/01-map.png docs/graphics-assets/colony-2026-10-25/01-map.svg`.
-2. Dokončená dokumentační kontrola se zaznamenává do [publikační evidence](publishing.md#colony-marker-proposals-2026-10-25). Tyto náhledy neověřují herní interakce ani publikaci nové distribuce. Skutečné vykreslení, vlajky, viditelnost a hráčské scénáře sleduje samostatná [funkční evidence](functional-tests.md#r-0280-colony-markers-2026-10-25).
+2. Dokončená dokumentační kontrola se zaznamenává do [publikační evidence](publishing.md#colony-marker-proposals-2026-10-25). Tyto náhledy neověřují herní interakce ani publikaci nové distribuce. Skutečné vykreslení, vlajky, viditelnost a hráčské scénáře sleduje samostatná [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18345).
 
 ## Výběr pro hru — 2026-10-25
 
@@ -82,6 +82,6 @@ Pro implementaci byla vybrána **B — Do hloubky**, tedy motiv na tabulce `grow
 
 ## Implementace v herní mapě — 2026-10-25
 
-Následující snímek pochází ze spuštěné hry v Docker/Xvfb, scénář TC189/F222. Sloupce mají 1, 4 a 8 obyvatel; řádky A–D ukazují žádné opevnění, palisádu, fort a fortress. Krátká jména patří jen testovací mapě. Národní vlajky, počet domků, výběr a otevírání kolonií používají skutečný herní stav. [Výsledky kontrol](functional-tests.md#r-0280-colony-markers-2026-10-25).
+Následující snímek pochází ze spuštěné hry v Docker/Xvfb, scénář TC189/F222. Sloupce mají 1, 4 a 8 obyvatel; řádky A–D ukazují žádné opevnění, palisádu, fort a fortress. Krátká jména patří jen testovací mapě. Národní vlajky, počet domků, výběr a otevírání kolonií používají skutečný herní stav. [Výsledky kontrol](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18345).
 
 ![Varianta B ve skutečné herní mapě](graphics-assets/colony-2026-10-25/implemented-game.png)

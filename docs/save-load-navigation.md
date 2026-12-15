@@ -9,7 +9,7 @@
    Pokračovat používá uloženou cestu poslední úspěšné pozice.
 3. Existující soubory se nemažou ani nepřejmenovávají. Historické požadavky
    a výsledky testů zůstávají historickým dokladem dřívějšího chování.
-   Ověření a stav přejímky uvádí [funkční evidence](functional-tests.md#removal-of-obsolete-recovery-slots-2026-12-05).
+   Ověření a stav přejímky uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L22121).
 
 ## Partie bez kampaní a misí — 26. listopadu 2026
 
@@ -42,26 +42,26 @@
    souboru jeho uložený obrázek nepřepisuje. Chybějící nebo vadný náhled
    zachovává dosavadní textové vysvětlení a možnost načíst platnou hru.
 4. Načíst, přepsat, smazat a zrušit zachovávají existující potvrzení a ochrany.
-   [Evidence](functional-tests.md#visual-mitigations-2026-11-21) rozlišuje
+   [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L2176) rozlišuje
    implementaci od dokončeného místního ověření.
 
 ## Otevření ukládání klávesovou zkratkou — 13. listopadu 2026
 
 1. ⌘S na macOS a Ctrl+S na ostatních platformách nejprve dokončí zpracování klávesy a potom otevřou ukládací stránku. Naplánované a probíhající otevření mají společnou ochranu proti duplicitním požadavkům; před otevřením se znovu ověří dostupnost hry.
 2. Potvrzené přepsání vrací mapu po jediném potvrzení, s názvem bez přípony ve stavovém řádku. Nový samostatný stisk zkratky po dokončení může otevřít další uložení. TC191/17 pokrývá zkratku, opakovaný stisk během prohlížení, dvojklik, přepsání a další uložení.
-3. Opětovné otevření hlášené uživatelem na macOS nebylo nativně reprodukováno. Změna odstraňuje vnoření ukládací smyčky do obsluhy stisku; nepředstavuje doklad zachycené duplicitní nativní události. [Výsledky ověření](functional-tests.md#save-shortcut-return-2026-11-13).
+3. Opětovné otevření hlášené uživatelem na macOS nebylo nativně reprodukováno. Změna odstraňuje vnoření ukládací smyčky do obsluhy stisku; nepředstavuje doklad zachycené duplicitní nativní události. [Výsledky ověření](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L4956).
 
 ## Návrat po potvrzeném přepsání — 13. listopadu 2026
 
 1. Po dvojkliku na existující soubor a potvrzení přepsání se po úspěšném zápisu zavře potvrzovací dialog i ukládací stránka. Hráč pokračuje ve hře a stavový řádek oznámí například „Hra byla uložena jako ‚konec2‘.“ Název je bez přípony `.akropia`; tečky uvnitř názvu zůstávají.
 2. Stejně se dokončí přepsání přes tlačítko Uložit. Zrušení přepsání, neplatný název nebo chyba zápisu ponechají ukládací stránku otevřenou. Po úspěchu se další potvrzení zablokuje a návrat počká na dokončení aktuální obsluhy potvrzovacího dialogu.
-3. Hlášení uživatele z macOS dokládá problém navzdory dřívější Linuxové přejímce; samo neurčuje jeho technickou příčinu. Rozšířený TC191/16 ověřuje nový název s diakritikou a tečkou, dvojklik, zrušení a opakované přepsání tlačítkem. [Funkční evidence](functional-tests.md#save-overwrite-return-2026-11-13) rozlišuje ověření od neprovedené nativní kontroly.
+3. Hlášení uživatele z macOS dokládá problém navzdory dřívější Linuxové přejímce; samo neurčuje jeho technickou příčinu. Rozšířený TC191/16 ověřuje nový název s diakritikou a tečkou, dvojklik, zrušení a opakované přepsání tlačítkem. [Funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5000) rozlišuje ověření od neprovedené nativní kontroly.
 
 ## Potvrzení uložení a nápověda — 12. listopadu 2026
 
 1. Úspěšné uložení přes Uložit hru po úpravě názvu zavře formulář a vrátí hráče na původní obrazovku. Stavový řádek oznámí „Hra byla uložena jako <název souboru>.“ bez přípony `.akropia` (upřesněno 13. listopadu 2026). Neplatný název, neúspěšný zápis ani zrušené přepsání formulář nezavírají.
 2. Nad názvem souboru v seznamu stavový řádek vysvětluje, že dvojklik uloží hru do tohoto souboru; přepsání nadále vyžaduje potvrzení. Nad textovým polem vysvětluje možnost upravit název ukládaného souboru.
-3. Implementaci pro UC-114 ověřuje `TC_191_F224_session_menu_test.TC_16_edited_save_closes_and_reports_filename_with_hover_help`; skutečné výsledky vlastní [funkční evidence](functional-tests.md#save-feedback-2026-11-12).
+3. Implementaci pro UC-114 ověřuje `TC_191_F224_session_menu_test.TC_16_edited_save_closes_and_reports_filename_with_hover_help`; skutečné výsledky vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5258).
 
 # Ukládání, načítání a herní nabídka
 
@@ -77,8 +77,8 @@ přejímky je v požadavku a jeho funkční evidenci.
 
 **Implementováno a lokálně ověřeno 26. října 2026.**
 [R-0298](requirements/done/R-0298.md) navazuje na původní návrh z tohoto dne.
-Níže je smlouva implementovaného chování. Výsledky testů patří do
-[funkční evidence](functional-tests.md), původní prohlídka zdrojů a kontrola
+Níže je smlouva implementovaného chování. Výsledky testů jsou v
+[automatických reportech](functional-tests.md#kde-hledat-vysledky). Původní prohlídka zdrojů a kontrola
 návrhových diagramů zůstává v [publikační evidenci](publishing.md#r-0298-save-load-navigation-2026-10-26).
 
 **Implementováno 1. listopadu 2026; závěrečný smoke série čeká:**
@@ -98,7 +98,7 @@ Chyba načtení, zrušený výběr souboru i zrušená ochrana postupu ponechaj�
 stránku otevřenou. Zkratky nereagují při psaní do textového pole, při
 otevřeném dialogu, nabídce či výběru souboru ani během souborové operace.
 
-Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověření má pouze známé selhání kontrastu FRIGATE, pro které uživatel schválil [výjimku pro tuto sérii](publishing.md#local-acceptance-policy). Nativní macOS ověření je pouze volitelné ruční ověření. Přesné výsledky vlastní [funkční evidence](functional-tests.md). Historické snímky a diagramy z 26. října zachycují předchozí dialogový přehled.
+Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověření má pouze známé selhání kontrastu FRIGATE, pro které uživatel schválil [výjimku pro tuto sérii](publishing.md#local-acceptance-policy). Nativní macOS ověření je pouze volitelné ruční ověření. Přesné výsledky obsahují [reporty](functional-tests.md#kde-hledat-vysledky). Historické snímky a diagramy z 26. října zachycují předchozí dialogový přehled.
 
 ## Ručně kreslené ovládání souborů — 11. listopadu 2026
 
@@ -112,13 +112,13 @@ Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověře
    v Načíst zachovává nápovědu. Psaní názvu, výběr, dvojklik, zrušení
    a potvrzení přepsání se nemění.
 4. Schválený návrh a implementace nejsou hráčskou studií. Ověření vlastní
-   [funkční evidence](functional-tests.md#save-browser-paper-controls-2026-11-11).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5331).
 
 ## Jednotný rámec Uložit a Načíst — 10. listopadu 2026
 
 1. [R-0444](requirements/done/R-0444.md) sjednocuje herní Uložit a Načíst jako samostatné obrazovky v hlavním okně: nadpis a návrat nahoře, posuvný obsah uprostřed a společné zápatí se zlatem a rokem dole. Celý podklad používá stejný krémový papír jako záhlaví a zápatí.
 2. Zpět do hry a Escape vracejí původní obrazovku. Uložit a pokračovat stále čeká na úspěšný zápis; zrušení nic neukládá. Načíst z hlavní nabídky zachovává její rámec a místo návratu. Texty přehledu nepoužívají „Please“.
-3. Lokálně ověřeno 10. listopadu 2026; [funkční evidence](functional-tests.md#r-0444-saveload-screen-consistency-2026-11-10) uvádí přesný rozsah a výsledky.
+3. Lokálně ověřeno 10. listopadu 2026; [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20563) uvádí přesný rozsah a výsledky.
 
 ## Správa souborů a vzhled — 11. listopadu 2026
 
@@ -137,7 +137,7 @@ Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověře
    mimo viditelný seznam. Stejné rozložení používají Uložit i Načíst.
 5. UC-114/119 pokrývá scénář
    `TC_191_F224_session_menu_test.TC_12_save_browser_allows_managed_files_and_uses_borderless_details`;
-   stav ověření vlastní [funkční evidence](functional-tests.md#save-browser-file-management-2026-11-11).
+   stav ověření vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5458).
 
 ## Názvy a adresáře schválené 8. listopadu 2026
 
@@ -245,7 +245,7 @@ Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověře
 
 **Implementováno 1. listopadu 2026; cílené testy a závěrečná přejímka dávky
 čekají:** R-0382 a R-0383 jsou zapracované v kódu podle bodů níže. Až
-zaznamenané výsledky ve [funkční evidenci](functional-tests.md) jsou ověřením;
+zaznamenané výsledky v [automatických reportech](functional-tests.md#kde-hledat-vysledky) jsou ověřením;
 samotná implementace jím není.
 
 1. Každá hráčská pozice (ruční, rychlá, bod obnovy, uložení při odchodu
@@ -439,7 +439,7 @@ na soubor. Kontrola při načtení nadále ověřuje celý archiv.
 Skrytá tlačítka nezabírají místo ani nepřijímají fokus; jejich zkratky jsou
 na úvodní stránce neaktivní. Dostupnost se obnovuje při každém návratu do menu.
 Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uvádí
-[funkční evidence](functional-tests.md#menu-save-availability-2026-12-06).
+[funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L22246).
 
 ![Načítání](diagrams/save-load/load.svg)
 
@@ -521,4 +521,4 @@ Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uv�
    je AD. Uložená obtížnost a typ souboru zůstávají v datech beze změny.
 4. Výběr, potvrzení načtení či přepsání, zrušení i chyby zachovávají výše
    popsané chování. Technické ověření uvádí
-   [funkční evidence](functional-tests.md#save-load-resizing-2026-11-11).
+   [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20728).

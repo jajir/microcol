@@ -315,8 +315,12 @@ Never force-push to publish. Task completion follows the local acceptance policy
    being committed; executable or test-selection changes invalidate prior game
    evidence. Full local UI regression is not the ordinary pre-commit gate.
 3. Ordinary work finishes after the applicable local checks, review, commit and push to
-   `main`. Report the checked source revision, selected checks, counts, duration
-   and report location. A requirement may become `done` after its agreed outcome
+   `main`. In the final response, report the checked source revision, selected
+   checks, counts, duration, report location and remaining limitations. Keep
+   per-run results in the automated reports, including for documentation-only
+   work. Do not append a run log to this page or the test guide. Update the
+   [coverage catalogue](use-cases.md#jak-seznam-pouzivat) when the scenarios
+   or expectations change. A requirement may become `done` after its agreed outcome
    and these required local checks pass. This is **local acceptance**, not a
    claim that the full regression passed or that publication was verified.
 4. **Amended on 2026-10-30:** full regression runs nightly for relevant main
@@ -897,7 +901,7 @@ documentation in APT just to make it visible on the web.
 1. The first ten requirements were integrated on `main` as
    [`333de9b6bf8f`](https://github.com/jajir/microcol/commit/333de9b6bf8f33b3b0fc73b936051d216c9728b0):
    R-0118, R-0133, R-0132, R-0179, R-0184, R-0147, R-0119, R-0120,
-   R-0136 and R-0090. [Local acceptance](functional-tests.md#claude-batch-1-integrated-acceptance-2026-10-17)
+   R-0136 and R-0090. [Local acceptance](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16231)
    records the initial legacy failures and their passing corrections.
 2. [Development run 171](https://github.com/jajir/microcol/actions/runs/39066465318)
    completed successfully: **2,072 model tests and 320 functional/contract
@@ -1005,7 +1009,7 @@ documentation in APT just to make it visible on the web.
 4. The user subsequently selected implementation. R-0270 is now done after
    the affected UI checks and mandatory local acceptance; exact selections,
    failed attempts, repairs and passing counts are recorded in the
-   [functional evidence](functional-tests.md#r-0270-unit-action-context-2026-10-25).
+   [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17896).
    This local acceptance does not verify remote regression or publication.
 
 ### Colony marker proposals — 2026-10-25
@@ -1279,7 +1283,7 @@ documentation in APT just to make it visible on the web.
    change is confined to Help CSS: two curved native-panel contours, uniform
    ordinary topic backgrounds and wrapped long names. Layout, sand selection,
    underline, article tables, original artwork and native input remain.
-2. Local [acceptance evidence](functional-tests.md#r-0329-help-frames-without-stripes-2026-10-28)
+2. Local [acceptance evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19369)
    records 4,782 passing model/JUnit tests and 17 passing targeted UI/source-contract
    checks. Three older Congress expectations were updated to the existing
    full-window/card behavior uncovered by the shared journey; gameplay assertions
@@ -1309,7 +1313,7 @@ documentation in APT just to make it visible on the web.
 2. The standalone preview was inspected in headless Chromium at content widths 328, 1068 and 1528 pixels. The heading explanation appeared on hover and keyboard focus and restored the ordinary status message on pointer exit. Checks observed a 72-pixel header, matching 16-pixel insets, the loaded embedded font and no outer horizontal overflow or script errors; the wide layout retained button labels and narrower layouts used icons. The optional title-size control changes only the preview.
 3. The fragment remains in this conversation as `mappa-mundi.html`; it is under the 1 MB inline limit and embeds its image/font resources. The repository change contains requirement, UX, backlog and evidence Markdown only. Source base is `0dab5d82`; game code, assets and behavior are unchanged.
 4. Diff checks and the strict MkDocs build passed. No game tests were run for this documentation-only proposal. Remote CI, Pages deployment and distributions were not inspected; preview inspection is not game acceptance or a player study.
-5. The subsequent approved implementation uses the exact spelling **Mappa Mundi** and incorporates the shared content-width limit from R-0342. Its actual JavaFX screenshots and local acceptance are recorded in [functional evidence](functional-tests.md#r-0341-shared-game-headings-2026-10-29); the preceding items remain the history of the earlier preview.
+5. The subsequent approved implementation uses the exact spelling **Mappa Mundi** and incorporates the shared content-width limit from R-0342. Its actual JavaFX screenshots and local acceptance are recorded in [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6449); the preceding items remain the history of the earlier preview.
 
 ## R-0350 minimap proposals — 2026-10-30
 

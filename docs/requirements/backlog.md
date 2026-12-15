@@ -20,15 +20,15 @@
 
 ## Complete Settings contours — 2026-11-10
 
-1. [R-0447](done/R-0447.md), status `done`, A03: preserve complete header/footer contours around Settings and Keyboard shortcuts while scrolling and resizing. Locally accepted: 5,117 model/JUnit, 18 targeted UI/contract and 21 smoke/support checks, all passing; [evidence](../functional-tests.md#r-0447-settings-contours-2026-11-10).
+1. [R-0447](done/R-0447.md), status `done`, A03: preserve complete header/footer contours around Settings and Keyboard shortcuts while scrolling and resizing. Locally accepted: 5,117 model/JUnit, 18 targeted UI/contract and 21 smoke/support checks, all passing; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5632).
 
 ## Shared Java baseline — 2026-11-10
 
-1. [R-0446](done/R-0446.md), status `done`, A03: use JDK 25 for local launch, compilation, Docker/CI and packaged runtimes; JavaFX stays at 17.0.20. Local acceptance passed: 5,117 model/JUnit, 3 targeted UI and 21 smoke/support checks plus macOS packaging; [evidence](../functional-tests.md#r-0446-java-25-baseline-2026-11-10).
+1. [R-0446](done/R-0446.md), status `done`, A03: use JDK 25 for local launch, compilation, Docker/CI and packaged runtimes; JavaFX stays at 17.0.20. Local acceptance passed: 5,117 model/JUnit, 3 targeted UI and 21 smoke/support checks plus macOS packaging; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5643).
 
 ## Samostatná obrazovka klávesových zkratek — 2026-11-10
 
-1. [R-0439](done/R-0439.md), status `done`, A03 s vazbou A01: editor přes celou plochu hlavního okna, pevné horní akce Obnovit výchozí / Zrušit / Uložit a zpět a Escape podle rozpracovaného zadávání. Implementováno a lokálně ověřeno 2026-11-10; výsledky vlastní [funkční evidence](../functional-tests.md#r-0439-full-page-shortcut-editor-2026-11-10).
+1. [R-0439](done/R-0439.md), status `done`, A03 s vazbou A01: editor přes celou plochu hlavního okna, pevné horní akce Obnovit výchozí / Zrušit / Uložit a zpět a Escape podle rozpracovaného zadávání. Implementováno a lokálně ověřeno 2026-11-10; výsledky vlastní [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20516).
 
 ## Společná osa nastavení — 2026-11-09
 
@@ -46,7 +46,7 @@
 
 ## Záložky přepravní cesty — 2026-11-06
 
-1. [R-0421](done/R-0421.md), status `done`, A06 s vazbami A03/A05/A07/A04: editor se záložkami Stanice, Přeprava a Zboží; řazení měst, dopravci s ID/cílem/nákladem, matice `+`/`−` a společný režim čekání. Potvrzeny pevné pořadí nakládání i vykládání, doplňování částečných boxů, zachování ignorovaného nákladu, odjezd po čistém vyložení, domovský přístav s nákupem/prodejem a čekáním na peníze, zrušení obou početních limitů i absence jednorázového odjezdu. Otevřené otázky jsou uzavřené; uživatel vybral implementaci pomocí Claude Code. Implementace a místní přejímka dokončeny: 5 046 modelových, 37 cílených UI a 21 smoke testů bez chyb a přeskočení; [evidence](../functional-tests.md#r-0421-tabbed-trade-route-editor-2026-11-06).
+1. [R-0421](done/R-0421.md), status `done`, A06 s vazbami A03/A05/A07/A04: editor se záložkami Stanice, Přeprava a Zboží; řazení měst, dopravci s ID/cílem/nákladem, matice `+`/`−` a společný režim čekání. Potvrzeny pevné pořadí nakládání i vykládání, doplňování částečných boxů, zachování ignorovaného nákladu, odjezd po čistém vyložení, domovský přístav s nákupem/prodejem a čekáním na peníze, zrušení obou početních limitů i absence jednorázového odjezdu. Otevřené otázky jsou uzavřené; uživatel vybral implementaci pomocí Claude Code. Implementace a místní přejímka dokončeny: 5 046 modelových, 37 cílených UI a 21 smoke testů bez chyb a přeskočení; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20171).
 
 ## Příjemce práce v pravém panelu — 2026-11-06
 
@@ -76,19 +76,19 @@
 
 ## Dvojklik a zrušení práce — 2026-11-04
 
-1. [R-0414](done/R-0414.md), status `done`, A03 s vazbami A05/A07/A06: dvojklik otevírá město, výběr zachovává práci a zrušení práce rybáře provádí placený návrat. Vybraná část [R-0410](R-0410.md); lokální model/UI/smoke přejímka dokončena 2026-11-04, viz [evidence](../functional-tests.md#r-0414-map-selection-and-work-cancellation-2026-11-04).
+1. [R-0414](done/R-0414.md), status `done`, A03 s vazbami A05/A07/A06: dvojklik otevírá město, výběr zachovává práci a zrušení práce rybáře provádí placený návrat. Vybraná část [R-0410](R-0410.md); lokální model/UI/smoke přejímka dokončena 2026-11-04, viz [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20134).
 
 ## Odstranění rámečku světa — 2026-11-04
 
-1. [R-0413](done/R-0413.md), status `done`, A03: odstraněn obrys skutečného světa v hlavní mapě a plánování tras. Na výslovnou žádost uživatele bez testů; [záznam změny](../functional-tests.md#r-0413-world-outline-removal-2026-11-04).
+1. [R-0413](done/R-0413.md), status `done`, A03: odstraněn obrys skutečného světa v hlavní mapě a plánování tras. Na výslovnou žádost uživatele bez testů; [záznam změny](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20128).
 
 ## Přesah kamery hlavní mapy — 2026-11-04
 
-1. [R-0412](done/R-0412.md), status `done`, A03 s vazbami A05/A06: poloviční přesah hlavního pohledu ve vzhledu neobjeveného území s vyznačenou hranicí světa. Minimapa zachovává rozsah světa a určuje střed kamery i při tažení mimo svůj panel. Rohy, resize, nehratelný okraj a lokální model/UI/smoke přejímka ověřeny 2026-11-04; [evidence](../functional-tests.md#r-0411-r-0412-menu-and-camera-2026-11-04).
+1. [R-0412](done/R-0412.md), status `done`, A03 s vazbami A05/A06: poloviční přesah hlavního pohledu ve vzhledu neobjeveného území s vyznačenou hranicí světa. Minimapa zachovává rozsah světa a určuje střed kamery i při tažení mimo svůj panel. Rohy, resize, nehratelný okraj a lokální model/UI/smoke přejímka ověřeny 2026-11-04; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20117).
 
 ## Ikona herního Menu — 2026-11-04
 
-1. [R-0411](done/R-0411.md), status `done`, A03 s návazností na A01: Menu používá schválený černý hamburger při zachování názvu, umístění a funkce tlačítka. SVG, opakovatelný export, runtime snímek a lokální model/UI/smoke přejímka ověřeny 2026-11-04; [evidence](../functional-tests.md#r-0411-r-0412-menu-and-camera-2026-11-04).
+1. [R-0411](done/R-0411.md), status `done`, A03 s návazností na A01: Menu používá schválený černý hamburger při zachování názvu, umístění a funkce tlačítka. SVG, opakovatelný export, runtime snímek a lokální model/UI/smoke přejímka ověřeny 2026-11-04; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20117).
 
 
 ## Ovládání hlavní mapy — 2026-11-04
@@ -99,12 +99,12 @@
 ## Dokončeno R-0406–R-0409 — 2026-11-04
 
 1. [R-0406](done/R-0406.md), [R-0407](done/R-0407.md), [R-0408](done/R-0408.md) a [R-0409](done/R-0409.md) mají status `done`: zprávy o doplutí, celostránková správa tras, přesné pohybové údaje a vysvětlení založení bez pohybu jsou implementované.
-2. [Lokální přejímka](../functional-tests.md#r-0406-r-0409-local-acceptance-2026-11-03): 5 011 model/JUnit, 46 cílených UI a 21 smoke/support testů; bez selhání, chyb či přeskočení. Nejde o potvrzení nové distribuce ani úplné regrese.
+2. [Lokální přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19915): 5 011 model/JUnit, 46 cílených UI a 21 smoke/support testů; bez selhání, chyb či přeskočení. Nejde o potvrzení nové distribuce ani úplné regrese.
 
 ## Dokončeno R-0402, R-0403 a R-0405 — 2026-11-03
 
 1. [R-0402](done/R-0402.md), [R-0403](done/R-0403.md) a [R-0405](done/R-0405.md) mají status `done`: řecké identity, vektorové vlajky a bannery, pracovníci na skutečných polích a místní rybolov jsou implementované. Popisek příjemce je po schválené vizuální úpravě jen u vybraného pracovníka; `w` zůstává u všech.
-2. [Lokální přejímka](../functional-tests.md#r-0402r-0403r-0405-local-acceptance-2026-11-03) prošla: 4 998 model/JUnit, 126 cílených Docker UI a 21 smoke/support testů, vše bez selhání, chyb a přeskočení. Smoke trval 226 sekund. Záznamy přípravy níže jsou historické; publikace sestavení nebyla ověřována.
+2. [Lokální přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19701) prošla: 4 998 model/JUnit, 126 cílených Docker UI a 21 smoke/support testů, vše bez selhání, chyb a přeskočení. Smoke trval 226 sekund. Záznamy přípravy níže jsou historické; publikace sestavení nebyla ověřována.
 
 
 ## Pracovníci kolonie na mapě světa — 2026-11-03
@@ -144,13 +144,13 @@ Canceled on 2026-11-02: [R-0281 — cream macOS title bar](done/R-0281.md). The 
 
 1. Both requirements are selected for development directly in Codex. Their authoritative analyses are [R-0396](done/R-0396.md) and [R-0398](done/R-0398.md), both `done`. Local acceptance is complete; earlier capture entries below are historical.
 2. R-0398 includes paused and genuinely blocked orders by the user's decision. Ordinary waiting for movement points is not idle work. The answer is incorporated into the requirement and [UX rule](../ux.md#upozorneni-pred-koncem-tahu); there is no unanswered decision on that point.
-3. Final-source checks passed 4,967 model tests, 14 focused UI/support tests and 21 smoke/support tests. Integration and the checked source are tracked in the [acceptance evidence](../functional-tests.md#r-0396-and-r-0398-destinations-and-end-turn-warnings-2026-11-02).
+3. Final-source checks passed 4,967 model tests, 14 focused UI/support tests and 21 smoke/support tests. Integration and the checked source are tracked in the [acceptance evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19673).
 
 
 ## Completed development batch — 2026-11-02
 
 1. All **19 selected requirements** are implemented and locally accepted: [R-0378](done/R-0378.md), [R-0377](done/R-0377.md), [R-0376](done/R-0376.md), [R-0228](done/R-0228.md), [R-0227](done/R-0227.md), [R-0225](done/R-0225.md), [R-0221](done/R-0221.md), [R-0216](done/R-0216.md), [R-0211](done/R-0211.md), [R-0382](done/R-0382.md), [R-0383](done/R-0383.md), [R-0387](done/R-0387.md), [R-0388](done/R-0388.md), [R-0389](done/R-0389.md), [R-0391](done/R-0391.md), [R-0392](done/R-0392.md), [R-0393](done/R-0393.md), [R-0394](done/R-0394.md), [R-0395](done/R-0395.md). Their status is `done`.
-2. The combined source based on `bbce5985` passed **4,959 model/JUnit tests**, both final integration UI selections (30 and 24 executions), and **21 smoke/support tests** within 420 seconds. Earlier targeted selections and repaired failures are recorded in the [acceptance evidence](../functional-tests.md#zaverecne-overeni-davky-2026-11-02). The FRIGATE baseline exception is no longer needed on the combined source; historical failed runs remain failed. No new published distribution is claimed.
+2. The combined source based on `bbce5985` passed **4,959 model/JUnit tests**, both final integration UI selections (30 and 24 executions), and **21 smoke/support tests** within 420 seconds. Earlier targeted selections and repaired failures are recorded in the [acceptance evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5912). The FRIGATE baseline exception is no longer needed on the combined source; historical failed runs remain failed. No new published distribution is claimed.
 3. R-0396 and R-0398 remain outside this batch; R-0397 was completed separately. The dated entries below preserve the earlier capture, ordering and provisional states; they do not override this closure.
 
 
@@ -176,7 +176,7 @@ Implemented on 2026-11-02: [R-0397 — ships B5 and caravel K5](done/R-0397.md),
 
 ## Greek sanctuary harbor — 2026-11-01
 
-1. [R-0390](done/R-0390.md), status `done`, implements the user's selected variant 7: temple, olive grove and low coastal houses. Primary area A06; A03 illustration and A05 preserved ship meanings. The refined scope preserves the palette, line weight, quay, arrows, labels and gameplay. Local acceptance passed under the explicit FRIGATE-only exception: 19 targeted UI checks and 21 smoke checks passed. [Evidence](../functional-tests.md#r-0390-greek-sanctuary-harbor-2026-11-01).
+1. [R-0390](done/R-0390.md), status `done`, implements the user's selected variant 7: temple, olive grove and low coastal houses. Primary area A06; A03 illustration and A05 preserved ship meanings. The refined scope preserves the palette, line weight, quay, arrows, labels and gameplay. Local acceptance passed under the explicit FRIGATE-only exception: 19 targeted UI checks and 21 smoke checks passed. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5959).
 
 ## Complete Akropia rename — 2026-11-01
 
@@ -195,7 +195,7 @@ The user added **R-0395** to implementation on 2026-11-01, prioritizing speed. I
 
 ## Ordered development resumed — 2026-11-01
 
-R-0378 implementation and requirement-specific verification are complete: 4,814 model/JUnit, 38 targeted Docker and 3 native macOS tests passed with zero failures/errors/skips. Status stays `ready for development` pending the explicitly deferred final batch smoke. R-0377 implementation and targeted verification are complete under the explicit baseline artwork exception; status remains `ready for development` pending final batch smoke. R-0376 implementation and targeted verification are also complete under the same exception; final batch smoke remains pending. R-0228 victory cue is implemented and its preview approved; targeted checks pass under the same exception, with final smoke deferred. R-0227 independent audio controls are implemented with passing targeted checks; final smoke is deferred. R-0225 export tooling is implemented and checked; final batch smoke remains pending. R-0221 is next. [Evidence](../functional-tests.md#r-0378-implemented-and-verified-2026-11-01).
+R-0378 implementation and requirement-specific verification are complete: 4,814 model/JUnit, 38 targeted Docker and 3 native macOS tests passed with zero failures/errors/skips. Status stays `ready for development` pending the explicitly deferred final batch smoke. R-0377 implementation and targeted verification are complete under the explicit baseline artwork exception; status remains `ready for development` pending final batch smoke. R-0376 implementation and targeted verification are also complete under the same exception; final batch smoke remains pending. R-0228 victory cue is implemented and its preview approved; targeted checks pass under the same exception, with final smoke deferred. R-0227 independent audio controls are implemented with passing targeted checks; final smoke is deferred. R-0225 export tooling is implemented and checked; final batch smoke remains pending. R-0221 is next. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5969).
 
 1. The user resumed R-0378, then R-0377, R-0376, R-0228, R-0227, R-0225, R-0221, R-0216, R-0211, R-0382 and R-0383 in that order, using Claude for implementation and repairs.
 2. Explicit task-specific acceptance amendment: run the fixed smoke/support selection once at the end of this batch, not after every requirement. Model/JUnit, targeted UI, required platform checks, review and documentation validation remain applicable. The final combined smoke result must be recorded separately; it is not yet a pass. The pause recorded below is historical.
@@ -205,7 +205,7 @@ R-0378 implementation and requirement-specific verification are complete: 4,814 
 
 1. User stopped further work after host disk exhaustion and Docker failure. No automatic continuation is authorized until a new user instruction.
 2. [R-0381](done/R-0381.md) and [R-0379](done/R-0379.md) are `done`, accepted locally and pushed in commits `7f8d27e7` and `57be46c1` respectively.
-3. [R-0378](done/R-0378.md) remains `ready for development`: refinement and an implementation candidate exist, but acceptance and integration are incomplete. Changes are preserved in the isolated `claude-ordered-requirements/akropia` worktree. See [paused execution evidence](../functional-tests.md#ordered-development-paused-2026-10-31).
+3. [R-0378](done/R-0378.md) remains `ready for development`: refinement and an implementation candidate exist, but acceptance and integration are incomplete. Changes are preserved in the isolated `claude-ordered-requirements/akropia` worktree. See [paused execution evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L5998).
 4. R-0377, R-0376, R-0228, R-0227, R-0225, R-0221, R-0216 and R-0211 were not started in this ordered development session; their existing requirement statuses remain unchanged. Earlier dated capture notes below are historical.
 
 
@@ -216,7 +216,7 @@ Other requirement statuses are unchanged; older dated selections below remain hi
 [Record and verification limits](../publishing.md#requirement-status-decisions-2026-10-31).
 
 
-Implemented on 2026-10-31: [R-0380 — discoverable departure from Europe](done/R-0380.md), A03 with existing A06 voyage rules. Shared toolbar-style departure button, plain shared-size travel headings, hand-drawn routes and muted SVG harbor sources are complete under the user's explicit no-tests exception. Java/test compilation succeeded; no tests were executed and no gameplay, local acceptance or distribution result is claimed. [Evidence](../functional-tests.md#r-0380-discoverable-europe-departure-2026-10-31).
+Implemented on 2026-10-31: [R-0380 — discoverable departure from Europe](done/R-0380.md), A03 with existing A06 voyage rules. Shared toolbar-style departure button, plain shared-size travel headings, hand-drawn routes and muted SVG harbor sources are complete under the user's explicit no-tests exception. Java/test compilation succeeded; no tests were executed and no gameplay, local acceptance or distribution result is claimed. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6046).
 
 Captured on 2026-10-31: [R-0378 — explain and confirm European goods purchases](done/R-0378.md),
 primary area A03 with existing A06 trade limits. Status: `new`. Ordinary dragging
@@ -225,41 +225,41 @@ remaining gold; Command on macOS / Ctrl elsewhere buys the maximum immediately.
 This request records the requirement only. Tests and validation build are explicitly
 omitted for this documentation-only push; [evidence](../publishing.md#r-0378-europe-purchase-requirement-2026-10-31).
 
-Completed on 2026-10-30: [R-0361 — implement light-overhead building artwork](done/R-0361.md), A03 with A07 identity dependencies. The user selected proposal 8 for all 41 forms and explicitly requested push without smoke tests for this task. All 41 SVG/PNG pairs are implemented; 4,795 model/JUnit and 18 targeted UI checks passed. Smoke was explicitly omitted for this task; no smoke/full-regression or publication success is claimed. [Evidence](../functional-tests.md#r-0361-light-overhead-buildings-2026-10-30).
+Completed on 2026-10-30: [R-0361 — implement light-overhead building artwork](done/R-0361.md), A03 with A07 identity dependencies. The user selected proposal 8 for all 41 forms and explicitly requested push without smoke tests for this task. All 41 SVG/PNG pairs are implemented; 4,795 model/JUnit and 18 targeted UI checks passed. Smoke was explicitly omitted for this task; no smoke/full-regression or publication success is claimed. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6208).
 
-Completed locally on 2026-10-30: [R-0360 — colony action labels and bottom-bar help](done/R-0360.md), A03 with existing A06/A07 actions. Both languages, wide/compact labels, bottom-bar explanations and cargo actions passed: 4,795 model/JUnit and 9 targeted UI/support tests, zero failures/errors/skips. Tooltips remain prohibited. Smoke was omitted under the user's explicit instruction for this task. [Evidence](../functional-tests.md#r-0360-colony-action-labels-and-help-2026-10-30).
+Completed locally on 2026-10-30: [R-0360 — colony action labels and bottom-bar help](done/R-0360.md), A03 with existing A06/A07 actions. Both languages, wide/compact labels, bottom-bar explanations and cargo actions passed: 4,795 model/JUnit and 9 targeted UI/support tests, zero failures/errors/skips. Tooltips remain prohibited. Smoke was omitted under the user's explicit instruction for this task. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6220).
 
-Completed locally on 2026-10-30: [R-0356 — minimap heading and coastline refinement](done/R-0356.md), A03 with A05 knowledge boundaries. The selected middle variant adds gently rounded corners and the shared-font heading, removes the dashed frame and visible footer, and preserves navigation and concealed terrain. Status: done; 4,795 model/JUnit, all 15 targeted UI/support checks and 21 fixed smoke/support tests passed with zero failures/errors/skips. [Evidence](../functional-tests.md#r-0356-minimap-heading-and-rounded-coasts-2026-10-30).
+Completed locally on 2026-10-30: [R-0356 — minimap heading and coastline refinement](done/R-0356.md), A03 with A05 knowledge boundaries. The selected middle variant adds gently rounded corners and the shared-font heading, removes the dashed frame and visible footer, and preserves navigation and concealed terrain. Status: done; 4,795 model/JUnit, all 15 targeted UI/support checks and 21 fixed smoke/support tests passed with zero failures/errors/skips. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6230).
 
-Completed locally on 2026-10-30: [R-0359 — visible colony stock changes and tobacco consumption](done/R-0359.md), A07 with A03/A04. Rendered signed values and colors, immediate worker-assignment refresh, scarce input and actual turn settlement passed: 4,791 model/JUnit and 11 targeted UI/support tests, zero failures/errors/skips. Smoke was omitted under the explicit user instruction for this task. [Evidence](../functional-tests.md#r-0359-visible-warehouse-forecasts-2026-10-30).
+Completed locally on 2026-10-30: [R-0359 — visible colony stock changes and tobacco consumption](done/R-0359.md), A07 with A03/A04. Rendered signed values and colors, immediate worker-assignment refresh, scarce input and actual turn settlement passed: 4,791 model/JUnit and 11 targeted UI/support tests, zero failures/errors/skips. Smoke was omitted under the explicit user instruction for this task. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6254).
 
 Completed on 2026-10-30: [R-0357 — five simpler building proposals matching the main map](done/R-0357.md), A03 with A07 identity dependencies. Five further complete sets, numbered 6–10, simplify outlines and color areas in response to feedback on R-0353. Design-only scope; runtime selection and SVG implementation remain separate. [Gallery](../graphics.md#budovy-pet-jednodussich-navrhu-podle-hlavni-mapy-30-rijna-2026).
 
 Completed on 2026-10-30: [R-0353 — five complete building-tier proposals](done/R-0353.md), A03 with A07 identities. Five sets each cover all 41 existing forms (205 illustrations on ten sheets), preserving actual upgrade counts. Concept sheets, exact prompts, model mapping and the gallery were reviewed; documentation checks passed. This is design-only delivery, with no selected direction or runtime change. [Evidence](../publishing.md#r-0353-building-tier-proposals-2026-10-30).
 
-Accepted locally on 2026-10-30: [R-0352 — vector building sources](done/R-0352.md), A03 with A07 identity dependency. All 41 building levels have genuine SVG sources and derived PNGs, with explicit source instructions and repeatable export. Model/JUnit **4,791**, targeted UI/support **16**, fixed smoke/support **21**, export tooling **3**; zero failures/errors/skips in final runs. [Evidence](../functional-tests.md#r-0352-vector-building-sources-2026-10-30); remote publication remains unverified.
+Accepted locally on 2026-10-30: [R-0352 — vector building sources](done/R-0352.md), A03 with A07 identity dependency. All 41 building levels have genuine SVG sources and derived PNGs, with explicit source instructions and repeatable export. Model/JUnit **4,791**, targeted UI/support **16**, fixed smoke/support **21**, export tooling **3**; zero failures/errors/skips in final runs. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6309); remote publication remains unverified.
 
-Accepted locally on 2026-10-30: [R-0351 — illustrated buildings help](done/R-0351.md), A03 with existing A07/A09 data. All 41 building levels have artwork, benefits, costs and prerequisites in English/Czech. Model/JUnit **4,790**, targeted help/support **14**, fixed smoke/support **21**, and documentation checks passed with zero failures/errors/skips. [Evidence](../functional-tests.md#r-0351-buildings-help-2026-10-30); remote publication remains unverified.
-
-
-Accepted locally on 2026-10-29: [R-0346 — centered European goods prices](done/R-0346.md), A03 with A06. Prices are centered under goods icons; the goods strip shares both game bars’ side insets and maximum content width. Model/JUnit **4,784**, combined targeted UI/support **14** and fixed smoke/support **21** passed with zero failures/errors/skips. [Evidence](../functional-tests.md#r-0346-centered-goods-prices-2026-10-29); remote publication remains unverified.
+Accepted locally on 2026-10-30: [R-0351 — illustrated buildings help](done/R-0351.md), A03 with existing A07/A09 data. All 41 building levels have artwork, benefits, costs and prerequisites in English/Czech. Model/JUnit **4,790**, targeted help/support **14**, fixed smoke/support **21**, and documentation checks passed with zero failures/errors/skips. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6322); remote publication remains unverified.
 
 
-Accepted locally on 2026-10-29: [R-0345 — remove hover tooltips throughout the game](done/R-0345.md), A03. Model/JUnit **4,784**, targeted UI/support **61** and fixed smoke/support **21** passed with zero failures/errors/skips. The existing status line and accessible explanations remain. [Evidence](../functional-tests.md#r-0345-no-hover-tooltips-2026-10-29); remote publication is unverified.
+Accepted locally on 2026-10-29: [R-0346 — centered European goods prices](done/R-0346.md), A03 with A06. Prices are centered under goods icons; the goods strip shares both game bars’ side insets and maximum content width. Model/JUnit **4,784**, combined targeted UI/support **14** and fixed smoke/support **21** passed with zero failures/errors/skips. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6404); remote publication remains unverified.
 
 
-Accepted locally on 2026-10-29: [R-0344 — visible return-to-game labels](done/R-0344.md), A03, status `done`. English/Czech labels remain visible in compact headers; 4,783 model/JUnit, 22 targeted UI/support and 21 fixed smoke/support checks passed, zero failures/errors/skips. Remote publication is unverified. [Evidence](../functional-tests.md#r-0344-visible-return-labels-2026-10-29).
+Accepted locally on 2026-10-29: [R-0345 — remove hover tooltips throughout the game](done/R-0345.md), A03. Model/JUnit **4,784**, targeted UI/support **61** and fixed smoke/support **21** passed with zero failures/errors/skips. The existing status line and accessible explanations remain. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6418); remote publication is unverified.
+
+
+Accepted locally on 2026-10-29: [R-0344 — visible return-to-game labels](done/R-0344.md), A03, status `done`. English/Czech labels remain visible in compact headers; 4,783 model/JUnit, 22 targeted UI/support and 21 fixed smoke/support checks passed, zero failures/errors/skips. Remote publication is unverified. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6427).
 
 Accepted locally on 2026-10-29: [R-0341 — shared game headings and Mappa Mundi](done/R-0341.md),
 primary area A03. Shared 28-pixel headings, right-aligned original controls and localized map help are implemented,
 including the authorized R-0342 width integration. Status: `done`. Model/JUnit **4,783**, targeted UI/support **52**
 and fixed smoke/support **21** passed with zero failures, errors or skips.
-[Evidence](../functional-tests.md#r-0341-shared-game-headings-2026-10-29). Remote publication is not verified.
+[Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6449). Remote publication is not verified.
 
 Accepted locally on 2026-10-29: [R-0337 — fixed top toolbar and shared bar styling](done/R-0337.md),
 primary area A03. The 72-pixel header, independent footer and shared 16-pixel minimum side padding are covered
 by the combined R-0341 acceptance above. Status: `done`. The earlier user-requested publication without tests
-remains recorded in [historical evidence](../functional-tests.md#r-0337-shared-game-bars-2026-10-29).
+remains recorded in [historical evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6497).
 
 Accepted locally on 2026-10-28: [R-0334 — isolated Codex UX playtesting](done/R-0334.md), A03. The independent experienced player completed 40 verified turns with screenshots and notes; tooling, model/JUnit, live desktop and fixed smoke gates passed. See [results and limits](../ux-playtesting.md).
 
@@ -267,7 +267,7 @@ Accepted locally on 2026-10-27: [R-0320 — ink river banks and narrow mouth](do
 A03 with A05/A07 dependencies. The user-selected variant 1 replaces the island
 from R-0315. All 4,776 model/JUnit tests, 13 targeted UI/support checks and
 21 fixed smoke/support checks passed with zero failures/errors/skips;
-[evidence](../functional-tests.md#r-0320-ink-river-banks-2026-10-27) retains
+[evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19252) retains
 the repaired verification failures. Remote publication remains unverified.
 
 
@@ -275,14 +275,14 @@ Accepted locally on 2026-10-27: [R-0319 — river tile previews](done/R-0319.md)
 A03 with A05 terrain/exploration and A07 overlay dependencies. The preview shares
 river courses, coastal mouths and bridges with the map. Its earlier island
 appearance is replaced by R-0320. Model/JUnit, targeted UI and fixed smoke passed;
-[local evidence](../functional-tests.md#r-0319-river-tile-previews-2026-10-27)
+[local evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7277)
 retains failed attempts and screenshots. Remote publication remains unverified.
 
 
 Accepted locally on 2026-10-27: [R-0318 — unexplored tile preview](done/R-0318.md),
 A03 with A05 exploration and A10 founder-check dependencies. Map and panel share
 fog drawing; a supporting Congress layout repair keeps candidates selectable.
-Status: `done`; [local acceptance](../functional-tests.md#r-0318-unknown-tile-preview-2026-10-27) passed.
+Status: `done`; [local acceptance](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7368) passed.
 
 Superseded on 2026-10-27 by R-0320: [R-0315 — two-arm river mouth](canceled/R-0315.md).
 The selected appearance applies to existing known coastal river endpoints,
@@ -292,7 +292,7 @@ tests remain unrun at the user's request, so normal local acceptance is not clai
 Completed locally on 2026-10-27: [R-0314 — K3 lake ripples](done/R-0314.md),
 A03 with A05/A04 dependencies. The selected three expanding rings replace the
 miniature-lake decoration. Model/JUnit, targeted Docker/Xvfb and fixed smoke
-acceptance passed; [evidence](../functional-tests.md#r-0314-k3-lake-ripples-2026-10-27)
+acceptance passed; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19191)
 records results and preserved failed attempts. Publication remains unverified.
 
 Implemented on 2026-10-27: [R-0313 — Original World river at (25, 13)](done/R-0313.md).
@@ -303,19 +303,19 @@ expectations are updated; normal local acceptance remains unverified. Closed as
 Accepted locally on 2026-10-27: [R-0312 — global developer shortcut](done/R-0312.md).
 F3 applies to every game screen and application dialog; the DEV status indicator
 is removed. Model/JUnit, targeted UI and fixed smoke passed; see the
-[local evidence](../functional-tests.md#r-0312-global-developer-shortcut-2026-10-27).
+[local evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18853).
 
 Accepted locally on 2026-10-27: [R-0311 — runtime developer mode
 and map coordinates](done/R-0311.md), A03 with A01/A05 dependencies. Settings and F3
 share one persisted preference; coordinates preserve map visibility rules.
 Model/JUnit, targeted UI and fixed smoke passed; see the
-[implementation evidence](../functional-tests.md#r-0311-runtime-developer-mode-2026-10-27).
+[implementation evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18738).
 
 Accepted locally on 2026-10-27: [R-0310 — initially focused free-play
 galleon](done/R-0310.md), A04 with A01/A02 entry flow. Initial keyboard and mouse
 movement now pass without reselection. The repair and integrated regression
 tests passed all model, targeted UI and smoke checks; see the
-[repair evidence](../functional-tests.md#r-0310-initial-free-play-movement-repair-2026-10-27).
+[repair evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7478).
 
 Closed by user acceptance on 2026-10-27: [R-0309 — Settings design alternatives](done/R-0309.md).
 The three proposals are delivered. A later runtime change still needs a selected
@@ -324,19 +324,19 @@ design; this closure does not claim implementation of any alternative.
 Completed locally on 2026-10-27:
 [R-0308 — opening-menu buttons fit their contents](done/R-0308.md).
 Content widths, EN/CZ labels and compact fallback passed local acceptance; see the
-[evidence](../functional-tests.md#r-0308-opening-menu-content-width-2026-10-27).
+[evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7703).
 
 Accepted locally on 2026-10-27: [R-0306 — stronger black question marks](done/R-0306.md).
 Fresh model, targeted UI and smoke checks passed; see the
-[closure evidence](../functional-tests.md#requirement-closure-2026-10-27).
+[closure evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7584).
 
 Accepted locally on 2026-10-27: [R-0305 — black wave contours](done/R-0305.md).
 Fresh model, targeted UI and smoke checks passed; see the
-[closure evidence](../functional-tests.md#requirement-closure-2026-10-27).
+[closure evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7584).
 
-Completed locally on 2026-10-26: [R-0299 — resolve current Dependabot library alerts](done/R-0299.md), A01 with A03/A04 consumers; patched Log4j and Gson, JDK 17 packaging checks and all 4,775 mandatory model/JUnit plus fixed smoke checks passed. [Evidence](../functional-tests.md#r-0299-dependabot-library-updates-2026-10-26) distinguishes local acceptance from remote alert closure and publication.
+Completed locally on 2026-10-26: [R-0299 — resolve current Dependabot library alerts](done/R-0299.md), A01 with A03/A04 consumers; patched Log4j and Gson, JDK 17 packaging checks and all 4,775 mandatory model/JUnit plus fixed smoke checks passed. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18468) distinguishes local acceptance from remote alert closure and publication.
 
-Completed locally on 2026-10-26: [R-0295 — six-minute local acceptance gate](done/R-0295.md), A01; 45 tooling tests and 4,775 mandatory model/JUnit plus fixed smoke checks passed. [Evidence](../functional-tests.md#r-0295-six-minute-gate-2026-10-26) records the configured limit and actual duration independently of publication.
+Completed locally on 2026-10-26: [R-0295 — six-minute local acceptance gate](done/R-0295.md), A01; 45 tooling tests and 4,775 mandatory model/JUnit plus fixed smoke checks passed. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7872) records the configured limit and actual duration independently of publication.
 
 Selected for implementation on 2026-10-26: [R-0294 — shared hand-drawn terrain boundaries](done/R-0294.md), A03 with A04/A05 dependencies; acceptance pending.
 
@@ -422,7 +422,7 @@ remaining scope is not silently canceled or marked done.
 
 The user selected exactly R-0057–R-0061 for this trial, using Astra high as main
 agent and economical cloud Sol workers instead of local inference. Each was
-refined before implementation. [Execution evidence](../functional-tests.md#r-0057r-0061-cloud-sol-batch-2026-10-16)
+refined before implementation. [Execution evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L13823)
 and [worker measurements](../ai/local-qwen.md#cloud-sol-low-batch-2026-10-16)
 record acceptance and limitations; this batch does not start R-0062 or later work.
 
@@ -925,11 +925,11 @@ preserving native input, values and persistence. Other screens remain outside th
 5. After each ten implemented requirements and the final incomplete batch, run all required local suites on the final source state. Diagnose and repair failures; a complete rerun with zero failures, errors or skips is required for acceptance. Keep requirements pending until that acceptance, then mark done, commit and push `main`. This is the batch application of the [local acceptance policy](../publishing.md#local-acceptance-policy), not permission to treat targeted checks as final acceptance.
 6. Do not wait for, diagnose or repair remote CI or verify publication in this task. Existing workflows remain configured. This instruction supersedes earlier batch-specific CI-waiting language. Use the [completion runner](../ai/completion-callbacks.md) for long jobs and waits without repeated model polling; inspect actual evidence after the callback.
 
-5. First batch accepted locally on 2026-10-20: R-0122, R-0128, R-0130, R-0131, R-0135, R-0137, R-0138, R-0145, R-0146, R-0181. All ten are now `done`; [full test evidence](../functional-tests.md#first-ten-requirements-full-regression-repair-2026-10-20) records 2,742 model/unit and 440 UI/support checks with zero failures/errors/skips. Remaining authorized requirements continue in dependency order; R-0207 remains excluded.
+5. First batch accepted locally on 2026-10-20: R-0122, R-0128, R-0130, R-0131, R-0135, R-0137, R-0138, R-0145, R-0146, R-0181. All ten are now `done`; [full test evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L16990) records 2,742 model/unit and 440 UI/support checks with zero failures/errors/skips. Remaining authorized requirements continue in dependency order; R-0207 remains excluded.
 
-2026-10-21: The second ten requirements (R-0183, R-0150, R-0153, R-0152, R-0151, R-0139, R-0140, R-0141, R-0142 and R-0091) are complete after [full local acceptance](../functional-tests.md#second-batch-full-acceptance-2026-10-21): 2,968 model/unit and 465 UI/support tests, zero failures/errors/skips. R-0207 remains excluded.
+2026-10-21: The second ten requirements (R-0183, R-0150, R-0153, R-0152, R-0151, R-0139, R-0140, R-0141, R-0142 and R-0091) are complete after [full local acceptance](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17070): 2,968 model/unit and 465 UI/support tests, zero failures/errors/skips. R-0207 remains excluded.
 
-2026-10-23: The sixth ten requirements (R-0185, R-0178, R-0186, R-0188, R-0187, R-0189, R-0190, R-0192, R-0191 and R-0169) are complete after [full local acceptance](../functional-tests.md#sixth-batch-full-local-acceptance-2026-10-23): 3,793 model/unit and 610 UI/support tests, zero failures, errors or skips. This brings the authorized scope to 60 of 85 complete; R-0207 remains excluded.
+2026-10-23: The sixth ten requirements (R-0185, R-0178, R-0186, R-0188, R-0187, R-0189, R-0190, R-0192, R-0191 and R-0169) are complete after [full local acceptance](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17397): 3,793 model/unit and 610 UI/support tests, zero failures, errors or skips. This brings the authorized scope to 60 of 85 complete; R-0207 remains excluded.
 
 
 ## Authorized remaining dependencies — 2026-10-24
@@ -943,65 +943,65 @@ preserving native input, values and persistence. Other screens remain outside th
 
 ## Top-toolbar visual exploration — 2026-10-25
 
-1. [R-0273](done/R-0273.md) captures ten hand-drawn icon/label families and a styled colony dropdown under [A03](areas.md#a03). Status is `done`: selected 07B — Přirozený rukopis is implemented and locally accepted, with localized labels, hover/focus explanations, native colony navigation and seasonal artwork. [Evidence](../functional-tests.md#r-0273-toolbar-07b-2026-10-25) records targeted UI checks, visual review and the required precommit gate; remote publication is not claimed. Seasonal accent selection depends on A04; existing political action rules remain with A10.
+1. [R-0273](done/R-0273.md) captures ten hand-drawn icon/label families and a styled colony dropdown under [A03](areas.md#a03). Status is `done`: selected 07B — Přirozený rukopis is implemented and locally accepted, with localized labels, hover/focus explanations, native colony navigation and seasonal artwork. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18183) records targeted UI checks, visual review and the required precommit gate; remote publication is not claimed. Seasonal accent selection depends on A04; existing political action rules remain with A10.
 
 ## Selected terrain artwork — 2026-10-25
 
-1. [R-0274](done/R-0274.md) is complete locally: A03 owns the user-selected 14 terrain and 12 resource symbols, shared by the map and reference. A05 supplies existing identities and rules. Acceptance is recorded in the [functional evidence](../functional-tests.md#r-0274-selected-terrain-artwork-2026-10-25).
+1. [R-0274](done/R-0274.md) is complete locally: A03 owns the user-selected 14 terrain and 12 resource symbols, shared by the map and reference. A05 supplies existing identities and rules. Acceptance is recorded in the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18170).
 
 ## Single-stroke menus — 2026-10-25
 
-1. [R-0276](done/R-0276.md) implements user-selected visual proposal 1 for context menus and the same selected-row frame in the main-screen colony dropdown. It follows R-0271/R-0272/R-0273 under A03 and is complete locally; the [functional evidence](../functional-tests.md#r-0276-single-stroke-menu-selection-2026-10-25) records acceptance and screenshots.
+1. [R-0276](done/R-0276.md) implements user-selected visual proposal 1 for context menus and the same selected-row frame in the main-screen colony dropdown. It follows R-0271/R-0272/R-0273 under A03 and is complete locally; the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18209) records acceptance and screenshots.
 
 ## Sparse terrain and living water — 2026-10-25
 
-1. [R-0277](done/R-0277.md) completed the selected A03 terrain colour/decorative-density proposal locally using A05 identities and the existing animation clock. The refined frequencies and attribute priority are agreed; acceptance is recorded in the [functional evidence](../functional-tests.md#r-0277-sparse-terrain-2026-10-25).
+1. [R-0277](done/R-0277.md) completed the selected A03 terrain colour/decorative-density proposal locally using A05 identities and the existing animation clock. The refined frequencies and attribute priority are agreed; acceptance is recorded in the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18240).
 
 ## Horizontal toolbar refinement - 2026-10-25
 
-1. [R-0278](done/R-0278.md) implements the user-selected icon/name horizontal variant and visibly freehand frames under A03. Existing R-0273 actions and R-0276 dropdown behavior remain authoritative. The refined heavier strokes and compact spacing are complete locally after nine targeted checks, screenshot review and the 4,748-check mandatory gate; see the [acceptance evidence](../functional-tests.md#r-0278-horizontal-toolbar-2026-10-25).
+1. [R-0278](done/R-0278.md) implements the user-selected icon/name horizontal variant and visibly freehand frames under A03. Existing R-0273 actions and R-0276 dropdown behavior remain authoritative. The refined heavier strokes and compact spacing are complete locally after nine targeted checks, screenshot review and the 4,748-check mandatory gate; see the [acceptance evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18252).
 
 ## Compact unit context menu — 2026-10-25
 
-1. [R-0279](done/R-0279.md) follows R-0276 under A03: the selected compact preview has a plain nonselectable unit heading, one divider immediately below it, and tighter command spacing. Local implementation and acceptance are complete; results and screenshots are in the [functional evidence](../functional-tests.md#r-0279-compact-unit-menu-2026-10-25).
+1. [R-0279](done/R-0279.md) follows R-0276 under A03: the selected compact preview has a plain nonselectable unit heading, one divider immediately below it, and tighter command spacing. Local implementation and acceptance are complete; results and screenshots are in the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18285).
 
 ## Colony markers at actual map scale — 2026-10-25
 
-1. [R-0280](done/R-0280.md) captures ten compact colony-marker families under A03, with A05 visibility and A07/A09 population/fortification dependencies. The [comparison](../graphics-colony-proposals.md) uses the supplied screenshot and 45 px tiles. The user selected B — Do hloubky for implementation, with 1–3 / 4–7 / 8+ residents and defense independent of population. Implementation and local acceptance are complete; [verification evidence](../functional-tests.md#r-0280-colony-markers-2026-10-25) records the tested selection and results.
+1. [R-0280](done/R-0280.md) captures ten compact colony-marker families under A03, with A05 visibility and A07/A09 population/fortification dependencies. The [comparison](../graphics-colony-proposals.md) uses the supplied screenshot and 45 px tiles. The user selected B — Do hloubky for implementation, with 1–3 / 4–7 / 8+ residents and defense independent of population. Implementation and local acceptance are complete; [verification evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18345) records the tested selection and results.
 
 ## macOS title bar — 2026-10-25
 
-1. [R-0281](done/R-0281.md) aligns the native window title bar with the cream game background under A03, retaining native controls. The user rejected the native title-bar color on 2026-10-27. The JavaFX configuration checks passed, but the visible outcome was incorrect. The user canceled this requirement on 2026-11-02; see the [current evidence](../functional-tests.md#requirement-closure-2026-10-27).
+1. [R-0281](done/R-0281.md) aligns the native window title bar with the cream game background under A03, retaining native controls. The user rejected the native title-bar color on 2026-10-27. The JavaFX configuration checks passed, but the visible outcome was incorrect. The user canceled this requirement on 2026-11-02; see the [current evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7584).
 
-[R-0282](done/R-0282.md) — stationary question marks on unexplored map; implemented and locally accepted on 2026-10-25. See the [verification evidence](../functional-tests.md#r-0282-unknown-question-marks-2026-10-25).
+[R-0282](done/R-0282.md) — stationary question marks on unexplored map; implemented and locally accepted on 2026-10-25. See the [verification evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18356).
 
 ## One-row game toolbar — 2026-10-25
 
-1. [R-0283](done/R-0283.md) keeps the map toolbar in one row under A03: all names disappear together when the localized actions no longer fit, and return when space becomes available. The icon row sets the minimum usable window width. Local acceptance passed 14 targeted checks, screenshot review and the 4,748-check mandatory gate; see the [evidence](../functional-tests.md#r-0283-one-row-toolbar-2026-10-25).
+1. [R-0283](done/R-0283.md) keeps the map toolbar in one row under A03: all names disappear together when the localized actions no longer fit, and return when space becomes available. The icon row sets the minimum usable window width. Local acceptance passed 14 targeted checks, screenshot review and the 4,748-check mandatory gate; see the [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18313).
 
 
 ## Unit help reference — 2026-10-25
 
-1. [R-0284](done/R-0284.md) adds Units / Jednotky to the existing illustrated help under A03. All 35 current unit types share localized names, existing artwork, model-derived movement, transport, purchase and expertise properties, plus equipment and role explanations. Local acceptance is complete; [evidence](../functional-tests.md#r-0284-unit-help-2026-10-25) records targeted, visual and mandatory checks. Publication is unverified.
+1. [R-0284](done/R-0284.md) adds Units / Jednotky to the existing illustrated help under A03. All 35 current unit types share localized names, existing artwork, model-derived movement, transport, purchase and expertise properties, plus equipment and role explanations. Local acceptance is complete; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18328) records targeted, visual and mandatory checks. Publication is unverified.
 
 
 ## Unit map artwork proposals — 2026-10-25
 
-1. [R-0285](done/R-0285.md) completed A03 unit artwork with A05 identity/visibility, A07 profession and A09 equipment/damage dependencies. The user selected **09 — Lehký pohyb** from the [ten-family gallery](../graphics-unit-proposals.md). All 35 types and five equipment/damage variants now use its strong outlines; implementation and required [local acceptance](../functional-tests.md#r-0285-walking-unit-artwork-2026-10-25) are complete. Status: `done`. Remote regression and publication remain independently unverified.
+1. [R-0285](done/R-0285.md) completed A03 unit artwork with A05 identity/visibility, A07 profession and A09 equipment/damage dependencies. The user selected **09 — Lehký pohyb** from the [ten-family gallery](../graphics-unit-proposals.md). All 35 types and five equipment/damage variants now use its strong outlines; implementation and required [local acceptance](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18386) are complete. Status: `done`. Remote regression and publication remain independently unverified.
 
 
 ## Main-screen panel separators — 2026-10-25
 
-1. [R-0286](done/R-0286.md) applies the user-selected thin freehand separators under A03, reusing the toolbar frame at the same stroke scale. Implementation and local acceptance are complete: seven targeted checks, visual review and the 4,757-check mandatory gate passed. Status: `done`. [Evidence](../functional-tests.md#r-0286-main-screen-separators-2026-10-25) records results separately from publication.
+1. [R-0286](done/R-0286.md) applies the user-selected thin freehand separators under A03, reusing the toolbar frame at the same stroke scale. Implementation and local acceptance are complete: seven targeted checks, visual review and the 4,757-check mandatory gate passed. Status: `done`. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18397) records results separately from publication.
 
 
 ## Map meets panel separators — 2026-10-25
 
-1. [R-0288](done/R-0288.md) removes the light strip between the map and its three surrounding freehand separators under A03. Implementation and local acceptance are complete: seven targeted checks, actual EN/CZ screenshot review and the 4,759-check mandatory gate passed. Status: `done`. [Evidence](../functional-tests.md#r-0288-map-separator-seams-2026-10-25) records acceptance independently from publication.
+1. [R-0288](done/R-0288.md) removes the light strip between the map and its three surrounding freehand separators under A03. Implementation and local acceptance are complete: seven targeted checks, actual EN/CZ screenshot review and the 4,759-check mandatory gate passed. Status: `done`. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18418) records acceptance independently from publication.
 
 ## Low rolling waves — 2026-10-26
 
-1. [R-0289](done/R-0289.md) applies selected proposal 04 as four thin rolling-wave frames and keeps eligible High Seas marked at 100%, including static views. A03 owns appearance; A05 identity/visibility and A04 timing/Continue are reused. Status: `done`. All 31 targeted checks and the 4,761-check mandatory model/JUnit and smoke gate passed; [evidence](../functional-tests.md#r-0289-rolling-waves-2026-10-26) records local acceptance separately from remote publication.
+1. [R-0289](done/R-0289.md) applies selected proposal 04 as four thin rolling-wave frames and keeps eligible High Seas marked at 100%, including static views. A03 owns appearance; A05 identity/visibility and A04 timing/Continue are reused. Status: `done`. All 31 targeted checks and the 4,761-check mandatory model/JUnit and smoke gate passed; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7918) records local acceptance separately from remote publication.
 
 ## Hand-drawn question marks — 2026-10-26
 
@@ -1009,27 +1009,27 @@ preserving native input, values and persistence. Other screens remain outside th
 
 ## Compact opening menu — 2026-10-26
 
-1. [R-0297](done/R-0297.md) implements the selected single-column proposal under A03. Status: `done`. The menu reuses the actual toolbar frame and control dimensions, adds two title waves and preserves existing actions. Ten targeted checks and all 4,775 required model/JUnit/smoke checks passed; [evidence](../functional-tests.md#r-0297-opening-menu-2026-10-26) remains separate from publication.
+1. [R-0297](done/R-0297.md) implements the selected single-column proposal under A03. Status: `done`. The menu reuses the actual toolbar frame and control dimensions, adds two title waves and preserves existing actions. Ten targeted checks and all 4,775 required model/JUnit/smoke checks passed; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18450) remains separate from publication.
 
 ## Curved river proposals — 2026-10-26
 
-1. [R-0300](done/R-0300.md) captures five river appearance proposals and the required placement of bonus icons above rivers. Primary area A03; A05 river/resource identity and visibility, A07 unchanged yields. The user selected variant 2, **Ručně kreslené koryto**, for implementation. Status: `done`; targeted and mandatory local acceptance passed, with [actual evidence](../functional-tests.md#r-0300-hand-drawn-rivers-2026-10-26).
+1. [R-0300](done/R-0300.md) captures five river appearance proposals and the required placement of bonus icons above rivers. Primary area A03; A05 river/resource identity and visibility, A07 unchanged yields. The user selected variant 2, **Ručně kreslené koryto**, for implementation. Status: `done`; targeted and mandatory local acceptance passed, with [actual evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7812).
 2. [R-0304](done/R-0304.md) captures the follow-up for longer bends closer to that reference and natural coastal mouths, with four visual examples. Status: `done` by the user’s decision on 2026-10-31; A03 owns appearance, with A05 terminal-placement/visibility and unchanged A07 outcomes. The existing dry coastal buffer remains a refinement dependency.
 
 ## Generated river placement (2026-10-26)
 
-1. [R-0301](done/R-0301.md) corrects generated-world rivers under A05, with A02 setup and A03 visible-map dependencies. The selected rule excludes hills, mountains and every square touching water, including diagonally; sources and ends obey the same rule. Implementation and local acceptance are complete; see the [verification evidence](../functional-tests.md#r-0301-generated-river-placement-2026-10-26).
+1. [R-0301](done/R-0301.md) corrects generated-world rivers under A05, with A02 setup and A03 visible-map dependencies. The selected rule excludes hills, mountains and every square touching water, including diagonally; sources and ends obey the same rule. Implementation and local acceptance are complete; see the [verification evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18556).
 
 ## Bundled free-play geography (2026-10-26)
 
-1. [R-0302](done/R-0302.md) applies inland-river placement and enclosed-lake geography to all fixed new-game templates under A05, with A02/A03/A07 dependencies, preserving expedition/colony locations and resource stock. The [map catalogue](../free-play-maps.md) exposes the four templates. Local acceptance is complete; see the [functional evidence](../functional-tests.md#r-0302-bundled-map-geography-2026-10-26).
+1. [R-0302](done/R-0302.md) applies inland-river placement and enclosed-lake geography to all fixed new-game templates under A05, with A02/A03/A07 dependencies, preserving expedition/colony locations and resource stock. The [map catalogue](../free-play-maps.md) exposes the four templates. Local acceptance is complete; see the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18567).
 
 ## Shared in-game screen frame (2026-10-27)
 
 [R-0307](done/R-0307.md) applies the user's toolbar/content/status layout to the
 in-game screens, Congress and help. The existing game actions and navigation
 remain owned by their current requirements; acceptance is recorded in the
-[functional evidence](../functional-tests.md#r-0307-in-game-screen-frame-2026-10-27).
+[functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18581).
 
 ## Shared action buttons (2026-10-27)
 
@@ -1038,7 +1038,7 @@ remain owned by their current requirements; acceptance is recorded in the
    one shared implementation. Status: `done`; local acceptance passed on
    2026-10-27. Cross-area dependencies preserve screen actions,
    quantities, persistence and navigation. See the
-   [verification evidence](../functional-tests.md#r-0316-shared-paper-buttons-and-action-icons-2026-10-27).
+   [verification evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19004).
 
 ## Local timeout evidence (2026-10-27)
 
@@ -1062,14 +1062,14 @@ remain owned by their current requirements; acceptance is recorded in the
 1. [R-0322](done/R-0322.md), primary area A03, implements the selected single hand-drawn
    contour and opaque interior with transparent surroundings across application
    modals. Status: `done`. Existing buttons and interactions
-   remain unchanged. See [acceptance evidence](../functional-tests.md#r-0322-hand-drawn-modal-silhouettes-2026-10-27).
+   remain unchanged. See [acceptance evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7138).
 
 ## Statistics Atlas (2026-10-27)
 
 1. [R-0323](done/R-0323.md), primary area A03, implements the selected Atlas layout
    for Statistics with all twelve existing views, real chart history, keyboard
    access and refreshed reopening. Status: `done`. Local acceptance passed; see
-   [evidence](../functional-tests.md#r-0323-statistics-atlas-2026-10-27).
+   [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7074).
    Other screen families from R-0321 are outside this step.
 
 ## Full-window Help (2026-10-27)
@@ -1077,7 +1077,7 @@ remain owned by their current requirements; acceptance is recorded in the
 1. [R-0324](done/R-0324.md), primary area A03 with A01 navigation, moves the existing
    Help content into the main game window like Goals. Status: `done`.
    Local acceptance passed for search, keyboard access, reference tables,
-   resizing and unchanged game state. [Evidence](../functional-tests.md#r-0324-full-window-help-2026-10-27).
+   resizing and unchanged game state. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L7001).
 
 ## Help refinement (2026-10-27)
 
@@ -1085,7 +1085,7 @@ remain owned by their current requirements; acceptance is recorded in the
    selected **Přímá úprava**: title in the toolbar, no shared outer frame,
    search above the left index and a taller article, with hand-drawn native
    controls. Status: `done`; local acceptance is recorded in the
-   [functional evidence](../functional-tests.md#r-0325-help-refinement-2026-10-27).
+   [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6895).
 
 ## Clean status line (2026-10-27)
 
@@ -1093,7 +1093,7 @@ remain owned by their current requirements; acceptance is recorded in the
    hover context, a smaller gold icon with consistent ink weight, the treasury
    amount and AD/year. A04 and A06 retain date and treasury rules.
    Status: `done`. Implementation and required local acceptance are complete;
-   [test evidence](../functional-tests.md#r-0327-clean-status-line-2026-10-27) records
+   [test evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6963) records
    the results. Remote regression and publication remain independently verified.
 
 ## Coast join analysis (2026-10-28)
@@ -1102,7 +1102,7 @@ remain owned by their current requirements; acceptance is recorded in the
    removes short dark coast seams. Status: `done`; implementation and required
    local acceptance completed on 2026-10-28.
 
-   [Evidence](../functional-tests.md#r-0330-coast-joins-2026-10-28) records the
+   [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6667) records the
 
    checks and actual screenshots; remote publication remains independently
    verified. [Comparison and implemented scope](../graphics.md#pobrezni-spoje-2026-10-28).
@@ -1121,7 +1121,7 @@ remain owned by their current requirements; acceptance is recorded in the
    implements the user's selected hand-drawn inner frames and plain topic rows.
    Sand selection, underline, table headings and rules remain. Status: `done`.
    Local acceptance passed 4,782 model/JUnit, 17 targeted and 21 smoke/support checks;
-   [evidence](../functional-tests.md#r-0329-help-frames-without-stripes-2026-10-28).
+   [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19369).
    The original [prototype evidence](../publishing.md#r-0329-help-border-proposals-2026-10-28)
    is separate from runtime acceptance.
 
@@ -1132,7 +1132,7 @@ remain owned by their current requirements; acceptance is recorded in the
    hand-drawn controls and line artwork.
 2. Status: done. Local acceptance passed 4,782 model/JUnit tests, 15 targeted
    UI/source-contract checks and 21 fixed smoke/support checks, without
-   failures, errors or skips. [Evidence](../functional-tests.md#r-0331-congress-cards-2026-10-28).
+   failures, errors or skips. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6752).
 3. Remote regression and publication remain independently verified workflows.
 
 ## Congress in the main window — 2026-10-28
@@ -1142,7 +1142,7 @@ remain owned by their current requirements; acceptance is recorded in the
    selected variant 1 and authorized implementation and push.
 2. Status: done. Local acceptance passed 4,782 model/JUnit tests, 16 targeted
    UI/source-contract checks and 21 fixed smoke/support checks, with no failures,
-   errors or skips. [Evidence](../functional-tests.md#r-0332-congress-screen-2026-10-28).
+   errors or skips. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6601).
 
 ## Explicitly requested parallel Docker tests — 2026-10-28
 
@@ -1155,19 +1155,19 @@ remain owned by their current requirements; acceptance is recorded in the
 ## Evropský přístav — 2026-10-28
 
 1. [R-0335](done/R-0335.md), primary area A06, implements the selected Námořní skicář, long stone quay, four independent scrollbars and goods set 09 — Olivové pobřeží.
-2. Status: done. The agreed harbor and shared goods icons are implemented; model, targeted UI and fixed smoke acceptance passed. [Evidence](../functional-tests.md#r-0335-europe-harbor-2026-10-28).
+2. Status: done. The agreed harbor and shared goods icons are implemented; model, targeted UI and fixed smoke acceptance passed. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6581).
 
 
 ## Ploché bedny a průhledné lodě — 2026-10-28
 
 1. [R-0336](done/R-0336.md), primary area A06, captures the accepted flat ochre crate fronts, transparent ship selectors, blue sky, cream market and voyage context menus after R-0335.
-2. Status: done. The selected variant is implemented and locally accepted: model/JUnit, targeted UI, fixed smoke and documentation checks passed. [Evidence](../functional-tests.md#r-0336-flat-harbor-cargo-2026-10-28).
+2. Status: done. The selected variant is implemented and locally accepted: model/JUnit, targeted UI, fixed smoke and documentation checks passed. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6566).
 
 
 ## Společné kreslené posuvníky — 2026-10-29
 
 1. [R-0338](done/R-0338.md), primary area A03, makes the Help scrollbar the common default for both orientations and shows the four Europe bars only when their lists overflow.
-2. Status: done. The shared styling and native overflow controls passed model/JUnit, targeted UI and fixed smoke acceptance. [Evidence](../functional-tests.md#r-0338-shared-scrollbars-2026-10-29).
+2. Status: done. The shared styling and native overflow controls passed model/JUnit, targeted UI and fixed smoke acceptance. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6549).
 
 ## Congress keyboard shortcut — 2026-10-29
 
@@ -1175,7 +1175,7 @@ remain owned by their current requirements; acceptance is recorded in the
    to open Congress and advertises it in English and Czech like Europe (E).
 2. Status: done. Local acceptance passed 4,783 model/JUnit, 8 targeted UI/source-contract
    and 21 fixed smoke/support checks without failures, errors or skips;
-   [evidence](../functional-tests.md#r-0339-congress-shortcut-2026-10-29).
+   [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6509).
 
 ## Harbor palette proposals — 2026-10-29
 
@@ -1183,41 +1183,41 @@ remain owned by their current requirements; acceptance is recorded in the
 
 ## Selected warm harbor palette — 2026-10-29
 
-1. [R-0343](done/R-0343.md), primary area A03 with A06, implements the user's subsequent selection of palette 7 and removes the immigration label's cream background. Status: done; local acceptance is recorded in [the functional evidence](../functional-tests.md#r-0343-warm-harbor-2026-10-29).
+1. [R-0343](done/R-0343.md), primary area A03 with A06, implements the user's subsequent selection of palette 7 and removes the immigration label's cream background. Status: done; local acceptance is recorded in [the functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6439).
 
 ## Centered game-view bar contents — 2026-10-29
 
 1. [R-0342](done/R-0342.md), primary area A03, applies the user-selected maximum width of 1440 logical pixels to both bars, with full-width backgrounds and map.
-2. Status: done. Implementation and local acceptance are complete; [evidence](../functional-tests.md#r-0342-bar-content-width-2026-10-29).
+2. Status: done. Implementation and local acceptance are complete; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6472).
 
 ## Europe action labels — 2026-10-29
 
-1. [R-0347](done/R-0347.md), primary area A03, fills the missing Buy units / Koupit jednotky label and verifies wide/narrow EN/CZ toolbars. Status: done. Local acceptance is recorded in the [functional evidence](../functional-tests.md#r-0347-europe-action-labels-2026-10-29).
+1. [R-0347](done/R-0347.md), primary area A03, fills the missing Buy units / Koupit jednotky label and verifies wide/narrow EN/CZ toolbars. Status: done. Local acceptance is recorded in the [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19489).
 
 ## Společné okraje evropského přístavu — 2026-10-29
 
 1. [R-0348](done/R-0348.md), primary area A03, implements the approved alignment preview: left harbor headings and cargo share the bars' content edge; evenly spaced goods reach both edges.
-2. Status: done. The approved alignment and local acceptance are complete; [evidence](../functional-tests.md#r-0348-harbor-alignment-2026-10-29).
+2. Status: done. The approved alignment and local acceptance are complete; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19498).
 
 ## World minimap — 2026-10-30
 
-1. [R-0350](done/R-0350.md), primary area A03, captures a world minimap at the top of the right sidebar: click navigation, a viewport rectangle, terrain colors and concealed unexplored areas. Status: done. The selected strongly inked overview is implemented and locally accepted; [functional evidence](../functional-tests.md#r-0350-world-minimap-2026-10-30). The galleries remain design history.
+1. [R-0350](done/R-0350.md), primary area A03, captures a world minimap at the top of the right sidebar: click navigation, a viewport rectangle, terrain colors and concealed unexplored areas. Status: done. The selected strongly inked overview is implemented and locally accepted; [functional evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6392). The galleries remain design history.
 
 ## Colony workspace — 2026-10-30
 
-1. [R-0349](done/R-0349.md), primary area A03 with A07/A06/A10 dependencies, implements the selected Clean Line colony workspace. Status: done; implementation and required local game acceptance are complete. The selected design preserves model rules and existing cargo/job operations; [results and test-environment limits](../functional-tests.md#r-0349-colony-workspace-2026-10-30).
+1. [R-0349](done/R-0349.md), primary area A03 with A07/A06/A10 dependencies, implements the selected Clean Line colony workspace. Status: done; implementation and required local game acceptance are complete. The selected design preserves model rules and existing cargo/job operations; [results and test-environment limits](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6333).
 
 ## Minimap drag navigation — 2026-10-30
 
-1. [R-0355](done/R-0355.md), primary area A03 with A05, adds continuous primary-button drag navigation to the existing world minimap. Status: done. Native dragging, click/keyboard navigation, readable EN/CZ hints and unchanged gameplay are locally accepted; [results](../functional-tests.md#r-0355-minimap-drag-2026-10-30).
+1. [R-0355](done/R-0355.md), primary area A03 with A05, adds continuous primary-button drag navigation to the existing world minimap. Status: done. Native dragging, click/keyboard navigation, readable EN/CZ hints and unchanged gameplay are locally accepted; [results](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6274).
 
 ## Colony tile selection — 2026-10-30
 
-1. [R-0354](done/R-0354.md), primary area A03, unifies the colony tile-selection frame with the main map. Status: done; implementation and local acceptance are complete. See [test evidence](../functional-tests.md#r-0354-colony-tile-selection-2026-10-30).
+1. [R-0354](done/R-0354.md), primary area A03, unifies the colony tile-selection frame with the main map. Status: done; implementation and local acceptance are complete. See [test evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6299).
 
 ## Native colony map scale — 2026-10-30
 
-1. [R-0358](done/R-0358.md), primary area A03 with A07 job-assignment dependencies, fixes the surrounding map at the main map’s 45 px tile scale. Status: done; implementation and local acceptance are complete. See [test evidence](../functional-tests.md#r-0358-native-colony-map-scale-2026-10-30).
+1. [R-0358](done/R-0358.md), primary area A03 with A07 job-assignment dependencies, fixes the surrounding map at the main map’s 45 px tile scale. Status: done; implementation and local acceptance are complete. See [test evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6263).
 
 ## Production icon proposals — 2026-10-30
 
@@ -1225,7 +1225,7 @@ remain owned by their current requirements; acceptance is recorded in the
 
 ## Selected production icons — 2026-10-30
 
-1. [R-0365](done/R-0365.md), primary area A03 with unchanged A07 production meanings, integrates Z3, K3 and M3 from the proposal gallery. Status: done. The user explicitly waived smoke tests for this delivery; model/JUnit, targeted UI and documentation acceptance passed. [Evidence](../functional-tests.md#r-0365-production-icons-variant-three-2026-10-30).
+1. [R-0365](done/R-0365.md), primary area A03 with unchanged A07 production meanings, integrates Z3, K3 and M3 from the proposal gallery. Status: done. The user explicitly waived smoke tests for this delivery; model/JUnit, targeted UI and documentation acceptance passed. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19526).
 
 ## Compact colony building proposals — 2026-10-30
 
@@ -1249,19 +1249,19 @@ remain owned by their current requirements; acceptance is recorded in the
 
 ## Selected compact colony buildings — 2026-10-30
 
-1. [R-0371](done/R-0371.md), primary area A03 with unchanged A07 rules, implements the selected **Trochu těsnější** variant. Status: done; model, targeted functional, visual and documentation acceptance passed. Smoke was explicitly omitted for this request. [Evidence](../functional-tests.md#r-0371-compact-colony-buildings-2026-10-30).
+1. [R-0371](done/R-0371.md), primary area A03 with unchanged A07 rules, implements the selected **Trochu těsnější** variant. Status: done; model, targeted functional, visual and documentation acceptance passed. Smoke was explicitly omitted for this request. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6186).
 
 ## Colony production in the goods row — 2026-10-31
 
-1. [R-0372](done/R-0372.md), primary area A03 with existing A07 rules, adds hammers, crosses and bells to the bottom goods row as non-transportable production and removes the upper summary and town-commons sentence. Status: done under the explicit UI/smoke exception; model, source-contract and documentation checks passed. UI execution and visual acceptance are not claimed. [Evidence](../functional-tests.md#r-0372-colony-production-row-and-removed-summaries-2026-10-31).
+1. [R-0372](done/R-0372.md), primary area A03 with existing A07 rules, adds hammers, crosses and bells to the bottom goods row as non-transportable production and removes the upper summary and town-commons sentence. Status: done under the explicit UI/smoke exception; model, source-contract and documentation checks passed. UI execution and visual acceptance are not claimed. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6176).
 
 ## Colony cargo depot — 2026-10-31
 
-[R-0373](done/R-0373.md) names and orders the shared ships/wagons depot above people outside town. Existing cargo crates and transfers are reused. Committed under the user's explicit no-tests exception after compilation and source/documentation review; runtime and visual behavior remain unverified. [Evidence](../functional-tests.md#r-0373-colony-cargo-depot-2026-10-31).
+[R-0373](done/R-0373.md) names and orders the shared ships/wagons depot above people outside town. Existing cargo crates and transfers are reused. Committed under the user's explicit no-tests exception after compilation and source/documentation review; runtime and visual behavior remain unverified. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6169).
 
 ## Colony UI verification and repair — 2026-10-31
 
-[R-0374](done/R-0374.md), status done, verifies the colony player journeys after R-0372/R-0373. Local acceptance passed: 4,801 model/JUnit checks, 362 selected UI checks and 21 smoke/support checks; repairs preserve agreed rules. Known repeated-start memory and compact-label limitations are recorded in the evidence. [Execution evidence](../functional-tests.md#r-0374-colony-ui-verification-and-repair-2026-10-31).
+[R-0374](done/R-0374.md), status done, verifies the colony player journeys after R-0372/R-0373. Local acceptance passed: 4,801 model/JUnit checks, 362 selected UI checks and 21 smoke/support checks; repairs preserve agreed rules. Known repeated-start memory and compact-label limitations are recorded in the evidence. [Execution evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6086).
 
 ## Mapové plánování obchodních tras — 2026-11-01
 
@@ -1278,7 +1278,7 @@ remain owned by their current requirements; acceptance is recorded in the
 
 ## R-0425 — Jediné spojení obchodní trasy
 
-1. [R-0425](done/R-0425.md), primární oblast A06, související A03/A05/A04. Status: done. Rovnocenné cesty tam a zpět sdílejí jedinou kreslenou čáru za druh dopravy; skutečně rozdílné optimální cesty zůstávají pravdivě zobrazené. Lokální přejímku a rozsah vede [funkční evidence](../functional-tests.md#r-0425-single-route-connections-2026-11-06).
+1. [R-0425](done/R-0425.md), primární oblast A06, související A03/A05/A04. Status: done. Rovnocenné cesty tam a zpět sdílejí jedinou kreslenou čáru za druh dopravy; skutečně rozdílné optimální cesty zůstávají pravdivě zobrazené. Lokální přejímku a rozsah vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20214).
 
 ## Rychlost posunu mapy WASD — 2026-11-08
 
@@ -1286,16 +1286,16 @@ remain owned by their current requirements; acceptance is recorded in the
 
 ## Souhlas vrstev při scrollování mapy — 2026-11-09
 
-1. [R-0434](done/R-0434.md), A03 se závislostí A05, opravuje posun kamery mezi vykreslením terénu a mlhy. Status: done; model/JUnit, cílené Docker UI a smoke prošly. [Přejímka](../functional-tests.md#r-0434-scroll-frame-consistency-2026-11-09).
+1. [R-0434](done/R-0434.md), A03 se závislostí A05, opravuje posun kamery mezi vykreslením terénu a mlhy. Status: done; model/JUnit, cílené Docker UI a smoke prošly. [Přejímka](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20474).
 
 ## Developer map editor — 2026-11-09
 
-1. [R-0435](done/R-0435.md), primary A02, related A01/A03/A04/A05/A08. Status: done. Developer-only editor creates ocean worlds, edits terrain and native settlements, configures the national expedition and saves/reopens/plays authored scenarios. Local acceptance passed 5,111 model, 56 targeted UI and 21 smoke/support checks; [evidence](../functional-tests.md#r-0435-final-local-acceptance-2026-11-09).
+1. [R-0435](done/R-0435.md), primary A02, related A01/A03/A04/A05/A08. Status: done. Developer-only editor creates ocean worlds, edits terrain and native settlements, configures the national expedition and saves/reopens/plays authored scenarios. Local acceptance passed 5,111 model, 56 targeted UI and 21 smoke/support checks; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20443).
 
 
 ## Přehled uložených her podle souborů — 2026-11-09
 
-1. [R-0436](done/R-0436.md), status `done`, A04 s vazbou A03: katalog čte pouze přímé soubory `saves`, přehled nemá filtr a vlevo ukazuje celé názvy souborů. Podrobnosti vybrané hry jsou vpravo. Lokální modelové, cílené UI a smoke ověření prošlo; [evidence](../functional-tests.md#r-0436-direct-save-filenames-and-selected-details-2026-11-09).
+1. [R-0436](done/R-0436.md), status `done`, A04 s vazbou A03: katalog čte pouze přímé soubory `saves`, přehled nemá filtr a vlevo ukazuje celé názvy souborů. Podrobnosti vybrané hry jsou vpravo. Lokální modelové, cílené UI a smoke ověření prošlo; [evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20451).
 
 ## Průvodce generovaným světem — 2026-11-09
 

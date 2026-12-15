@@ -121,7 +121,7 @@ Nízká lišta: ikona vlevo, text vedle ní.
 
 ## 07B ve skutečné hře
 
-Výtvarná podoba převedená do SVG, skutečných lokalizovaných textů a nativních ovládacích prvků. Následující snímky vznikly v Docker/Xvfb; stav lokální přejímky uvádí [funkční evidence](functional-tests.md#r-0273-toolbar-07b-2026-10-25).
+Výtvarná podoba převedená do SVG, skutečných lokalizovaných textů a nativních ovládacích prvků. Následující snímky vznikly v Docker/Xvfb; stav lokální přejímky uvádí [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18183).
 
 ![07B ve hře — zelená sada](graphics-assets/top-menu-2026-10-25/toolbar-07b-summer.png)
 
