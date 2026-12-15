@@ -54,7 +54,6 @@ public class ScreenColony implements GameScreen {
         coast.setFitHeight(60);
         coast.setPreserveRatio(true);
         coast.setMouseTransparent(true);
-        coast.setTranslateY(4);
 
         final Region actions = buttons.getContent();
         actions.setMinWidth(0);

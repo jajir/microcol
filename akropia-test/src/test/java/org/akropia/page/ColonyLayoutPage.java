@@ -52,8 +52,25 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     .getMaxX() < politics
                             .localToScene(politics.getLayoutBounds())
                             .getMinX());
-            assertEquals(coastVisible,
-                    toolbar.lookup("#colony-coast").isVisible());
+            final Node back = toolbar.lookup("#closeButtonId");
+            // The frame stroke is centered 3 px inside the hit area and is 2 px
+            // wide.
+            final double frameBottom = back.localToScene(back.getLayoutBounds())
+                    .getMaxY() - 2;
+            for (Label label : List.of(name, politics)) {
+                assertEquals(frameBottom,
+                        label.localToScene(0, label.getBaselineOffset()).getY(),
+                        1.5, label.getId());
+            }
+            final Node coast = toolbar.lookup("#colony-coast");
+            assertEquals(coastVisible, coast.isVisible());
+            if (coastVisible) {
+                // The artwork has a one-pixel transparent bottom margin.
+                assertEquals(frameBottom,
+                        coast.localToScene(coast.getLayoutBounds()).getMaxY()
+                                - 1,
+                        1.5, "Shoreline");
+            }
             for (String section : List.of("buildings", "goods", "area",
                     "school", "depot", "construction")) {
                 final Label title = (Label) getLabeledById(

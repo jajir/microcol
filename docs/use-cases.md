@@ -988,7 +988,10 @@ Průběžné ověření 2026-11-01 (UC-113/SUPPORT-001, navigace UC-114/115): R-
    odděluje budovy, zásoby, okolí, školu, překladiště a výstavbu.
    Dvě řady zboží, tři sloupce okolí a společná řada správy města
    se posouvají společně. Pravidla práce, přepravy a plánování se nemění.
-2. TC195/10 ověřuje záhlaví, linky, sousední šířky okna, dvě řady zboží,
+2. TC195/02 a TC195/10 kontrolují v češtině a angličtině společné účaří
+   názvu a údajů ve výši spodního okraje návratového tlačítka a zarovnání
+   viditelného pobřeží. TC195/10 ověřuje i užší záhlaví bez ilustrace,
+   linky, sousední šířky okna, dvě řady zboží,
    posun k pravému okraji a odstranění přesahu po rozšíření. TC195/02 a
    TC195/09 zachovávají češtinu, dlouhá jména a ovládání jednotek.
 

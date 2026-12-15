@@ -157,6 +157,8 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
                 .openColonyAt(Location.of(26, 16), "Delft");
         new GameBarWidthPage(getContext()).resizeContent(1440, 1000);
         final ColonyLayoutPage layout = new ColonyLayoutPage(getContext());
+        // The translated summary shares the title baseline above the rule.
+        layout.verifyColonyHeadings(true);
         town.showSurroundingArea();
         layout.verifyAreaHeading();
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
