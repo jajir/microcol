@@ -126,7 +126,7 @@ Ordinary requests, including small changes, are analyzed without a new R documen
 or a routine question about whether to create one; implementation still requires
 the explicit confirmation described above. Continue maintaining relevant
 project documentation and performing the required acceptance checks.
-Preserve existing requirements and keep affected active ones consistent; work
+Keep affected active requirements consistent; work
 explicitly selected from an existing requirement continues to follow its workflow.
 The following analysis rules apply when creating an explicitly agreed requirement
 or maintaining an existing one.
@@ -143,10 +143,13 @@ assignments in the handoff and execution history in automatic reports.
 Use the required `Status` field with exactly `new`, `waiting for refinement`,
 `ready for development`, `done`, `deferred`, or `canceled`, following the
 [status meanings and transitions](docs/requirements/README.md#status-and-transitions).
-Keep active requirement files at the top level; move `done`, `deferred` and
-`canceled` files into the matching subdirectories, updating links in the same
-change. Follow the [file-location rules](docs/requirements/README.md#file-locations)
-when resuming work and allocating IDs across all directories.
+Keep active files at the top level and paused work under `deferred/`.
+On completion or explicit cancellation, transfer lasting decisions and
+coverage to their authoritative topics, repair dependencies and remove the
+requirement and its backlog row. Git retains closed work. Follow the
+[file-location rules](docs/requirements/README.md#file-locations) and
+advance the [highest allocated ID](docs/requirements/backlog.md) whenever
+creating a requirement. Never reuse IDs, including R-0041–R-0049.
 Capture first; refine when selected for development; mark ready only after
 refinement; mark done only after implementation and required acceptance checks.
 Publication remains independently verified under the branch workflow above.
@@ -159,21 +162,15 @@ to prepare an implementation handoff.
 When a question is answered, incorporate its answer into the authoritative game
 documentation and the behavior/design of every affected active requirement
 (`new`, `waiting for refinement`, `ready for development`). Remove the answered
-question and its retired Q references from `docs/gap-analysis.md` and those
+question and its retired Q references from `docs/game-rules.md` and those
 requirements; link to the rule topic instead. Keep only the missing information
 for partially answered questions. Chapter 4 contains unanswered questions or
-“None”; later balance review belongs with the provisional rule. Preserve archived
-history and repair links without rewriting old evidence. Answering a question
+“None”; later balance review belongs with the provisional rule. Reconcile deferred
+work with current rules when resuming it. Answering a question
 does not by itself change readiness or authorize gameplay implementation.
-The user authorized the backlog migration on 2026-10-14. Use the
-[current backlog](docs/requirements/backlog.md) for R-0050 onward and the
-[migration map](docs/requirements/migration-2026-10-14.md) for R-0001–R-0040.
-Leave R-0041–R-0049 unused. Preserve old IDs, resolved decisions and evidence;
-old canceled assignments have linked successors, not deleted feature scope.
-Capture only remaining outcomes or explicitly classified specification follow-ups;
-distinguish missing verification from missing behavior. Select further development
-with the user; migration does not authorize implementing the new set or restarting
-completed work.
+Use the [backlog](docs/requirements/backlog.md) to select further work
+with the user. Keep only open outcomes there. Use Git history for previous
+assignments and reports for individual runs.
 
 # Package responsibilities
 
@@ -204,7 +201,7 @@ not required. Update bundled scenarios and test fixtures to the current JSON
 schema directly; do not add migrations or ask about backward compatibility for
 each task. Reject missing/invalid required identity data rather than guessing.
 Never modify a player's existing save just by opening it. See the Z02 contract
-in docs/implementation-plan.md for colony identity and naming rules.
+in [the game rules](docs/game-rules.md#colony-identity) for colony identity and naming rules.
 
 # Code formatting
 

@@ -1,7 +1,7 @@
 # Akropia documentation
 
-Development planning: [current requirements R-0050+](requirements/backlog.md)
-and the [migration of the original forty requirements](requirements/migration-2026-10-14.md).
+See the [game rules](game-rules.md), [player journeys](use-cases.md)
+and [open requirements](requirements/backlog.md).
 
 Akropia is a colonization strategy game implemented in Java and JavaFX. This
 website publishes the documentation maintained in the repository's `docs/`
@@ -23,12 +23,10 @@ directory on `main`. Development, integration and publication all use `main`.
 | [Saved games and session menu](save-load-navigation.md) | Implemented dropdown menu, manual/quick/recovery saves, protected exits, screenshots and PlantUML navigation maps. |
 | [Functional tests](functional-tests.md) | Stable, readable scenarios and regression checks for gameplay and visual changes. |
 | [Java code formatting](code-formatting.md) | Shared HestiaStore formatter profile and Java format-on-save settings for VS Code. |
-| [Rules gap analysis](gap-analysis.md) | Comparison with the reference game's rules, implementation evidence, and outstanding work. |
-| [Gameplay use cases and acceptance](use-cases.md) | Testable player journeys from the manual, implementation/verification tracking, and the gate before focusing on graphics and UX polish. |
-| [Implementation plan](implementation-plan.md) | Deliverable work packages, playable stages, UX/art dependencies, and concrete task briefs based on the manual. |
-| [Small requirement analyses](requirements/README.md) | One R-numbered file per change, a four-chapter template, and refinement of requirements one at a time. |
-| [Requirement work areas](requirements/areas.md) | Ten areas covering the manual rules, their boundaries, and an area-first workflow beginning with menu structure. |
-| [Development estimate](implementation-estimate.md) | Scope, assumptions, and estimated effort for the first release. |
+| [Game rules](game-rules.md) | Reference rules, Akropia decisions, identity and balance values. |
+| [Use cases and acceptance](use-cases.md) | Player journeys, coverage, expected outcomes and remaining gaps. |
+| [Requirement workflow](requirements/README.md) | Optional four-chapter analyses, refinement and closure. |
+| [Work areas](requirements/areas.md) | Ten areas, their boundaries and the work package IDs. |
 | [Codex, Claude and local execution](ai/local-qwen.md) | Codex by default, explicit alternatives, worker limits and verification evidence. |
 | [Completion callbacks](ai/completion-callbacks.md) | Resume the originating Codex task after worker, Docker or CI completion. |
 | [Headroom](ai/headroom.md) | Local context compression for Codex and Claude Code, verification and bypass. |

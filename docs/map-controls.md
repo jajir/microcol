@@ -1,18 +1,16 @@
 Kontextová nabídka pracovníka zobrazuje pouze příkazy dostupné na jeho
 současném místě a v současném stavu. [Vzhled nabídky](ux.md#unit-order-menus)
-a [pravidla pro pracovníka](ux.md#kontextove-prikazy-pracovnika-16-listopadu-2026)
+a [pravidla pro pracovníka](ux.md#kontextove-prikazy-pracovnika)
 jsou společné pro mapu a kolonii.
 
 # Hlavní mapa: akce, vstupy a srovnání ovládání
 
-Aktualizace 2026-11-08: klávesové vstupy níže jsou nyní nastavitelné; aktuální výchozí kombinace, kontexty a pevné klávesy vede [inventura klávesových zkratek](keyboard-shortcuts.md) podle [R-0433](requirements/done/R-0433.md).
+Aktualizace 2026-11-08: klávesové vstupy níže jsou nyní nastavitelné; aktuální výchozí kombinace, kontexty a pevné klávesy vede [inventura klávesových zkratek](keyboard-shortcuts.md).
 
-Aktualizace 2026-11-04: vybrané změny této inventury implementuje
-[R-0414](requirements/done/R-0414.md). Jednoduchý klik vybírá, dvojklik otevírá
+Jednoduchý klik vybírá, dvojklik otevírá
 vlastní město; zaměstnání se před ručním pohybem ruší výslovně v kontextové
 nabídce. Rybář při zrušení zaplatí návrat do města. Pro tyto vstupy má přednost
 [aktuální UX pravidlo](ux.md#map-selection-and-work) před historickým popisem níže.
-
 
 Mapa potřebuje zpřístupnit město i každou jednotku na stejném políčku bez toho,
 aby pouhý výběr vydal rozkaz. Dnešní Akropia má více vstupů, ale jejich význam
@@ -27,7 +25,7 @@ s ovládáním jednotky na jeho poli.
 2. **Výsledek:** inventura a podklad pro společný návrh; implementace se nemění.
    [R-0410](requirements/R-0410.md) zachycuje požadovaný výsledek jako `new`.
    Společné zásady nadále vlastní [UX pravidla](ux.md), pravidla akcí
-   [katalog pravidel](gap-analysis.md) a [katalog UC](use-cases.md).
+   [katalog pravidel](game-rules.md) a [katalog UC](use-cases.md).
 3. **Hranice:** rozlišujeme příkaz přímo v mapě, příkaz v její nabídce/panelu
    a přechod do obrazovky města či přístavu. To, že akce existuje v modelu
    nebo v kolonii, ještě neznamená, že má přímý vstup na hlavní mapě.
@@ -80,7 +78,7 @@ každý stav viditelné nebo povolené. Přesné podmínky a náklady patří mo
 | Hlídka / aktivovat hlídku | Nabídka | Hlídka má také návaznost na automatické nalodění způsobilých cestujících |
 | Opevnit / ukončit opevnění | Nabídka | Vlastní stav a omezení; F je vyhrazeno kácení |
 | Založit kolonii | B nebo nabídka | Ověření podmínek, dialog názvu; při nulových bodech má B vlastní vysvětlení odmítnutí |
-| Orat / zrušit orání | P nebo nabídka; zrušení v nabídce | [Dostupnost orání](ux.md#nastroje-a-dostupnost-orani-13-listopadu-2026): nepodporovaný typ skrytý, dočasná překážka zakáže příkaz a najetí ukáže důvod ve stavovém řádku; nástroje a postup v pravém panelu |
+| Orat / zrušit orání | P nebo nabídka; zrušení v nabídce | [Dostupnost orání](ux.md#nastroje-a-dostupnost-orani): nepodporovaný typ skrytý, dočasná překážka zakáže příkaz a najetí ukáže důvod ve stavovém řádku; nástroje a postup v pravém panelu |
 | Vykácet les / zrušit kácení | F nebo nabídka; zrušení v nabídce | Samostatná práce s modelovými pravidly a následky |
 | Postavit silnici / zrušit stavbu | Nabídka | Samostatná práce; R otevírá statistiky, ne silnici |
 | Pracovat pro konkrétní kolonii na poli | Kontextové položky práce s názvem kolonie a produktem | Více přijímajících měst musí být rozlišeno; model určuje platná místa a výnos |
@@ -93,7 +91,7 @@ každý stav viditelné nebo povolené. Přesné podmínky a náklady patří mo
 | Rozpustit jednotku | Nabídka → potvrzovací dialog | Nevratná akce, odmítnutí např. naloženého dopravce; zachovat vysvětlení následků |
 | Zaútočit / dobýt nepřátelskou kolonii | Pohybový cíl na protivníka, podle pravidel a kontextu | Cíl pohybu může změnit význam na boj. Návštěvní dialog sídla má vlastní větev útoku |
 | Prozkoumat území / navštívit nález | Pohyb do příslušného pole | Průzkum a nález jsou následkem pohybu; univerzální tlačítko automatického průzkumu v mapové nabídce nenalezeno |
-| Navštívit domorodé sídlo | Pohybový cíl na známé sousední sídlo → potvrzení dostupné akce | Misie nebo povolený útok; jednotka bez dostupné akce dostane vysvětlení podmínek. OK i Escape zavřou hlášení bez pohybu či změny herního stavu. Viz [pravidla osad](ux.md#domoroda-prizen-a-puda-20-listopadu-2026). |
+| Navštívit domorodé sídlo | Pohybový cíl na známé sousední sídlo → potvrzení dostupné akce | Misie nebo povolený útok; jednotka bez dostupné akce dostane vysvětlení podmínek. OK i Escape zavřou hlášení bez pohybu či změny herního stavu. Viz [pravidla osad](ux.md#domoroda-prizen-a-puda). |
 | Obchodovat v cizí kolonii | Vhodný kontakt přes pohybový cíl → obchodní dialog | Diplomacie, náklad a další modelové podmínky; není to otevření plné správy cizího města |
 | Plánovat/editovat obchodní trasu | Přepínač plánovače, výběr trasy v mapě, pravý panel, Nová trasa | Samostatný režim: mapový klik vybírá trasu, neposouvá jednotku ani neotevírá město. Přiřazení dopravce a nákladové operace navazují na správu tras/kolonie |
 | Změnit vybavení/roli, práci v budově, náklad, výuku | Otevřít kolonii nebo domovský přístav → jeho ovládání | Nezaměňovat existenci těchto akcí za přímé mapové příkazy |

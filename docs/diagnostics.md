@@ -1,9 +1,9 @@
 # Local diagnostics
 
 This page is the authoritative description of the local diagnostic log
-([R-0231](requirements/done/R-0231.md)). It describes the **configured source
+. It describes the **configured source
 behavior** as of 18 November 2026. The accepted policy is in the
-[rules gap analysis](gap-analysis.md#local-diagnostic-logs). Local acceptance
+[rules gap analysis](game-rules.md#local-diagnostic-logs). Local acceptance
 for the current policy is recorded below; publication is separate.
 
 ## Where records go

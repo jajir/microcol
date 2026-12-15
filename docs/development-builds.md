@@ -24,7 +24,7 @@ Mac mini.
 - [Build progress and failures](https://github.com/jajir/microcol/actions/workflows/dev-builds.yml)
 
 The two Akropia launcher links name assets that the next verified publication
-after [R-0389](requirements/done/R-0389.md) creates; until that publication is
+after R-0389 creates; until that publication is
 verified they do not resolve. Builds and launchers published before the rename
 remain in the development channel under the former product name; an installed
 launcher from that time does not look for the Akropia assets, so install the new
@@ -118,7 +118,7 @@ replaces job/artifact/manifest checks or reruns/cancels remote CI automatically.
 
 ## Full functional regression budget
 
-[R-0375](requirements/done/R-0375.md), agreed on 2026-10-31, gives each full test
+R-0375, agreed on 2026-10-31, gives each full test
 group **four hours (14,400 seconds)**. The verifier shares a **255-minute
 (15,300-second)** deadline across setup, model/UI execution and cleanup. The
 Actions job has **270 minutes**, reserving a further 15 minutes for summaries
@@ -135,8 +135,8 @@ and retains failure/incomplete status. Screenshots and the exit marker still
 have final export checks. A longer budget does not fix gameplay failures or
 waive complete reports and exact-revision distribution gates.
 
-The former 90-minute CI limit from [R-0249](requirements/done/R-0249.md) and
-60-minute limit from [R-0247](requirements/done/R-0247.md) remain historical.
+The former 90-minute CI limit from R-0249 and
+60-minute limit from R-0247 remain historical.
 Local verifier defaults remain 5,400 seconds per build/test group unless given
 an explicit budget; local smoke always has a maximum total of 420 seconds.
 Native packaging and targeted stability campaigns retain their budgets.
@@ -160,7 +160,7 @@ and unconditional; the nightly schedule retains its change filter.
 
 ## CI filtering
 
-1. **Agreed on 2026-10-30, [R-0364](requirements/done/R-0364.md):** the development
+1. **Agreed on 2026-10-30, R-0364:** the development
    workflow has one daily schedule at 02:17 UTC and manual dispatch. It does not
    run on every push. Only main is eligible. One full run finishes at a time;
    only the newest pending request is retained.

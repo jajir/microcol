@@ -9,7 +9,7 @@ Ve třetím kroku lze nezávisle zapnout následující cíle. Výchozí je pouz
 Nezávislost. Volba je součástí uložené partie a během hraní se nemění.
 
 1. **Nezávislost:** vyhlásit samostatnost a vyhrát revoluci. Samotné vyhlášení
-   nestačí. Platí společné podmínky [revoluce](gap-analysis.md#revolution-and-intervention),
+   nestačí. Platí společné podmínky [revoluce](game-rules.md#revolution-and-intervention),
    včetně osvobození přeživších kolonií a nejvýše dvou živých pozemních
    jednotek krále napříč rezervou, přepravou a pevninou.
 2. **Úplný kongres:** získat všech 25 členů kongresu.
@@ -45,8 +45,6 @@ Nezávislost. Volba je součástí uložené partie a během hraní se nemění.
 Implementace a přejímka: změna je rozpracovaná; ověření bude zaznamenáno ve
 [funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21190).
 
-
-
 <a id="new-game-gallery-2026-12-05"></a>
 
 ## Výběr světa a hráče — 5. prosince 2026
@@ -76,7 +74,7 @@ Implementace a přejímka: změna je rozpracovaná; ověření bude zaznamenáno
 
 ## Editor map
 
-1. Schválené zadání z 9. listopadu 2026, implementace a místní přejímka dokončené: [R-0435](requirements/done/R-0435.md). Samostatný editor je dostupný tlačítkem **Map editor** napravo od **Settings** pouze v developer mode; používá mapový pohled a pravý panel nástrojů.
+1. Schválené zadání z 9. listopadu 2026, implementace a místní přejímka dokončené: R-0435. Samostatný editor je dostupný tlačítkem **Map editor** napravo od **Settings** pouze v developer mode; používá mapový pohled a pravý panel nástrojů.
 2. **Nová mapa** v horním menu vyžádá šířku a výšku a vytvoří svět vyplněný oceánem. Nástroje mění terén a podporované atributy polí, včetně hor, řek, bonusů a domorodých osad. První verze nezakládá evropské kolonie.
 3. Autor vybírá národ hráče, počáteční jednotky, jejich pozice a nalodění posádky. Domorodým osadám vybírá kmen a vlastnosti podporované stávající hrou. Platí současná pravidla terénu, kapacity, identity a názvů; editor nezavádí jiné herní účinky.
 4. **Uložit** uchovává i nehotový návrh jako scénář; **Otevřít mapu** jej znovu zpřístupní k úpravám. Spuštění nové hry samostatně kontroluje hratelnost, vypíše konkrétní chyby a neplatný scénář nespustí. Platný scénář zachová autorem určený svět a výpravu. Scénář se samotným spuštěním nepřepíše a není uloženou rozehranou pozicí.
@@ -116,8 +114,7 @@ Implementace a přejímka: změna je rozpracovaná; ověření bude zaznamenáno
 
 ## Dosavadní pevné mapy
 
-Nová výprava zná také svou příjezdovou námořní cestu z Evropy; vlastní loď proto může zadat návrat pomocí **G** i po vyčerpání pohybu. Jde o zapamatovaný terén, nikoli rozšířený dohled. Existující uložené hry se při načítání neupravují. Rozsah a stav přejímky vede [R-0424](requirements/done/R-0424.md).
-
+Nová výprava zná také svou příjezdovou námořní cestu z Evropy; vlastní loď proto může zadat návrat pomocí **G** i po vyčerpání pohybu. Jde o zapamatovaný terén, nikoli rozšířený dohled. Existující uložené hry se při načítání neupravují. Rozsah a stav přejímky vede R-0424.
 
 Čtyři pevné mapy v nabídce **New free game / Nová volná hra**, v pořadí nabídky.
 Náhledy z 26. října 2026 jsou vykreslené přímo z dat šablon: ukazují celý terén,
@@ -125,13 +122,13 @@ Náhledy z 26. října 2026 jsou vykreslené přímo z dat šablon: ukazují cel
 výpravě. Barvy a symboly jsou vysvětlené v legendě, souřadnice začínají v levém
 horním rohu. Jde o datové diagramy, nikoli snímky herní grafiky.
 
-[R-0302](requirements/done/R-0302.md) rozšiřuje pravidlo vnitrozemských řek i na pevné
+Rozšiřuje pravidlo vnitrozemských řek i na pevné
 mapy. Řeka nesmí vést přes kopce ani hory nebo sousedit s vodou, a to ani
 rohem. Jezera jsou oddělená od oceánu souvislou pevninou. Oprava platí pro nově
 zahájené hry; uložené rozehrané pozice se nepřepisují. Ověření je vedené v
 [testové evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18567).
 
-Výjimka z 27. října 2026: [R-0313](requirements/done/R-0313.md) prodlužuje velkou
+Výjimka z 27. října 2026: R-0313 prodlužuje velkou
 řeku Původního světa z (24, 13) na pobřežní (25, 13), aby bylo možné posuzovat
 její vzhled. Výjimka platí jen pro toto pole; generované řeky se nemění.
 Testy této změny nebyly na výslovné přání uživatele spuštěny.
@@ -177,13 +174,13 @@ Značky K ukazují kolonie obsažené v základní šabloně.
 
 Pátá volba vytváří mapu podle semínka, klimatu a množství pevniny, takže nemá
 jeden pevný obrázek. Její říční pravidlo popisuje
-[R-0301](requirements/done/R-0301.md). Výše jsou všechny čtyři pevné šablony.
+R-0301. Výše jsou všechny čtyři pevné šablony.
 
 ## Severní Amerika
 
-Šestá volba **North America / Severní Amerika** ([R-0221](requirements/done/R-0221.md))
+Šestá volba **North America / Severní Amerika** (R-0221)
 spouští autorský stylizovaný svět 100 × 80 polí podle
-[pravidla geografické mapy](gap-analysis.md#north-america-reference-map). Jde o
+[pravidla geografické mapy](game-rules.md#north-america-reference-map). Jde o
 původní herní mapu, ne o přesná zeměpisná data. Hráč volí národ i obtížnost.
 
 1. Editovatelný zdroj je `akropia-game/src/main/resources/maps/north-america.txt`:

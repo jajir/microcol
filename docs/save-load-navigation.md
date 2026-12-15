@@ -71,25 +71,24 @@ výběr ani náhled. Od 11. listopadu 2026 mají řádky mírně menší svislé
 (7 místo 10 logických pixelů nahoře i dole).
 
 Čitelné názvy souborů a deset společných kruhových autosavů z 8. listopadu
-2026 vlastní [R-0432](requirements/done/R-0432.md). Nová pravidla jsou v kapitole
+2026 vlastní R-0432. Nová pravidla jsou v kapitole
 [Názvy a adresáře](#nazvy-a-adresare-schvalene-8-listopadu-2026); aktuální stav
 přejímky je v požadavku a jeho funkční evidenci.
 
 **Implementováno a lokálně ověřeno 26. října 2026.**
-[R-0298](requirements/done/R-0298.md) navazuje na původní návrh z tohoto dne.
+Navazuje na původní návrh z tohoto dne.
 Níže je smlouva implementovaného chování. Výsledky testů jsou v
-[automatických reportech](functional-tests.md#kde-hledat-vysledky). Původní prohlídka zdrojů a kontrola
-návrhových diagramů zůstává v [publikační evidenci](publishing.md#r-0298-save-load-navigation-2026-10-26).
+[automatických reportech](functional-tests.md#kde-hledat-vysledky).
 
 **Implementováno 1. listopadu 2026; závěrečný smoke série čeká:**
-[R-0376](requirements/done/R-0376.md) odstraňuje samostatnou položku Body obnovy
+Odstraňuje samostatnou položku Body obnovy
 z hlavní nabídky. Obnova je dostupná přes Načíst hru; změna R-0436 ze
 9. listopadu 2026 odstraňuje filtr typů. Ukládání bodů, nastavení autosave
 a Pokračovat se nemění. Navigace
 níže už tuto položku neobsahuje.
 
 **Implementováno 1. listopadu 2026; závěrečný smoke série čeká:**
-[R-0377](requirements/done/R-0377.md) vkládá Nastavení a Načíst hru do hlavního
+Vkládá Nastavení a Načíst hru do hlavního
 okna. Obrazovka, která je otevřela, určuje hostitele (mořská oblast menu nebo
 herní rám) i návrat tlačítkem Zpět a klávesou Esc. Načíst otevírá také ⌘O na
 macOS a Ctrl+O jinde; ⌘S / Ctrl+S na mapě otevírá dosavadní dialog Uložit.
@@ -116,7 +115,7 @@ Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověře
 
 ## Jednotný rámec Uložit a Načíst — 10. listopadu 2026
 
-1. [R-0444](requirements/done/R-0444.md) sjednocuje herní Uložit a Načíst jako samostatné obrazovky v hlavním okně: nadpis a návrat nahoře, posuvný obsah uprostřed a společné zápatí se zlatem a rokem dole. Celý podklad používá stejný krémový papír jako záhlaví a zápatí.
+1. Sjednocuje herní Uložit a Načíst jako samostatné obrazovky v hlavním okně: nadpis a návrat nahoře, posuvný obsah uprostřed a společné zápatí se zlatem a rokem dole. Celý podklad používá stejný krémový papír jako záhlaví a zápatí.
 2. Zpět do hry a Escape vracejí původní obrazovku. Uložit a pokračovat stále čeká na úspěšný zápis; zrušení nic neukládá. Načíst z hlavní nabídky zachovává její rámec a místo návratu. Texty přehledu nepoužívají „Please“.
 3. Lokálně ověřeno 10. listopadu 2026; [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20563) uvádí přesný rozsah a výsledky.
 
@@ -141,7 +140,7 @@ Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověře
 
 ## Názvy a adresáře schválené 8. listopadu 2026
 
-1. Schválený cíl [R-0432](requirements/done/R-0432.md): hra automaticky ukládá
+1. Schválený cíl R-0432: hra automaticky ukládá
    připravený začátek lidského tahu včetně nové partie do deseti společných
    kruhových slotů `autosave-000.akropia` až `autosave-009.akropia`.
    Po 009 následuje bezpečné přepsání 000, potom 001 a dále bez potvrzení.
@@ -149,7 +148,7 @@ Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověře
 2. Všechny nové spravované pozice jsou v `~/.akropia/saves/`, bez podsložek
    partií. Uživatel potvrdil příponu `.akropia`, přijal návrh a autorizoval
    implementaci 8. listopadu 2026. Nastavení zůstává v nadřazeném `~/.akropia`.
-   Upřesnění 9. listopadu ([R-0436](requirements/done/R-0436.md)): katalog
+   Upřesnění 9. listopadu: katalog
    čte pouze přímé soubory této složky a nepoužívá filtr typů.
 3. Ruční uložení jsou nezávislá. Výchozí název je národnost a rok
    (například `dutch-1600.akropia`); vlastní jméno má přednost, například
@@ -199,7 +198,7 @@ Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověře
 
 ## Pravidla ukládání schválená 1. listopadu 2026
 
-1. Uživatel přijal návrh [R-0387](requirements/done/R-0387.md): při opuštění nebo
+1. Uživatel přijal návrh R-0387: při opuštění nebo
    nahrazení partie se ptát jen tehdy, kdy by se ztratil neuložený herní stav.
    Úspěšné ruční, rychlé i automatické uložení aktuálního stavu odstraní potřebu
    výzvy až do další herní změny. Neúspěšný zápis ani zrušení ji neodstraní.
@@ -219,7 +218,7 @@ Cílené Docker/Xvfb scénáře a prohlídka snímků prošly; modelové ověře
    Nejde o každý pohyb jednotky. Pokud nová partie dosud nemá uloženou kopii
    (autosave vypnuto nebo selhalo), odchod nabídne její zachování i bez prvního
    herního kroku. Po načtení nezměněné uložené hry se výzva neukáže.
-5. Uživatel 1. listopadu 2026 schválil [R-0388](requirements/done/R-0388.md):
+5. Uživatel 1. listopadu 2026 schválil R-0388:
    při zapnutém autosave uchovat pět posledních úspěšných snímků tahu každé
    partie včetně počátečního bezpečného stavu. Desetiletý bod, quick save,
    ruční uložení a poslední záchranné uložení při odchodu jsou mimo tento limit.
@@ -270,7 +269,7 @@ samotná implementace jím není.
 4. Náhled kreslí GUI bez scény JavaFX z prozkoumaných polí lidského hráče
    v barvách minimapy; jednotky, kolonie ani dialogy neobsahuje. Souhrn
    a náhled vznikají ze stejného stavu jako `game.json`.
-5. Načíst hru má seznam vlevo a detail vpravo v poměru přibližně 1 : 2.
+5. Načíst hru má seznam vlevo a detail vpravo v poměru přibližně 1: 2.
    Řádek ukazuje celý název souboru včetně přípony, bez dalších údajů; dlouhý
    název se zalomí. Každý řádek má koš se stejným potvrzením mazání jako
    Uložit hru. Nad seznamem není další nadpis. Detail začíná náhledem nebo
@@ -284,12 +283,12 @@ zobrazí jeho uložený náhled a souhrn a přenese název souboru bez přípony
 pole názvu. Jediné tlačítko Uložit hru i dvojklik na název souboru ukládají
 aktuální hru; existující cíl vždy vyžaduje potvrzení nad otevřenou stránkou.
 Podrobný kontrakt je v [kapitole Uložit hru](#3-ulozit-hru).
-7. [R-0383](requirements/done/R-0383.md), stav `ready for development`, vlastní schválený seznam
+7. R-0383, stav `ready for development`, vlastní schválený seznam
    uložených pozic vlevo a náhled mapy se souhrnem vpravo. Výběr pouze zobrazí
    detail; Načíst hru nebo dvojklik ověří a aktivuje pozici. Souhrn obsahuje národ,
    zlato, rok, podporu nezávislosti a počty vlastních osob, kolonií a lodí.
    Náhled respektuje znalost mapy v uloženém okamžiku.
-8. [R-0382](requirements/done/R-0382.md), stav `ready for development`, vlastní ukládání a formát souboru.
+8. R-0382, stav `ready for development`, vlastní ukládání a formát souboru.
    Výslovně zachovat osvědčený postup: herní stav se převede na perzistenční
    datový model a ten do JSONu; načtení provede opačný převod s modelovou
    validací. Nový `.akropia` je pouze ZIP obálka pro `metadata.json`, dosavadní
@@ -303,10 +302,10 @@ Podrobný kontrakt je v [kapitole Uložit hru](#3-ulozit-hru).
 ## Co už existuje
 
 1. Akropia již má serializaci, atomický zápis a tři body obnovy: poslední
-   pozici, poslední tah a předchozí desetiletí. [R-0068](requirements/done/R-0068.md)
+   pozici, poslední tah a předchozí desetiletí. R-0068
    nadále určuje jejich četnost a nastavení automatického ukládání.
 2. Načtení musí ověřit celý nový stav před výměnou rozehrané hry podle
-   [R-0067](requirements/done/R-0067.md). Pouhé prohlížení ani otevření soubor
+   R-0067. Pouhé prohlížení ani otevření soubor
    nepřepisuje. Současná vývojová politika nevyžaduje migrace historických uložených her.
 3. Nová nabídka využívá stejné JavaFX popup prvky a společné styly jako výběr
    kolonií. Poslední ovládací prvek hlavní herní lišty otevírá **Nabídku**.
@@ -339,7 +338,7 @@ target/graphics-venv/bin/python scripts/graphics/svg-font.py docs/diagrams/save-
 
 1. Hlavní nabídka zachovává Pokračovat, Načíst, Novou neomezenou hru, Kampaň,
    Síň slávy, Nastavení a Ukončit. Samostatná položka Body obnovy již
-   není (R-0376); body obnovy jsou součástí společného seznamu na stránce Načíst.
+   není; body obnovy jsou součástí společného seznamu na stránce Načíst.
 2. Herní nabídka obsahuje Zpět do hry, Uložit, Načíst, Rychle uložit, Rychle
    načíst, Nastavení, Hlavní nabídku a Ukončit. V kampani navíc nabízí
    **Začít misi znovu**, která po potvrzení otevře původní scénář mise.
@@ -348,7 +347,7 @@ target/graphics-venv/bin/python scripts/graphics/svg-font.py docs/diagrams/save-
    zahajuje původní misi a není pokračováním uložené pozice.
 4. Z Nastavení a Načíst se tlačítkem Zpět i klávesou Esc vrací hráč na
    obrazovku, ze které je otevřel: do menu, na mapu se stejným pohledem a
-   výběrem, do stejné kolonie, Evropy, přehledu nebo Nastavení (R-0377).
+   výběrem, do stejné kolonie, Evropy, přehledu nebo Nastavení.
    Existence hry na pozadí hostitele nemění. Návrat sám hru neukládá.
 
 ## 2. Okolní herní obrazovky
@@ -367,7 +366,7 @@ target/graphics-venv/bin/python scripts/graphics/svg-font.py docs/diagrams/save-
 2. Zavření hlavního okna z libovolné obrazovky prochází společnou ochranou
    rozehrané hry. Zrušení ponechá otevřené okno a původní obrazovku.
 3. Odchod a ukončení nejsou odchodem do důchodu a nezapisují skóre;
-   [R-0194](requirements/done/R-0194.md) zůstává samostatnou herní akcí.
+   R-0194 zůstává samostatnou herní akcí.
 
 ## 3. Uložit hru
 
@@ -422,7 +421,7 @@ mimo deset automatických slotů. Nová
    ručně uložit. Při odchodu bez uložení se **Pokračovat** vrátí k poslednímu
    úspěšně uloženému stavu; nepotvrzené ani již provedené volby v neuloženém
    rozpracovaném tahu se nepřenášejí. Výjimka pro odloženou volbu skóre zůstává.
-   [R-0399](requirements/done/R-0399.md) upravuje starší regresní scénáře podle
+   R-0399 upravuje starší regresní scénáře podle
    tohoto rozhodnutí.
 
 ## 4. Načíst a pokračovat
@@ -445,7 +444,7 @@ Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uv�
 
 [Zdroj PlantUML](diagrams/save-load/load.puml)
 
-1. Podle [R-0436](requirements/done/R-0436.md), schváleného 9. listopadu 2026,
+1. Podle R-0436, schváleného 9. listopadu 2026,
    seznam nemá filtr a čte jen soubory přímo v `~/.akropia/saves/`.
    Řádky zachovávají dosavadní pořadí katalogu a zobrazují celý název souboru
    včetně přípony a koš s potvrzením mazání. Seznam nemá nadpis „Saved games“.
@@ -456,7 +455,7 @@ Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uv�
    Tlačítko Načíst i dvojklik levým tlačítkem na soubor rekonstruují a ověří
    celý kandidátní stav;
    chyba se ohlásí nad stránkou Načíst, která zůstane otevřená pro jinou
-   volbu, a zachová původní hru i zdroj (R-0377). Dvojklik funguje z hlavní
+   volbu, a zachová původní hru i zdroj. Dvojklik funguje z hlavní
    nabídky i ze hry a zachovává ochranu neuloženého postupu. Jednoduchý
    klik pouze vybírá; dvojklik na koš ani prázdné místo nenačítá hru.
 3. Formulář nenabízí import souboru ani samostatné tlačítko smazání.
@@ -480,7 +479,7 @@ Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uv�
 1. Načtení jiné pozice, restart mise, návrat do hlavní nabídky, ukončení i
    zavření okna sdílejí jedno pravidlo: je-li současný herní stav bezpečně
    uložen, přechod proběhne bez výzvy; jinak nabídne **Uložit a pokračovat /
-   Odejít bez uložení / Zpět**. Hotová hra se dál opouští bez výzvy (R-0374).
+   Odejít bez uložení / Zpět**. Hotová hra se dál opouští bez výzvy.
 2. Uložit a pokračovat otevře týž ruční dialog Uložit jako herní nabídka:
    nové pojmenované uložení, nebo potvrzené přepsání vybraného ručního uložení.
    Teprve úspěšný zápis provede původní přechod; u načtení se ověřená pozice
@@ -495,18 +494,16 @@ Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uv�
    uložením či načtením (viz pravidlo 6 výše); pohyb kamery, výběr ani nastavení
    stav nemění. Do závěrečné akceptace jde o neověřený kandidát.
 5. Cloud a grafické seskupování podle rozehrané hry nejsou součástí této
-   implementace. Rotaci snímků tahů popisuje [R-0388](requirements/done/R-0388.md).
+   implementace. Rotaci snímků tahů popisuje R-0388.
    Náhledy a souhrny popisuje
    [oddíl R-0382/R-0383](#nahledy-a-soubor-ulozene-hry-schvaleno-31-rijna-2026).
-
 
 ## Import uložené hry do editoru map (R-0440)
 
 1. Vývojářský editor přijímá přes Otevřít i vývojářskou cestu Načíst jak autorské scénáře v JSON, tak současné archivy uložené hry. Formát rozpozná podle obsahu, nikoli přípony `.akropia`; archiv projde stejnou kontrolou metadat a identity jako běžné načítání hry.
 2. Archiv se otevře jako samostatný návrh scénáře bez přiřazeného cílového souboru. Uložit nabízí `scenario.akropia` a exportuje JSON scénáře. Otevření ani úpravy nepřepisují původní uloženou hru. Běžné načítání hry nadále vyžaduje archiv.
 3. Editor podporuje rozměry 10 až 120 polí na každé straně, včetně uložené mapy 120 × 80. Neplatný nebo nepodporovaný soubor zachová dosavadní návrh a zobrazí stávající lokalizované vysvětlení.
-4. Rozsah a ověření: [R-0440](requirements/done/R-0440.md), `TC_210_F241_map_editor_lifecycle_test` (včetně dodaného souboru jako fixture `F241-saved-game.akropia`).
-
+4. Rozsah a ověření: R-0440, `TC_210_F241_map_editor_lifecycle_test` (včetně dodaného souboru jako fixture `F241-saved-game.akropia`).
 
 ## Rozložení a přehled pozice — 11. listopadu 2026
 

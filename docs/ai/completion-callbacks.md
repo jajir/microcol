@@ -1,6 +1,6 @@
 # Completion callbacks for Codex
 
-[R-0243](../requirements/done/R-0243.md) adds one host-side
+Use the host-side
 [runner](../../scripts/codex/run.py) for long worker, Docker and CI commands.
 It uses the already installed Python, Codex CLI, Docker and GitHub CLI. It does
 not install a daemon or change a model. The independent UX player mounts host
@@ -8,8 +8,6 @@ authentication only for its container session; credentials are never baked into
 an image or exported with results.
 
 ## Test progress messages
-
-Agreed on **2026-11-10**, [R-0449](../requirements/done/R-0449.md).
 
 1. Base chat updates on the saved `command.log`, `result.json` and available
    test reports. Name the last evidenced phase: waiting for the local test lock,
@@ -46,7 +44,7 @@ Agreed on **2026-11-10**, [R-0449](../requirements/done/R-0449.md).
 
 ## Local Docker test lock
 
-1. [R-0292](../requirements/done/R-0292.md), agreed on 2026-10-26, serializes local
+1. The runner serializes local
    test **jobs** for the current user across worktrees. `docker` and `verify`
    completion commands acquire `~/.cache/akropia/docker-tests.lock` before
    starting their execution watchdog. Direct `verify.sh` and `test-runner.sh`
@@ -90,7 +88,7 @@ Agreed on **2026-11-10**, [R-0449](../requirements/done/R-0449.md).
    does not guarantee that an individual run fits seven minutes. Serialization itself
    does not change test selection or the acceptance budget; the current limit is
    documented below. No remote regression is watched.
-7. The [R-0389](../requirements/done/R-0389.md) rename changed the lock path, the
+7. The R-0389 rename changed the lock path, the
    `org.akropia.local-test` container label, the Compose project and the
    completion log root. Tooling from a revision before that rename uses the
    former names, so the two generations neither share the lock nor see each
@@ -111,7 +109,7 @@ Agreed on **2026-11-10**, [R-0449](../requirements/done/R-0449.md).
 
 ## User-requested parallel runs
 
-1. **Agreed on 2026-10-28, [R-0333](../requirements/done/R-0333.md):** a brief explicit
+1. **Agreed on 2026-10-28, R-0333:** a brief explicit
    request such as "run this in parallel", "pusť to paralelně" or "use a separate
    Docker image" authorizes an isolated concurrent run for that task. Do not ask
    for the same approval or setup details again. Without that request, retain the
@@ -149,11 +147,6 @@ Agreed on **2026-11-10**, [R-0449](../requirements/done/R-0449.md).
    cleanup, verify that other runs were left intact. If replacing this task's
    already queued run, cancel only that identified waiting job and retain its
    cancellation evidence.
-7. The successful [R-0332 run](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6601)
-   demonstrated isolated model, targeted UI and smoke execution alongside an
-   existing UX test. This is evidence that concurrency is possible, not a measured
-   speedup guarantee or evidence of unlimited capacity. This instruction change
-   adds no runner option and launches no additional tests.
 
 ## Dispatch and resume
 
@@ -252,7 +245,7 @@ python3 scripts/codex/run.py --thread TASK_UUID --timeout 480 verify -- --smoke
 The model phase explicitly selects all `akropia-game` tests, including
 `ConnectorTest`, and no UI tests. Smoke selects only the existing UI/support
 checks and enforces a **420-second total acceptance budget**; it does not repeat
-model tests. [R-0303](../requirements/done/R-0303.md) records the 2026-10-26 agreement.
+model tests.
 Historical results keep their original limits and selections. The outer
 480-second smoke watchdog allows startup, bounded cleanup and notification;
 it does not extend acceptance. The model command's 600-second watchdog is a
@@ -336,108 +329,9 @@ Docker containers or worker lock:
 python3 -m unittest discover -s scripts/codex -p 'test_*.py'
 ```
 
-The documentation workflow runs these alongside the existing worker and
-repository-documentation tests. Dated live results and local-worker recovery are
-recorded in [worker operations](local-qwen.md#completion-callbacks-2026-10-18).
-The isolated pre-implementation desktop probe on 2026-10-18 verified both installed
-CLI versions and a callback after exit 7. Production-runner acceptance is recorded
-separately; this probe does not prove the later integration.
-
-## Full-suite timeout diagnosis — 2026-10-19
-
-1. [R-0247](../requirements/done/R-0247.md) follows two timed-out attempts of
-   [development #178](https://github.com/jajir/microcol/actions/runs/39165485395)
-   for `39ed716c3ec9cc2b5ffd990c2f7b3546b5082089`. GitHub annotated both with
-   the 45-minute job deadline. Tests continued up to cancellation: completed-suite
-   logs contain 2,691 checks in attempt 1 and 2,696 in attempt 2, with no reported
-   failures/errors/skips. These partial log counts are not full-suite acceptance;
-   cancellation also prevented complete report export.
-2. [Development #177](https://github.com/jajir/microcol/actions/runs/39164417874)
-   passed 2,720 checks on the identical game code in about 44 minutes. Changes
-   between that source and #178 only concerned documentation and agent guidance.
-   Attempt 1's shared UI suites were 9.2% slower at the median. One bounded rerun
-   retained all tests and the deadline; its second timeout justified increasing
-   the full-suite budget to 60 minutes. No third run of the old workflow is used
-   as a substitute for the repair.
-3. The correction changes no scenario, assertion, test selection, native-package
-   deadline, targeted stability campaign or publication gate. Completion remains
-   separate from acceptance. Local diagnostic files are under `target/r245/`;
-   the original completion records and their failed results remain intact.
-4. Local verification on 2026-10-19 passed 62 existing checks: 19 completion,
-   21 worker-launcher tests without inference, 13 change-classifier tests and nine
-   documentation tests, plus strict MkDocs. Parsed before/after workflow comparison
-   confirms that only `jobs.functional.timeout-minutes` changes from 45 to 60.
-   Full-suite acceptance and publication were pending at that local checkpoint.
-5. [Development #181](https://github.com/jajir/microcol/actions/runs/39176254760)
-   for `07bb1e0203442bd46ff88f7868fbc7e5489639c8` then passed **2,723 full
-   regression checks** in **47 minutes 51 seconds**, within the new deadline.
-   Downloaded XML reports verify zero failures/errors/skips, 32 build-tool checks
-   and 2,381 checks on each of macOS ARM64, macOS Intel and Linux. Java 11/17 on
-   Linux and Windows each passed 2,348 checks; Pages build and deployment passed
-   on the same commit. The callback arrived in the originating task and its saved
-   result was checked against the exact source and actual reports.
-6. The immutable release
-   [dev-181-07bb1e020344](https://github.com/jajir/microcol/releases/tag/dev-181-07bb1e020344)
-   is published. Its manifest matches the downloaded current `dev` channel;
-   all three platform archive digests match `SHA256SUMS`, and the downloaded
-   macOS launcher's checksum and ZIP integrity pass. Evidence is retained under
-   `target/r247/`, including `verified-test-counts.json` and
-   `publication-verified.json`. This closes the R-0245 publication blocker and
-   accepts R-0247; neither failed attempt of #178 is reclassified as passing.
-
-
-## R-0292 local lock evidence — 2026-10-26
-
-1. Accepted design is the [local Docker test lock](#local-docker-test-lock), with
-   no FIFO service or acceptance-budget change. Implementation was integrated
-   with main `93840745` before the final gate; Java/game behavior is unchanged by
-   R-0292. Existing work in the primary checkout remains separate.
-2. Tooling checks passed: 25 UI-verifier/lock process tests and 19 completion-runner
-   tests. These cover mutual exclusion across directories, waiting cancellation,
-   SIGKILL with a surviving child, PID reuse refusal, failed container recovery,
-   startup-registration failure, managed verifier timeout cleanup and execution
-   watchdog accounting after a longer wait, recovery time and final cleanup. Earlier fixture-only failures
-   (nested Python quoting and a test wait shorter than the cleanup deadline) were
-   repaired and their logs retained under `target/r0292-ui-tooling-attempt-*.log`.
-3. Actual Docker runner attempts `20261026T074919Z-0e75f2651006` (PID 13775) and
-   `20261026T075511Z-d30be23d96f2` (PID 14790) failed during admission: Docker's
-   labelled-container query exceeded its 20-second timeout. No test command
-   started. Foreground probes found Docker Desktop running and no containers;
-   neither the engine nor acceptance deadlines were reset. Admission/recovery
-   Docker commands now use their own process sessions. These attempts remain
-   failed and their completion evidence is retained.
-4. Retry `20261026T080131Z-320fc90be5b2` (PID 15604, 180-second outer limit)
-   passed in 4.639 seconds, exit 0. The real Docker/Xvfb runner contract passed
-   report export, failure-code, source isolation, quoting and Linux permissions
-   checks. `target/docker-ui-runner-checks/lock-recovery-tcz6b8hn/` additionally
-   proves SIGKILL recovery of the surviving process group and detached Docker
-   container, retained orphan logs, and preservation of an unlabelled fixture
-   container. All three completion deliveries above are confirmed queued.
-5. The earlier candidate passed fixed smoke gate `20261026T080428Z-bf5da9efa3de`
-   (PID 16321): 4,770 tests in 352 suites, zero failures/errors/skips, 291.325
-   seconds including supervision. This predates the final whole-job budget
-   checks and is not acceptance of the final source. Its hashes remain in
-   `target/r0292-acceptance.json`.
-6. Final Docker runner/recovery check `20261026T082635Z-325a2abc7d5d`
-   (PID 20981) passed in 5.968 seconds, exit 0. Final fixed smoke gate
-   `20261026T082657Z-5a142d60ca41` (PID 21077) passed in **290.459 seconds**
-   including recovery and cleanup (verifier 290.312, container group 287.906).
-   The 420-second outer setting was capped at 300 seconds for smoke. All 352
-   fresh XML reports contain **4,770 tests, zero failures/errors/skips**, including
-   all model/JUnit and support checks and the unchanged ten smoke scenarios in
-   eight TC classes. Reports are in `target/verification/run-en70yanx/`.
-7. The final manifest and pre-dispatch hashes match every executable/config
-   source in the accepted checkout, based on `93840745`; only documentation
-   status/evidence was closed afterward. Source hashes, dispatch and independently
-   counted report results are in `target/r0292-final-acceptance.json`. Review
-   checked all local entry points, child/lock descriptor ownership, failure cleanup
-   and preservation of foreign containers. Nine documentation consistency tests
-   and strict MkDocs passed after closure. R-0292 is accepted locally. No remote
-   CI or publication verification was requested.
-
 ## Timeout evidence (2026-10-27)
 
-1. [R-0317](../requirements/done/R-0317.md) adds structured `local-test` JSON lines
+1. The runner writes structured `local-test` JSON lines
    to the existing `command.log`. Each record includes UTC time, runner PID,
    phase and event. Queue waiting, preparation, execution (build/tests) and
    cleanup are distinct. Docker steps record their command, deadline, elapsed
@@ -463,89 +357,3 @@ separately; this probe does not prove the later integration.
    evidence link format remain unchanged. A preparation timeout notification
    explicitly says the test command did not start; `execution` includes build
    preparation and does not prove that individual tests began.
-5. Initial tooling verification passed 27 UI-verifier/lock checks but exposed
-   three completion-fixture failures: inserting the phase after the evidence
-   path broke the fixture's link parser. Moving details before the evidence
-   link preserves that existing format. Logs are retained under
-   `target/timeout-diagnostics/initial-*-tooling.log`. Final local acceptance
-   is pending. The recurring Docker delay itself is not diagnosed or repaired
-   by adding this evidence collection.
-6. Final tooling checks passed 35 verifier/lock/diagnostic tests in 13.244 s
-   and 22 completion-runner tests in 6.552 s, with no failures or skips.
-   Tests cover partial timeout output, probe budgets, original-failure
-   preservation, credential/process filtering, preparation and cleanup phases,
-   and the existing notification link parser. Logs and source hashes are in
-   `target/timeout-diagnostics/`. Model dispatch
-   `20261027T124439Z-ecd738502eb4`, PID 62913, timeout 600 s, checks the frozen
-   source based on `f9dc601ef2c7967a2c002a4b3e85d5f1458f5051`.
-7. That first model dispatch naturally reproduced the preparation timeout:
-   the container query took 20.009 s without output; no test command started.
-   New diagnostics completed within the budget, with the whole failed attempt
-   taking 22.082 s. The Docker client version returned in 0.013 s and context
-   `desktop-linux` in 0.017 s, while the server-version probe exceeded 2 s.
-   Its result retains `timed_out`, `failure_phase: preparation`,
-   `step_timeout_seconds: 20` and `command_started: false`.
-8. A read-only follow-up of Docker Desktop's existing host log correlates this
-   attempt with VM wake-up: at 12:44:39 UTC the container-list request moved
-   Docker from idle to busy and started its VM after 1h10m56s idle; the busy
-   interval ended about 31.3 s later. A selected excerpt is retained in
-   `target/timeout-diagnostics/docker-wake-evidence.log`. This identifies a
-   concrete cold-start delay for this attempt, not every older timeout. No
-   Docker setting, test deadline or automatic retry policy was changed.
-   After a bounded read-only check confirmed server 29.8.2 was responding,
-   model acceptance was dispatched again as `20261027T124723Z-0838d932f9e3`,
-   PID 63787, timeout 600 s, with unchanged executable sources.
-9. Nine documentation consistency tests and strict MkDocs passed before
-   evidence closure. Final model/smoke acceptance and the final documentation
-   closure are pending.
-10. Model retry `run-atlk_02r` passed 4,776 checks with zero failures,
-    errors or skips in 134.116 s. Final review then added an edge-case test
-    and preserved the original execution phase/timeout when cleanup also
-    fails. The unchanged verifier/lock diagnostics and updated completion
-    runner passed 35 tests in 13.697 s and 23 tests in 7.760 s respectively,
-    with no failures or skips. Final-source model dispatch is
-    `20261027T125149Z-95961652a03e`, PID 64872, timeout 600 s; smoke follows
-    successful model acceptance. Source hashes were refreshed after this
-    review correction; no further executable changes are planned.
-11. Model run `run-wkjqfpah` passed all 4,776 checks with zero failures,
-    errors or skips; completion `20261027T125149Z-95961652a03e` took
-    131.683 s. Smoke was dispatched as `20261027T125536Z-37bf1f48190d`,
-    PID 65700, timeout 480 s. A final review found that a timed-out process
-    listing also needs the unrelated-process filter already used for complete
-    output. The shared excerpt filter and a regression test now cover both
-    paths. Final tooling checks passed 36 verifier/lock/diagnostic tests in
-    13.840 s and 23 completion-runner tests in 7.261 s, without failures or
-    skips. Source hashes were refreshed; model dispatch
-    `20261027T125715Z-345e3e9cd3a7`, PID 66591, timeout 600 s, and a subsequent
-    smoke run must cover this correction before acceptance.
-12. The earlier smoke `run-kegmn5k8` passed all 21 checks with zero failures,
-    errors or skips in 200.046 s. After the output-filter correction, final
-    model run `run-ze3mdwct` passed all 4,776 checks with zero failures, errors
-    or skips in 133.954 s; its separate 101.430 s lock wait was excluded from
-    execution time. Source hashes still match the reviewed candidate.
-    Final smoke was dispatched as `20261027T130126Z-faf0e1dc1d9a`, PID 68271,
-    with a 480 s supervisor timeout and the unchanged 420 s acceptance budget.
-13. Final smoke `run-o9p1tf4c` passed all 21 fixed smoke/support checks with
-    zero failures, errors or skips; completion `20261027T130126Z-faf0e1dc1d9a`
-    took 202.298 s including preparation and cleanup, within 420 s. The final
-    four executable/test file hashes still match `target/timeout-diagnostics/source.json`,
-    based on `f9dc601ef2c7967a2c002a4b3e85d5f1458f5051`. Review covered callers,
-    budgets, failure preservation, notification compatibility and bounded output
-    filtering. No game code or player behavior changed, so additional targeted
-    gameplay scenarios and Java formatting do not apply. Local acceptance is
-    59 tooling tests, 4,776 model/JUnit checks and 21 smoke/support checks,
-    all passing without skips. Nine documentation consistency checks and strict
-    MkDocs passed at closure. R-0317 is done. Historical failures remain failed;
-    no remote CI, publication or Docker configuration changes were requested.
-
-## R-0449 reporting policy acceptance — 2026-11-10
-
-1. Documentation-only change: evidence-based chat reporting rules and their
-   AGENTS.md link. Reviewed against existing local-slot phase, command, timeout
-   and elapsed-time events; examples explicitly use illustrative values.
-2. All 14 documentation consistency checks passed; name audit reported zero
-   unexplained occurrences; strict MkDocs and scoped diff checks passed.
-   No executable source, tests or runtime configuration changed. Model/JUnit
-   and smoke runs are exempt for this scope.
-3. This acceptance verifies documentation, not Docker recovery or actual future
-   chat compliance. No remote CI or publication verification was performed.

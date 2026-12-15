@@ -2,10 +2,9 @@
 
 Autoritativní inventura nastavitelných klávesových akcí, jejich kontextů,
 výchozích kombinací a pevných kláves. Zavádí ji
-[R-0433](requirements/done/R-0433.md); stav ověření vede požadavek a funkční
+R-0433; stav ověření vede požadavek a funkční
 evidence. Obecná pravidla ovládání vlastní [UX](ux.md), vstupy hlavní mapy
 [inventura mapy](map-controls.md).
-
 
 ## Označení kolizí — 10. listopadu 2026
 
@@ -23,7 +22,7 @@ evidence. Obecná pravidla ovládání vlastní [UX](ux.md), vstupy hlavní mapy
 
 ### Jedna zkratka a samostatné klávesy — 10. listopadu 2026
 
-1. Vybraná varianta „Názvy doprava“ navazuje na [R-0452](requirements/done/R-0452.md): názvy akcí jsou zarovnané doprava ke společnému sloupci zkratek. Nadpisy i řádky používají běžný řez Playpen Sans; hierarchii zachovává velikost a rozestupy.
+1. Vybraná varianta „Názvy doprava“ navazuje na R-0452: názvy akcí jsou zarovnané doprava ke společnému sloupci zkratek. Nadpisy i řádky používají běžný řez Playpen Sans; hierarchii zachovává velikost a rozestupy.
 2. Každá akce má nejvýše jednu kombinaci. Jednotlivé klávesy mají vlastní kreslený rámeček, mezi nimi je plus. Na macOS se modifikátory vypisují `control`, `option`, `shift`, `command`; jiné platformy používají `Ctrl`, `Alt`, `Shift`, `Meta`. Interpunkce zůstává samostatnou klávesou, například `[command] + [,]`.
 3. Kliknutí na kombinaci nebo `[none]` (česky `[žádná]`) zahájí zadávání. Pole střídá dvě jednobarevné výplně po 600 ms a obsahuje výzvu ke stisku; stavový text pojmenuje akci a Escape. Křížek smaže jedinou kombinaci a u prázdné akce je zakázaný. Přidávání další kombinace není dostupné.
 4. Kolize, Escape, obnovení výchozích hodnot a transakční uložení či zrušení konceptu zůstávají. Implementace a skutečné výsledky jsou oddělené: přejímku vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L20610).
@@ -155,7 +154,7 @@ jsou označeny.
 | `detail.next` | Další detail | Detail | `]` | `]` | cyklicky podle seznamu |
 | `editor.save` | Uložit upravenou mapu | Editor map | Ctrl+S | Meta+S | jedna výchozí kombinace |
 
-V editoru map (R-0435) dále pevně platí: Escape odchází přes ochranu neuložených změn; po kliknutí do mapy šipky posouvají vybrané pole a Enter či mezerník na ně použije zvolený nástroj. Tyto klávesy nejsou konfigurovatelné akce.
+V editoru map  dále pevně platí: Escape odchází přes ochranu neuložených změn; po kliknutí do mapy šipky posouvají vybrané pole a Enter či mezerník na ně použije zvolený nástroj. Tyto klávesy nejsou konfigurovatelné akce.
 
 Rozhodnutí 8. listopadu 2026:
 
@@ -243,13 +242,13 @@ Rozhodnutí 8. listopadu 2026:
    černou variantu kresleného vektorového rámečku `shortcut-key-frame.svg`;
    PNG je opakovatelný export podle [grafického kontraktu](graphics.md#zdrojovy-format-herni-grafiky).
 
-8. Dohodnuto 2026-11-10 v [R-0439](requirements/done/R-0439.md): v pevné horní
+8. Dohodnuto 2026-11-10 v R-0439: v pevné horní
    liště je nadpis a zleva **Obnovit výchozí**, **Zrušit**, **Uložit a zpět**.
    Obnovení odděluje větší mezera, uložení je zvýrazněné. Toto původní chování později upravilo R-0443 níže: úvod se posouvá spolu s řádky. Escape mimo
    zachytávání má význam Zrušit; během zachytávání ruší pouze zadávání.
    Globální zkratka Načíst hru nesmí editor opustit a ztratit rozpracované změny.
 
-9. Dohodnuto 2026-11-10 v [R-0443](requirements/done/R-0443.md): při vstupu ze hry společné herní zápatí zůstává viditelné pod posuvným obsahem. Úvodní vysvětlení, platforma a stav editace se posouvají společně se seznamem. Názvy operací včetně zalomených řádků jsou zarovnané doprava ke zkratkám.
+9. Dohodnuto 2026-11-10 v R-0443: při vstupu ze hry společné herní zápatí zůstává viditelné pod posuvným obsahem. Úvodní vysvětlení, platforma a stav editace se posouvají společně se seznamem. Názvy operací včetně zalomených řádků jsou zarovnané doprava ke zkratkám.
 
 10. Doplnění schválené 2026-12-01: vstup z hlavního menu používá světlé
     pobřeží a záhlaví menu, bez herního stavového řádku a pokladny. Rozhoduje

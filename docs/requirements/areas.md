@@ -1,17 +1,8 @@
-# Oblasti požadavků a pořadí práce
+# Oblasti požadavků
 
-**Pracovní návrh z 13. října 2026.** Nad katalogem pravidel, use cases a malými
-analýzami zavádíme deset oblastí. Nejdřív vyjasníme podobu vybrané oblasti,
-potom postupně upřesníme a dodáme její malé požadavky. Číslo R ani A neurčuje
-prioritu. Aktuální zásobník tvoří [nová řada R](backlog.md); původních čtyřicet
-požadavků má [mapu migrace](migration-2026-10-14.md).
-
-Podkladem je [katalog 230 pravidel](../gap-analysis.md#rule-catalogue),
-[119 use cases](../use-cases.md) a [32 pracovních balíků](../implementation-plan.md#seznam-pracovnich-baliku)
-na revizi [`36bf0ffc`](https://github.com/jajir/microcol/commit/36bf0ffc524c8bab6ff3726f1aa8b555c5b869d9).
-Tato stránka vlastní rozdělení a hranice oblastí. Přesné hodnoty, otázky Q,
-akceptaci UC ani důkazy implementace sem nekopírujeme. Jde o uspořádání
-existujících podkladů, nikoli nový audit manuálu nebo běžící hry.
+Pro každý [otevřený požadavek](backlog.md) vybereme hlavní oblast podle
+výsledku pro hráče. Rozhodnutí a hodnoty patří do [pravidel hry](../game-rules.md),
+scénáře a jejich přejímka do [use cases](../use-cases.md).
 
 ## Co oblast znamená
 
@@ -41,8 +32,6 @@ Příprava vychází z existujících obrazovek a ověřených přechodů; chyb�
 chybové stavy mají vlastní malé požadavky.
 A02 vlastní nastavení a vytvořenou partii, A04 obnovu pozice a A10 význam
 odchodu se skóre. Společné ovládací prvky a texty přebíráme z A03.
-Dodané menu: [R-0001](done/R-0001.md)/[R-0012](done/R-0012.md); další obnova po
-neúspěšném načtení patří do A04, [R-0067](done/R-0067.md).
 
 ### A02
 
@@ -73,7 +62,6 @@ produkce, posun času, ukládání, načítání a autosave. Výstupem příprav
 přehled stavů a přechodů včetně míst, odkud lze bezpečně pokračovat bez
 opakování událostí. Doménové stavy ukládáme spolu s jejich funkcí; kompatibilitu
 starších save souborů během vývoje nevyžadujeme podle [platného kontraktu](../architecture.md#identita-kolonii-a-textove-vstupy).
-Kalendář řeší dokončené [R-0051](done/R-0051.md). Pořadí a hranici přípravy řeší dokončené [R-0052](done/R-0052.md).
 
 ### A05
 
@@ -81,8 +69,7 @@ Kalendář řeší dokončené [R-0051](done/R-0051.md). Pořadí a hranici př�
 jednotek, výstroj, pohyb, dlouhodobé rozkazy a práce pionýrů. Připravíme
 schopnosti objektů, jejich platné stavy a podmínky akcí včetně ceny a odmítnutí.
 Kapacita lodě je vlastnost jednotky; konkrétní převod nákladu řeší A06.
-Výnos pole používá A07, obranu A09. Čekat a vynechat tah řeší dokončené
-[R-0053](done/R-0053.md). Přístavy a jejich ověření řeší dokončené [R-0054](done/R-0054.md).
+Výnos pole používá A07, obranu A09.
 
 ### A06
 
@@ -99,9 +86,6 @@ oblast zde; výběr národa je nepřesouvá do UI nastavení.
 pole, jídlo, růst, hlad, sklad, výroba, stavby a vzdělávání. Výstupem je
 přehled stavů kolonie, pořadí výpočtů a nezávislé příklady vstupů a výstupů.
 Zobrazení použije A03, aktualizace A04, venkovní data A05 a převody A06.
-Aktuální kandidáti jsou v [A07 nového katalogu](backlog.md#a07), zejména
-sdílená pole R-0055, spotřeba rudy R-0061 a základní pochodeň R-0062.
-Dokončené Z01/Z02 zůstávají přijatými výchozími kontrakty, ne novými úkoly.
 
 ### A08
 
@@ -151,10 +135,10 @@ přestože nemá výhradně přiřazené pravidlo původního auditu.
 | [A10](#a10) | GOV-001–022, FATHER-001–025, END-001–004, SCORE-001–009 | 60 | P22–P25 |
 | **Celkem** | **Všechna současná katalogová ID, bez duplicit** | **230** | P01/P31/P32 průběžně |
 
-Referenční [terény](../gap-analysis.md#terrain-reference-data-audit) patří
-k A05, [budovy](../gap-analysis.md#building-data-matrix) a
-[dovednosti](../gap-analysis.md#skills-matrix) k A07 ve vazbě na typy jednotek
-A05, [bojové síly](../gap-analysis.md#unit-strength-reference-matrix) k A09.
+Referenční [terény](../game-rules.md#terrain-reference-data-audit) patří
+k A05, [budovy](../game-rules.md#building-data-matrix) a
+[dovednosti](../game-rules.md#skills-matrix) k A07 ve vazbě na typy jednotek
+A05, [bojové síly](../game-rules.md#unit-strength-reference-matrix) k A09.
 Zařazení pravidla nezastupuje ověření všech buněk tabulek ani variant UC.
 IMM-005/006 neexistují; mezery v ID nedoplňujeme.
 
@@ -173,84 +157,41 @@ IMM-005/006 neexistují; mezery v ID nedoplňujeme.
 5. UC-115–118 jsou souvislé cesty přes oblasti. UC-119, save/load, společná
    přístupnost a ověření dodávky se prověřují průběžně, ne až na konci plánu.
 
-## Postup po oblastech
+## Pracovní balíky
 
-1. Vybereme jednu aktivní oblast a její nejbližší ucelený výsledek. Níže
-   navržené pořadí je vodítko; změnu směru pojmenujeme a zdůvodníme závislostí.
-2. Nejdřív připravíme její společný základ: účel, hlavní objekty nebo obrazovky,
-   stavy, přechody, pravidla, hranice vůči okolí a nevyřešená rozhodnutí.
-   Zaznamenáme existující chování odděleně od návrhu a přijatého řešení.
-3. Základ upřesníme v jednom vybraném R se čtyřmi kapitolami, nebo použijeme
-   již existující autoritativní kontrakt. Tato stránka je rozcestník; finální
-   strukturu menu či produkční pravidla nezapisujeme současně na více míst.
-4. Z něj vybereme malé R s jedním výsledkem a pojmenovanými závislostmi.
-   Před implementací musejí být vyřešená společná rozhodnutí ovlivňující tento
-   řez. Není třeba dopředu navrhnout každý detail celé hry. Přijatá rozhodnutí
-   znovu neschvalujeme; jejich odkazy přeneseme do dalších R.
-5. Upřesňujeme a dodáváme jednotlivá R podle [společného postupu](README.md#work-through-requirements-one-at-a-time).
-   Potřebnou práci v jiné oblasti vymezíme jako závislost a potom se vrátíme
-   k aktivní oblasti. Nový návrh mimo ni automaticky nemění prioritu.
-6. Po uceleném výsledku prověříme jeho zapojení do běžné volné hry a zvolíme
-   další výsledek. Oblast není hotová jen proto, že prošel jeden R nebo build;
-   rozhoduje pokrytí jejího rozsahu a příslušných UC.
+Označení P upřesňují téma napříč oblastmi. Čísla neurčují pořadí prací.
 
-### Navržené pořadí
-
-| Krok | Soustředění | Co potřebujeme před přechodem dál |
-| --- | --- | --- |
-| 1 | A01 menu; nezbytné hranice A02/A03 | Stávající menu potvrzeno; R-0001 odstraní podmínku dokončené kampaně. |
-| 2 | A04 tahy a A05 svět/jednotky | Konkrétní kontrakty času, stavu, pohybu a obnovy; malé řezy R-0002–0004 podle závislostí. |
-| 3 | A07 kolonie | Postupné R-0005–0010 po vyjasnění společného základu; souvislá první kolonie a hospodářský tah. |
-| 4 | A06 doprava a Evropa | Oběh lidí, zásob a peněz. Je-li získání odborníka podmínkou R-0009, tento úzký předpoklad vyřešíme už před ním. |
-| 5 | A08 soupeři a diplomacie, poté A09 boj | Nejdřív identity, vztahy a základní hospodářské chování soupeřů; bojová strategie naváže na přijaté bojové operace. |
-| 6 | A10 politika a dokončení partie | Propojená ekonomika, vztahy a boj; postupně politika, revoluce a jednotlivé výsledky hry. |
-
-A02 se rozšiřuje o další volby, když existují jejich herní účinky. A03 provází
-každou oblast a vytváří společný základ už na začátku. Přesný rozsah první
-dodávky menu je upřesněn v R-0012; mock nastavení vlastní R-0014. Toto pořadí nahrazuje
-automatický postup R-0001, R-0002, …; [etapy E0–E7](../implementation-plan.md#etapy-podle-toho-co-hrac-dokaze)
-nadále popisují ověřitelné výsledky, nikoli konkurenční frontu úkolů.
-
-## Navazující návrhy pro free play
-
-Dne 13. října 2026 vzniklo [dalších dvacet analýz R-0012–R-0031](README.md#twenty-free-play-follow-up-drafts).
-Všechny mají stav Draft. Rozvíjejí první hospodářský průchod a vybrané základy
-pozdějších oblastí; nejsou úplným seznamem práce do dokončení hry.
-
-| Oblast | Nově připravené malé analýzy |
+| ID | Téma |
 | --- | --- |
-| A01 | [R-0012 struktura menu](done/R-0012.md), [R-0013 bezpečný odchod a nahrazení partie](done/R-0013.md) |
-| A02 | [R-0014 referenční profil](done/R-0014.md), [R-0015 účastníci partie](done/R-0015.md) |
-| A03 | [R-0016 struktura obrazovek](done/R-0016.md), [R-0017 dostupnost příkazů a chyby](done/R-0017.md) |
-| A04 | [R-0018 bezpečné obnovení hry](done/R-0018.md) |
-| A05 | [R-0019 průzkum a viditelnost](done/R-0019.md), [R-0020 vybavení na evropském molu](done/R-0020.md) |
-| A06 | [R-0021 odjezd a návrat přes Atlantik](done/R-0021.md), [R-0022 přeprava kolonisty](done/R-0022.md), [R-0023 nákup odborného kováře](done/R-0023.md) |
-| A07 | [R-0024 vyložení vozu](done/R-0024.md), [R-0025 podmínky staveb](done/R-0025.md) |
-| A08 | [R-0026 evropské vztahy](done/R-0026.md), [R-0027 první kolonie soupeře](done/R-0027.md) |
-| A09 | [R-0028 přípustnost útoku](done/R-0028.md), [R-0029 výpočet pozemní síly](canceled/R-0029.md) |
-| A10 | [R-0030 daňový požadavek](canceled/R-0030.md), [R-0031 podpora nezávislosti](canceled/R-0031.md) |
-
-A01 má od 13. října 2026 dohodnutý základ: ponechat stávající menu, odstranit
-podmínku kampaně v R-0001 a ověřit skutečné ukládání v R-0018. R-0023 zůstává
-předpokladem dosažitelnosti odborníka pro R-0009; R-0031 předchází politickému
-účinku protestu v R-0030. Číslo R neurčuje prioritu.
-
-## Nejbližší příprava: struktura A01
-
-**Rozhodnutí uživatele z 13. října 2026.** [R-0012](done/R-0012.md) vlastní
-zachování současného menu; jeho nový návrh již není blokátorem R-0001.
-
-1. R-0001 zpřístupní existující „New free play game“ bez dokončení kampaně.
-2. R-0014 naváže mock nastavením ve stylu menu: Start/Zpět a dvě funkční mapy;
-   národ bude prozatím pouze mock volba.
-3. R-0015 přidá Francii na pevná místa s městy a jednotkami.
-4. R-0016 ověří existující obrazovky myší a dostupnými klávesami. Chybějící
-   klávesová cesta není důvod k návrhu celého nového UI.
-5. R-0018 ověří automatické uložení a Pokračovat; nezamění uživatelský
-   předpoklad o uložení při odchodu do menu za doložené chování.
-6. Aktuální zadání je upřesnění a ověření cest. Nové herní funkce zůstávají
-   jednotlivými následnými implementacemi.
-
-Zařazení oblastí i pořadí jsou návrhy pro další společnou práci. Nezakládají
-implementační úkoly, nespouštějí automaticky deset oblastí a nemění dosavadní
-herní chování. Číselné hodnoty a vzorce přebíráme z [přijatých pravidel](../gap-analysis.md#accepted-game-rules).
+| P01 | Pravidlová rozhodnutí a referenční data |
+| P02 | Nová hra |
+| P03 | Tahy a kalendář |
+| P04 | Mapa a průzkum |
+| P05 | Jednotky a vybavení |
+| P06 | Pohyb a rozkazy |
+| P07 | Pionýři |
+| P08 | Náklad a přestupy |
+| P09 | Atlantik |
+| P10 | Kolonie a zásoby |
+| P11 | Výroba a profese |
+| P12 | Stavby |
+| P13 | Vzdělávání |
+| P14 | Imigrace a nákupy jednotek |
+| P15 | Evropský trh |
+| P16 | Obchodní trasy |
+| P17 | Boj a následky |
+| P18 | Domorodé společnosti |
+| P19 | Domorodé interakce |
+| P20 | Evropská diplomacie |
+| P21 | Chování soupeřů |
+| P22 | Daně a podpora nezávislosti |
+| P23 | Kongres a 25 zakladatelů |
+| P24 | Revoluce |
+| P25 | Konec hry a skóre |
+| P26 | Ukládání a obnova |
+| P27 | Informace a nápověda |
+| P28 | Ovládání a přístupnost |
+| P29 | Grafika |
+| P30 | Zvuková odezva |
+| P31 | Celková kvalita a vyvážení |
+| P32 | Předání a vydání |

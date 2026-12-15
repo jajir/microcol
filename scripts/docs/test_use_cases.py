@@ -9,7 +9,7 @@ class UseCaseCatalogueTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         docs = Path(__file__).resolve().parents[2] / "docs"
-        cls.rules = (docs / "gap-analysis.md").read_text(encoding="utf-8")
+        cls.rules = (docs / "game-rules.md").read_text(encoding="utf-8")
         cls.cases = (docs / "use-cases.md").read_text(encoding="utf-8")
         cls.rows = [line for line in cls.cases.splitlines()
                     if re.match(r"\| UC-\d{3} —", line)]

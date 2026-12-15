@@ -22,7 +22,7 @@ records actual build and launch evidence. The linked POMs remain the source of
 truth, and [Building macOS and Linux distributions](distribution.md) owns the
 build commands and release limitations.
 
-Since [R-0389](requirements/done/R-0389.md) every module directory and artifact uses the
+Since R-0389 every module directory and artifact uses the
 `akropia-` prefix, the parent is `org.akropia:akropia-root`, Java packages start
 with `org.akropia` and the Java module is `akropia.game`. Only links that address
 the unrenamed GitHub repository and its Pages site keep the former name.
@@ -33,7 +33,6 @@ AI decisions, UI, persistence and the existing cross-layer exceptions.
 
 The optional `ux-playtesting` Maven profile adds [akropia-ux-test](../akropia-ux-test/pom.xml). It owns the isolated Codex desktop player, its tooling checks and Docker lifecycle. It produces independent evidence in `akropia-ux-test/runs/`, outside Maven clean and ordinary regression. It has no game-model or TestFX dependency. See [UX playtesting](ux-playtesting.md).
 Player profiles are separately selectable; each run exports a structured report, a portable HTML gallery and a ZIP with evidence and saved games. See [profile selection](ux-playtesting.md#profily-hracu-20-listopadu-2026).
-
 
 ## Module overview
 
@@ -254,12 +253,11 @@ Rival trade remains in `akropia-game`: AI selects the bounded objective, while t
 
 The production rival factory stays in `akropia-game`; the passive replacement exists only in `akropia-test` for TC101 human-expedition isolation. Default gameplay and AI-specific tests retain real rivals. See [regression evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17063).
 
-R-0065 work in progress (2026-10-21): `akropia-game` owns generated-world settings and geography/native population in `model.generation`, assembled through the existing scenario-loading path. `akropia-test` owns the setup/start/Continue scenario TC122. Targeted tests and visual review passed ([evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17084)); full batch regression remains pending. Build output responsibilities are unchanged.
-
+Work in progress (2026-10-21): `akropia-game` owns generated-world settings and geography/native population in `model.generation`, assembled through the existing scenario-loading path. `akropia-test` owns the setup/start/Continue scenario TC122. Targeted tests and visual review passed ([evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L17084)); full batch regression remains pending. Build output responsibilities are unchanged.
 
 ## Main regression report outputs
 
-[R-0364](requirements/done/R-0364.md) adds no game module or package. The existing
+Adds no game module or package. The existing
 Docker verifier owns frozen source, inventory and validated model/UI reports.
 `scripts/ci/regression.py` selects scheduled work and converts those results to
 `target/test-status/summary.json`, a public Markdown report and two vector badges.
@@ -267,7 +265,7 @@ The single MkDocs Pages workflow publishes the report alongside documentation;
 these generated results are not source commits or game distribution assets.
 See [test-result semantics](test-results.md) and [nightly CI](development-builds.md#ci-filtering).
 
-[R-0375](requirements/done/R-0375.md) keeps the same model/UI artifacts and adds no
+Keeps the same model/UI artifacts and adds no
 game module. The Docker runner links each usual `target/surefire-reports`
 directory to `<results>/<module>/surefire-reports` before invoking Maven on a
 clean source snapshot. Completed XML and screenshots written there survive
@@ -280,4 +278,4 @@ Nepřidává se nový modul ani formát hráčského uložení.
 
 Ladicí okno Demo Studio je rovněž součástí `akropia-game`, spouštěnou
 parametry stejné JavaFX aplikace; nevzniká další distribuční artefakt.
-Ovládání a vstupy popisuje [architektura přehrávače](architecture.md#ladici-okno-scen-25-listopadu-2026).
+Ovládání a vstupy popisuje [architektura přehrávače](architecture.md#ladici-okno-scen).

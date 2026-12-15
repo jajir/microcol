@@ -21,8 +21,8 @@ Toto je výchozí pracovní zadání pro nové zvuky. Podrobný hudební styl, n
 - **Výsledek má působit příjemně a přiměřeně.** Běžné potvrzení má být krátké a nenápadné, významný úspěch může mít výraznější motiv. Zvuky nemají rušit při dlouhé hře ani přehlušovat důležitější upozornění. Konkrétní estetické řešení lze zvolit vlastním úsudkem v rámci tohoto zadání.
 - **Přehrávat skutečný výsledek ve správný okamžik.** Úspěch oznamovat až po provedení akce. Samotné stisknutí tlačítka ani obecný konec mise neprokazují úspěch. U animovaných dějů určit, zda efekt patří k zahájení, zásahu nebo dokončení.
 - **Hlídání opakování je součást návrhu.** Jedna událost nemá znít několikrát kvůli překreslení obrazovky či otevření stejného reportu. U častých událostí určit slučování, minimální odstup a případné varianty; u jednorázového úspěchu obvykle stačí jeden zvuk.
-- **Zvuk respektuje hráčův pohled a nastavení.** Neprozrazovat dění, které hráč nevidí nebo o něm zatím nemá vědět. Nové efekty musejí respektovat vypnutí zvuku a od [R-0227](requirements/done/R-0227.md) samostatnou [hlasitost efektů](#hlasitost-a-vypnuti-zvuku); hudba má vlastní hlasitost.
-- **Chyba zvuku nesmí zablokovat herní akci.** Při rozšíření zajistit dokončení herní akce i bez dostupného audiozařízení či konkrétního efektu. Hudba i zvuk vítězství při chybě jen ztichnou a uvolní prostředky (R-0227, R-0228).
+- **Zvuk respektuje hráčův pohled a nastavení.** Neprozrazovat dění, které hráč nevidí nebo o něm zatím nemá vědět. Nové efekty musejí respektovat vypnutí zvuku a od R-0227 samostatnou [hlasitost efektů](#hlasitost-a-vypnuti-zvuku); hudba má vlastní hlasitost.
+- **Chyba zvuku nesmí zablokovat herní akci.** Při rozšíření zajistit dokončení herní akce i bez dostupného audiozařízení či konkrétního efektu. Hudba i zvuk vítězství při chybě jen ztichnou a uvolní prostředky.
 
 ## Co je nyní uloženo v projektu
 
@@ -68,7 +68,7 @@ Zvuk používá **Java Sound z `javax.sound.sampled`**, nikoli JavaFX `MediaPlay
 
 ### Hlasitost a vypnutí zvuku
 
-Od [R-0227](requirements/done/R-0227.md) má hudba a efekty každá vlastní hlasitost.
+Od R-0227 má hudba a efekty každá vlastní hlasitost.
 
 | Nastavení | Současná implementace |
 | --- | --- |
@@ -142,14 +142,14 @@ První implementace musí bezpečně obsloužit vlastní prostředky, respektova
 
 ## První efekt schválený 1. listopadu 2026
 
-1. Uživatel pro [R-0228](requirements/done/R-0228.md) vybral krátké potvrzení vítězství v misi a pouze podporu přehrávání nezbytnou pro tento efekt. [R-0226](requirements/canceled/R-0226.md) zůstává zrušen; jeho obecný rozsah se tím neobnovuje.
+1. Uživatel pro R-0228 vybral krátké potvrzení vítězství v misi a pouze podporu přehrávání nezbytnou pro tento efekt. R-0226 zůstává zrušen; jeho obecný rozsah se tím neobnovuje.
 2. Efekt doplní první zobrazení potvrzeného úspěšného dokončení lidské mise (splněné cíle nebo potvrzené vítězství nezávislosti). Prohra, časový limit, odchod do důchodu, běžné kalendářní ukončení, znovuotevření zprávy a načtení dokončené hry jej nespustí. Stávající text a výsledek nesou úplnou informaci i bez zvuku.
 3. Jedna dokončená partie má nejvýše jeden zvuk; nevzniká fronta ani překryv. Nově rozehraná partie může mít vlastní vítězství. Do R-0227 platí současná hlasitost a nulová hodnota znamená ticho; `soundEnabled=false` má vždy přednost. Hudba běží nezávisle. Chyba zařízení nebo souboru nesmí ovlivnit hru ani zdržet UI.
-4. Implementace je popsána v [katalogu](#game-success-01-zvuk-vitezstvi-ve-hre), včetně zdroje, exportu, práv a stavu ověření. Uživatel schválil poslech náhledu 1. listopadu 2026; mix na všech platformách není ověřen. [R-0227](requirements/done/R-0227.md) následně přidá samostatné ovládání kategorií.
+4. Implementace je popsána v [katalogu](#game-success-01-zvuk-vitezstvi-ve-hre), včetně zdroje, exportu, práv a stavu ověření. Uživatel schválil poslech náhledu 1. listopadu 2026; mix na všech platformách není ověřen. R-0227 následně přidá samostatné ovládání kategorií.
 
 ## Katalog a šablona nového zvuku
 
-Současný katalog tvoří [jedna skladba popsaná výše](#co-je-nyni-ulozeno-v-projektu) a [zvuk vítězství ve hře](#game-success-01-zvuk-vitezstvi-ve-hre). Nové efekty přidávat sem s vlastní stručnou podkapitolou podle následující šablony. Katalog rozšiřovat podle skutečných funkčních změn; počty zvuků v [odhadu pracnosti](implementation-estimate.md#provisional-additional-work) jsou plánovací scénáře, nikoli schválený seznam povinných assetů.
+Současný katalog tvoří [jedna skladba popsaná výše](#co-je-nyni-ulozeno-v-projektu) a [zvuk vítězství ve hře](#game-success-01-zvuk-vitezstvi-ve-hre). Nové efekty přidávat sem s vlastní stručnou podkapitolou podle následující šablony. Katalog rozšiřovat podle skutečných funkčních změn.
 
 | Položka | Co vyplnit |
 | --- | --- |
@@ -171,7 +171,7 @@ Současný katalog tvoří [jedna skladba popsaná výše](#co-je-nyni-ulozeno-v
 
 | Položka | Hodnota |
 | --- | --- |
-| Identifikátor a stav | `game-success-01`; **zapojeno v kódu** ([R-0228](requirements/done/R-0228.md), 1. listopadu 2026). Export, automatické ověření a schválení poslechu náhledu jsou dokončeny; podrobnosti níže. |
+| Identifikátor a stav | `game-success-01`; **zapojeno v kódu** (R-0228, 1. listopadu 2026). Export, automatické ověření a schválení poslechu náhledu jsou dokončeny; podrobnosti níže. |
 | Význam | Úspěch: hráč vyhrál povstání. |
 | Spouštěč | `EventGameFinished` s `isVictory()`; [GameEventListener](../akropia-game/src/main/java/org/akropia/gui/event/model/GameEventListener.java) předá výsledek a identitu partie (`GameModel.getPlaythroughId()`) do [GameVictoryCue](../akropia-game/src/main/java/org/akropia/gui/event/model/GameVictoryCue.java). Událost vyhodnocuje výsledek lidského hráče. |
 | Okamžik | Na JavaFX vlákně těsně před zobrazením první zprávy o vítězství. |
@@ -183,7 +183,6 @@ Současný katalog tvoří [jedna skladba popsaná výše](#co-je-nyni-ulozeno-v
 | Opakování | Nejvýše jednou za partii a běh aplikace. Opakované oznámení, zprávy, Continue, načtení či vítězství znovu dosažené ze starší pozice téže partie jej nespustí; nová partie má vlastní. |
 | Vypnutí a chyba | `soundEnabled=false` a hlasitost efektů 0 zvuk potlačí; nulová hlasitost hudby jej neovlivní. Chybějící či nečitelný soubor, soubor v jiném formátu než 44 100 Hz, 16 bitů, mono, signed PCM little endian (odmítne se před otevřením linky), nedostupné zařízení, selhání zápisu nebo vlákna jen zvuk vynechají a zapíší varování; stream i linka se vždy zavřou. Ukončení hry (`QuitGameListener`) i aplikace (`AkropiaApplication.stop`) přehrávání zastaví. |
 | Ověření | 1. listopadu 2026: 4 840 modelových testů, pouze schválené známé selhání FRIGATE, žádné chyby/přeskočení; 19 cílených Docker kontrol prošlo. Uživatel přehrál náhled a schválil „Sounds good—use it“. Jde o schválení náhledu, nikoli ověření mixu hudby a efektu na všech platformách. Přesné běhy jsou ve [funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19601). |
-
 
 ### Postup při ozvučení herní události
 
@@ -205,7 +204,6 @@ Dokumentace prošla téhož dne sestavením `target/docs-venv/bin/python -m mkdo
 **R-0227, 1. listopadu 2026 (implementace):** [MusicPlayerTest](../akropia-game/src/test/java/org/akropia/gui/MusicPlayerTest.java) a rozšířený [JavaSoundSuccessCuePlayerTest](../akropia-game/src/test/java/org/akropia/gui/JavaSoundSuccessCuePlayerTest.java) kontrolují skutečně zapsané vzorky přes testovací linku: násobení hlasitostí bez `MASTER_GAIN`, změnu během přehrávání, nulu jako nulové vzorky, oddělení kategorií, `soundEnabled=false`, nedostupné zařízení, nepodporovaný formát a zavření prostředků. [GamePreferencesVolumeTest](../akropia-game/src/test/java/org/akropia/gui/preferences/GamePreferencesVolumeTest.java) pokrývá výchozí hodnoty, převzetí hudby u starého nastavení, nezávislé uložení, restart a neplatné hodnoty; `TC_84_F75_framed_settings_test.TC_09` ovládání v nabídce i ve hře. Výsledky jsou v [automatických reportech](functional-tests.md#kde-hledat-vysledky); poslech mixu hudby a efektu ani test na skutečném zařízení v rámci R-0227 neproběhl.
 
 Pro budoucí rozšíření ještě zůstává rozhodnout konkrétní zvukový charakter a obsazení, výběr efektů pro první herní situace, případné nové skladby a jejich opakování. Technicky zbývá zavést obecnou obsluhu dalších efektů a ověřit poslech i chování zařízení na podporovaných platformách; oddělená nastavení hudby a efektů doplnila R-0227. Žádná z těchto položek neznamená, že musí vzniknout předem celá rozsáhlá zvuková sada; doplňovat je spolu s konkrétními funkcemi.
-
 
 ## R-0405: ztráta rybáře — implementace a lokální přejímka 2026-11-03
 
