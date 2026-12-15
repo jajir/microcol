@@ -55,7 +55,8 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
     private final Provider<DialogEducation> education;
     private final java.util.Map<String, Button> sections = new java.util.LinkedHashMap<>();
 
-    private final Label goodsTitle = new Label();
+    private final Label goodsLegend = new Label();
+    private final java.util.Map<String, Label> headings = new java.util.HashMap<>();
     private final PanelColonyConstruction construction;
     private final I18n i18n;
 
@@ -124,7 +125,8 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
                 this::showDepotHelp);
         panelDock.getContent().setOnMouseExited(event -> eventBus
                 .post(new StatusBarMessageEvent(Source.COLONY)));
-        dockDetail.getChildren().addAll(panelDock.getContent(), outsideArea);
+        dockDetail.getChildren().addAll(heading("depot"),
+                panelDock.getContent(), outsideArea);
         dockDetail.setId("colony-cargo-depot");
         dockDetail.getStyleClass().add("colony-depot");
         dockDetail.getStyleClass().add("colony-harbor");
@@ -150,15 +152,21 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
             GridPane.setValignment(card, javafx.geometry.VPos.TOP);
         }
         overview.getChildren().addAll(addSection("area", detail), management);
-        goodsTitle.setMaxWidth(Double.MAX_VALUE);
-        HBox.setHgrow(goodsTitle, Priority.ALWAYS);
-        final HBox stockHeader = new HBox(8, goodsTitle,
+        final HBox stockHeader = heading("goods");
+        stockHeader.getChildren().addAll(goodsLegend,
                 buttons.getExportsButton());
-        stockHeader.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
-        final VBox stock = new VBox(2, stockHeader, goods.getContent());
+        final VBox stock = new VBox(8, stockHeader, goods.getContent());
         stock.getStyleClass().add("colony-stock");
-        mainPanel = new VBox(16, politics, colonyStructures.getContent(), stock,
-                overview);
+        final VBox buildings = new VBox(8, heading("buildings"),
+                colonyStructures.getContent());
+        final Label compactPolitics = new Label();
+        compactPolitics.textProperty().bind(politics.textProperty());
+        compactPolitics.visibleProperty()
+                .bind(politics.visibleProperty().not());
+        compactPolitics.managedProperty()
+                .bind(compactPolitics.visibleProperty());
+        compactPolitics.getStyleClass().add("colony-support");
+        mainPanel = new VBox(20, compactPolitics, buildings, stock, overview);
         mainPanel.getStyleClass().add("colony-layout");
         updateLanguage(i18n);
 
@@ -251,14 +259,28 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         }
     }
 
-    private VBox addSection(final String key, final Region body) {
-        final Label heading = new Label();
-        heading.setId("colony-title-" + key);
-        heading.setWrapText(true);
-        heading.setMaxWidth(Double.MAX_VALUE);
-        HBox.setHgrow(heading, Priority.ALWAYS);
-        final HBox header = new HBox(8, heading);
+    Label getPolitics() {
+        return politics;
+    }
+
+    private HBox heading(final String key) {
+        final Label label = new Label();
+        headings.put(key, label);
+        label.setId("colony-title-" + key);
+        label.getStyleClass().add("colony-heading");
+        label.setMinWidth(Region.USE_PREF_SIZE);
+        final Region line = new Region();
+        line.getStyleClass().add("colony-rule");
+        line.setMouseTransparent(true);
+        HBox.setHgrow(line, Priority.ALWAYS);
+        final HBox header = new HBox(12, label, line);
+        header.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         header.setMinHeight(Region.USE_PREF_SIZE);
+        return header;
+    }
+
+    private VBox addSection(final String key, final Region body) {
+        final HBox header = heading(key);
         final VBox card = new VBox(5, header, body);
         if (!"area".equals(key)) {
             final Button title = ActionButtons
@@ -282,7 +304,7 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
                 }
             });
             sections.put(key, title);
-            header.getChildren().add(title);
+            header.getChildren().add(1, title);
             if (!"construction".equals(key)) {
                 final ScrollPane scroll = new ScrollPane(body);
                 scroll.setId("colony-scroll-" + key);
@@ -341,17 +363,19 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
     @Override
     public void updateLanguage(final I18n i18n) {
         panelDock.updateLanguage(i18n);
-        goodsTitle.setText(i18n.get(ColonyMsg.stockSection));
-        ((Label) overview.lookup("#colony-title-area"))
-                .setText(i18n.get(ColonyMsg.overviewArea));
+        headings.get("buildings")
+                .setText(i18n.get(ColonyMsg.structuresSection));
+        headings.get("depot").setText(i18n.get(ColonyMsg.harborSection));
+        headings.get("goods").setText(i18n.get(ColonyMsg.stockSection));
+        goodsLegend.setText(i18n.get(ColonyMsg.stockLegend));
+        headings.get("area").setText(i18n.get(ColonyMsg.overviewArea));
+        headings.get("construction")
+                .setText(i18n.get(ColonyMsg.buildingSection));
+        headings.get("school").setText(i18n.get(ColonyMsg.schoolSection));
         sections.get("construction").setText(i18n.get(
                 org.akropia.gui.screen.colony.buildingqueue.ConstructionText.plan));
 
         sections.get("school").setText(i18n.get(EducationText.teaching));
-        ((Label) overview.lookup("#colony-title-construction"))
-                .setText(i18n.get(ColonyMsg.buildingSection));
-        ((Label) overview.lookup("#colony-title-school"))
-                .setText(i18n.get(ColonyMsg.schoolSection));
         ((Label) dockDetail.lookup("#colony-outside-title"))
                 .setText(i18n.get(ColonyMsg.overviewPeople));
         repaint();

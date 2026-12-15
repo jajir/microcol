@@ -37,6 +37,39 @@ public final class ColonyLayoutPage extends AbstractScreen {
         super(context);
     }
 
+    public void verifyColonyHeadings(final boolean coastVisible) {
+        getRobot().interact(() -> {
+            final Region toolbar = getNodeFinder().lookup(".screen-toolbar")
+                    .queryAs(Region.class);
+            assertEquals(72, toolbar.getHeight(), 0.1);
+            final Label name = (Label) toolbar.lookup("#colonyName");
+            final Label politics = (Label) toolbar.lookup("#colony-politics");
+            assertEquals(28, name.getFont().getSize(), 0.1);
+            assertTrue(politics.isVisible());
+            assertEquals(politics.getText(),
+                    ((Text) politics.lookup(".text")).getText());
+            assertTrue(name.localToScene(name.getLayoutBounds())
+                    .getMaxX() < politics
+                            .localToScene(politics.getLayoutBounds())
+                            .getMinX());
+            assertEquals(coastVisible,
+                    toolbar.lookup("#colony-coast").isVisible());
+            for (String section : List.of("buildings", "goods", "area",
+                    "school", "depot", "construction")) {
+                final Label title = (Label) getLabeledById(
+                        "colony-title-" + section);
+                assertEquals(24, title.getFont().getSize(), 0.1);
+                assertEquals(title.getText(),
+                        ((Text) title.lookup(".text")).getText());
+                final Region line = (Region) title.getParent()
+                        .lookup(".colony-rule");
+                assertTrue(line.getWidth() > 0 && line.getLayoutX() >= title
+                        .getBoundsInParent().getMaxX());
+                assertEquals(1, line.getBackground().getImages().size());
+            }
+        });
+    }
+
     public void verifyNoSectionSeparators() {
         getRobot().interact(() -> {
             for (String selector : List.of(".colony-stock", "#colony-detail")) {
@@ -401,7 +434,9 @@ public final class ColonyLayoutPage extends AbstractScreen {
             assertEquals(14, status.getFont().getSize(), 0.01);
             for (Node node : getNodeFinder().lookup(".colony-overview .label")
                     .queryAll()) {
-                assertEquals(status.getFont().getSize(),
+                assertEquals(
+                        node.getStyleClass().contains("colony-heading") ? 24
+                                : status.getFont().getSize(),
                         ((javafx.scene.control.Label) node).getFont().getSize(),
                         0.01,
                         "Colony overview inherits the shared default font");
@@ -504,6 +539,8 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     .lookup("#colony-cargo-depot .cratePanel").query();
             assertFalse(crate.getParent().isVisible());
             assertFalse(crate.getParent().isManaged());
+            assertFalse(getNodeFinder().lookup("#europe-dock-scroll").query()
+                    .isManaged());
         });
     }
 
@@ -883,8 +920,7 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     fill -> Color.TRANSPARENT.equals(fill.getFill())));
             assertTrue(depot.isVisible());
             assertTrue(depot.lookupAll(".separator").isEmpty());
-            assertFalse(getNodeFinder().lookup("#colony-depot-empty-spacer")
-                    .query().isVisible());
+            assertTrue(depot.lookup("#europe-dock-scroll").isManaged());
             for (Node node : depot.lookupAll(".harbor-crate-face")) {
                 final javafx.scene.shape.SVGPath face = (javafx.scene.shape.SVGPath) node;
                 assertEquals(Color.TRANSPARENT, face.getFill());
@@ -907,8 +943,13 @@ public final class ColonyLayoutPage extends AbstractScreen {
             final Bounds depotBounds = depot
                     .localToScene(depot.getBoundsInLocal());
             assertTrue(titleBounds.getMinY() >= areaBounds.getMaxY());
+            final Node depotHeading = depot.lookup("#colony-title-depot");
             assertEquals(depotBounds.getMinY() + depot.getInsets().getTop(),
-                    titleBounds.getMinY(), 2);
+                    depotHeading.localToScene(depotHeading.getLayoutBounds())
+                            .getMinY(),
+                    2);
+            assertTrue(titleBounds.getMinY() >= depotHeading
+                    .localToScene(depotHeading.getLayoutBounds()).getMaxY());
             assertTrue(titleBounds.getMaxY() <= depotBounds.getMaxY());
         });
     }

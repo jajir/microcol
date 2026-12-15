@@ -14,6 +14,7 @@ import org.akropia.page.ColonyScreen;
 import org.akropia.page.ConstructionPage;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.GamePage;
+import org.akropia.page.ColonyLayoutPage;
 import org.akropia.page.InGameLayoutPage;
 import org.akropia.page.ScreenTurnReport;
 import org.akropia.page.SettingPage;
@@ -383,6 +384,7 @@ public class TC_32_F24_construction_eligibility_test
                 "", "", 0, false);
         construction.open();
         construction.verifyForecast("Odhad tahů: 1 (při současné produkci).");
+        new ColonyLayoutPage(getContext()).verifyColonyHeadings(false);
         new InGameLayoutPage(getContext())
                 .saveEvidence("construction-czech-panel.png");
         construction.cancel();

@@ -71,7 +71,7 @@ final class PanelColonyConstruction implements JavaFxComponent {
                 ConstructionText.work, stats.getHammers());
         addResource(rows, 1, "constructionTools", GoodsType.TOOLS,
                 ConstructionText.toolsLabel, stats.getTools());
-        mainVbox.getChildren().add(rows);
+
         final boolean blocked = colony.getColonyBuildingQueue()
                 .getCompletionUnavailableReason().isPresent();
         final boolean missingTools = stats.getTools().getAlreadyHave() < stats
@@ -92,7 +92,8 @@ final class PanelColonyConstruction implements JavaFxComponent {
                         .map(turns -> i18n.get(ConstructionText.finishEstimate,
                                 Math.max(1, turns)))
                         .orElse(i18n.get(ConstructionText.finishUnknown));
-        mainVbox.getChildren().add(label("constructionForecast", forecast));
+        mainVbox.getChildren().addAll(label("constructionForecast", forecast),
+                rows);
         mainVbox.getChildren().add(next);
     }
 
@@ -129,7 +130,7 @@ final class PanelColonyConstruction implements JavaFxComponent {
                 : i18n.get(ConstructionText.notRequired);
         final Label value = label(id + "Amount", amount);
         value.setMouseTransparent(true);
-        final StackPane meter = new StackPane(progress, value);
+        final StackPane meter = new StackPane(progress);
         meter.setMinWidth(0);
         final Label rate = label(
                 id + "Rate", required
@@ -149,16 +150,16 @@ final class PanelColonyConstruction implements JavaFxComponent {
                         : "");
         rate.setWrapText(false);
         time.setWrapText(false);
-        rate.setAlignment(Pos.CENTER_RIGHT);
-        rate.setMaxWidth(Double.MAX_VALUE);
+        value.setAlignment(Pos.CENTER_RIGHT);
+        value.setMaxWidth(Double.MAX_VALUE);
         name.setOpacity(required ? 1 : 0.5);
         meter.setOpacity(required ? 1 : 0.5);
         final String accessible = i18n.get(title) + ": " + amount + " "
                 + rate.getText() + " " + time.getText();
         progress.setAccessibleText(accessible);
         final javafx.scene.layout.HBox heading = new javafx.scene.layout.HBox(4,
-                name, rate);
-        javafx.scene.layout.HBox.setHgrow(rate, Priority.ALWAYS);
+                name, value, rate);
+        javafx.scene.layout.HBox.setHgrow(value, Priority.ALWAYS);
         rows.add(new VBox(2, heading, meter, time), 0, row);
     }
 

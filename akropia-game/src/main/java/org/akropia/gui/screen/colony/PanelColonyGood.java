@@ -66,6 +66,9 @@ public final class PanelColonyGood implements JavaFxComponent {
         this.eventBus = Preconditions.checkNotNull(eventBus);
         this.i18n = Preconditions.checkNotNull(i18n);
         imageView = new ImageView(image);
+        imageView.setFitWidth(30);
+        imageView.setFitHeight(30);
+        imageView.setPreserveRatio(true);
         final Pane paneImage = new Pane(imageView);
         if (goodsType.isCanBeBought()) {
             paneImage.setOnDragDetected(this::onDragDetected);
@@ -83,20 +86,21 @@ public final class PanelColonyGood implements JavaFxComponent {
         // Stock and the next-turn change share one row under the name.
         final HBox hlabels = new HBox(3, labelAmount, labelDiff);
         hlabels.getStyleClass().add("goods-values");
-        hlabels.setAlignment(Pos.BASELINE_CENTER);
+        hlabels.setAlignment(Pos.BASELINE_LEFT);
         mainPanel = new VBox();
         mainPanel.setId("colony-good-" + goodsType.name());
         mainPanel.getStyleClass().add("warehouseGoods");
-        mainPanel.getChildren().add(paneImage);
         name.getStyleClass().add("goods-name");
-        name.setAlignment(Pos.TOP_CENTER);
-        name.setMaxWidth(Double.MAX_VALUE);
+        name.setMinWidth(Region.USE_PREF_SIZE);
         hlabels.setMinHeight(22);
-        mainPanel.getChildren().addAll(name, hlabels);
-        mainPanel.setAlignment(Pos.TOP_CENTER);
-        paneImage.setMinSize(image.getWidth(), image.getHeight());
-        paneImage.setPrefSize(image.getWidth(), image.getHeight());
-        paneImage.setMaxSize(image.getWidth(), image.getHeight());
+        final HBox item = new HBox(6, paneImage, new VBox(name, hlabels));
+        item.setAlignment(Pos.CENTER_LEFT);
+        mainPanel.getChildren().add(item);
+        mainPanel.setMinWidth(Region.USE_PREF_SIZE);
+        mainPanel.setMaxWidth(Region.USE_PREF_SIZE);
+        paneImage.setMinSize(30, 30);
+        paneImage.setPrefSize(30, 30);
+        paneImage.setMaxSize(30, 30);
         mainPanel.setOnMouseEntered(this::onMouseEntered);
         mainPanel.setOnMouseExited(this::onMouseExited);
     }

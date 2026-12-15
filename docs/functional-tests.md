@@ -1,3 +1,43 @@
+<a id="colony-axes"></a>
+## Colony section headings and stock grid — 15 December 2026
+
+1. [Shared colony layout](ux.md#colony-axes) replaces the single stock row
+   from 14 December. TC195/10 checks the 72 px toolbar, political summary,
+   responsive artwork, six labelled rules and two aligned stock rows.
+   The warehouse checks retain exact amounts, complete names, spacing and
+   non-overlap. Empty depot checks cover the missing transport row.
+2. The two SVG exports match the runtime PNGs. Before the Czech toolbar
+   correction, model run
+   `20261215T051111Z-b5434fc6bb5e` passed 4,998 tests in 400 reports with
+   zero failures, errors or skips in 234.083 s including preparation.
+   All changed game and test files matched `target/verification/run-acgy2l8t/source/`.
+3. Docker/Xvfb run `20261215T051524Z-4e719be83d4f` passed all 10 TC195
+   scenarios and 3 PageVerificationContractTest checks in 182.56 s with
+   zero failures, errors or skips. Screenshot review covered Czech and
+   English headings, the compact toolbar and the scrollable management row.
+4. Docker/Xvfb run `20261215T051945Z-a8c03e2664e1` passed 65 scenarios
+   across TC01, TC06, TC19, TC32, TC54, TC68, TC106, TC109 and TC197 in
+   1,050.525 s with zero failures, errors or skips. This covered boarding,
+   trade, unloading, construction, education, quick cargo, town commons
+   and warehouse forecasts. Screenshot review caught a truncated Crown
+   percentage in the Czech New Amsterdam toolbar at 900 px. TC32 now checks
+   the complete text there. The summary keeps its preferred width while
+   the action area gives up unused space.
+5. After the correction, model run `20261215T053832Z-fa5b2e890b1d`
+   passed 4,998 tests in 400 reports with zero failures, errors or skips
+   in 168.99 s including preparation. All changed game and test files
+   matched `target/verification/run-qo04gxc3/source/`.
+6. Docker/Xvfb run `20261215T054530Z-3570dc07c4d7` repeated all selections
+   from items 3 and 4 after the correction. All 78 checks in 11 reports
+   passed in 1,189.476 s with zero failures, errors or skips. The 900 px
+   `construction-czech-panel.png` screenshot shows “Král 100%” in full
+   alongside New Amsterdam and the back button.
+7. Final [smoke/support selection](#pre-commit-smoke) run
+   `20261215T060542Z-c4b282828bfa` passed 24 checks in 14 reports with
+   zero failures, errors or skips in 282.023 s (288.514 s including
+   preparation and cleanup, within the 420 s budget). The changed game
+   and test files matched both final verification snapshots.
+
 <a id="colony-fixed-rows-2026-12-14"></a>
 ## Fixed colony rows — 14 December 2026
 

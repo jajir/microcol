@@ -101,7 +101,9 @@
     <entry key="notBuilt">Not built</entry>
     <entry key="outsideSection">People outside town</entry>
     <entry key="harborSection">Cargo depot</entry>
-    <entry key="stockSection">Goods and production · stock / net change or production per turn</entry>
+    <entry key="structuresSection">Buildings</entry>
+    <entry key="stockSection">Goods and production</entry>
+    <entry key="stockLegend">Stock and change per turn</entry>
     <entry key="surroundingSection">Surrounding area</entry>
     <entry key="selectedSection">Selected tile</entry>
     <entry key="localProduction"> · colony production per turn; cannot be transported</entry>

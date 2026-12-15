@@ -658,6 +658,9 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
 
         // Adjacent widths exercise all three pixel-rounding remainders.
         window.resizeContent(1379, 1000);
+        layout.verifyColonyHeadings(true);
+        new InGameLayoutPage(getContext())
+                .saveEvidence("colony-shared-headings.png");
         layout.verifyOverviewRows();
         layout.verifyFixedFieldLayout(160, 220, 510, 320);
         town.verifyWarehouseGoodsLayout(19, 45);
@@ -673,6 +676,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
 
         // The narrow page retains every row and exposes one horizontal bar.
         window.resizeContent(900, 750);
+        layout.verifyColonyHeadings(false);
         layout.verifyOverviewRows();
         layout.verifyFixedFieldLayout(160, 220, 510, 320);
         town.verifyWarehouseGoodsLayout(19, 45);

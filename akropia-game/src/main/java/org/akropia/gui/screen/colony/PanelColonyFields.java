@@ -299,6 +299,10 @@ public final class PanelColonyFields implements JavaFxComponent {
         unitsTitle.setWrapText(true);
         unitsTitle.setMinHeight(42);
         activityTitle.setMinHeight(42);
+        for (Label caption : java.util.List.of(detailTitle, unitsTitle,
+                activityTitle)) {
+            caption.getStyleClass().add("field-caption");
+        }
         activityTitle.setId("colony-field-activity-title");
         yield.setWrapText(true);
         tileInfo.setWrapText(true);

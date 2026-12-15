@@ -19,8 +19,7 @@
 .colony-fields .field-unit-list {
     -fx-background-color: #fff9ec;
     -fx-background-insets: 0;
-    -fx-border-color: #000000;
-    -fx-border-width: 2;
+    -fx-border-width: 0;
     -fx-padding: 0;
 }
 .colony-fields .field-unit-list .list-cell {
@@ -74,33 +73,40 @@
 .colony-harbor .cargo-amount { -fx-background-color: #c99638; -fx-text-fill: #25231f; }
 
 /* Flat pen-drawn meters: a fixed two-pixel outline, no theme gradients. */
-.construction-progress { -fx-padding: 0; -fx-pref-height: 22; -fx-max-height: 22; }
+.construction-progress { -fx-padding: 0; -fx-pref-height: 10; -fx-max-height: 10; }
 .construction-progress > .track {
-    -fx-background-color: #fff9ec;
+    -fx-background-color: #e4dfc7;
     -fx-background-insets: 0;
-    -fx-border-color: #000000;
-    -fx-border-width: 2;
-    -fx-shape: "M 5 1 Q 75 0 120 1 Q 185 0 235 1 Q 240 1 239 7 L 240 16 Q 240 21 234 21 Q 160 22 115 21 L 6 22 Q 0 22 1 16 L 0 6 Q 0 1 5 1 Z";
+    -fx-background-radius: 3;
 }
 .construction-progress > .bar {
+    -fx-padding: 5 0;
     -fx-background-color: #8fa34f;
-    -fx-background-insets: 2;
+    -fx-background-insets: 0;
     -fx-background-radius: 3;
-    -fx-padding: 0;
 }
 .construction-progress.construction-shortage > .bar { -fx-background-color: #d8b852; }
 
 /* Five always-visible summaries; the selected workspace opens underneath. */
-.colony-overview { -fx-padding: 7; -fx-spacing: 5; -fx-background-color: #fff9ec;
+.colony-overview { -fx-padding: 0; -fx-spacing: 5; -fx-background-color: #fff9ec;
     -fx-border-width: 0; }
 .colony-overview .button { -fx-padding: 3 4; }
 .colony-overview .button:selected { -fx-background-color: #d8dfb5; }
 .colony-overview .constructionPaneCarpenter { -fx-padding: 0; -fx-border-width: 0; }
 .colony-overview .action-icon { -fx-fit-width: 22; -fx-fit-height: 22; }
 .colony-stock .action-icon { -fx-fit-width: 22; -fx-fit-height: 22; }
-.colony-detail { -fx-padding: 10; -fx-border-width: 0; }
-#colony-politics { -fx-text-fill: #445b36; }
-.panel-colony-goods { -fx-vgap: 5; }
+.colony-detail { -fx-padding: 0; -fx-border-width: 0; }
+#colony-politics, .colony-support, .field-caption { -fx-text-fill: #445b36; }
+.panel-colony-goods { -fx-vgap: 10; -fx-hgap: 10; }
+.colony-heading { -fx-font-size: 24; -fx-text-fill: #25231f; }
+.colony-rule {
+    -fx-min-height: 8;
+    -fx-max-height: 8;
+    -fx-background-image: url("../images/colony-rule.png");
+    -fx-background-size: 100% 8px;
+    -fx-background-repeat: no-repeat;
+}
+
 
 
 
@@ -117,7 +123,7 @@
 }
 .colony-detail .combo-box .arrow { -fx-background-color: #302D27; }
 
-.colony-depot { -fx-border-width: 0; -fx-padding: 7 7 0 7; -fx-spacing: 6; }
+.colony-depot { -fx-border-width: 0; -fx-padding: 0; -fx-spacing: 6; }
 .colony-depot .panel-dock { -fx-background-color: transparent; -fx-padding: 0; }
 
 /* Stable summaries scroll independently of their planning dialogs. */

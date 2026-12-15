@@ -29,7 +29,9 @@ import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.Region;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 /**
@@ -44,31 +46,8 @@ public final class PanelColonyGoods implements JavaFxComponent {
 
     private final List<PanelColonyGood> panelColonyGoods;
 
-    private final HBox mainPanel = new HBox(4) {
-        private double goodsWidth() {
-            return getManagedChildren().stream()
-                    .mapToDouble(child -> snapSizeX(
-                            Math.max(child.minWidth(-1), child.prefWidth(-1))))
-                    .sum();
-        }
-
-        @Override
-        protected double computeMinWidth(final double height) {
-            // Minimum spacing must not retain the preceding window's width.
-            return snappedLeftInset() + goodsWidth()
-                    + 4 * Math.max(0, getManagedChildren().size() - 1)
-                    + snappedRightInset();
-        }
-
-        @Override
-        protected void layoutChildren() {
-            final double availableWidth = getWidth() - snappedLeftInset()
-                    - snappedRightInset();
-            setSpacing(Math.max(4, Math.floor((availableWidth - goodsWidth())
-                    / Math.max(1, getManagedChildren().size() - 1))));
-            super.layoutChildren();
-        }
-    };
+    private static final int COLUMNS = 10;
+    private final GridPane mainPanel = new GridPane();
 
     private final ChooseGoodsDialog chooseGoods;
 
@@ -91,11 +70,18 @@ public final class PanelColonyGoods implements JavaFxComponent {
         this.chooseGoods = Preconditions.checkNotNull(chooseGoods);
         this.transferWarning = Preconditions.checkNotNull(transferWarning);
         this.i18n = Preconditions.checkNotNull(i18n);
+        for (int i = 0; i < COLUMNS; i++) {
+            final ColumnConstraints column = new ColumnConstraints();
+            column.setHgrow(Priority.ALWAYS);
+            column.setMinWidth(Region.USE_PREF_SIZE);
+            mainPanel.getColumnConstraints().add(column);
+        }
         panelColonyGoods = GoodsType.GOOD_TYPES.stream().map(goodsType -> {
             final PanelColonyGood out = new PanelColonyGood(
                     imageProvider.getGoodsTypeImage(goodsType), goodsType,
                     eventBus, i18n);
-            mainPanel.getChildren().add(out.getContent());
+            final int index = mainPanel.getChildren().size();
+            mainPanel.add(out.getContent(), index % COLUMNS, index / COLUMNS);
             return out;
         }).collect(ImmutableList.toImmutableList());
         content.getStyleClass().add("panel-colony-goods-column");

@@ -692,6 +692,23 @@
         "stroke": "2 logical px black ballpoint"
       }]
     },
+    "colony-axes": {
+      "family": "Colony header and section headings",
+      "outputs": [
+        {
+          "output": "colony-coast.png", "source": "colony-coast.svg",
+          "render": "zoom", "zoom": 2, "size": [696, 156],
+          "transparent": true, "consumer": "ScreenColony",
+          "display": "268 x 60 logical", "stroke": "2 logical px, black #000000"
+        },
+        {
+          "output": "colony-rule.png", "source": "colony-rule.svg",
+          "render": "zoom", "zoom": 2, "size": [1740, 16],
+          "transparent": true, "consumer": "Colony.css",
+          "display": "section width x 8 logical", "stroke": "2 logical px, black #000000"
+        }
+      ]
+    },
     "controls": {
       "family": "toolbar, shared action icons, frame and status coin, R-0278/R-0316/R-0327",
       "outputs": [

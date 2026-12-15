@@ -1,28 +1,36 @@
 <a id="colony-four-columns-2026-12-14"></a>
 <a id="colony-eight-columns-2026-12-14"></a>
-## Osm sloupců budov a dok mezi školou a výstavbou — 14. prosince 2026
+<a id="colony-axes"></a>
+## Detail kolonie se společnými osami — 15. prosince 2026
 
 1. Hráč vidí všech šestnáct rodin budov v osmi sloupcích a dvou řadách.
-   Tento následný schválený návrh nahrazuje dnešní čtyřsloupcovou variantu.
+   Šest částí spojuje stejně velký nadpis a ručně kreslená linka.
+   Výuka a Plán sousedí s příslušným nadpisem. V prázdném překladišti
+   nezabírají místo seznam lodí ani prostor pro náklad.
    Obrázky, názvy, výrobní údaje i pracovní místa zachovávají svou velikost.
-2. Pod budovami jsou zásoby přes celou šířku. Existující tlačítko Vývoz je
+2. Pod budovami je všech 19 položek skladu ve dvou pevných řadách po
+   deseti a devíti položkách. U každé ikony je název a pod ním množství
+   se změnou za tah. Pořadí i přetažení zboží zůstávají stejné. Vývoz je
    v jejich záhlaví, pouze pokud kolonie má celnici. Zachovává vysvětlení,
    klávesovou zkratku i dialog nastavení. Horní lišta nadále obsahuje
-   návrat do hry a podmíněnou akci pokladu.
+   návrat do hry a podmíněnou akci pokladu. Vedle názvu kolonie ukazuje
+   počet obyvatel, svobodu a podíl krále. Při nedostatku místa nejprve
+   zmizí kresba pobřeží a potom se údaje přesunou nad budovy.
+   [Společné lišty](graphics.md#colony-axes) zachovávají výšku i barvu papíru.
 3. Pod zásobami je celé [okolí města](#colony-field-panel-2026-12-04).
    Následuje řádek škola – cargo depot s jednotkami mimo kolonii – výstavba.
    Všechny tři oblasti zůstávají v jednom řádku a mají stejnou podílovou
    šířku, nejméně 320 logických pixelů. Při zúžení se řádek nezalamuje;
    stránka zpřístupní přesah společným vodorovným posuvníkem. Stejný posun
-   platí pro řádek zásob i okolí města; záhlaví a stavový pruh zůstávají na místě.
+   platí pro obě řady zásob i okolí města; záhlaví a stavový pruh zůstávají na místě.
 4. Přehledy školy a výstavby mají výšku 360 logických pixelů, aby se vedle
    sebe vešly i skutečné podrobné stavební údaje. Práce a nástroje mají
-   samostatné řádky. Škola zachovává vlastní posuvník pro více kurzů.
+   samostatné řádky s množstvím a přírůstkem nad ukazatelem. Škola zachovává vlastní posuvník pro více kurzů.
    Pořadí částí je pevné. Přesouvání jednotek a zboží zachovává dosavadní
    cíle a modelová pravidla; cesta z doků k budovám je delší a může vyžadovat
    posun stránky. Dialogy, zrušení a návrat popisují jednotlivé oblasti níže.
 5. Jde o schválený návrh a implementaci, nikoli hráčskou studii.
-   Skutečný stav přejímky vlastní [funkční evidence](functional-tests.md#colony-eight-columns-2026-12-14).
+   Skutečný stav přejímky vlastní [funkční evidence](functional-tests.md#colony-axes).
 
 ## Práce přímo z lodě — doplnění 10. prosince 2026
 
@@ -275,11 +283,9 @@
    písmo a černou propisku. VD-02 a VD-11–13 nejsou součástí změny.
 2. Buňky skladu obsahují ikonu, celý název a hned pod ním řádek zásoby
    se změnou za tah. Od 22. listopadu 2026 se jejich šířka řídí obsahem
-   s minimem 45 logických pixelů. Volná šířka panelu se rovnoměrně rozdělí
-   do mezer mezi položkami; při zúžení mezery klesnou na minimum 4 pixely.
-   Název nemá rezervovaný prázdný druhý řádek. Od 14. prosince 2026 zůstávají
-   všechny buňky v jediném řádku; při nedostatku šířky se posouvá celá stránka.
-   Krátké názvy nezabírají stejnou šířku jako dlouhé.
+   s minimem 45 logických pixelů. Šířku sloupce nyní určuje širší z jeho
+   položek. [Aktuální rozložení](#colony-axes) nahrazuje jediný řádek
+   z 14. prosince dvěma pevnými řadami se společným posunem stránky.
    Sdílené pochodně a sovy nadále zobrazují jen produkci; nulové změny
    a herní pravidla se nemění. Přetažení obchodovatelného zboží zůstává dostupné.
 3. Při otevření kolonie jsou Okolí, Construction a School skryté.

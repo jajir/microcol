@@ -159,8 +159,19 @@ public class ColonyScreen extends AbstractScreen {
                     .localToScene(panel.getParent().getLayoutBounds());
             assertTrue(bounds.getMinX() >= row.getMinX()
                     && bounds.getMaxX() <= row.getMaxX() + 1);
-            assertEquals(panels.get(0).getLayoutY(), panel.getLayoutY(), .5,
-                    "Goods stay in one row even outside the viewport");
+            final int gridRow = javafx.scene.layout.GridPane.getRowIndex(panel);
+            final int gridColumn = javafx.scene.layout.GridPane
+                    .getColumnIndex(panel);
+            assertEquals(index / 10, gridRow);
+            assertEquals(index % 10, gridColumn);
+            assertEquals(panels.get(gridRow * 10).getLayoutY(),
+                    panel.getLayoutY(), .5);
+            assertEquals(panels.get(gridColumn).getLayoutX(),
+                    panel.getLayoutX(), .5);
+            final Node icon = panel.lookup(".imageGoods");
+            final Bounds iconBounds = icon.localToScene(icon.getLayoutBounds());
+            assertEquals(6, name.localToScene(name.getLayoutBounds()).getMinX()
+                    - iconBounds.getMaxX(), 1);
             for (int other = index + 1; other < panels.size(); other++) {
                 final VBox next = panels.get(other);
                 final Bounds second = next

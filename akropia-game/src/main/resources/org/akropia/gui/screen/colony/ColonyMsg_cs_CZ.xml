@@ -101,7 +101,9 @@
     <entry key="notBuilt">Nepostaveno</entry>
     <entry key="outsideSection">Lidé vně města</entry>
     <entry key="harborSection">Překladiště</entry>
-    <entry key="stockSection">Zboží a produkce · zásoba / čistá změna nebo produkce za tah</entry>
+    <entry key="structuresSection">Budovy</entry>
+    <entry key="stockSection">Zboží a produkce</entry>
+    <entry key="stockLegend">Zásoba a změna za tah</entry>
     <entry key="surroundingSection">Okolí města</entry>
     <entry key="selectedSection">Vybrané políčko</entry>
     <entry key="localProduction"> · produkce kolonie za tah; nelze převážet</entry>
@@ -147,7 +149,7 @@
   <entry key="schoolSection">Škola</entry>
   <entry key="studentField">Políčko [%s, %s]</entry>
   <entry key="studentWorkplace">Žák pracuje: %s</entry>
-  <entry key="overviewArea">Okolí</entry>
+  <entry key="overviewArea">Okolí města</entry>
   <entry key="overviewCargo">Náklad</entry>
   <entry key="overviewPeople">Vně kolonie</entry>
 <entry key="tileMovement">Základní cena pohybu: %s bodů</entry>

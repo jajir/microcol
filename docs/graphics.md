@@ -1,3 +1,16 @@
+<a id="colony-axes"></a>
+## Společné osy kolonie — 15. prosince 2026
+
+1. [Detail kolonie](ux.md#colony-axes) zachovává 72px horní lištu, název
+   Playpen Sans 28 a světlý stavový pruh bez modrého lemu. Pobřeží v záhlaví
+   má při zobrazení výšku 60 px. Nadpisy sekcí používají velikost 24.
+2. Vektorové zdroje `akropia-game/src/graphics/colony-coast.svg` a
+   `colony-rule.svg` mají černé pero o výsledné šířce přibližně 2 px
+   a ploché výplně. Linka se natahuje jen vodorovně na volnou šířku.
+   Export PNG v dvojnásobném rozlišení obnoví příkaz
+   `python3 scripts/graphics/export-graphics.py colony-axes --install`.
+   Shodu ověří stejný příkaz s `--check` místo `--install`.
+
 ## Menší historické ilustrace v nápovědě — 6. prosince 2026
 
 1. `akropia-game/src/graphics/knowledge-small/` obsahuje 24 skutečných

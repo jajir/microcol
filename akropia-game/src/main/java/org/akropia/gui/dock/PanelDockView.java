@@ -50,7 +50,6 @@ public class PanelDockView implements JavaFxComponent {
     private I18n i18n;
     private final Label cargoTitle = new Label();
     private final Region crates;
-    private final Region emptyDepot = new Region();
     private boolean updatingShips;
 
     public PanelDockView(final ImageProvider imageProvider,
@@ -127,16 +126,13 @@ public class PanelDockView implements JavaFxComponent {
         cargo.getStyleClass().add("harbor-cargo");
         if (includeWagons) {
             cargo.getChildren().remove(cargoTitle);
-            emptyDepot.setId("colony-depot-empty-spacer");
-            emptyDepot.prefHeightProperty().bind(cargoTitle.heightProperty());
-            emptyDepot.setMouseTransparent(true);
-            emptyDepot.visibleProperty().bind(javafx.beans.binding.Bindings
-                    .isEmpty(panelShips.getChildren()));
-            emptyDepot.managedProperty().bind(emptyDepot.visibleProperty());
+            scroll.visibleProperty().bind(javafx.beans.binding.Bindings
+                    .isNotEmpty(panelShips.getChildren()));
+            scroll.managedProperty().bind(scroll.visibleProperty());
             crates.visibleProperty()
                     .bind(toggleGroup.selectedToggleProperty().isNotNull());
             crates.managedProperty().bind(crates.visibleProperty());
-            cargo.getChildren().add(0, emptyDepot);
+            cargo.managedProperty().bind(crates.visibleProperty());
             mainPanel.getChildren().setAll(cargoTitle, scroll, cargo);
         } else {
             mainPanel.getChildren().setAll(scroll, cargo);
