@@ -1,10 +1,9 @@
 # Local diagnostics
 
-This page is the authoritative description of the local diagnostic log
-. It describes the **configured source
-behavior** as of 18 November 2026. The accepted policy is in the
-[rules gap analysis](game-rules.md#local-diagnostic-logs). Local acceptance
-for the current policy is recorded below; publication is separate.
+This page describes the local diagnostic log and the
+[diagnostic policy](game-rules.md#local-diagnostic-logs) adopted on
+18 November 2026. For the public player guide, see the
+[release checklist](release-checklist.md#1-player-guide-and-support).
 
 ## Where records go
 

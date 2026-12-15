@@ -12,6 +12,7 @@ directory on `main`. Development, integration and publication all use `main`.
 | [Modules and build outputs](modules.md) | Responsibilities of the Maven modules, generated products, and current distribution limitations. |
 | [Java package responsibilities](architecture.md) | Where rules, player state, AI, UI and persistence belong; existing exceptions and how to maintain the boundaries. |
 | [macOS and Linux distributions](distribution.md) | Maven commands, bundled runtimes, DMG/DEB/archive outputs, and verified build and launch results. |
+| [Public release checklist](release-checklist.md) | Player guide, macOS and Linux acceptance, stable promotion and Steam delivery. |
 | [Akropia Dev and automatic updates](development-builds.md) | Install the development launcher once and receive each successful build from `main`. |
 | [Local diagnostics](diagnostics.md) | Where the bounded local failure log is, what a record may contain, and how settings and the launcher behave when storage is lost. |
 | [Knowledge and historical references](knowledge.md) | Agora, owls, purchasing 25 discoveries, and illustrated historical references in the game help. |
@@ -25,7 +26,7 @@ directory on `main`. Development, integration and publication all use `main`.
 | [Java code formatting](code-formatting.md) | Shared HestiaStore formatter profile and Java format-on-save settings for VS Code. |
 | [Game rules](game-rules.md) | Reference rules, Akropia decisions, identity and balance values. |
 | [Use cases and acceptance](use-cases.md) | Player journeys, coverage, expected outcomes and remaining gaps. |
-| [Requirement workflow](requirements/README.md) | Optional four-chapter analyses, refinement and closure. |
+| [Requirement workflow](requirements/README.md) | [Open requirements](requirements/backlog.md), refinement and closure. |
 | [Work areas](requirements/areas.md) | Ten areas, their boundaries and the work package IDs. |
 | [Codex, Claude and local execution](ai/local-qwen.md) | Codex by default, explicit alternatives, worker limits and verification evidence. |
 | [Completion callbacks](ai/completion-callbacks.md) | Resume the originating Codex task after worker, Docker or CI completion. |

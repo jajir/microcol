@@ -315,7 +315,19 @@ bez připojení ke controlleru aktivní partie, ukládání nebo AI.
 `DemoMapPainter` v `gui.screen.game.gamepanel` skládá společné kreslicí
 vrstvy s vlastními instancemi mapových cache. Kreslicí služby přijímají
 zdroj modelu a pozorovatele; běžná mapa zachovává dosavadní controller.
-První scéna prošla místní přejímkou 25. listopadu 2026; viz
+
+Přibalená [první scéna](../akropia-game/src/main/resources/demos/first-colony/scene.json)
+používá výchozí stav `initial-state.json`. Loď odhalí pobřeží, cestující se
+vylodí, zakladatel založí kolonii a druhý pracovník odejde orat sousední pole.
+Po odplutí lodi zůstane kamera u kolonie. Menu opakuje scénu bez zásahu
+hráče. Výroba a obchod jsou předmětem [dalších ukázek](requirements/R-0454.md).
+
+[DemoScene](../akropia-game/src/main/java/org/akropia/gui/screen/menu/demo/DemoScene.java)
+čte kroky `wait`, `move`, `animate`, `disembark`, `found`, `plow` a `endTurn`.
+Při pohybu a vylodění se nejdřív vykreslí přechod. Model provede akci na
+konci kroku. Časování `durationMs` je nezávislé na rychlosti běžné hry.
+Pro načtení scény z pracovního adresáře v menu lze při vývoji nastavit
+`akropia.demo.directory`. Distribuce načítá přibalenou scénu bez sítě.
 
 ### Ladicí okno scén
 

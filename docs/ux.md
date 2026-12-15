@@ -228,9 +228,8 @@ Pravidla lze průběžně upřesňovat podle ověřených zkušeností. Při zm�
 3. Seznam sdílí levou hranu s nadpisem a status barem, využívá dostupnou
    výšku a má tlačítko složky pod sebou v Load i Save. Přehled rozlišuje
    typ hry, odděluje zlato a podporu rebelů a uvádí rok s AD.
-4. Jde o schválené zadání, nikoli hráčskou studii. Pravidla vlastní
-   [ukládání a načítání](save-load-navigation.md); ověření uvádí
-
+4. Výběr, návrat a ochranu rozehrané partie popisuje
+   [ukládání a načítání](save-load-navigation.md).
 <a id="menu-focus-2026-12-06"></a>
 
 ### Neutrální fokus úvodního menu
@@ -242,7 +241,6 @@ Pravidla lze průběžně upřesňovat podle ověřených zkušeností. Při zm�
    Zpětná vazba stisku zůstává. Tab, aktivace klávesnicí a zkratky fungují
    dál, ale samotný fokus zde nemá viditelné označení. Jde o výslovně
    schválenou výjimku pro úvodní menu, nikoli změnu ostatních obrazovek.
-3. Automatizované ověření a jeho omezení vlastní
 
 <a id="light-coast-2026-12-01"></a>
 
@@ -314,8 +312,9 @@ Pravidla lze průběžně upřesňovat podle ověřených zkušeností. Při zm�
    hráče do hlavního menu. Síň slávy zůstává ve statistikách a výsledku,
    vstup z hlavního menu mizí. Zrušení načítání a přípravy zachovává
    dosavadní návraty; pravidla rozehrané hry se nemění.
-4. Toto je dílčí úprava stávající kompozice. Společná hlavička a stavový
-   řádek z [R-0453](requirements/R-0453.md) čekají na samostatný návrh.
+4. Záhlaví a návraty na navazujících stránkách určuje
+   [světlé pobřeží](#light-coast-2026-12-01). Krátké představení hry a obsah
+   spodní nápovědy zůstávají k rozhodnutí v [R-0455](requirements/R-0455.md).
 
 ### Čitelné datum výpravy
 
@@ -423,7 +422,7 @@ Dohoda R-0283: hráč má při zmenšení okna dál vidět celý horní řádek 
 
 ### Výběr mapy a zrušení práce
 
-1. R-0414: jednoduchý klik vybírá pole a vlastní jednotku, dvojklik otevírá vlastní město i přes jednotku. Město zůstává dostupné také přes nabídku měst a její klávesové ovládání. První klik dvojkliku nesmí zahájit přesun ani zrušit práci; plánovač tras zachovává svůj oddělený režim.
+1. Jednoduché kliknutí vybírá pole a vlastní jednotku, dvojklik otevírá vlastní město i přes jednotku. Město zůstává dostupné také přes nabídku měst a její klávesové ovládání. První klik dvojkliku nesmí zahájit přesun ani zrušit práci; plánovač tras zachovává svůj oddělený režim.
 2. Na hlavní mapě je zaměstnaná jednotka dostupná pro prohlížení; výběr, tažení nebo klávesa pohybu její práci neruší. Před ručním pohybem musí hráč v kontextové nabídce výslovně zrušit práci/rozkaz. Zrušení neobnovuje pohybové body. Pozemní pracovník zůstává na poli. Loď s rozkazem nejprve výslovně zruší původní rozkaz a teprve potom může dostat jiný cíl.
 3. Rybář při zrušení práce zaplatí existující jeden pohybový bod a vrátí se do svého města; bez dostupného návratu zůstane rybolov i poloha zachována. Jednoduchý klik rybáře vybírá, dvojklik otevírá jeho město. Jde o schválené chování; skutečné ověření vlastní funkční evidence.
 
@@ -658,9 +657,9 @@ Přístup přes přepínač Obchodní trasy a práce s trasami zůstávají stej
 
 ### Inventura hlavní mapy
 
-1. [Akce, vstupy a srovnání ovládání](map-controls.md) zachycují zdrojový stav revize `953992ffa0fc`, kolizi města s jednotkou, přístup ke skupinám a pracovníkům a doložené vzory FreeCol, Civilization VI a Old World. Nejde o nový hráčský test ani změnu přijatých pravidel.
-2. [R-0410](requirements/R-0410.md), status `new`, vlastní následný požadavek na jednoznačný přístup k městu a jednotkám. Doporučené nové mapování gest je podkladem k výběru; samotná inventura neautorizuje implementaci.
-3. Doplnění stejného dne zkoumá okrajové scénáře aktivace, opevnění, skupin a přerušených rozkazů ve FreeCol a dalších hrách. [Doporučení pro macOS, Linux a Windows](map-controls.md#jak-slozite-zkratky-pouzivat-na-macos-linuxu-a-windows) preferuje jednoduché klávesy, nejvýše jeden běžný modifikátor a viditelné alternativy. Jde o návrh k projití, nikoli změnu zavedených zkratek nebo herních pravidel.
+1. [Přehled ovládání](map-controls.md) rozlišuje výběr jednotky, otevření města a provedení rozkazu. Platí [výběr kliknutím a otevření dvojklikem](#map-selection-and-work).
+2. Když může kolonista nastoupit na několik lodí na stejném poli, hra použije první vhodnou. Volbu konkrétní lodi a další alternativní vstupy řeší [R-0410](requirements/R-0410.md).
+3. [Doporučení pro macOS, Linux a Windows](map-controls.md#jak-slozite-zkratky-pouzivat-na-macos-linuxu-a-windows) slouží k posouzení dalších gest. Platné zkratky a možnosti nastavení uvádí [přehled kláves](keyboard-shortcuts.md).
 
 ### Pracovníci kolonie na mapě světa
 
@@ -670,7 +669,7 @@ Přístup přes přepínač Obchodní trasy a práce s trasami zůstávají stej
 4. **Schválený popis příjemce práce:** podle R-0420 pravý panel u obrázku vlastního pracovníka uvede pod stávajícími údaji například „Pracuje pro Utrecht“ / „Works for Utrecht“, vždy podle aktuálního příjemce produkce; dlouhý název se zalomí. Na hlavní mapě se nápis příjemce nevykresluje, aby nezakrýval terén; značka `w` a vlajka zůstávají. Po změně výběru nebo zrušení práce panel nesmí tvrdit původní zaměstnání. Návrhem zůstává doplnění očekávaného výnosu a důvodu nedostupného příkazu. V náhledu okolí jiného města se pole využívané jinou kolonií celé zakryje šedým políčkem bez terénu, pracovníka, výnosu nebo názvu města. Přidělení práce na obsazené pole je nedostupné; po jeho uvolnění se obnoví aktuální běžný náhled. Hlavní mapa pracovníka ani popis příjemce v pravém panelu tímto zakrytím neskrývá.
 5. Uživatel hlásí opakované nepochopení neviditelných pracovníků, odchodu přes Outside colony a výběru práce ve vzdáleném pravém panelu. Jde o hlášené pozorování; přínos nového návrhu ještě nebyl ověřen hráčským testem.
 
-6. **Schválené ovládání rybolovu:** rybář kolonie s molem je vidět ve člunu na vodním pracovním poli v jejím dosahu. Kliknutí otevře tuto kolonii a vybere člověka, místo běžných mapových příkazů. Popisek vysvětlí „Rybář kolonie Delft. Práci spravujete v kolonii.“ Zadání i zrušení rybolovu patří do kolonie. Tato výjimka platí pouze pro rybáře; pozemní pracovníci zůstávají přímo ovladatelní na mapě. Vyslání, změna vodního pole i návrat stojí každý jeden pohybový bod, takže při nule je dobrovolný přesun nedostupný.
+6. Rybář kolonie s molem je vidět ve člunu na vodním pracovním poli v jejím dosahu. [Výběr a otevření kolonie](#map-selection-and-work) zachovají rybolov. Práci zadává hráč v kolonii a zrušit ji může také z kontextové nabídky na mapě. Vyslání, změna vodního pole i návrat stojí každý jeden pohybový bod. Bez pohybu je dobrovolný přesun nedostupný.
 
 7. **Schválené výsledky ztráty rybáře:** vlastní bojeschopná loď na stejném poli brání rybáře jako první. Po porážce rybáře lodí je pracovník zajat do nákladu útočící lodi; pokud není místo, utopí se. Při ztrátě kolonie/rybolovu se automaticky přesune na nejbližší volnou pevninu mimo město, zůstane původnímu hráči bez domova a práce a ztratí všechny pohybové body. Na pevnině se ovládá běžně z mapy. Není-li vhodné místo, utopí se. Oba případy utopení oznámit dosavadnímu hráči textovou zprávou s příčinou a místem při vypořádání události, jednou a srozumitelně i bez zvuku; viz [společná pravidla](game-rules.md#workers-on-world-map). Nový zvukový efekt tím není zadán.
 

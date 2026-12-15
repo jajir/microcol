@@ -1,43 +1,22 @@
-Kontextová nabídka pracovníka zobrazuje pouze příkazy dostupné na jeho
-současném místě a v současném stavu. [Vzhled nabídky](ux.md#unit-order-menus)
-a [pravidla pro pracovníka](ux.md#kontextove-prikazy-pracovnika)
-jsou společné pro mapu a kolonii.
-
 # Hlavní mapa: akce, vstupy a srovnání ovládání
 
-Aktualizace 2026-11-08: klávesové vstupy níže jsou nyní nastavitelné; aktuální výchozí kombinace, kontexty a pevné klávesy vede [inventura klávesových zkratek](keyboard-shortcuts.md).
+Jednoduché kliknutí vybírá, dvojklik otevírá vlastní město i přes jednotku.
+Před ručním pohybem na mapě je nutné [zrušit práci](ux.md#map-selection-and-work)
+v kontextové nabídce. [Dostupné příkazy](ux.md#kontextove-prikazy-pracovnika)
+závisejí na místě a stavu pracovníka. Vzhled nabídky popisuje [UX](ux.md#unit-order-menus).
 
-Jednoduchý klik vybírá, dvojklik otevírá
-vlastní město; zaměstnání se před ručním pohybem ruší výslovně v kontextové
-nabídce. Rybář při zrušení zaplatí návrat do města. Pro tyto vstupy má přednost
-[aktuální UX pravidlo](ux.md#map-selection-and-work) před historickým popisem níže.
-
-Mapa potřebuje zpřístupnit město i každou jednotku na stejném políčku bez toho,
-aby pouhý výběr vydal rozkaz. Dnešní Akropia má více vstupů, ale jejich význam
-závisí na stavu jednotky a režimu mapy. Nejvýraznější je kolize otevření města
-s ovládáním jednotky na jeho poli.
-
-1. **Rozsah a datum:** průzkum 4. listopadu 2026, zdrojová revize
-   [`953992ffa0fc`](https://github.com/jajir/microcol/commit/953992ffa0fcd50e07a09f267fe73cf099bc983d).
-   „Současné“ níže znamená nalezené ve zdrojích, nikoli nově odehraný UI test.
-   Hráčský nález nepřístupného města pochází od uživatele. Konkrétní save a stav
-   jeho jednotky nebyly při tomto průzkumu reprodukovány.
-2. **Výsledek:** inventura a podklad pro společný návrh; implementace se nemění.
-   [R-0410](requirements/R-0410.md) zachycuje požadovaný výsledek jako `new`.
-   Společné zásady nadále vlastní [UX pravidla](ux.md), pravidla akcí
-   [katalog pravidel](game-rules.md) a [katalog UC](use-cases.md).
-3. **Hranice:** rozlišujeme příkaz přímo v mapě, příkaz v její nabídce/panelu
-   a přechod do obrazovky města či přístavu. To, že akce existuje v modelu
-   nebo v kolonii, ještě neznamená, že má přímý vstup na hlavní mapě.
-
+Tabulky rozlišují příkazy mapy, její nabídky a přechody do města či přístavu.
+Výchozí zkratky, kontexty a pevné klávesy uvádí
+[přehled klávesových zkratek](keyboard-shortcuts.md). Srovnání s jinými hrami
+slouží jako podklad pro [dosud otevřené volby ovládání](requirements/R-0410.md).
 ## Současné vstupy
 
 | Vstup | Co dnes dělá | Podstatná podmínka nebo kolize |
 | --- | --- | --- |
-| Levé stisknutí políčka | Vybere pole; u vlastní jednotky s pohybem zkouší režim pohybu, jinak otevření vlastní kolonie | Výběr a zahájení rozkazu nejsou oddělené. Rozhoduje celé pole, ne samostatný zásah štítku města |
-| Puštění levého tlačítka | V režimu pohybu dokončí volbu cíle; na výchozím poli zruší režim a zkusí otevřít kolonii | Proto nelze tvrdit, že každá jednotka vždy blokuje město; záleží, zda režim skutečně vznikl |
+| Jednoduché kliknutí levým tlačítkem | Vybere pole a případnou vlastní jednotku | Samotný výběr nespotřebuje pohyb ani nezruší práci. V režimu zadávání cíle se kliknutím volí cíl. |
+| Puštění levého tlačítka | Po tažení dokončí volbu cíle | Puštění na výchozím poli při běžném pohybu neotevře kolonii. |
 | Levé tažení jednotky na jiné pole | Náhled a dokončení pohybové akce v cíli | Podle cíle může jít i o útok, nalodění, vylodění nebo návštěvu; nejde o obecné přetažení libovolného objektu |
-| Dvojklik v hlavní mapě | Nemá samostatnou větev obsluhy | Není zavedeným příkazem „otevřít město bez ohledu na jednotky“; dvě kliknutí nelze vydávat za spolehlivou alternativu |
+| Dvojklik na vlastní město | Otevře město i přes jednotku | V plánovači tras má dvojklik vlastní význam a město neotevírá. |
 | Pravý klik / Ctrl + levý klik | Nabídka vlastní jednotky na poli; případně podnabídka výběru dalších jednotek | Ruší nepotvrzený režim pohybu. Na poli bez vlastní jednotky neotevírá obecnou nabídku města/terénu. U vybraného rybáře přechází do jeho kolonie |
 | Pravé tažení / tažení při kontextovém gestu | Posun mapy | Po rozpoznaném tažení se nabídka neotevře |
 | Klávesa kontextové nabídky / Shift+F10 | Příkazy vybrané vlastní jednotky, když je zaměřené mapové plátno | Nejde o nabídku všech objektů pod kurzorem; fokus je důležitý |
@@ -83,8 +62,8 @@ každý stav viditelné nebo povolené. Přesné podmínky a náklady patří mo
 | Postavit silnici / zrušit stavbu | Nabídka | Samostatná práce; R otevírá statistiky, ne silnici |
 | Pracovat pro konkrétní kolonii na poli | Kontextové položky práce s názvem kolonie a produktem | Více přijímajících měst musí být rozlišeno; model určuje platná místa a výnos |
 | Ukončit práci / vrátit se do přijímající kolonie | Nabídka venkovního pracovníka | Návrat a přerušení práce jsou rozdílné akce s podmínkami |
-| Spravovat rybáře | Klik/kontext rybáře → jeho kolonie a vybraný pracovník | Zvláštní cesta; ovládání přes kolonii je již dohodnuté v R-0405 |
-| Nalodit jednotku | Pohybový cíl na vhodného dopravce | Prohlédnutá větev bere prvního vhodného dopravce a prázdný slot; volba konkrétní lodi ve skupině zde není explicitním dialogem |
+| Spravovat rybáře | Jednoduché kliknutí rybáře vybere, dvojklik otevře jeho kolonii | [Zrušení práce](ux.md#map-selection-and-work) je dostupné i v nabídce na mapě, pokud má rybář bod na návrat. |
+| Nalodit jednotku | Pohyb na sousední pole s vhodnou lodí | Hra použije [první vhodnou loď s místem](#vyber-cile-pri-nalodeni). |
 | Vylodit pasažéry na sousední břeh | Pohybový cíl lodi na vhodnou pevninu | Jeden způsobilý pasažér vystoupí přímo; více způsobilých otevře výběr checkboxy, zpočátku prázdný |
 | Vstoupit do vlastního přístavu / odplout | Pohyb lodi, pojmenovaný cíl; dále přístavní obrazovka | Nakládání a vykládání patří především detailu kolonie/domovského přístavu |
 | Odhodit zboží | Nabídka způsobilé lodi → dialog | Konkrétní náklad a potvrzení, nejde o zrušení výběru |
@@ -101,7 +80,7 @@ každý stav viditelné nebo povolené. Přesné podmínky a náklady patří mo
 | Operace | Současný vstup | Přímo na hlavní mapě? |
 | --- | --- | --- |
 | Zjistit název, vlastníka a známý stav | Hover/výběr pole a informace pravého panelu | Ano, podle viditelnosti; historické pozorování není živý stav |
-| Otevřít vlastní město | Klik na pole s výše popsanými kolizemi; Kolonie / I → konkrétní město | Ano, jako přechod do správy města |
+| Otevřít vlastní město | Dvojklik na pole města nebo Kolonie / I → konkrétní město | Ano, i pokud na poli stojí vlastní jednotka |
 | Vybrat jednotku stojící ve městě | Pravý panel nebo kontextová podnabídka jednotek | Ano; nezaměňovat s pracovníkem uvnitř budovy či vnitřní posádkou |
 | Zadat práci na okolním poli pro konkrétní město | Kontext venkovního pracovníka | Ano; správa rybáře přechází do jeho kolonie |
 | Přejmenovat město | Otevřít město → jeho název → dialog; zaměřený název také Enter/mezerník | Ne jako samostatný příkaz hlavní mapy |
@@ -140,29 +119,16 @@ samostatný základní typ. Matice návrhu proto musí pracovat se schopnostmi a
 3. Zahrnout cizí a naposledy pozorované objekty, tah AI, probíhající animaci,
    otevřenou nabídku/dialog, fokus klávesnice a aktivní plánovač tras.
 
-## Proč může jednotka zablokovat otevření města
+## Výběr cíle při nalodění
 
-1. `GamePanelMouseListener.onMousePressed` nejprve vybere pole. Potom
-   `tryToSwitchToMoveMode` zjišťuje vlastní jednotky s kladným pohybem.
-   Pokud nějakou najde, vrátí `true` po odeslání události pohybu.
-   Přímé otevření města se pak přeskočí.
-2. `GamePanelPresenter.swithToMoveMode` ale může režim odmítnout: například
-   při aktivním go-to, hlídce nebo opevnění. Volající přesto považuje
-   kliknutí za obsloužené. Při následném puštění tlačítka už není aktivní
-   režim, ze kterého by se otevření města vyvolalo. To je konkrétní zdrojově
-   doložená cesta ke kolizi, nikoli prokázání stavu uživatelovy partie.
-3. U běžné pohyblivé jednotky režim vznikne. Puštění na stejném poli vede
-   přes `switchToNormalMode` k `tryToOpenColonyDetail`, tedy město může otevřít.
-   Při nulovém pohybu všech vlastních jednotek může být dostupná přímá větev.
-   Význam kliknutí se tím mění podle rozkazu a bodů.
-4. Vlastní město je i dnes dostupné přes **Kolonie / I**. To je alternativa,
-   ne odstranění nekonzistence přímého mapového přístupu. Nabídka jednotky
-   neobsahuje univerzální položku otevření města na stejném poli a městský
-   název není v této obsluze samostatný klikací cíl.
-5. Oprava musí prověřit stisk, tažení, puštění, případný dvojklik a přepnutí
-   režimu společně. Pouhé přidání druhého kliknutí bez pravidla precedence
-   může nejdříve vydat rozkaz a teprve potom otevřít město.
-
+Na sousedním poli mohou kotvit dvě lodě s volným místem. Hráč si může
+prohlédnout každou z nich, ale při nalodění z mapy zadává jen cílové pole.
+[Model](../akropia-game/src/main/java/org/akropia/model/AbstractUnit.java)
+vrátí první způsobilou loď a
+[obsluha mapy](../akropia-game/src/main/java/org/akropia/gui/screen/game/gamepanel/GamePanelPresenter.java)
+použije její volné místo. Výběr konkrétní lodi před potvrzením zůstává
+[otevřeným návrhem](requirements/R-0410.md). Automatické nalodění hlídek
+a přiřazení dopravce k obchodní trase mají vlastní pravidla.
 ## Co používají srovnatelné hry
 
 Jde o doložené desktopové vzory z manuálů, ne o osobní test aktuálních sestavení.
@@ -298,11 +264,9 @@ Podklady k systémovým faktům:
 2. **Výběr bez vedlejších účinků.** Klik na jednotku nebo její řádek vybírá.
    Nezruší práci, hlídku či trasu. Výběr jiné jednotky odstraní nepotvrzený
    náhled, ne již zadaný trvalý rozkaz. Tento princip již používá pravý panel.
-3. **Město musí mít vlastní cestu nezávislou na posádce.** Kandidátem je klikací
-   název/štítek města a explicitní „Otevřít město“ v kontextu políčka. Dvojklik
-   může být další zkratka, nikoli jediná záchrana. Kolonie / I zůstává užitečný
-   seznam pro vzdálená města. Je potřeba rozhodnout přesnou oblast zásahu a
-   prioritu při výběru cíle pohybu.
+3. **Další cesta k městu.** Vedle dvojkliku a nabídky měst lze zvážit
+   klikací název nebo příkaz „Otevřít město“ v nabídce políčka. Předem
+   vymezit jeho oblast a chování při výběru cíle pohybu.
 4. **Kontext má ukázat dostupné objekty a činnosti.** Pole může obsahovat město,
    několik jednotek, pracovníka i dopravce. Hráč musí vědět, koho vybral,
    a umět přepnout bez nechtěného rozkazu. Již zavedené pravé menu je vhodný
@@ -325,16 +289,16 @@ Podklady k systémovým faktům:
 
 ## Podklady a navazující ověření
 
-1. [Obsluha myši](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/gui/screen/game/gamepanel/GamePanelMouseListener.java),
-   [význam cíle a otevření kolonie](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/gui/screen/game/gamepanel/GamePanelPresenter.java),
-   [klávesy mapy](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/gui/screen/game/ScreenGamePresenter.java)
-   a [fokus Tab/Space](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/gui/screen/game/ScreenGame.java).
-2. [Příkazy a nabídka jednotky](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/gui/screen/game/components/ButtonsGamePanel.java),
-   [jejich dostupnost](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/gui/screen/game/components/ButtonsGamePanelController.java),
-   [seznam měst](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/gui/screen/game/components/ColoniesMenu.java),
-   [výběr v pravém panelu](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/gui/UnitsPanel.java).
-3. [Typy jednotek](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/model/UnitType.java),
-   [fronta způsobilých jednotek](https://github.com/jajir/microcol/blob/953992ffa0fcd50e07a09f267fe73cf099bc983d/akropia-game/src/main/java/org/akropia/model/UnitStorage.java).
+1. [Obsluha myši](../akropia-game/src/main/java/org/akropia/gui/screen/game/gamepanel/GamePanelMouseListener.java),
+   [význam cíle a otevření kolonie](../akropia-game/src/main/java/org/akropia/gui/screen/game/gamepanel/GamePanelPresenter.java),
+   [klávesy mapy](../akropia-game/src/main/java/org/akropia/gui/screen/game/ScreenGamePresenter.java)
+   a [fokus Tab/Space](../akropia-game/src/main/java/org/akropia/gui/screen/game/ScreenGame.java).
+2. [Příkazy a nabídka jednotky](../akropia-game/src/main/java/org/akropia/gui/screen/game/components/ButtonsGamePanel.java),
+   [jejich dostupnost](../akropia-game/src/main/java/org/akropia/gui/screen/game/components/ButtonsGamePanelController.java),
+   [seznam měst](../akropia-game/src/main/java/org/akropia/gui/screen/game/components/ColoniesMenu.java),
+   [výběr v pravém panelu](../akropia-game/src/main/java/org/akropia/gui/UnitsPanel.java).
+3. [Typy jednotek](../akropia-game/src/main/java/org/akropia/model/UnitType.java),
+   [fronta způsobilých jednotek](../akropia-game/src/main/java/org/akropia/model/UnitStorage.java).
    Pro implementaci dodržet [odpovědnosti balíčků](architecture.md).
 4. Existující scénáře k opětovnému využití: `TC_11_F11_skip_to_next_unit_test`
    (včetně `TC_05_unit_context_keeps_global_controls_and_keyboard_orders`),
@@ -343,8 +307,8 @@ Podklady k systémovým faktům:
    `TC_202_F234_local_fishing_test`, `TC_116_F107_trade_route_creation_test`
    a `TC_196_F228_world_minimap_test`. To je mapa návazností, nikoli tvrzení
    o novém průchodu testů nebo úplné testovací pokrytí tohoto návrhu.
-5. Před implementací doplnit konkrétní scénáře kolonie s běžnou jednotkou,
-   go-to, hlídkou a opevněním, vyčerpané jednotky ve skupině a dvojice rybář/loď.
-   Ověřit myš i klávesnici, zrušení, nechtěné vydání rozkazu při dvojkliku,
-   více dopravců a výběr při změně režimu. Výsledky zkontrolovat podle
+5. Výběr, otevření města a zachování práce pokrývá
+   [TC_204](../akropia-test/src/test/java/org/akropia/test/TC_204_F236_map_selection_work_test.java).
+   Při návrhu volby lodi doplnit dva vhodné dopravce, zrušení, ztrátu
+   kapacity a změnu režimu. Myš a klávesnici ověřit podle
    [pravidel přejímky](publishing.md#local-acceptance-policy).

@@ -239,8 +239,9 @@ than treating a successful package build as runtime verification.
 The [development delivery workflow](development-builds.md) publishes development
 packages and provides the Akropia Dev launcher. The documentation workflow
 continues to publish only `docs/`; it neither builds nor releases the game.
-Developer ID signing/notarization, a broader compatibility matrix, stable-release
-promotion, and any RPM format remain separate work.
+The [public release checklist](release-checklist.md) covers Developer ID
+signing and notarization, target compatibility, stable promotion and Steam
+delivery. RPM packaging remains outside the current scope.
 
 ## Verification evidence
 
