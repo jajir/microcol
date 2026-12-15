@@ -931,7 +931,7 @@ aktuálním manifestem exportu, pravidly výše a skutečnou velikostí v rozhra
 
 1. [Detail kolonie](ux.md#colony-axes) zachovává 72px horní lištu, název
    Playpen Sans 28 a světlý stavový pruh bez modrého lemu. Pobřeží v záhlaví
-   má při zobrazení výšku 60 px. Nadpisy sekcí používají velikost 24.
+   má při zobrazení výšku 60 px. Motiv „Návrat do zátoky“ zobrazuje loď s příčnou plachtou a okem na přídi, slunce a osadu s cypřiši. Nadpisy sekcí používají velikost 24.
 2. Vektorové zdroje `akropia-game/src/graphics/colony-coast.svg` a
    `colony-rule.svg` mají černé pero o výsledné šířce přibližně 2 px
    a ploché výplně. Linka se natahuje jen vodorovně na volnou šířku.
