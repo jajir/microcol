@@ -1,5 +1,8 @@
 package org.akropia.gui.screen.europe;
 
+import org.akropia.gui.LocalizationHelper;
+import org.akropia.gui.image.ButtonIcon;
+import org.akropia.gui.util.UnitContextMenu;
 import org.akropia.gui.image.ImageProvider;
 import org.akropia.gui.buttonpanel.Buttons;
 import org.akropia.gui.dialog.DialogMessage;
@@ -16,7 +19,6 @@ import org.akropia.model.Unit;
 import org.akropia.model.unit.UnitFreeColonist;
 
 import javafx.geometry.Side;
-import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -28,7 +30,7 @@ import javafx.scene.layout.Pane;
 
 public final class PanelPortPierUnit extends HBox {
 
-    private final ContextMenu equipmentMenu = new ContextMenu();
+    private final UnitContextMenu equipmentMenu = new UnitContextMenu();
     private final Pane paneImage;
     private final Unit unit;
     private final DialogEuropeEquipment equipmentDialog;
@@ -43,7 +45,9 @@ public final class PanelPortPierUnit extends HBox {
             final EuropeCallback callback,
             final GameModelController gameModelController,
             final DialogMessage orderMessage,
-            final DialogOrdainMissionary ordinationDialog) {
+            final DialogOrdainMissionary ordinationDialog,
+            final LocalizationHelper unitLabels) {
+        equipmentMenu.setUnit(unitLabels, unit);
         this.gameModelController = gameModelController;
         this.orderMessage = orderMessage;
         this.ordinationDialog = ordinationDialog;
@@ -111,7 +115,7 @@ public final class PanelPortPierUnit extends HBox {
 
     private void showEquipmentMenu() {
         paneImage.requestFocus();
-        equipmentMenu.getItems().clear();
+        equipmentMenu.clearCommands();
         if (unit instanceof UnitFreeColonist) {
             final UnitFreeColonist colonist = (UnitFreeColonist) unit;
             addEquipmentChoice(colonist, GoodsType.WEAPONS,
@@ -129,6 +133,7 @@ public final class PanelPortPierUnit extends HBox {
                 .getType() == UnitActionType.sentry;
         final MenuItem order = new MenuItem(i18n.get(
                 sentry ? Buttons.buttonActivateSentry : Buttons.buttonSentry));
+        order.setGraphic(ButtonIcon.SENTRY.createView());
         order.setId("europe-sentry-" + unit.getId());
         order.setDisable(!(sentry
                 ? gameModelController.getModel().canActivateSentry(unit)
@@ -162,6 +167,7 @@ public final class PanelPortPierUnit extends HBox {
         final MenuItem boarding = new MenuItem(
                 i18n.get(willing ? Europe.immigrantStayAshore
                         : Europe.immigrantBoardAgain));
+        boarding.setGraphic(ButtonIcon.SHIP.createView());
         boarding.setId("europe-boarding-" + unit.getId());
         boarding.setDisable(!(willing ? model.canOptOutOfBoarding(unit)
                 : model.canRestoreBoarding(unit)));
@@ -175,6 +181,7 @@ public final class PanelPortPierUnit extends HBox {
         equipmentMenu.getItems().add(boarding);
         final MenuItem front = new MenuItem(
                 i18n.get(Europe.immigrantFrontOfQueue));
+        front.setGraphic(ButtonIcon.UP.createView());
         front.setId("europe-boarding-front-" + unit.getId());
         front.setDisable(!model.canPrioritizeBoarding(unit));
         front.setOnAction(
@@ -196,6 +203,7 @@ public final class PanelPortPierUnit extends HBox {
     private void addOrdinationChoice() {
         final MenuItem ordain = new MenuItem(
                 i18n.get(OrdinationMsg.ordainMenu));
+        ordain.setGraphic(ButtonIcon.RELIGION.createView());
         ordain.setId("europe-ordain-" + unit.getId());
         ordain.setDisable(unit.isCrownSeized());
         ordain.setOnAction(event -> {
@@ -209,6 +217,7 @@ public final class PanelPortPierUnit extends HBox {
             final GoodsType type, final boolean buy) {
         final MenuItem item = new MenuItem(
                 i18n.get(DialogEuropeEquipment.actionKey(type, buy)));
+        item.setGraphic((buy ? ButtonIcon.BUY : ButtonIcon.SELL).createView());
         item.setId("europe-equipment-" + type.name());
         // A Crown-seized pier unit is inaccessible to its former owner
         // (R-0187).

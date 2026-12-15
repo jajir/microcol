@@ -8,6 +8,7 @@ import org.akropia.gui.screen.ShowScreenEvent;
 import org.akropia.i18n.I18n;
 import org.akropia.gui.dialog.DialogOrdainMissionary;
 import org.akropia.gui.dialog.OrdinationMsg;
+import org.akropia.gui.image.ButtonIcon;
 import org.akropia.gui.image.ImageProvider;
 import org.akropia.gui.util.ClipboardWritter;
 import org.akropia.gui.util.JavaFxComponent;
@@ -121,6 +122,7 @@ public class PanelOutsideColonyUnit implements JavaFxComponent {
                 !colonist.isHoldingTools());
         final MenuItem ordain = new MenuItem(
                 i18n.get(OrdinationMsg.ordainMenu));
+        ordain.setGraphic(ButtonIcon.RELIGION.createView());
         ordain.setId("colony-ordain-" + unit.getId());
         ordain.setOnAction(event -> {
             ordinationDialog.show(unit);
@@ -149,6 +151,8 @@ public class PanelOutsideColonyUnit implements JavaFxComponent {
         }
         final MenuItem item = new MenuItem(
                 i18n.get(DialogEquipment.actionKey(type, equip)));
+        item.setGraphic(
+                (equip ? ButtonIcon.ADD : ButtonIcon.REMOVE).createView());
         item.setId("equipment-" + type.name());
         item.setOnAction(event -> {
             equipmentDialog.show(colonist, type, equip);

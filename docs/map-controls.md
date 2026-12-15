@@ -1,7 +1,7 @@
-Aktualizace 2026-11-16: kontext pracovníka nyní nabízí jen akce dostupné
-na současném místě a v současném stavu, se zachovanými papírovými tlačítky.
-Nedostupné akce a jejich vysvětlující odstavce jsou skryté; podrobnosti vlastní
-[UX kontrakt](ux.md#kontextove-prikazy-pracovnika-16-listopadu-2026).
+Kontextová nabídka pracovníka zobrazuje pouze příkazy dostupné na jeho
+současném místě a v současném stavu. [Vzhled nabídky](ux.md#unit-order-menus)
+a [pravidla pro pracovníka](ux.md#kontextove-prikazy-pracovnika-16-listopadu-2026)
+jsou společné pro mapu a kolonii.
 
 # Hlavní mapa: akce, vstupy a srovnání ovládání
 

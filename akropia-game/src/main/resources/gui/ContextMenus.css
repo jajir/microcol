@@ -30,20 +30,43 @@
     -fx-border-color: black;
 }
 
-.context-menu.unit-actions-menu .unit-command-item:focused {
-    -fx-background-color: transparent;
+/* Unit orders use a single highlight on the entire menu row. */
+.context-menu.unit-actions-menu .menu-item,
+.context-menu .menu-item.unit-choice {
     -fx-border-color: transparent;
+}
+
+.context-menu.unit-actions-menu .menu-item > .graphic-container {
+    -fx-padding: 0 8 0 0;
 }
 
 .context-menu.unit-actions-menu .unit-command-item {
     -fx-padding: 1 12;
 }
 
-/* The disabled heading is a label, even when the menu skin gives it focus. */
+.context-menu.unit-actions-menu .unit-disband-item {
+    -fx-padding: 9 12 1 12;
+    -fx-background-insets: 8 0 0 0;
+}
+
+.context-menu.unit-actions-menu .unit-command-item .button {
+    -fx-border-image-source: null;
+    -fx-background-color: transparent;
+    -fx-padding: 6 0;
+    -fx-translate-y: 0;
+}
+
 .context-menu.unit-actions-menu #unitContextTitle {
     -fx-background-color: transparent;
-    -fx-border-color: transparent;
-    -fx-opacity: 1;
+}
+
+.context-menu.unit-actions-menu #unitContextTitle > .label {
+    -fx-padding: 7 12;
+    -fx-text-fill: black;
+}
+
+.context-menu.unit-actions-menu .menu > .label {
+    -fx-min-width: 224;
 }
 
 .context-menu .menu-item > .label,
@@ -75,6 +98,12 @@
     -fx-padding: 2 7 2 7;
 }
 
+.context-menu.unit-actions-menu .separator:horizontal .line {
+    -fx-background-color: black;
+    -fx-min-height: 2;
+    -fx-pref-height: 2;
+    -fx-max-height: 2;
+}
 .context-menu .separator:horizontal .line {
     -fx-background-color: #292824;
     -fx-border-color: transparent;
@@ -98,7 +127,7 @@
     -fx-background-color: #dfbd91;
 }
 
-.field-output-header { -fx-padding: 4 6; -fx-border-color: #8c9077; -fx-border-width: 1 0; }
+.field-output-header { -fx-padding: 4 6; -fx-border-color: black; -fx-border-width: 0 0 2 0; }
 .field-output-choice { -fx-padding: 4 6; -fx-border-color: transparent; -fx-border-radius: 3; -fx-background-radius: 3; }
 .field-output-choice:hover { -fx-background-color: #eee8d6; }
 .field-output-choice:selected { -fx-background-color: #d8dfb5; -fx-border-color: #66734b; }
@@ -106,12 +135,33 @@
 .field-output-choice > .radio { -fx-background-color: transparent; -fx-border-color: transparent; -fx-border-radius: 20; }
 .field-output-choice:selected > .radio > .dot { -fx-background-color: #445b36; }
 
-/* Production keeps the same paper, ink and selected state as the colony panel. */
+/* Only the popup uses an unframed radio row. The colony panel keeps its skin. */
 .context-menu .production-menu-item:focused {
     -fx-background-color: transparent;
     -fx-border-color: transparent;
 }
 .context-menu .production-menu-item .label { -fx-text-fill: black; }
-.context-menu .production-menu-item .field-output-choice > .radio {
+.context-menu .production-menu-item .field-output-choice {
+    -fx-skin: "javafx.scene.control.skin.RadioButtonSkin";
+    -fx-border-color: transparent;
     -fx-background-color: transparent;
+    -fx-padding: 6;
+}
+.context-menu .production-menu-item .field-output-choice:hover,
+.context-menu .production-menu-item .field-output-choice:focused {
+    -fx-background-color: #dfbd91;
+}
+.context-menu .production-menu-item .field-output-choice > .radio {
+    -fx-background-color: black, #fff9ec;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 12;
+    -fx-padding: 4;
+}
+.context-menu .production-menu-item .field-output-choice > .radio > .dot {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 4;
+}
+.context-menu .production-menu-item .field-output-choice:selected > .radio > .dot {
+    -fx-background-color: black;
 }

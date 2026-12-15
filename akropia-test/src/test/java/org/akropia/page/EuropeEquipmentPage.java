@@ -113,7 +113,7 @@ public final class EuropeEquipmentPage extends AbstractScreen {
 
     public void verifyMenu(String... choices) {
         assertEquals(List.of(choices),
-                getListOfNodes(".context-menu .label").stream()
+                getListOfNodes(".context-menu .menu-item .label").stream()
                         .map(n -> ((Label) n).getText())
                         .collect(Collectors.toList()));
     }

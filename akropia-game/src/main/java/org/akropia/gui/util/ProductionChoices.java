@@ -63,7 +63,6 @@ public final class ProductionChoices {
         row.setAccessibleHelp(describe(choice, i18n));
         row.setDisable(choice.getUnavailableReason().isPresent());
         row.getProperties().put("jobChoice", choice);
-        row.setSkin(new FramedRadioButtonSkin(row));
         return row;
     }
 

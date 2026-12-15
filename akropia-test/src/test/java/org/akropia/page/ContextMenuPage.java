@@ -7,9 +7,14 @@ import java.nio.file.Path;
 
 import org.testfx.util.WaitForAsyncUtils;
 
+import javafx.scene.Node;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.SeparatorMenuItem;
+import javafx.scene.control.skin.RadioButtonSkin;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.Border;
 import javafx.scene.layout.Region;
 import javafx.scene.paint.Color;
 import javafx.stage.Window;
@@ -32,7 +37,7 @@ public final class ContextMenuPage extends AbstractScreen {
             assertEquals(Color.web("#fff9ec"),
                     panel.getBackground().getFills().get(0).getFill());
             assertNotNull(panel.getShape());
-            assertEquals(firstAction, menu().getItems().get(0).getText());
+            assertEquals(firstAction, menu().getItems().get(1).getText());
             assertTrue(panel.lookupAll(".accelerator-text").isEmpty());
             for (final javafx.scene.Node node : panel.lookupAll(".label")) {
                 final Label label = (Label) node;
@@ -55,29 +60,86 @@ public final class ContextMenuPage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
+    public void verifyUnitMenu(final int unitId) {
+        getRobot().interact(() -> verifyUnitMenu(expectedUnitLabel(unitId)));
+    }
+
+    private void verifyUnitMenu(final String expectedTitle) {
+        final ContextMenu popup = menu();
+        assertTrue(popup.getItems().get(0) instanceof SeparatorMenuItem);
+        assertEquals(1, popup.getItems().stream()
+                .filter(SeparatorMenuItem.class::isInstance).count());
+        final Region panel = (Region) popup.getSkin().getNode();
+        final Region heading = (Region) panel.lookup("#unitContextTitle");
+        assertSame(heading,
+                ((SeparatorMenuItem) popup.getItems().get(0)).getContent());
+        assertEquals(expectedTitle,
+                ((Label) heading.lookup(".label")).getText());
+        assertTrue(heading.isMouseTransparent());
+        assertFalse(heading.isFocusTraversable());
+        assertEquals(1, heading.lookupAll(".separator").size());
+        assertEquals(Color.TRANSPARENT,
+                heading.getBackground().getFills().get(0).getFill(),
+                "The heading must not acquire a selection fill");
+        assertEquals(Color.BLACK,
+                ((Label) heading.lookup(".label")).getTextFill());
+        assertEquals(Color.BLACK,
+                panel.getBorder().getStrokes().get(0).getTopStroke());
+        for (final Node row : panel.lookupAll(".menu-item")) {
+            verifyNoFrame((Region) row);
+        }
+        for (final Node button : panel
+                .lookupAll(".unit-command-item .button")) {
+            verifyNoFrame((Region) button);
+        }
+    }
+
+    private void verifyNoFrame(final Region row) {
+        final Border border = row.getBorder();
+        if (border != null) {
+            assertTrue(border.getImages().isEmpty(),
+                    "Unexpected frame image on " + row.getId());
+            border.getStrokes().forEach(stroke -> {
+                assertEquals(Color.TRANSPARENT, stroke.getTopStroke());
+                assertEquals(Color.TRANSPARENT, stroke.getBottomStroke());
+                assertEquals(Color.TRANSPARENT, stroke.getLeftStroke());
+                assertEquals(Color.TRANSPARENT, stroke.getRightStroke());
+            });
+        }
+    }
+
+    public void verifyUnitChoices() {
+        getRobot().interact(() -> {
+            final java.util.Set<Node> choices = getNodeFinder()
+                    .lookup(".unit-choice").queryAll();
+            assertTrue(choices.size() > 1);
+            for (final Node choice : choices) {
+                verifyNoFrame((Region) choice);
+            }
+        });
+    }
+
+    public void verifyUnframedProduction() {
+        getRobot().interact(() -> {
+            final java.util.Set<RadioButton> choices = getNodeFinder()
+                    .lookup(".production-menu-item .field-output-choice")
+                    .queryAllAs(RadioButton.class);
+            assertFalse(choices.isEmpty());
+            for (final RadioButton choice : choices) {
+                verifyNoFrame(choice);
+                assertEquals(RadioButtonSkin.class,
+                        choice.getSkin().getClass());
+            }
+            assertTrue(choices.stream().anyMatch(RadioButton::isSelected));
+        });
+    }
+
     public void verifyCompactUnitMenu(final int unitId,
             final String expectedTitle, final double expectedActionGap)
             throws Exception {
         WaitForAsyncUtils.waitForAsyncFx(5000, () -> {
-            final ContextMenu popup = menu();
-            assertEquals(expectedUnitLabel(unitId, expectedTitle),
-                    popup.getItems().get(0).getText());
-            assertTrue(popup.getItems().get(0).isDisable(),
-                    "The unit heading cannot activate a command");
-            assertTrue(popup.getItems()
-                    .get(1) instanceof javafx.scene.control.SeparatorMenuItem);
-            assertEquals(2, popup.getItems().stream().filter(
-                    item -> item instanceof javafx.scene.control.SeparatorMenuItem)
-                    .count());
-            final Region panel = (Region) popup.getSkin().getNode();
-            final Region heading = (Region) panel.lookup("#unitContextTitle");
-            assertEquals(Color.TRANSPARENT,
-                    heading.getBackground().getFills().get(0).getFill(),
-                    "The heading must not acquire a selection fill");
-            assertEquals(Color.TRANSPARENT,
-                    heading.getBorder().getStrokes().get(0).getTopStroke());
-            assertEquals(Color.BLACK,
-                    ((Label) heading.lookup(".label")).getTextFill());
+            verifyUnitMenu(expectedUnitLabel(unitId, expectedTitle));
+            final Node panel = menu().getSkin().getNode();
             final javafx.scene.Node move = panel.lookup("#move");
             final javafx.scene.Node goTo = panel.lookup("#goToUnit");
             final javafx.geometry.Bounds first = move
@@ -104,27 +166,24 @@ public final class ContextMenuPage extends AbstractScreen {
     }
 
     public void verifyDrawnSelection(final String selector) throws Exception {
-        final Region selected = (Region) menu().getSkin().getNode()
-                .lookup(selector);
-        if (selected instanceof javafx.scene.control.Button) {
-            final PaperButtonsPage buttons = new PaperButtonsPage(getContext());
-            buttons.verifyPaperButton(selected.getId());
-            buttons.verifyFill(selected.getId(), "#E7E7D0", false);
-            getRobot().interact(() -> {
-                for (final javafx.scene.Node node : selected
-                        .lookupAll(".label")) {
-                    assertEquals(Color.BLACK, ((Label) node).getTextFill(),
-                            "Focused action stays readable in black ink");
-                }
-            });
-            return;
-        }
         WaitForAsyncUtils.waitForAsyncFx(5000, () -> {
-            final Region row = selected;
+            final ContextMenu popup = menu();
+            final Region selected = (Region) popup.getSkin().getNode()
+                    .lookup(selector);
+            Region row = selected;
+            if (selected instanceof javafx.scene.control.Button) {
+                verifyNoFrame(selected);
+                row = (Region) selected.getParent().getParent();
+                assertTrue(row.getStyleClass().contains("unit-command-item"));
+            }
             assertEquals(Color.web("#dfbd91"),
                     row.getBackground().getFills().get(0).getFill());
-            assertEquals(Color.BLACK,
-                    row.getBorder().getStrokes().get(0).getTopStroke());
+            if (popup.getStyleClass().contains("unit-actions-menu")) {
+                verifyNoFrame(row);
+            } else {
+                assertEquals(Color.BLACK,
+                        row.getBorder().getStrokes().get(0).getTopStroke());
+            }
             for (final javafx.scene.Node node : row.lookupAll(".label")) {
                 assertEquals(Color.BLACK, ((Label) node).getTextFill(),
                         "Focused action stays readable in black ink");
@@ -149,6 +208,8 @@ public final class ContextMenuPage extends AbstractScreen {
             assertEquals(expectedKey, key.getText());
             assertTrue(key.isVisible());
             assertNotNull(key.getShape());
+            assertEquals(Color.BLACK,
+                    key.getBorder().getStrokes().get(0).getTopStroke());
             final Label caption = (Label) button.lookup(".unit-action-caption");
             assertFalse(caption.getText().contains("("));
             assertTrue(caption.localToScreen(caption.getBoundsInLocal())
@@ -166,11 +227,20 @@ public final class ContextMenuPage extends AbstractScreen {
     }
 
     public void captureMenu(final String fileName) throws Exception {
+        capture(menu().getSkin().getNode(), fileName);
+    }
+
+    public void captureProduction(final String fileName) throws Exception {
+        capture(getNodeFinder().lookup(".production-menu-item").query()
+                .getScene().getRoot(), fileName);
+    }
+
+    private void capture(final Node panel, final String fileName)
+            throws Exception {
         final Path output = Path.of("target", "warehouse-qa", fileName);
         Files.createDirectories(output.getParent());
-        getRobot().robotContext().getCaptureSupport().saveImage(
-                getRobot().capture(menu().getSkin().getNode()).getImage(),
-                output);
+        getRobot().robotContext().getCaptureSupport()
+                .saveImage(getRobot().capture(panel).getImage(), output);
     }
 
     public void escape() {

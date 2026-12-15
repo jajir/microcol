@@ -1983,3 +1983,18 @@ získání. Výsledky jsou v [evidenci](https://github.com/jajir/microcol/blob/a
    posun k pravému okraji a odstranění přesahu po rozšíření. TC195/02 a
    TC195/09 zachovávají češtinu, dlouhá jména a ovládání jednotek.
    [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L12).
+
+## UC-014/016/018/026/028/032/033/114/119 — nabídky jednotek, 15. prosince 2026
+
+1. Po otevření [nabídky jednotky](ux.md#unit-order-menus) hráč vidí jméno
+   a profesi či typ nad jedinou linkou. Běžné příkazy a podnabídky mají
+   společné zvýraznění bez rámečku. Zkratky si ponechávají obrys klávesy.
+2. TC11/F11/05–06 a TC107/F98/01 pokrývají nabídku lodi, přepínání
+   jednotek, neaktivní záhlaví, zkratky a zvýraznění příkazu. TC201/F233/04
+   porovnává příkazy stejného pracovníka na mapě a poli kolonie.
+   TC40/F32/04 ověřuje řádky produkce včetně označení současné práce.
+3. TC22/F15/01 ověřuje stejné příkazy po levém i pravém kliknutí na molu.
+   TC27/F19/01, 06 a 09 kontrolují záhlaví, první dvě volby klávesnicí
+   a čitelnost v angličtině i češtině. TC194/F226/01 kontroluje záhlaví
+   a příkazy lodi v obou směrech plavby při otevření klávesnicí i myší.
+   TC44/F35/01 zachovává potvrzení obratu a zavření dialogu klávesou Escape.

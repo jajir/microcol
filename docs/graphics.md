@@ -2668,9 +2668,10 @@ ověření tlačítek a návratu z nastavení. Výsledky jsou v automatických r
    používá papírovou plochu a Playpen Sans Regular 14. Uživatelem vybraná varianta 1
    z 25. října 2026 v [R-0276](requirements/done/R-0276.md) požaduje viditelně ruční
    jediný tah pera: nepravidelný obrys, mírně prohnuté hrany a měkké spoje.
-   Zaměřený řádek má teplou plochou výplň a vlastní uzavřený ručně kreslený
-   rámeček. Stejný obrys používá příkaz Jettison goods i položka výběru kolonie;
-   systémový rovný či přerušovaný rámeček uvnitř této volby se nezobrazuje.
+   Zaměřený řádek má teplou plochou výplň. Výběr kolonie zachovává vlastní
+   kreslený obrys. V [nabídkách jednotek](ux.md#unit-order-menus) včetně
+   příkazu Jettison goods a podnabídek se od 15. prosince 2026 obrys
+   jednotlivých položek nekreslí ani při zaměření.
    Styl načítá hlavní scéna i dialogy.
 2. Název akce je vlevo, skutečný JavaFX akcelerátor v samostatném sloupci vpravo
    s ručně kresleným rámečkem klávesy. Také vlastní příkazy jednotky oddělují
@@ -2685,8 +2686,8 @@ ověření tlačítek a návratu z nastavení. Výsledky jsou v automatických r
 4. [R-0279](requirements/done/R-0279.md) zpřesňuje nabídku jednotky podle
    [vybraného kompaktního náhledu](graphics-assets/context-menus-2026-10-25/compact-menu-proposal.png):
    název jednotky je prostý nevybíratelný text bez zvýraznění, jediná dělicí
-   čára je hned pod ním. Akce mají menší svislé mezery; původní písmo,
-   vysvětlení nedostupnosti, rámečky kláves a kreslený fokus zůstávají.
+   čára je hned pod ním. Mezi příkazy zůstávají malé svislé mezery,
+   před rozpuštěním větší mezera. Klávesy si ponechávají svůj rámeček.
    Podnabídka výběru jednotky patří pod dělicí čáru mezi ovladatelné položky.
    Náhled je návrhová předloha; ověřené snímky patří do
    [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18285).
@@ -2843,6 +2844,10 @@ přístupným názvem; po rozšíření se text obnoví. Stav ověření vede
    Nejde o studii s hráči; úplný stav přijetí uvádí výše odkazovaná evidence.
 
 ## Jednotná papírová tlačítka (2026-10-27)
+
+Položky [kontextových nabídek jednotek](ux.md#unit-order-menus) mají od
+15. prosince 2026 vlastní pravidlo. Rámeček zůstává kolem celé nabídky
+a klávesových zkratek. Příkazy i podnabídky zvýrazňuje pouze výplň řádku.
 
 1. [R-0316](requirements/done/R-0316.md): všechna aplikační akční tlačítka vycházejí
    z hlavního herního menu. Platí to také pro dialogy, Kongres, statistiky,

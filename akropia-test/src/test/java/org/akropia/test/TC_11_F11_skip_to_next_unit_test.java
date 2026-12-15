@@ -213,6 +213,7 @@ public class TC_11_F11_skip_to_next_unit_test extends AbstractAkropiaTest {
         menu.verifyShortcut("#skipUnitTurn", "Space");
         menu.hoverItem("#unitChoices");
         menu.verifyOpenMenuCount(2);
+        menu.verifyUnitChoices();
         menu.hoverItem("#waitUnit");
         menu.verifyOpenMenuCount(1);
         menu.verifyDrawnSelection("#waitUnit");

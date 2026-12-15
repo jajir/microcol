@@ -69,6 +69,7 @@ public final class ColonyWorkMenu {
                 event.includeWork ? Loc.workForColony : Loc.workInBuildings,
                 colony.getName()));
         work.setUserData("mapJob");
+        work.setGraphic(ButtonIcon.LABOR.createView());
         work.setId(
                 (event.includeWork ? "workForColony-" : "indoorWorkForColony-")
                         + colony.getId());
@@ -103,7 +104,7 @@ public final class ColonyWorkMenu {
         work.setOnShown(shown -> javafx.application.Platform.runLater(
                 () -> org.akropia.gui.util.ProductionChoices.focus(table)));
         if (!choices.isEmpty()) {
-            event.menu.getItems().add(Math.min(event.includeWork ? 3 : 4,
+            event.menu.getItems().add(Math.min(event.includeWork ? 2 : 3,
                     event.menu.getItems().size()), work);
         }
         if (worker instanceof UnitFreeColonist
@@ -111,6 +112,7 @@ public final class ColonyWorkMenu {
                 && colony.getClearSpecialtyProblem(worker).isEmpty()) {
             final MenuItem clear = new MenuItem(i18n.get(ColonyMsg.clearOpen));
             clear.setUserData("mapJob");
+            clear.setGraphic(ButtonIcon.CANCEL.createView());
             clear.setId("jobClearSpecialty");
             clear.setOnAction(
                     action -> new ClearSpecialty(colony, worker).showAndWait());

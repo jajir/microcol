@@ -1,5 +1,7 @@
 package org.akropia.gui.screen.europe;
 
+import org.akropia.gui.LocalizationHelper;
+import org.akropia.gui.util.UnitContextMenu;
 import org.akropia.gui.util.ActionButtons;
 import org.akropia.gui.image.ButtonIcon;
 import org.akropia.gui.UnitTypes;
@@ -29,7 +31,6 @@ import com.google.inject.Inject;
 
 import javafx.scene.image.ImageView;
 import javafx.scene.control.Label;
-import javafx.scene.control.ContextMenu;
 import javafx.scene.control.MenuItem;
 import javafx.geometry.Side;
 import javafx.geometry.Pos;
@@ -81,6 +82,7 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
     private final VoyageReversalDialog reversalDialog;
 
     private final JettisonFlow jettisonFlow;
+    private final LocalizationHelper unitLabels;
 
     private T titleKey;
 
@@ -93,7 +95,9 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
             final EventBus eventBus, final I18n i18n,
             final DialogMessage dialogMessage,
             final VoyageReversalDialog reversalDialog,
-            final JettisonFlow jettisonFlow) {
+            final JettisonFlow jettisonFlow,
+            final LocalizationHelper unitLabels) {
+        this.unitLabels = unitLabels;
         this.europeDialog = Preconditions.checkNotNull(europeDialog);
         this.imageProvider = Preconditions.checkNotNull(imageProvider);
         this.gameModelController = Preconditions
@@ -230,6 +234,7 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
                     remaining.setMaxWidth(200);
                     final MenuItem reverse = new MenuItem(
                             i18n.get(Europe.voyageReverse));
+                    reverse.setGraphic(ButtonIcon.BACK.createView());
                     reverse.setId("voyage-reverse-" + unit.getId());
                     // Turning an outbound ship toward a closed home Europe is
                     // refused by the model, so the control is unavailable.
@@ -242,6 +247,7 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
                     reverse.setOnAction(event -> reverseCourse((Ship) unit));
                     final MenuItem jettison = new MenuItem(
                             i18n.get(Europe.voyageJettison));
+                    jettison.setGraphic(ButtonIcon.JETTISON.createView());
                     jettison.setId("voyage-jettison-" + unit.getId());
                     jettison.setDisable(!gameModelController.getModel()
                             .isGameRunning()
@@ -278,8 +284,9 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
                         detail.setAlignment(Pos.CENTER);
                         voyageDetail.getChildren().setAll(detail);
                     });
-                    final ContextMenu orders = new ContextMenu(reverse,
-                            jettison);
+                    final UnitContextMenu orders = new UnitContextMenu();
+                    orders.setUnit(unitLabels, unit);
+                    orders.getItems().addAll(reverse, jettison);
                     orders.setOnShowing(event -> ship.fire());
                     ship.setContextMenu(orders);
                     ship.setOnKeyPressed(event -> {

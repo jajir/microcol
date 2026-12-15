@@ -140,6 +140,10 @@ public class TC_40_F32_colony_job_choices_test extends AbstractAkropiaTest {
         jobs.verifyNoAutomaticFieldChoice();
         jobs.verifyCurrentTileChoices(false);
         jobs.verifyOnlyColonyMenu(0);
+        final org.akropia.page.ContextMenuPage menu = new org.akropia.page.ContextMenuPage(
+                getContext());
+        menu.verifyUnframedProduction();
+        menu.captureProduction("worker-production-choices.png");
         jobs.cancel();
         jobs.verifyWorldUnchanged();
         jobs.verifyNeighborUnchanged(1, Location.of(25, 16),

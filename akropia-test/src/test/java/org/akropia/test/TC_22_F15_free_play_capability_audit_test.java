@@ -38,12 +38,16 @@ public class TC_22_F15_free_play_capability_audit_test
         audit.verifyPierEquipmentBaseline(1, 0);
         // Both primary and context click expose the same equipment choices.
         EuropeEquipmentPage equipment = new EuropeEquipmentPage(getContext());
+        final org.akropia.page.ContextMenuPage menu = new org.akropia.page.ContextMenuPage(
+                getContext());
         audit.clickPierColonist(MouseButton.PRIMARY);
+        menu.verifyUnitMenu(100);
         equipment.verifyMenu("Buy 50 weapons", "Buy 50 horses", "Buy 100 tools",
                 "Ordain as missionary…", "Sentry");
         equipment.escape();
         audit.verifyPierEquipmentBaseline(1, 0);
         audit.clickPierColonist(MouseButton.SECONDARY);
+        menu.verifyUnitMenu(100);
         equipment.verifyMenu("Buy 50 weapons", "Buy 50 horses", "Buy 100 tools",
                 "Ordain as missionary…", "Sentry");
         equipment.escape();

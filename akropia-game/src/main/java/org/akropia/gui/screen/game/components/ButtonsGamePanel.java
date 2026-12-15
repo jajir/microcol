@@ -1,6 +1,7 @@
 package org.akropia.gui.screen.game.components;
 
 import org.akropia.gui.util.ActionButtons;
+import org.akropia.gui.util.UnitContextMenu;
 import org.akropia.gui.image.ButtonIcon;
 import org.akropia.gui.buttonpanel.AbstractButtonsPanel;
 import org.akropia.gui.screen.congress.CongressText;
@@ -41,9 +42,7 @@ import org.akropia.gui.UnitTypes;
 import javafx.scene.control.Menu;
 import javafx.scene.control.RadioMenuItem;
 import javafx.event.ActionEvent;
-import javafx.scene.control.ContextMenu;
 import javafx.scene.control.CustomMenuItem;
-import javafx.scene.control.SeparatorMenuItem;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -111,11 +110,11 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
 
     private Buttons plowFieldProblem;
 
-    private final ContextMenu unitActions = new ContextMenu();
+    private final UnitContextMenu unitActions = new UnitContextMenu();
     private boolean colonyActions;
     private Runnable beforeUnitCommand = () -> {
     };
-    private final MenuItem unitContextTitle = new MenuItem();
+    private final CustomMenuItem disbandItem;
     private final Menu unitChoices = new Menu();
     private final List<Button> unitCommands = new ArrayList<>();
 
@@ -399,12 +398,9 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
                 event.consume();
             }
         });
-        unitActions.getStyleClass().add("unit-actions-menu");
-        unitContextTitle.setId("unitContextTitle");
-        unitContextTitle.setDisable(true);
         unitChoices.setId("unitChoices");
-        unitActions.getItems().addAll(unitContextTitle, new SeparatorMenuItem(),
-                unitChoices);
+        unitChoices.setGraphic(ButtonIcon.CENTER.createView());
+        unitActions.getItems().add(unitChoices);
         addUnitCommand(buttonMove, Buttons.buttonMove);
         addUnitCommand(buttonGoTo, null);
         addUnitCommand(buttonGoToColony, null);
@@ -420,7 +416,8 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
         addUnitCommand(buttonBuildRoad, Buttons.buttonBuildRoad);
         addUnitCommand(buttonCancelBuildRoad, Buttons.cancelRoadLabel);
         addUnitCommand(buttonJettison, null);
-        addUnitCommand(buttonDisband, null);
+        disbandItem = addUnitCommand(buttonDisband, null);
+        disbandItem.getStyleClass().add("unit-disband-item");
 
         // New trade route keeps the colony screen's Trade route button face.
         // It is shown only in the route planner, where centering on the
@@ -513,7 +510,8 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
                                 Source.GAME));
     }
 
-    private void addUnitCommand(final Button button, final Buttons labelKey) {
+    private CustomMenuItem addUnitCommand(final Button button,
+            final Buttons labelKey) {
         unitCommands.add(button);
         button.getStyleClass().remove("image-button");
         button.setMaxWidth(Double.MAX_VALUE);
@@ -576,6 +574,7 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
         item.visibleProperty().bind(
                 button.visibleProperty().and(button.disabledProperty().not()));
         unitActions.getItems().add(item);
+        return item;
     }
 
     private void updateUnitCaption(final String text, final Label caption,
@@ -637,11 +636,12 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
     }
 
     private void addMapJob(final String text, final String id,
-            final Runnable command, final boolean disabled) {
+            final ButtonIcon icon, final Runnable command,
+            final boolean disabled) {
         if (disabled) {
             return;
         }
-        final MenuItem item = new MenuItem(text);
+        final MenuItem item = new MenuItem(text, icon.createView());
         item.setUserData("mapJob");
         item.setId(id);
         item.setDisable(disabled);
@@ -671,8 +671,7 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
             final org.akropia.model.Model model,
             final org.akropia.model.Colony workColony) {
         colonyActions = workColony != null;
-        unitLabels.bindText(unitContextTitle.textProperty(),
-                () -> unitLabels.getUnitName(selected));
+        unitActions.setUnit(unitLabels, selected);
         unitChoices.setText(currentI18n.get(Buttons.chooseUnit));
         unitChoices.getItems().clear();
         unitChoices.setVisible(units.size() > 1);
@@ -684,6 +683,7 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
                     () -> unitLabels.getUnitName(unit) + " (" + choiceNumber
                             + ")");
             choice.setId("selectUnit-" + unit.getId());
+            choice.getStyleClass().add("unit-choice");
             choice.setSelected(unit.equals(selected));
             choice.setOnAction(event -> selectUnit.accept(unit));
             unitChoices.getItems().add(choice);
@@ -700,6 +700,7 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
         jobs.forEach((colony, choices) -> {
             final Menu work = new Menu(
                     currentI18n.get(Loc.workForColony, colony.getName()));
+            work.setGraphic(ButtonIcon.LABOR.createView());
             work.setId("workForColony-" + colony.getId());
             work.setUserData("mapJob");
             final org.akropia.model.GoodsType current = selected
@@ -733,26 +734,29 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
             work.getItems().add(production);
             work.setOnShown(event -> javafx.application.Platform.runLater(
                     () -> org.akropia.gui.util.ProductionChoices.focus(table)));
-            unitActions.getItems().add(3
-                    + new java.util.ArrayList<>(jobs.keySet()).indexOf(colony),
-                    work);
+            unitActions.getItems()
+                    .add(unitActions.getItems().indexOf(unitChoices) + 1
+                            + new java.util.ArrayList<>(jobs.keySet())
+                                    .indexOf(colony),
+                            work);
         });
         if (selected.getWorkingColony().isPresent() || selected.isFishing()) {
             addMapJob(currentI18n.get(Loc.cancelWork), "cancelColonyWork",
-                    selected::cancelColonyWork,
+                    ButtonIcon.CANCEL, selected::cancelColonyWork,
                     !selected.canCancelColonyWork());
             addMapJob(currentI18n.get(Loc.returnToColony), "returnToColony",
-                    selected::returnToWorkingColony,
+                    ButtonIcon.COLONIES, selected::returnToWorkingColony,
                     !selected.canReturnToWorkingColony());
         }
         if (model.isTradeRouteCarrier(selected)) {
             addMapJob(routeActionText(model, selected),
-                    "changeCarrierRouteContext",
+                    "changeCarrierRouteContext", ButtonIcon.TRADE,
                     () -> showCarrierRoute(model, selected),
                     selected.isAtHighSea());
         }
         if (model.getTradeRouteAssignment(selected).isPresent()) {
             addMapJob(currentI18n.get(Loc.cancelWork), "cancelTradeRouteWork",
+                    ButtonIcon.CANCEL,
                     () -> model.cancelTradeRouteAssignment(selected),
                     model.getTradeRouteCancelProblem(selected).isPresent());
         }
@@ -762,16 +766,8 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
                             selected, unitActions, jobs.isEmpty()));
 
         }
-        final MenuItem disband = unitActions.getItems().stream()
-                .filter(item -> item instanceof CustomMenuItem
-                        && ((CustomMenuItem) item).getContent() == buttonDisband
-                                .getParent())
-                .findFirst().orElseThrow();
-        unitActions.getItems().remove(disband);
-        final SeparatorMenuItem separator = new SeparatorMenuItem();
-        separator.setUserData("mapJob");
-        separator.visibleProperty().bind(disband.visibleProperty());
-        unitActions.getItems().addAll(separator, disband);
+        unitActions.getItems().remove(disbandItem);
+        unitActions.getItems().add(disbandItem);
         unitActions.show(owner, screenX, screenY);
         unitActions.getScene().getStylesheets().setAll(
                 MainStageBuilder.STYLE_SHEET_AKROPIA,
@@ -786,8 +782,8 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
         for (final MenuItem item : items) {
             item.setUserData("mapJob");
             if (!item.isDisable()) {
-                unitActions.getItems().add(unitActions.getItems().size() - 2,
-                        item);
+                unitActions.getItems()
+                        .add(unitActions.getItems().indexOf(disbandItem), item);
             }
         }
     }

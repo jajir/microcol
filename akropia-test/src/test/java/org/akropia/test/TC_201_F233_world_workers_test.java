@@ -143,6 +143,12 @@ public class TC_201_F233_world_workers_test extends AbstractAkropiaTest {
         final GamePage game = WelcomePage.of(getContext()).loadGame();
         final WorldWorkersPage work = new WorldWorkersPage(getContext());
         game.openUnitContextAt(Location.of(23, 16));
+        final org.akropia.page.ContextMenuPage menu = new org.akropia.page.ContextMenuPage(
+                getContext());
+        menu.verifyUnitMenu(0);
+        menu.hoverItem("#cancelColonyWork");
+        menu.verifyDrawnSelection("#cancelColonyWork");
+        menu.captureMenu("worker-map-commands.png");
         work.rememberCommands();
         work.closeMenu();
 
@@ -150,6 +156,8 @@ public class TC_201_F233_world_workers_test extends AbstractAkropiaTest {
         final ColonyScreen colony = game.openColonyAt(Location.of(24, 16),
                 "New Amsterdam");
         colony.openCropMenu(0);
+        menu.verifyUnitMenu(0);
+        menu.captureMenu("worker-colony-commands.png");
         work.verifySameCommands();
         work.closeMenu();
     }

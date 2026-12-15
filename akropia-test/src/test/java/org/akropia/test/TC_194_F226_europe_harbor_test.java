@@ -64,7 +64,11 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
         // Every other last item is reachable independently.
         harbor.scrollGroup("incoming", 1);
         harbor.verifyLastItemVisible("incoming");
+        final org.akropia.page.ContextMenuPage menu = new org.akropia.page.ContextMenuPage(
+                getContext());
         harbor.openVoyageOrders(1142, true);
+        menu.verifyUnitMenu(1142);
+        menu.captureMenu("voyage-unit-orders.png");
         harbor.verifyVoyageActions(1142);
         harbor.verifyVoyageOrdersShowing(1142, true);
         harbor.closeVoyageOrders();
@@ -73,6 +77,7 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
         harbor.scrollGroup("outgoing", 1);
         harbor.verifyLastItemVisible("outgoing");
         harbor.openVoyageOrders(2142, false);
+        menu.verifyUnitMenu(2142);
         harbor.verifyVoyageActions(2142);
         harbor.verifyVoyageOrdersShowing(2142, true);
         harbor.closeVoyageOrders();

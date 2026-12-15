@@ -483,12 +483,29 @@ přesné převody. Jde o návrh ověřovaný automatickými scénáři, ne o poz
    [Testovací evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L3203)
    rozlišuje implementaci a skutečně dokončenou přejímku.
 
+<a id="unit-order-menus"></a>
+
+## Kontextové nabídky jednotek — 15. prosince 2026
+
+1. Na mapě, v kolonii, na evropském molu i u lodí na moři začíná nabídka
+   jménem a profesí nebo typem jednotky. Číslo jednotky se přidává jen ve
+   vývojářském režimu. Záhlaví nelze vybrat a pod ním je právě jedna linka.
+2. Přímé příkazy i vstupy do podnabídek tvoří řádky bez rámečků. Ikony jsou
+   vlevo, za nimi následují popisky. Vpravo je případná klávesová zkratka
+   nebo šipka do podnabídky. Obrys papíru a kláves zůstává viditelný.
+3. Najetí myší nebo výběr klávesnicí zvýrazní řádek pískovou výplní.
+   Také v podnabídkách výběru jednotky a práce zůstávají řádky bez rámečků.
+   Ukazatel aktuální volby odlišuje zvolenou jednotku či produkci od řádku,
+   který si hráč právě prohlíží.
+4. Rozpuštění je poslední, s větší mezerou bez druhé linky. Nadále vyžaduje
+   potvrzení. Escape zavře otevřenou úroveň nabídky bez zadání příkazu.
+
 ## Kontextové příkazy pracovníka — 16. listopadu 2026
 
 1. Hráč pravým kliknutím nebo klávesovým otevřením nabídky zjistí všechny
    příkazy dostupné pro vybraného pracovníka na jeho současném místě a v
    současném stavu. Stejný kontrakt platí na mapě, na poli kolonie i v budově.
-   Vzhled papírových tlačítek, ikony a zkratky zůstávají zachované.
+   Vzhled určuje [společná nabídka jednotek](#unit-order-menus).
 2. Nedostupné příkazy se nezobrazují; nabídka neobsahuje zašedlá tlačítka ani
    odstavce s jejich podmínkami. Práce na poli nabízí jen plodiny současného
    pole. Práce v budovách se nabízí uvnitř kolonie nebo na jejím políčku,
@@ -1997,16 +2014,15 @@ Při zalomení stavového textu nebo svislé změně velikosti okna zůstává h
 
 ## Čitelné kontextové nabídky — R-0271
 
-Název jednotky je nevybíratelný nadpis bez barevného fokusu. Jediná čára
-pod ním odděluje identifikaci od příkazů; menší mezery nemění velikost písma
-ani vysvětlení nedostupných akcí. Viz [R-0279](requirements/done/R-0279.md).
+Pro [nabídky jednotek](#unit-order-menus) platí společné záhlaví
+s jedinou linkou podle [R-0279](requirements/done/R-0279.md) a zvýraznění
+bez obrysu řádku podle rozhodnutí z 15. prosince 2026.
 
 1. Nabídka pojmenuje každou akci a případnou skutečnou zkratku oddělí do
    rámečku vpravo. Zkratku nevkládáme do závorky v názvu ani ji nevymýšlíme
-   pro akci, která ji nemá. [R-0276](requirements/done/R-0276.md) sjednocuje
-   jediný ruční obrys fokusu v kontextové nabídce a seznamu kolonií; myš
-   i klávesnice zvýrazní celou volbu stejnou teplou výplní a inkoustovým
-   rámečkem. Nedostupné položky zachovají vysvětlení.
+   pro akci, která ji nemá. Myš i klávesnice zvýrazní celou volbu stejnou
+   teplou výplní. Seznam kolonií si zachovává inkoustový rámeček podle
+   [R-0276](requirements/done/R-0276.md).
    Samotná existence zkratky na mapě neopravňuje
    ukazovat ji jako dostupnou v kolonii či Evropě.
 2. Společné [grafické provedení](graphics.md#kontextove-nabidky-r-0271)

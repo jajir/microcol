@@ -51,7 +51,10 @@ public class TC_27_F19_europe_equipment_test extends AbstractAkropiaTest {
         equipment.openContextMenu(100);
         org.akropia.page.ContextMenuPage menu = new org.akropia.page.ContextMenuPage(
                 getContext());
+        menu.verifyUnitMenu(100);
         menu.verifyPaperMenuWithoutShortcuts("Buy 50 weapons");
+        menu.hoverItem("#europe-equipment-TOOLS");
+        menu.verifyDrawnSelection("#europe-equipment-TOOLS");
         menu.captureMenu("context-menu-europe-english.png");
         menu.escape();
         menu.verifyClosed();
@@ -414,6 +417,7 @@ public class TC_27_F19_europe_equipment_test extends AbstractAkropiaTest {
         equipment.openContextMenu(100);
         org.akropia.page.ContextMenuPage menu = new org.akropia.page.ContextMenuPage(
                 getContext());
+        menu.verifyUnitMenu(100);
         menu.verifyPaperMenuWithoutShortcuts("Koupit 50 zbraní");
         menu.captureMenu("context-menu-europe-czech.png");
         menu.escape();

@@ -4,6 +4,7 @@ import static org.akropia.gui.Tile.TILE_WIDTH_IN_PX;
 
 import java.util.Optional;
 
+import org.akropia.gui.LocalizationHelper;
 import org.akropia.gui.event.model.GameModelController;
 import org.akropia.gui.dialog.DialogMessage;
 import org.akropia.gui.dialog.DialogOrdainMissionary;
@@ -56,6 +57,7 @@ public final class PanelPortPier
     private final DialogEuropeEquipment equipmentDialog;
     private final DialogMessage orderMessage;
     private final DialogOrdainMissionary ordinationDialog;
+    private final LocalizationHelper unitLabels;
 
     private final Pane panelUnits;
     private final ScrollPane scroll;
@@ -66,7 +68,9 @@ public final class PanelPortPier
             final ImageProvider imageProvider, final EventBus eventBus,
             final I18n i18n, final DialogEuropeEquipment equipmentDialog,
             final DialogMessage orderMessage,
-            final DialogOrdainMissionary ordinationDialog) {
+            final DialogOrdainMissionary ordinationDialog,
+            final LocalizationHelper unitLabels) {
+        this.unitLabels = unitLabels;
         this.orderMessage = orderMessage;
         this.ordinationDialog = Preconditions.checkNotNull(ordinationDialog);
         this.gameModelController = Preconditions
@@ -116,7 +120,7 @@ public final class PanelPortPier
                         .add(new PanelPortPierUnit(unit, imageProvider,
                                 equipmentDialog, i18n, europeDialog,
                                 gameModelController, orderMessage,
-                                ordinationDialog)));
+                                ordinationDialog, unitLabels)));
     }
 
     @Override
