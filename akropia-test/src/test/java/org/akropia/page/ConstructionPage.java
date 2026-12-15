@@ -119,7 +119,8 @@ public final class ConstructionPage extends AbstractScreen {
         javafx.scene.control.ListCell<?> cell = list.lookupAll(".list-cell")
                 .stream().map(node -> (javafx.scene.control.ListCell<?>) node)
                 .filter(row -> row.getItem() == item).findFirst().orElseThrow();
-        getRobot().doubleClickOn(cell);
+        // The next row can move under the pointer. End this click sequence.
+        getRobot().doubleClickOn(cell).moveBy(20, 0);
         WaitForAsyncUtils.waitForFxEvents();
     }
 

@@ -23,13 +23,9 @@ public final class FortifiedPopulationPage extends AbstractScreen {
                 .queryAs(Parent.class);
         Canvas canvas = (Canvas) building.getChildrenUnmodifiable().stream()
                 .filter(n -> n instanceof Canvas).findFirst().orElseThrow();
-        // A native cross-colony drag needs both endpoints visible at once.
-        new GameBarWidthPage(getContext()).resizeContent(
-                Math.max(1200, canvas.getScene().getWidth()),
-                Math.max(925, canvas.getScene().getHeight()));
-        final javafx.scene.Node outside = getNodeFinder().lookup(".outside")
-                .queryAs(javafx.scene.Node.class);
-        revealGameContent(canvas, outside);
+        final javafx.scene.Node outside = getNodeFinder()
+                .lookup("#colony-outside-area").query();
+        revealGameContent(canvas);
         java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(
                 1);
         javafx.event.EventHandler<javafx.scene.input.DragEvent> completed = event -> done
@@ -37,8 +33,12 @@ public final class FortifiedPopulationPage extends AbstractScreen {
         getRobot().interact(() -> canvas.addEventHandler(
                 javafx.scene.input.DragEvent.DRAG_DONE, completed));
         try {
+            // Start the drag inside the slot before scrolling to the depot.
             getRobot().drag(canvas.localToScreen(16 + 35 * index, 16),
-                    MouseButton.PRIMARY).dropTo(outside);
+                    MouseButton.PRIMARY).moveBy(12, 0);
+            WaitForAsyncUtils.waitForFxEvents();
+            revealGameContent(outside);
+            getRobot().dropTo(outside);
             // Rejected native drags must finish before the next mouse gesture.
             if (!done.await(5, java.util.concurrent.TimeUnit.SECONDS))
                 throw new java.util.concurrent.TimeoutException(
