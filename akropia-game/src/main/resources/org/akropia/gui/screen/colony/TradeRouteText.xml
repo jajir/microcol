@@ -114,8 +114,8 @@
   <entry key="stationsRule">Stops are visited in this order and the last returns to the first. Move a stop with Up and Down. Removing a carrier's destination redirects it to the next remaining stop.</entry>
   <entry key="stationAddLabel">Add destination</entry>
   <entry key="stationAdd">Add</entry>
-  <entry key="stationUp">↑ Up</entry>
-  <entry key="stationDown">↓ Down</entry>
+  <entry key="stationUp">Up</entry>
+  <entry key="stationDown">Down</entry>
   <entry key="stationRemove">Remove</entry>
   <entry key="stationPending">Unsaved route changes. Save them or cancel them.</entry>
   <entry key="carriersRule">Select Destination to change only this carrier's next stop. Remove returns it to manual orders, keeping its place and cargo.</entry>

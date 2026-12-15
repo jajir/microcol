@@ -114,8 +114,8 @@
   <entry key="stationsRule">Zastávky se navštěvují v tomto pořadí a z poslední se pokračuje na první. Pořadí měňte tlačítky Nahoru a Dolů. Odebrání cíle přesměruje dopravce na další zbývající zastávku.</entry>
   <entry key="stationAddLabel">Přidat cíl</entry>
   <entry key="stationAdd">Přidat</entry>
-  <entry key="stationUp">↑ Nahoru</entry>
-  <entry key="stationDown">↓ Dolů</entry>
+  <entry key="stationUp">Nahoru</entry>
+  <entry key="stationDown">Dolů</entry>
   <entry key="stationRemove">Odebrat</entry>
   <entry key="stationPending">Trasa má neuložené změny. Uložte je nebo je zrušte.</entry>
   <entry key="carriersRule">Výběr cíle změní příští zastávku pouze daného dopravce. Odebrat ho vrátí k ručnímu řízení; zůstane na místě i s nákladem.</entry>

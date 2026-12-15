@@ -1254,6 +1254,7 @@ nenahrazuje.
    ze všech záložek. Potvrzení i zrušení mazání zachovávají stávající pravidla.
    TC117/06 ověřuje linku, text a fokus; TC119/03 mazání ze všech záložek,
    TC119/08 horní lištu při 1024 × 768 a TC206 akce i chybějící oddělovače.
+   TC117 a TC206 kontrolují, že popisky Up a Down u první i poslední zastávky neopakují šipky z ikon.
    [Chování](ux.md#trade-route-direct-editing),
 
 ### UC-025/114: nápověda k ručnímu vylodění

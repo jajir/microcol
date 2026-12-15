@@ -945,10 +945,12 @@ public final class TradeRouteCargoDialog extends AbstractScreen {
     /** Which row actions a station offers, so the order stays legal. */
     public void verifyStationButtons(final int index, final boolean expectedUp,
             final boolean expectedDown, final boolean expectedRemove) {
-        assertEquals(expectedUp,
-                !getButtonById("tradeRouteStationUp-" + index).isDisabled());
-        assertEquals(expectedDown,
-                !getButtonById("tradeRouteStationDown-" + index).isDisabled());
+        final Button up = getButtonById("tradeRouteStationUp-" + index);
+        final Button down = getButtonById("tradeRouteStationDown-" + index);
+        assertEquals("Up", up.getText());
+        assertEquals("Down", down.getText());
+        assertEquals(expectedUp, !up.isDisabled());
+        assertEquals(expectedDown, !down.isDisabled());
         assertEquals(expectedRemove,
                 !getButtonById("tradeRouteStationRemove-" + index)
                         .isDisabled());
