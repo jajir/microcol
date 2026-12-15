@@ -161,16 +161,15 @@ public final class WorldWorkersPage extends AbstractScreen {
     }
 
     public void verifyFoodStockPresentation(final String expectedName) {
-        final javafx.scene.layout.VBox stock = getRobot()
-                .lookup("#colony-good-GRAIN")
-                .queryAs(javafx.scene.layout.VBox.class);
-        final javafx.scene.image.ImageView icon = (javafx.scene.image.ImageView) ((javafx.scene.layout.Pane) stock
-                .getChildren().get(0)).getChildren().get(0);
+        final javafx.scene.Node stock = getRobot().lookup("#colony-good-GRAIN")
+                .query();
+        final javafx.scene.image.ImageView icon = (javafx.scene.image.ImageView) stock
+                .lookup(".imageGoods .image-view");
         assertEquals(getContext()
                 .getClassFromGuice(org.akropia.gui.image.ImageProvider.class)
                 .getImage("good-food.png"), icon.getImage());
         assertEquals(expectedName,
-                ((javafx.scene.control.Label) stock.getChildren().get(1))
+                ((javafx.scene.control.Label) stock.lookup(".goods-name"))
                         .getText());
     }
 
@@ -185,9 +184,10 @@ public final class WorldWorkersPage extends AbstractScreen {
                     .queryAs(javafx.scene.control.ListView.class);
             assertSame(getModel().getUnitById(expectedUnitId),
                     units.getSelectionModel().getSelectedItem());
-            assertFalse(getRobot().lookup("#colony-field-worker")
-                    .queryAs(javafx.scene.control.Label.class).getText()
-                    .isBlank());
+            assertFalse(
+                    getRobot().lookup("#colony-field-unit-" + expectedUnitId)
+                            .queryAs(javafx.scene.control.ListCell.class)
+                            .getText().isBlank());
         });
     }
 

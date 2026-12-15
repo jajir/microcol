@@ -51,12 +51,14 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.ContextMenu;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.ContextMenuEvent;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.Region;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -103,12 +105,12 @@ public final class PanelColonyFields implements JavaFxComponent {
     private final NativeLandGuard nativeLand;
     private final DialogMessage dropMessage;
 
-    private final HBox mainPanel = new HBox(10);
+    private final Region mainPanel;
     private final Label detailTitle = new Label();
     private final Canvas preview = new Canvas(TILE_WIDTH_IN_PX,
             TILE_WIDTH_IN_PX);
     private final Label tileName = new Label();
-    private final Label workerName = new Label();
+    private final Label fieldPrompt = new Label();
     private final Label workerState = new Label();
     private final Label unitsTitle = new Label();
     private final Label activityTitle = new Label();
@@ -120,10 +122,9 @@ public final class PanelColonyFields implements JavaFxComponent {
     private boolean refreshingUnits;
     private final Label yield = new Label();
     private final VBox output = new VBox(3);
-    private final Label productHeader = new Label();
     private final Label yieldHeader = new Label();
     private final Label tileInfo = new Label();
-    private final VBox production;
+    private final ScrollPane production = new ScrollPane(output);
     private int selectedX = 1;
     private int selectedY = 1;
 
@@ -196,46 +197,44 @@ public final class PanelColonyFields implements JavaFxComponent {
                 event -> {
                     Platform.runLater(this::revealProduction);
                 });
-        workerName.setMinHeight(Region.USE_PREF_SIZE);
         final Region headerSpace = new Region();
         HBox.setHgrow(headerSpace, Priority.ALWAYS);
-        final HBox columns = new HBox(8, productHeader, headerSpace,
+        final HBox activityHeading = new HBox(8, activityTitle, headerSpace,
                 yieldHeader);
-        columns.getStyleClass().add("field-output-header");
-        production = new VBox(4, columns, output);
-        production.setMaxWidth(Double.MAX_VALUE);
+        activityHeading.setAlignment(Pos.CENTER_LEFT);
+        yieldHeader.visibleProperty().bind(production.visibleProperty());
+        yieldHeader.managedProperty().bind(yieldHeader.visibleProperty());
+        production.managedProperty().bind(production.visibleProperty());
+        for (Label message : List.of(fieldPrompt, workerState)) {
+            message.setWrapText(true);
+            message.setMinHeight(Region.USE_PREF_SIZE);
+            message.visibleProperty().bind(message.textProperty().isNotEmpty());
+            message.managedProperty().bind(message.visibleProperty());
+        }
         production.setOnMouseEntered(
                 event -> eventBus.post(new StatusBarMessageEvent(
                         i18n.get(ColonyMsg.outputHelp), Source.COLONY)));
         production.setOnMouseMoved(production.getOnMouseEntered());
         production.setOnMouseExited(event -> eventBus
                 .post(new StatusBarMessageEvent(Source.COLONY)));
-        final VBox detail = new VBox(6, detailTitle, preview, tileName,
-                tileInfo, yield);
-        detail.getStyleClass().add("tile-detail");
+        final HBox terrain = new HBox(8, preview, tileName);
+        terrain.setAlignment(Pos.CENTER_LEFT);
+        final VBox detail = new VBox(5, terrain, tileInfo, yield);
         final ScrollPane tileScroll = new ScrollPane(detail);
         tileScroll.setId("colony-field-detail-scroll");
         tileScroll.setFitToWidth(true);
         tileScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        tileScroll.setMinHeight(320);
-        tileScroll.setPrefHeight(320);
-        tileScroll.setMaxHeight(320);
+        tileScroll.setMinSize(0, 0);
         tileScroll.getStyleClass().add("colony-summary-scroll");
-        VBox.setVgrow(tileScroll, Priority.ALWAYS);
-        tileScroll.setMinWidth(220);
-        tileScroll.setPrefWidth(220);
-        tileScroll.setMaxWidth(220);
-        final VBox left = new VBox(8, canvas);
-        left.setAlignment(Pos.TOP_CENTER);
+        HBox.setHgrow(tileScroll, Priority.ALWAYS);
+        final HBox tile = new HBox(12, canvas, tileScroll);
+        VBox.setVgrow(tile, Priority.ALWAYS);
+        final VBox left = new VBox(6, detailTitle, tile);
         left.setId("colony-field-left");
-        left.setMinSize(160, 320);
-        left.setPrefSize(160, 320);
-        left.setMaxSize(160, 320);
-
         units.setId("colony-field-units");
         units.getStyleClass().add("field-unit-list");
         units.setMinHeight(0);
-        units.setPrefHeight(280);
+        units.setPrefHeight(0);
         VBox.setVgrow(units, Priority.ALWAYS);
         units.setPlaceholder(noUnits);
         units.setCellFactory(view -> new ListCell<>() {
@@ -267,42 +266,26 @@ public final class PanelColonyFields implements JavaFxComponent {
                         refreshDetail();
                     }
                 });
-        final ScrollPane productionScroll = new ScrollPane(production);
-        productionScroll.setId("colony-field-production-scroll");
-        productionScroll.setFitToWidth(true);
-        productionScroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        productionScroll.setMinHeight(0);
-        productionScroll.getStyleClass().add("colony-summary-scroll");
-        VBox.setVgrow(productionScroll, Priority.ALWAYS);
+        production.setId("colony-field-production-scroll");
+        production.setFitToWidth(true);
+        production.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        production.setMinHeight(0);
+        production.getStyleClass().add("colony-summary-scroll");
+        VBox.setVgrow(production, Priority.ALWAYS);
         final VBox selection = new VBox(6, unitsTitle, units);
+        GridPane.setVgrow(selection, Priority.ALWAYS);
         selection.setId("colony-field-selection");
-        selection.setMinWidth(200);
-        selection.setPrefWidth(220);
-        final VBox activity = new VBox(6, activityTitle, workerName,
-                workerState, productionScroll);
+        final VBox activity = new VBox(6, activityHeading, fieldPrompt,
+                workerState, production);
         activity.setId("colony-field-activity");
-        activity.setMinWidth(280);
-        activity.setPrefWidth(320);
-        HBox.setHgrow(selection, Priority.ALWAYS);
-        HBox.setHgrow(activity, Priority.ALWAYS);
-        final HBox right = new HBox(10, selection, activity);
-        right.setId("colony-field-right");
-        right.setMinSize(510, 320);
-        right.setPrefHeight(320);
-        right.setMaxSize(Double.MAX_VALUE, 320);
-        HBox.setHgrow(right, Priority.ALWAYS);
         tileName.setWrapText(true);
-        workerName.setWrapText(true);
-        workerName.setMinHeight(Region.USE_PREF_SIZE);
-        workerState.setWrapText(true);
-        workerState.setMinHeight(Region.USE_PREF_SIZE);
-        unitsTitle.setWrapText(true);
-        unitsTitle.setMinHeight(42);
-        activityTitle.setMinHeight(42);
-        for (Label caption : java.util.List.of(detailTitle, unitsTitle,
-                activityTitle)) {
+        for (Label caption : List.of(detailTitle, unitsTitle, activityTitle,
+                yieldHeader)) {
             caption.getStyleClass().add("field-caption");
         }
+        detailTitle.setId("colony-field-detail-title");
+        unitsTitle.setId("colony-field-units-title");
+        yieldHeader.setId("colony-field-rate-title");
         activityTitle.setId("colony-field-activity-title");
         yield.setWrapText(true);
         tileInfo.setWrapText(true);
@@ -310,13 +293,11 @@ public final class PanelColonyFields implements JavaFxComponent {
         output.setId("colony-field-output");
         preview.setId("colony-field-preview");
         tileName.setId("colony-field-name");
-        workerName.setId("colony-field-worker");
+        fieldPrompt.setId("colony-field-prompt");
         workerState.setId("colony-field-worker-state");
         yield.setId("colony-field-yield");
+        mainPanel = ColonyPanel.threeColumns(left, selection, activity);
         mainPanel.setId("colony-fields-panel");
-        mainPanel.getChildren().addAll(left, tileScroll, right);
-        mainPanel.setAlignment(Pos.TOP_LEFT);
-        mainPanel.setMaxHeight(Region.USE_PREF_SIZE);
         mainPanel.getStyleClass().add("colony-fields");
     }
 
@@ -665,19 +646,17 @@ public final class PanelColonyFields implements JavaFxComponent {
             facts.add(i18n.get(ColonyMsg.tileResource,
                     new LocalizationHelper(i18n).getResourceOverlayName(
                             terrain.getResourceOverlay())));
-        return String.join(" · ", facts);
+        return String.join("\n", facts);
     }
 
     private void refreshDetail() {
         detailTitle.setText(i18n.get(ColonyMsg.selectedSection));
-        productHeader.setText(i18n.get(ColonyMsg.outputLabel));
-        yieldHeader.setText(i18n.get(ColonyMsg.outputYield));
+        yieldHeader.setText(i18n.get(ColonyMsg.fieldPerTurn));
         unitsTitle.setText(i18n.get(ColonyMsg.fieldUnits));
         activityTitle.setText(i18n.get(ColonyMsg.fieldActivity));
         noUnits.setText(i18n.get(ColonyMsg.fieldNoUnits));
         units.setAccessibleText(unitsTitle.getText());
         tileInfo.setText("");
-        workerState.setText("");
         output.setAccessibleText(i18n.get(ColonyMsg.outputLabel));
         canvas.setAccessibleText(i18n.get(ColonyMsg.surroundingSection));
         final boolean center = selectedX == 1 && selectedY == 1;
@@ -690,12 +669,13 @@ public final class PanelColonyFields implements JavaFxComponent {
         gc.clearRect(0, 0, preview.getWidth(), preview.getHeight());
         output.getChildren().clear();
         production.setVisible(false);
-        production.setManaged(false);
-        workerName.textProperty().unbind();
-        workerName.setText(i18n.get(ColonyMsg.noWorker));
+        fieldPrompt.setText("");
+        workerState.setText("");
+        yield.setGraphic(null);
         yield.setText(i18n.get(ColonyMsg.yieldSummary, "0"));
         if (!center && !field.isValid()) {
             refreshUnits(location, List.of(), null);
+            fieldPrompt.setText(i18n.get(ColonyMsg.noWorker));
             tileName.setText(i18n.get(ColonyMsg.fieldChanged));
             return;
         }
@@ -717,10 +697,20 @@ public final class PanelColonyFields implements JavaFxComponent {
         } else {
             tileName.setText(new LocalizationHelper(i18n)
                     .getTerrainName(field.getTerrainType()));
-            showYield(field.getProduction().stream().toList());
+            field.getProduction().ifPresent(goods -> {
+                final ImageView icon = new ImageView(imageProvider
+                        .getProductionImage(goods.getType(), terrain, 22));
+                icon.setFitHeight(22);
+                icon.setFitWidth(22);
+                yield.setGraphic(icon);
+                yield.setText(i18n.get(ColonyMsg.fieldRate,
+                        i18n.get(GoodsTypeName
+                                .getNameForGoodsType(goods.getType())),
+                        goods.getAmount()));
+            });
         }
         if (selectedUnit == null) {
-            workerName.setText(i18n.get(center ? ColonyMsg.automaticProduction
+            fieldPrompt.setText(i18n.get(center ? ColonyMsg.automaticProduction
                     : present.isEmpty() ? ColonyMsg.noWorker
                             : ColonyMsg.fieldSelectUnit));
             if (!center && field.isWorkedByAnotherColony()) {
@@ -731,7 +721,6 @@ public final class PanelColonyFields implements JavaFxComponent {
             return;
         }
         paintService.paintUnitWithoutFlag(gc, Point.of(0, 0), selectedUnit);
-        unitLabels.bindUnitName(workerName.textProperty(), selectedUnit);
         if (selectedUnit != worker) {
             workerState
                     .setText(i18n.get(!center && field.isWorkedByAnotherColony()
@@ -739,9 +728,9 @@ public final class PanelColonyFields implements JavaFxComponent {
                             : ColonyMsg.fieldNotWorking));
             return;
         }
-        workerState
-                .setText(i18n.get(field.isEmpty() ? ColonyMsg.fieldSelectProduct
-                        : ColonyMsg.fieldWorking));
+        activityTitle.setText(i18n.get(ColonyMsg.outputLabel));
+        workerState.setText(
+                field.isEmpty() ? i18n.get(ColonyMsg.fieldSelectProduct) : "");
         final ToggleGroup group = new ToggleGroup();
         final GoodsType current = worker.isAtPlaceColonyField()
                 ? worker.getPlaceColonyField().getProducedGoodsType()
@@ -754,7 +743,6 @@ public final class PanelColonyFields implements JavaFxComponent {
                         && choice.getUnavailableReason().isEmpty())
                 .forEach(choice -> addOutputChoice(choice, current, group));
         production.setVisible(true);
-        production.setManaged(true);
     }
 
     private void refreshUnits(final Location location, final List<Unit> present,

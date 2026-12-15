@@ -1,3 +1,14 @@
+<a id="colony-field-columns"></a>
+## Colony field columns — 15 December 2026
+
+[UC-031/032/114](ux.md#colony-field-columns). TC195 checks the aligned 224 px row,
+worker selection and production in English and Czech. TC202/01 and /04 initially
+errored on the old stock cell order (`run-74vJ6A`). After the selector fix, all
+4,998 model tests, 41 Docker/Xvfb checks (TC39/51/109/195/201/202 and
+PageVerificationContractTest) and 24 smoke/support tests passed with no skips.
+Smoke took 287 s including preparation and cleanup. Reports under `target/` are
+`verification/run-78r9n_9x`, `docker-ui/run-4hSxv6` and `verification/run-vn4ovrbc`.
+
 <a id="colony-axes"></a>
 ## Colony section headings and stock grid — 15 December 2026
 

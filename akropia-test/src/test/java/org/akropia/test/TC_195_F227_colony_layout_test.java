@@ -34,7 +34,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         town.showSurroundingArea();
         layout.verifyAreaHeading();
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         layout.verifyLayout("New Amsterdam", 7);
         layout.verifyCompactBuildings(46, 22, 32, 12);
         layout.verifyBuildingLevel("id_warehouse",
@@ -106,7 +106,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
         layout.selectTile(0, 1);
         layout.verifyTileClickKeepsScroll();
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         // Every terrain detail remains readable through local scrolling.
         for (final String detail : java.util.List.of("colony-field-preview",
                 "colony-field-name", "colony-field-info",
@@ -160,7 +160,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         town.showSurroundingArea();
         layout.verifyAreaHeading();
         layout.verifyMapTileSize(Tile.TILE_WIDTH_IN_PX);
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         layout.verifyLayout("Delft", 0);
         layout.verifyConditionalActions(true, false);
         layout.verifyActionNames(true, "Zpět do hry");
@@ -197,10 +197,10 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
                 .saveEvidence("r0371-colony-czech-upgrades.png");
         new GameBarWidthPage(getContext()).resizeContent(1000, 925);
         layout.verifyCompactBuildings(46, 22, 32, 12);
-        // The translated terrain facts stay reachable below the preview.
+        // The translated terrain facts stay reachable beside the map.
         layout.selectTile(0, 1);
         layout.verifyMapFocused();
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         for (final String detail : java.util.List.of("colony-field-preview",
                 "colony-field-name", "colony-field-info",
                 "colony-field-yield")) {
@@ -550,7 +550,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         new GameBarWidthPage(getContext()).resizeContent(1440, 1000);
         layout.verifyCenter(0);
         layout.verifyFieldUnits(4);
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         jobs.rememberWorld();
 
         // The worker is selected among all units, including those below the
@@ -563,6 +563,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyFieldYield(
                 org.akropia.model.Goods.of(GoodsType.LUMBER, 2));
         layout.verifyFieldUnitsScrollable();
+        layout.verifyFieldColumns(224);
         layout.captureDialog("colony-fields-panel", "colony-fields-worker.png");
 
         // A different colonist has no production controls and keeps every job.
@@ -572,7 +573,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         layout.verifyNoProductionChoices();
         layout.verifyFieldYield(
                 org.akropia.model.Goods.of(GoodsType.LUMBER, 2));
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         layout.captureDialog("colony-fields-panel",
                 "colony-fields-nonworker.png");
         jobs.verifyWorldUnchanged();
@@ -625,7 +626,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         jobs.verifyFieldJob(0, Location.of(23, 16),
                 org.akropia.model.Goods.of(GoodsType.GRAIN, 2));
         new GameBarWidthPage(getContext()).resizeContent(1000, 925);
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         layout.verifyFieldUnitsScrollable();
         new InGameLayoutPage(getContext())
                 .saveEvidence("colony-field-unit-selection.png");
@@ -634,7 +635,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         // narrow
         // width.
         new GameBarWidthPage(getContext()).resizeContent(900, 750);
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         layout.selectFieldUnit(207);
         layout.verifyFieldUnitLabel(207, "Free Colonist", "");
         layout.verifySelectedFieldUnit(207, "Not working on this square");
@@ -662,15 +663,15 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         new InGameLayoutPage(getContext())
                 .saveEvidence("colony-shared-headings.png");
         layout.verifyOverviewRows();
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         town.verifyWarehouseGoodsLayout(19, 45);
         window.resizeContent(1380, 1000);
         layout.verifyOverviewRows();
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         town.verifyWarehouseGoodsLayout(19, 45);
         window.resizeContent(1381, 1000);
         layout.verifyOverviewRows();
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         town.verifyWarehouseGoodsLayout(19, 45);
         layout.verifyPageHorizontalScrolling(false);
 
@@ -678,7 +679,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         window.resizeContent(900, 750);
         layout.verifyColonyHeadings(false);
         layout.verifyOverviewRows();
-        layout.verifyFixedFieldLayout(160, 220, 510, 320);
+        layout.verifyFieldColumns(224);
         town.verifyWarehouseGoodsLayout(19, 45);
         layout.verifyPageHorizontalScrolling(true);
         layout.revealSummaries();

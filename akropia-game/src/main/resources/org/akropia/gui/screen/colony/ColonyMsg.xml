@@ -113,7 +113,9 @@
     <entry key="noWorker">No worker · drag a colonist here</entry>
     <entry key="yieldSummary">Yield / turn: %s</entry>
     <entry key="automaticProduction">Town commons · automatic production</entry>
-    <entry key="fieldUnits">Your units on this square</entry>
+    <entry key="fieldUnits">Your units</entry>
+    <entry key="fieldPerTurn">Per turn</entry>
+    <entry key="fieldRate">%s %s / turn</entry>
     <entry key="fieldActivity">Activity</entry>
     <entry key="fieldWorking">Working here</entry>
     <entry key="fieldWorkerMark">worker</entry>
@@ -152,8 +154,8 @@
   <entry key="overviewArea">Surrounding area</entry>
   <entry key="overviewCargo">Cargo</entry>
   <entry key="overviewPeople">Outside colony</entry>
-<entry key="tileMovement">Base movement cost: %s points</entry>
-<entry key="tileDefense">Terrain defense bonus: %s%%</entry>
+<entry key="tileMovement">Move cost %s</entry>
+<entry key="tileDefense">Defense %s%%</entry>
 <entry key="tileForest">Forest</entry>
 <entry key="tilePlowed">Plowed field (crop bonus included in yields)</entry>
 <entry key="tileRoad">Road (connected road movement: ⅓ point; production bonus included in yields)</entry>

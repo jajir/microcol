@@ -139,18 +139,9 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         final VBox schoolCard = addSection("school", schoolSummary);
         final VBox constructionCard = addSection("construction",
                 construction.getContent());
-        final GridPane management = new GridPane();
+        final GridPane management = threeColumns(schoolCard, dockDetail,
+                constructionCard);
         management.setId("colony-management");
-        management.setHgap(16);
-        management.addRow(0, schoolCard, dockDetail, constructionCard);
-        for (Region card : java.util.List.of(schoolCard, dockDetail,
-                constructionCard)) {
-            final ColumnConstraints column = new ColumnConstraints(320, 320,
-                    Double.MAX_VALUE);
-            column.setPercentWidth(100.0 / 3);
-            management.getColumnConstraints().add(column);
-            GridPane.setValignment(card, javafx.geometry.VPos.TOP);
-        }
         overview.getChildren().addAll(addSection("area", detail), management);
         final HBox stockHeader = heading("goods");
         stockHeader.getChildren().addAll(goodsLegend,
@@ -257,6 +248,21 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
                 }
             }
         }
+    }
+
+    static GridPane threeColumns(final Region left, final Region middle,
+            final Region right) {
+        final GridPane row = new GridPane();
+        row.setHgap(16);
+        row.addRow(0, left, middle, right);
+        for (Region card : java.util.List.of(left, middle, right)) {
+            final ColumnConstraints column = new ColumnConstraints(320, 320,
+                    Double.MAX_VALUE);
+            column.setPercentWidth(100.0 / 3);
+            row.getColumnConstraints().add(column);
+            GridPane.setValignment(card, javafx.geometry.VPos.TOP);
+        }
+        return row;
     }
 
     Label getPolitics() {

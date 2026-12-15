@@ -105,7 +105,7 @@
     <entry key="stockSection">Zboží a produkce</entry>
     <entry key="stockLegend">Zásoba a změna za tah</entry>
     <entry key="surroundingSection">Okolí města</entry>
-    <entry key="selectedSection">Vybrané políčko</entry>
+    <entry key="selectedSection">Vybrané pole</entry>
     <entry key="localProduction"> · produkce kolonie za tah; nelze převážet</entry>
     <entry key="outputLabel">Produkce</entry>
     <entry key="outputYield">Výnos / tah</entry>
@@ -113,7 +113,9 @@
     <entry key="noWorker">Bez pracovníka · přetáhněte kolonistu</entry>
     <entry key="yieldSummary">Výnos / tah: %s</entry>
     <entry key="automaticProduction">Střed města · automatická produkce</entry>
-    <entry key="fieldUnits">Vlastní jednotky na poli</entry>
+    <entry key="fieldUnits">Vlastní jednotky</entry>
+    <entry key="fieldPerTurn">Za tah</entry>
+    <entry key="fieldRate">%s %s / tah</entry>
     <entry key="fieldActivity">Činnost</entry>
     <entry key="fieldWorking">Na tomto poli pracuje</entry>
     <entry key="fieldWorkerMark">pracuje</entry>
@@ -152,8 +154,8 @@
   <entry key="overviewArea">Okolí města</entry>
   <entry key="overviewCargo">Náklad</entry>
   <entry key="overviewPeople">Vně kolonie</entry>
-<entry key="tileMovement">Základní cena pohybu: %s bodů</entry>
-<entry key="tileDefense">Obranný bonus terénu: %s%%</entry>
+<entry key="tileMovement">Pohyb %s</entry>
+<entry key="tileDefense">Obrana %s %%</entry>
 <entry key="tileForest">Les</entry>
 <entry key="tilePlowed">Zorané pole (bonus plodin je zahrnut ve výnosech)</entry>
 <entry key="tileRoad">Cesta (pohyb po propojené cestě: ⅓ bodu; výrobní bonus je zahrnut ve výnosech)</entry>

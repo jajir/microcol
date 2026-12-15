@@ -14,8 +14,9 @@
 .diffNegative { -fx-text-fill: #b13224; }
 .colony-details { -fx-padding: 0 0 0 16; -fx-border-color: #7c826b; -fx-border-width: 0 0 0 1; }
 .colony-section { -fx-padding: 8 0 0 0; -fx-border-color: #8c9077; -fx-border-width: 1 0 0 0; }
-.colony-fields { -fx-spacing: 10; }
-.tile-detail { -fx-spacing: 5; -fx-padding: 0; -fx-border-width: 0; }
+.colony-fields { -fx-min-height: 224; -fx-pref-height: 224; -fx-max-height: 224; }
+.field-caption { -fx-min-height: 24; -fx-pref-height: 24; -fx-max-height: 24; }
+#colony-field-yield { -fx-text-fill: #445b36; }
 .colony-fields .field-unit-list {
     -fx-background-color: #fff9ec;
     -fx-background-insets: 0;

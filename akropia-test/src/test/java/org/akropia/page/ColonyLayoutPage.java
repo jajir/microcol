@@ -1183,13 +1183,34 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     .lookup("#colony-field-units").queryAs(ListView.class);
             assertSame(getModel().getUnitById(expectedId),
                     units.getSelectionModel().getSelectedItem());
-            assertFalse(
-                    getLabeledById("colony-field-worker").getText().isBlank());
+            final String cell = getLabeledById(
+                    "colony-field-unit-" + expectedId).getText();
+            assertFalse(cell.isBlank());
             getModel().getUnitById(expectedId).getName().ifPresent(
-                    name -> assertTrue(getLabeledById("colony-field-worker")
-                            .getText().startsWith(name + " · ")));
-            assertEquals(expectedState,
-                    getLabeledById("colony-field-worker-state").getText());
+                    name -> assertTrue(cell.startsWith(name + "\n")));
+            final Label state = (Label) getLabeledById(
+                    "colony-field-worker-state");
+            final I18n texts = getContext().getClassFromGuice(I18n.class);
+            if (expectedState.equals(texts.get(ColonyMsg.fieldWorking))) {
+                assertTrue(cell.endsWith("\n" + expectedState));
+                assertFalse(state.isVisible());
+                assertFalse(state.isManaged());
+                assertEquals(texts.get(ColonyMsg.outputLabel),
+                        getLabeledById("colony-field-activity-title")
+                                .getText());
+                final Region production = getNodeFinder()
+                        .lookup("#colony-field-production-scroll")
+                        .queryAs(Region.class);
+                assertTrue(production.isVisible());
+                assertEquals(
+                        units.localToScene(units.getLayoutBounds()).getMinY(),
+                        production.localToScene(production.getLayoutBounds())
+                                .getMinY(),
+                        1);
+            } else {
+                assertTrue(state.isVisible());
+                assertEquals(expectedState, state.getText());
+            }
         });
     }
 
@@ -1198,104 +1219,108 @@ public final class ColonyLayoutPage extends AbstractScreen {
             final ListView<?> units = getNodeFinder()
                     .lookup("#colony-field-units").queryAs(ListView.class);
             assertNull(units.getSelectionModel().getSelectedItem());
+            assertTrue(getLabeledById("colony-field-prompt").isVisible());
             assertEquals(expectedLabel,
-                    getLabeledById("colony-field-worker").getText());
+                    getLabeledById("colony-field-prompt").getText());
         });
     }
 
     public void verifyFieldYield(final Goods... expected) {
         final I18n texts = getContext().getClassFromGuice(I18n.class);
-        final String goods = java.util.Arrays.stream(expected)
-                .map(item -> texts
-                        .get(org.akropia.gui.GoodsTypeName
-                                .getNameForGoodsType(item.getType()))
-                        + ": " + item.getAmount())
-                .collect(Collectors.joining(", "));
-        assertEquals(
-                texts.get(ColonyMsg.yieldSummary,
-                        goods.isEmpty() ? "0" : goods),
-                getLabeledById("colony-field-yield").getText());
+        final Label label = (Label) getLabeledById("colony-field-yield");
+        if (expected.length == 1) {
+            final Goods item = expected[0];
+            assertEquals(texts.get(ColonyMsg.fieldRate,
+                    texts.get(org.akropia.gui.GoodsTypeName
+                            .getNameForGoodsType(item.getType())),
+                    item.getAmount()), label.getText());
+            assertNotNull(((javafx.scene.image.ImageView) label.getGraphic())
+                    .getImage());
+            return;
+        }
+        assertEquals(0, expected.length);
+        assertNull(label.getGraphic());
+        assertEquals(texts.get(ColonyMsg.yieldSummary, "0"), label.getText());
     }
 
-    public void verifyFixedFieldLayout(final double leftWidth,
-            final double detailWidth, final double minimumRightWidth,
-            final double height) {
+    public void verifyFieldColumns(final double height) {
         getRobot().interact(() -> {
             getContext().getPrimaryStage().getScene().getRoot().layout();
-            final Region left = getNodeFinder().lookup("#colony-field-left")
+            final Region panel = getNodeFinder().lookup("#colony-fields-panel")
                     .queryAs(Region.class);
-            final Region right = getNodeFinder().lookup("#colony-field-right")
-                    .queryAs(Region.class);
-            final ListView<?> units = getNodeFinder()
-                    .lookup("#colony-field-units").queryAs(ListView.class);
-            final Region selection = getNodeFinder()
-                    .lookup("#colony-field-selection").queryAs(Region.class);
-            final Region activity = getNodeFinder()
-                    .lookup("#colony-field-activity").queryAs(Region.class);
-            final Node map = getNodeFinder().lookup("#colony-field-map")
-                    .query();
-            final ScrollPane detail = getNodeFinder()
-                    .lookup("#colony-field-detail-scroll")
-                    .queryAs(ScrollPane.class);
-            final Bounds leftBounds = left.localToScene(left.getLayoutBounds());
-            final Bounds rightBounds = right
-                    .localToScene(right.getLayoutBounds());
-            final Bounds detailBounds = detail
-                    .localToScene(detail.getLayoutBounds());
-            assertEquals(leftWidth, left.getWidth(), .1);
-            assertEquals(detailWidth, detail.getWidth(), .1);
-            assertTrue(right.getWidth() >= minimumRightWidth);
-            assertEquals(height, left.getHeight(), .1);
-            assertEquals(height, detail.getHeight(), .1);
-            assertEquals(height, right.getHeight(), .1);
-            assertTrue(units.getHeight() >= 240,
-                    "Unit selection uses the full column height");
-            assertEquals(leftBounds.getMinY(), detailBounds.getMinY(), .1);
-            assertEquals(leftBounds.getMinY(), rightBounds.getMinY(), .1,
-                    () -> "Scene width=" + right.getScene().getWidth()
-                            + ", minimum window width="
-                            + getContext().getPrimaryStage().getMinWidth()
-                            + ", fields width="
-                            + right.getParent().getLayoutBounds().getWidth());
-            assertTrue(leftBounds.getMaxX() <= detailBounds.getMinX());
-            assertTrue(detailBounds.getMaxX() <= rightBounds.getMinX());
-            final Bounds selectionBounds = selection
-                    .localToScene(selection.getLayoutBounds());
-            final Bounds activityBounds = activity
-                    .localToScene(activity.getLayoutBounds());
-            assertEquals(selectionBounds.getMinY(), activityBounds.getMinY(),
-                    .1);
-            assertEquals(selectionBounds.getMaxX() + 10,
-                    activityBounds.getMinX(), .1);
-            assertTrue(activity.getWidth() > selection.getWidth(),
-                    "Activity has more room than selection");
-            assertSame(units, selection.lookup("#colony-field-units"));
+            final Region management = getNodeFinder()
+                    .lookup("#colony-management").queryAs(Region.class);
+            assertEquals(height, panel.getHeight(), 1);
+            assertEquals(management.getWidth(), panel.getWidth(), 1);
+            final List<String> columns = List.of("left", "selection",
+                    "activity");
+            final List<String> below = List.of("colony-card-school",
+                    "colony-cargo-depot", "colony-card-construction");
+            final List<String> titles = List.of("detail", "units", "activity");
+            final Node map = panel.lookup("#colony-field-map");
+            final Bounds mapBounds = map.localToScene(map.getLayoutBounds());
+            for (int i = 0; i < columns.size(); i++) {
+                final Region column = (Region) panel
+                        .lookup("#colony-field-" + columns.get(i));
+                final Node card = management.lookup("#" + below.get(i));
+                final Bounds bounds = column
+                        .localToScene(column.getLayoutBounds());
+                final Bounds cardBounds = card
+                        .localToScene(card.getLayoutBounds());
+                assertEquals(cardBounds.getMinX(), bounds.getMinX(), 1,
+                        columns.get(i));
+                assertEquals(cardBounds.getWidth(), bounds.getWidth(), 1);
+                assertEquals(height, bounds.getHeight(), 1);
+                final Label caption = (Label) column
+                        .lookup("#colony-field-" + titles.get(i) + "-title");
+                assertEquals(bounds.getMinY(), caption
+                        .localToScene(caption.getLayoutBounds()).getMinY(), 1);
+                assertEquals(24, caption.getHeight(), 1);
+                assertEquals(caption.getText(),
+                        ((Text) caption.lookup(".text")).getText());
+            }
+            final ListView<?> units = (ListView<?>) panel
+                    .lookup("#colony-field-units");
+            final Bounds listBounds = units
+                    .localToScene(units.getLayoutBounds());
+            assertEquals(mapBounds.getMinY(), listBounds.getMinY(), 1);
+            assertEquals(height - 30, listBounds.getHeight(), 1);
+            assertSame(units, panel.lookup("#colony-field-selection")
+                    .lookup("#colony-field-units"));
+            final Node activity = panel.lookup("#colony-field-activity");
             assertNull(activity.lookup("#colony-field-units"));
-            assertNotNull(activity.lookup("#colony-field-worker"));
-            assertNotNull(activity.lookup("#colony-field-production-scroll"));
+            assertNull(activity.lookup("#colony-field-worker"));
+            final boolean producing = activity
+                    .lookup("#colony-field-production-scroll").isVisible();
+            assertEquals(producing,
+                    activity.lookup("#colony-field-rate-title").isVisible());
             assertEquals(
                     getContext().getClassFromGuice(I18n.class)
-                            .get(ColonyMsg.fieldActivity),
+                            .get(producing ? ColonyMsg.outputLabel
+                                    : ColonyMsg.fieldActivity),
                     getLabeledById("colony-field-activity-title").getText());
-            assertSame(map, left.lookup("#colony-field-map"));
-            assertSame(units, right.lookup("#colony-field-units"));
-            final Canvas preview = getNodeFinder()
-                    .lookup("#colony-field-preview").queryAs(Canvas.class);
-            final VBox content = (VBox) detail.getContent();
-            assertSame(preview, content.getChildren().get(1));
-            assertNull(left.lookup("#colony-field-preview"));
-            assertNull(right.lookup("#colony-field-preview"));
-            double previousBottom = preview.getBoundsInParent().getMaxY();
-            for (final String id : List.of("colony-field-name",
-                    "colony-field-info", "colony-field-yield")) {
+            final ScrollPane detail = (ScrollPane) panel
+                    .lookup("#colony-field-detail-scroll");
+            final Bounds facts = detail.localToScene(detail.getLayoutBounds());
+            assertEquals(mapBounds.getMaxX() + 12, facts.getMinX(), 1);
+            assertEquals(mapBounds.getMinY(), facts.getMinY(), 1);
+            assertTrue(facts.getMaxX() < listBounds.getMinX());
+            final Node content = detail.getContent();
+            final Node preview = content.lookup("#colony-field-preview");
+            final Node name = content.lookup("#colony-field-name");
+            assertSame(preview.getParent(), name.getParent());
+            assertTrue(preview.getBoundsInParent().getMaxX() < name
+                    .getBoundsInParent().getMinX());
+            double previousBottom = preview.getParent().getBoundsInParent()
+                    .getMaxY();
+            for (String id : List.of("colony-field-info",
+                    "colony-field-yield")) {
                 final Node fact = content.lookup("#" + id);
                 assertSame(content, fact.getParent());
                 assertTrue(fact.getBoundsInParent().getMinY() >= previousBottom,
-                        id + " follows the terrain preview");
+                        id);
                 previousBottom = fact.getBoundsInParent().getMaxY();
             }
-            assertTrue(rightBounds
-                    .contains(units.localToScene(units.getLayoutBounds())));
             assertTrue(getNodeFinder().lookup("#colony-detail").query()
                     .isVisible());
         });
@@ -1344,8 +1369,18 @@ public final class ColonyLayoutPage extends AbstractScreen {
         verifyNoProductionChoices();
         final I18n texts = getContext().getClassFromGuice(I18n.class);
         verifyNoFieldUnitSelected(texts.get(ColonyMsg.automaticProduction));
-        verifyFieldYield(getModel().getColonyById(colonyId).orElseThrow()
-                .getTownCommonsProduction().toArray(new Goods[0]));
+        final String goods = getModel().getColonyById(colonyId).orElseThrow()
+                .getTownCommonsProduction().stream()
+                .map(item -> texts
+                        .get(org.akropia.gui.GoodsTypeName
+                                .getNameForGoodsType(item.getType()))
+                        + ": " + item.getAmount())
+                .collect(Collectors.joining(", "));
+        assertEquals(
+                texts.get(ColonyMsg.yieldSummary,
+                        goods.isEmpty() ? "0" : goods),
+                getLabeledById("colony-field-yield").getText());
+        assertNull(getLabeledById("colony-field-yield").getGraphic());
     }
 
     public void verifyEmptyField() {
@@ -1359,8 +1394,10 @@ public final class ColonyLayoutPage extends AbstractScreen {
         final VBox output = getNodeFinder().lookup("#colony-field-output")
                 .queryAs(VBox.class);
         assertTrue(output.getChildren().isEmpty());
-        assertFalse(output.getParent().isVisible());
-        assertFalse(output.getParent().isManaged());
+        final Node production = getNodeFinder()
+                .lookup("#colony-field-production-scroll").query();
+        assertFalse(production.isVisible());
+        assertFalse(production.isManaged());
     }
 
     private javafx.scene.image.WritableImage snapshotCanvas(
@@ -1454,9 +1491,9 @@ public final class ColonyLayoutPage extends AbstractScreen {
                         ? terrain.getTerrainType().getDefenseBonusWithTree()
                         : terrain.getTerrainType().getDefenseBonus())));
         javafx.scene.layout.Region production = (javafx.scene.layout.Region) getNodeFinder()
-                .lookup("#colony-field-output").query().getParent();
+                .lookup("#colony-field-production-scroll").query();
         final Region workerColumn = getNodeFinder()
-                .lookup("#colony-field-right").queryAs(Region.class);
+                .lookup("#colony-field-activity").queryAs(Region.class);
         assertTrue(production.getWidth() <= workerColumn.getWidth());
         assertNotNull(getNodeFinder().lookup("#colony-field-detail-scroll")
                 .query().lookup("#colony-field-info"));
@@ -1500,8 +1537,12 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     .collect(Collectors.toList());
             final VBox output = getNodeFinder().lookup("#colony-field-output")
                     .queryAs(VBox.class);
-            assertTrue(output.getParent().isVisible());
-            assertTrue(output.getParent().isManaged());
+            final ScrollPane production = getNodeFinder()
+                    .lookup("#colony-field-production-scroll")
+                    .queryAs(ScrollPane.class);
+            assertSame(output, production.getContent());
+            assertTrue(production.isVisible());
+            assertTrue(production.isManaged());
             assertEquals(expected.size(), output.getChildren().size());
             assertEquals(expected.size(),
                     output.getChildren().stream().map(Node::getUserData)

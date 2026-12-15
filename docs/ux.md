@@ -85,7 +85,7 @@
 1. Hráč potřebuje poznat téhož pracovníka nebo loď po přesunu, výuce a načtení.
    Vlastní jméno vzniká automaticky; příchod jednotky neotevírá další dialog.
 2. Výběr či prohlédnutí jednotky na mapě ukáže jméno a zachovaný typ na kartě.
-   V okolí města jsou jména v seznamu i detailu pracovníka. Přístav používá
+   V okolí města jsou jména u jednotek v seznamu. Přístav používá
    jméno v přístupném označení lodě a v nadpisu jejího nákladu. Jméno pracovníka
    zůstává stejné po změně práce; typ stále vysvětluje aktuální schopnosti.
 3. Žádný nový potvrzovací, rušící ani přejmenovací krok nevzniká. Neplatná
@@ -99,22 +99,17 @@
 <a id="colony-panel-order-2026-12-05"></a>
 
 <a id="colony-unit-activity-columns-2026-12-14"></a>
-## Okolí města a výběr jednotky — aktualizace 14. prosince 2026
+<a id="colony-field-columns"></a>
+## Okolí města a výběr jednotky — aktualizace 15. prosince 2026
 
-1. Hráč potřebuje současně vidět okolí města, stav vybraného pole a člověka,
-   kterému nastavuje produkci. Od 14. prosince má okolí čtyři sloupce:
-   mapku 3 × 3, údaje o vybraném poli, výběr jednotky a její činnost.
-   Mapka zachovává šířku 160 a údaje o poli 220 logických pixelů.
-   Výběr jednotky a činnost sdílejí zbývající šířku, nejméně 510 pixelů;
-   činnost má více prostoru než seznam. Všechny čtyři sloupce zůstávají
-   v jednom řádku i v úzkém okně; přesah zpřístupní společný vodorovný
-   posuvník stránky. Řádek má výšku 320 pixelů. Delší údaje, seznam jednotek a výrobní
-   volby mají vlastní posuvníky. Seznam využívá celou výšku svého sloupce,
-   jméno a odbornost jsou na samostatných řádcích; řádky se přizpůsobují
-   delším jménům. Výběr nemění rozměry sloupců.
-   Nadpis okolí je prostý text stejného stylu jako nadpis výstavby.
-   Okolí využívá celou šířku pod zásobami; pořadí oblastí vlastní
-   [aktuální rozložení](#colony-eight-columns-2026-12-14).
+1. Mapka s údaji o poli, vlastní jednotky a činnost mají tři stejně široké
+   sloupce se společnou horní hranou nadpisů. Jejich okraje navazují na
+   [školu, překladiště a výstavbu](#colony-axes). Řádek má výšku 224 logických
+   pixelů. Při zúžení okna zůstává vcelku a posouvá se společně se stránkou.
+   Delší údaje, seznam jednotek a volby produkce mají vlastní svislý posuv.
+   Mapka 3 × 3 si zachovává velikost 135 × 135. Vedle ní je náhled s názvem
+   pole, cenou pohybu, obranou, dalšími vlastnostmi terénu a výnosem za tah.
+   U produkce okolního pole je stejná ikona jako na mapce.
 
 2. Pokud pole ještě nebylo vybráno, panel vybírá střed a ukazuje jeho
    automatickou produkci.
@@ -123,10 +118,13 @@
 3. Kliknutí na okolní pole nebo výběr šipkami předvolí jeho pracovníka.
    Seznam identifikuje vlastní přítomné jednotky jménem a typem; interní ID
    zobrazuje pouze ve vývojovém režimu.
-   Pracovníka navíc označuje. Jednotky uvnitř budov a cestující v nákladu
+   U pracovníka uvádí, že na poli pracuje. Vpravo začíná hned pod nadpisem
+   „Produkce“ seznam voleb a jejich výnosů za tah. Jméno, odbornost ani
+   označení pracovníka se zde neopakují. Jednotky uvnitř budov a cestující v nákladu
    nepatří mezi jednotky stojící na poli. Pole, které využívá jiná kolonie,
    místo nabídky práce vysvětlí svou nedostupnost.
-4. Výběr jiné jednotky zobrazí její typ a text „Na tomto poli nepracuje“.
+4. Výběr jiné jednotky ponechá její typ v seznamu. Vpravo pod nadpisem
+   „Činnost“ se ukáže „Na tomto poli nepracuje“ nebo důvod nedostupnosti.
    Výrobní přepínače nejsou dostupné a aktuální výnos pole vlevo se nemění.
    Na neobsazeném poli se jednotka sama nestane pracovníkem; panel vyzve
    k výběru jednotky nebo ukáže chybějícího pracovníka. Prohlížení nemění
@@ -145,7 +143,7 @@
    počtu jednotek či výrobků; zmenšuje se pouze s dostupnou šířkou okna.
 7. Jde o schválené rozložení a implementaci, nikoli hráčskou studii.
    Stav přejímky a použité scénáře vede
-   [funkční evidence sloupců](functional-tests.md#colony-unit-activity-columns-2026-12-14).
+   [funkční evidence sloupců](functional-tests.md#colony-field-columns).
    Přeskupení panelů, textový nadpis a přesun obrázku pole mají
    [navazující evidenci](functional-tests.md#colony-panel-order-2026-12-05).
 

@@ -95,7 +95,7 @@ nezpůsobilého učitele; TC_10–TC_12 nadále ověřují pracovní pole.
 1. `TC_195_F227_colony_layout_test` kontroluje výchozí pořadí okolí,
    přístavu, výstavby a školy, první dvě řady v širokém okně a zachované
    ovládání v malém okně. Nadpis okolí je text; výběr pole zůstává na mapce.
-2. Náhled vybraného pole je vlevo pod mapkou a nad jeho údaji, včetně
+2. Náhled vybraného pole je vedle mapky nad údaji o terénu, včetně
    automaticky vybraného středu. Výběr jednotek a produkce zůstává vpravo.
    Scénáře zachovávají kontrolu výroby, klávesnice, přesunů a zrušení.
 3. Rozložení vlastní [UX pravidla](ux.md#colony-panel-order-2026-12-05),
@@ -1987,21 +1987,22 @@ získání. Výsledky jsou v [evidenci](functional-tests.md#knowledge-2026-11-17
    Výběr navazujících scénářů a skutečné výsledky vlastní
    [funkční evidence](functional-tests.md#colony-eight-columns-2026-12-14).
 
-## UC-031/032/114 — výběr jednotky vedle činnosti, 14. prosince 2026
+## UC-031/032/114 — výběr jednotky vedle činnosti, 15. prosince 2026
 
-1. Okolí kolonie odděluje seznam přítomných jednotek a činnost vybrané
-   jednotky do [sousedních sloupců](ux.md#colony-unit-activity-columns-2026-12-14).
+1. [Okolí města](ux.md#colony-field-columns) zarovnává pole, vlastní jednotky
+   a činnost se třemi sloupci správy města. Hráč pozná pracovníka v seznamu
+   a vedle něj vidí rovnou volby produkce nebo vysvětlení nedostupnosti.
    Prohlížení jednotek, produkční pravidla, přetahování a klávesové ovládání
    zachovávají své dosavadní účinky.
 2. TC195 ověřuje široké a úzké okno, delší jméno, posuv seznamu a produkce,
    výběr pracovníka i nepracující jednotky a obě jazykové verze.
-   [Evidence přejímky](functional-tests.md#colony-unit-activity-columns-2026-12-14).
+   [Evidence přejímky](functional-tests.md#colony-field-columns).
 
 ## UC-025/031/032/033/042/114/119 — společné osy kolonie, 15. prosince 2026
 
 1. Hráč si vedle názvu přečte stav kolonie. [Šest nadpisů](ux.md#colony-axes)
    odděluje budovy, zásoby, okolí, školu, překladiště a výstavbu.
-   Dvě řady zboží, čtyři sloupce okolí a společná řada správy města
+   Dvě řady zboží, tři sloupce okolí a společná řada správy města
    se posouvají společně. Pravidla práce, přepravy a plánování se nemění.
 2. TC195/10 ověřuje záhlaví, linky, sousední šířky okna, dvě řady zboží,
    posun k pravému okraji a odstranění přesahu po rozšíření. TC195/02 a
