@@ -4,11 +4,14 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
 import org.akropia.gui.image.ImageProvider;
 import org.akropia.gui.screen.europe.Europe;
+import org.akropia.gui.screen.game.components.StatusBarMessageEvent;
 import org.akropia.i18n.I18n;
 import org.akropia.model.PlaceHighSea;
 import org.akropia.model.Goods;
 import org.akropia.model.unit.UnitWithCargo;
 import org.testfx.util.WaitForAsyncUtils;
+import com.google.common.eventbus.EventBus;
+
 import javafx.geometry.Bounds;
 import javafx.geometry.Orientation;
 import javafx.scene.Node;
@@ -56,6 +59,26 @@ public final class EuropeHarborPage extends AbstractScreen {
             getContext().getPrimaryStage().setWidth(width);
             getContext().getPrimaryStage().setHeight(height);
         });
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    public void hoverCoast(final String name) {
+        getRobot().moveTo(node("#europe-" + name));
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    /** Leave the drawing without crossing the adjacent voyage rows. */
+    public void moveAboveCoast(final String name) {
+        final Node coast = node("#europe-" + name);
+        final Bounds bounds = coast.localToScreen(coast.getLayoutBounds());
+        getRobot().moveTo(bounds.getCenterX(), bounds.getMinY() - 6);
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    public void showContextMessage(final String message) {
+        getRobot().interact(() -> getContext().getClassFromGuice(EventBus.class)
+                .post(new StatusBarMessageEvent(message,
+                        StatusBarMessageEvent.Source.EUROPE)));
         WaitForAsyncUtils.waitForFxEvents();
     }
 

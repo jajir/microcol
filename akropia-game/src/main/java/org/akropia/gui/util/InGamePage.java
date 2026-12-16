@@ -78,6 +78,13 @@ public final class InGamePage implements JavaFxComponent, UpdatableLanguage {
         statusBar.setShowEventsFromSource(source);
     }
 
+    /**
+     * Use the same localized description for the status bar and screen readers.
+     */
+    public void bindStatusHint(final Node node) {
+        statusBar.bindHint(node, node::getAccessibleText);
+    }
+
     public void beforeShow() {
         statusBar.updateLanguage(i18n);
     }

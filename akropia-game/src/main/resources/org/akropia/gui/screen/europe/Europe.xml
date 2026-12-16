@@ -25,6 +25,8 @@
 	<entry key="recruitUnitDialogTitle">Recruit from Home port</entry>
 	<entry key="recruitUnitDialogButton">Pay passage:</entry>
 	<entry key="statusBarEuropeDock">Home port dock, ships could be loaded with goods and units.</entry>
+	<entry key="statusBarColonies">New colonies. Ships from your home port bring people and goods here.</entry>
+	<entry key="statusBarHomePort">Home port. Trade goods, buy units and recruit new colonists here.</entry>
 	<entry key="statusBarShipsToNewWorld">Ships sailing to the new colonies</entry>
 	<entry key="statusBarShipsToEurope">Ships heading to Home port</entry>
 	<entry key="statusBarPier">People waiting to sail to the new colonies</entry>

@@ -1273,6 +1273,10 @@ nenahrazuje.
    se 43 jednotkami v každé ze čtyř posuvných skupin. Ověřuje kolonie vlevo,
    příjezd nad odplutím, polohu textů vůči rámečku návratu, přístup k poslední
    lodi, obrázek, identitu, zaplnění nákladu a polohu povelu pod bednami.
+   TC194/01 a TC194/02 ověřují anglickou a českou [nápovědu ve stavovém
+   řádku](ux.md#napoveda-ve-stavovem-radku) po najetí na ostrov i město.
+   Po odjetí myši se vrátí původní zpráva (01) nebo novější zpráva,
+   která přišla během prohlížení (02).
    TC194/04 odešle dvě různé lodě klávesnicí a myší a zkontroluje směr
    i zachování nákladu. TC83/02 ověřuje zvýraznění výběru a značku
    směřující k nákladu. TC06 začíná bez lodí, nákladu a povelu k odplutí.

@@ -11,6 +11,7 @@ a pozorování hráčů posuzujeme odděleně.
 | Pravidlo | Jak se projeví ve hře |
 | --- | --- |
 | Hráč pozná aktuální stav. | Je zřejmé, která jednotka či kolonie je vybraná, kdo je na tahu, kolik zbývá pohybu a zda se právě zadává nebo provádí příkaz. Výběr a provedení akce jsou rozlišitelné. |
+| Hráč ví, na co ukazuje. | Po najetí na každý významový prvek herní obrazovky [stavový řádek](#napoveda-ve-stavovem-radku) stručně vysvětlí, co prvek představuje, k čemu slouží a co s ním hráč může udělat. |
 | Důsledky jsou srozumitelné před akcí. | U nákupu ukázat cenu a podmínky, u změny práce dostupnou informaci o očekávané produkci. U nejistých výsledků vyjádřit nejistotu; neprozrazovat skryté herní informace. |
 | Nedostupná akce má dohledatelný důvod. | V relevantním kontextu vysvětlit například chybějící nástroje, peníze či pohyb. Pouhé zmizení nebo zešednutí ovládacího prvku nemusí hráči vysvětlit, co má změnit. |
 | Stejné činnosti mají stejné ovládání. | Sjednotit význam kliknutí, přetažení, kontextového menu, potvrzení a zrušení. Zachovávat názvy, ikony a umístění běžných akcí napříč obrazovkami. |
@@ -22,9 +23,21 @@ a pozorování hráčů posuzujeme odděleně.
 
 Pravidla vycházejí také z [principů použitelnosti NN/g](https://www.nngroup.com/articles/ten-usability-heuristics/) a herních [doporučení k vizuální a zvukové odezvě](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103). Konkrétní způsob jejich použití se řídí kontextem Akropia a zjištěními z hraní.
 
+### Nápověda ve stavovém řádku
+
+1. Pravidlo platí pro ovládací prvky, herní údaje i informativní ilustrace.
+   U nedostupné akce vysvětlit důvod. Čistě ozdobné prvky, třeba dělicí
+   linky, vlastní popis nepotřebují.
+2. Vysvětlení se zobrazí hned ve spodním stavovém řádku v jazyce hry
+   [bez vyskakovací bubliny](#zadne-vyskakovaci-bubliny). Pokud lze prvek
+   zaměřit klávesnicí, dostane hráč při zaměření stejnou nápovědu.
+3. Po opuštění prvku se vrátí předchozí kontext. Pokud mezitím přišla nová
+   zpráva, zobrazí se tato zpráva. Pouhé prohlížení nemění výběr ani
+   nezadává příkaz.
+
 ### Kdy akci skrýt a kdy vysvětlit její nedostupnost
 
-Akci, která se k vybranému objektu vůbec nevztahuje, lze skrýt. Pokud ji hráč v daném kontextu může očekávat a chybí pouze splnitelná podmínka, upřednostnit dohledatelnou akci s důvodem nedostupnosti. Vysvětlení musí být dostupné také u neaktivního ovládacího prvku; samotná existence tooltipu v kódu to nezaručuje.
+Akci, která se k vybranému objektu vůbec nevztahuje, lze skrýt. Pokud ji hráč v daném kontextu může očekávat a chybí pouze splnitelná podmínka, upřednostnit dohledatelnou akci s důvodem nedostupnosti. Také u neaktivního prvku musí hráč získat [vysvětlení ve stavovém řádku](#napoveda-ve-stavovem-radku).
 
 Toto je pravidlo pro návrh dalších změn, nikoli tvrzení, že tak nyní fungují všechny panely. Při úpravách zohlednit také stabilitu polohy tlačítek a množství zobrazených možností.
 
@@ -1408,6 +1421,11 @@ nepředstírají identitu dosud neexistujícího pracovníka.
    se zobrazí jen pro dostupný [přehled oprav](#prehled-oprav-lodi)
    nebo vyplacení pokladu. Obě akce platí pro celý přístav bez ohledu
    na vybranou loď. Poklad se vyplatí až po potvrzení nabídky.
+5. Po najetí na ostrov vlevo [stavový řádek](#napoveda-ve-stavovem-radku)
+   vysvětlí, že do nových kolonií připlouvají lodě s lidmi a zbožím.
+   U města vpravo představí domovský přístav jako místo pro obchod,
+   nákup jednotek a nábor kolonistů. Obě ilustrace slouží k orientaci.
+   Kliknutí na ně loď nevyšle.
 
 ### Ceny evropského zboží
 

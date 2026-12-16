@@ -9,6 +9,7 @@ import org.akropia.model.unit.UnitWithCargo;
 import org.akropia.gui.event.model.GameModelController;
 import org.akropia.gui.screen.game.components.StatusBarMessageEvent;
 import org.akropia.gui.screen.game.components.StatusBarMessageEvent.Source;
+import org.akropia.gui.util.InGamePage;
 import org.akropia.gui.util.JavaFxComponent;
 import org.akropia.gui.util.Repaintable;
 import org.akropia.gui.util.UpdatableLanguage;
@@ -51,6 +52,8 @@ public final class EuropePanel
     private final Label identity = new Label();
     private final Label emptyDock = new Label();
     private final Label emptyPier = new Label();
+    private final ImageView colonies;
+    private final ImageView homePort;
     private final ImageView shipIcon = new ImageView();
     private final HBox order = new HBox(12);
     private final GridPane sections = new GridPane();
@@ -151,8 +154,9 @@ public final class EuropePanel
                 shipsTravelingToNewWorld.getContent());
         voyages.setMinWidth(0);
         HBox.setHgrow(voyages, javafx.scene.layout.Priority.ALWAYS);
-        final HBox panorama = new HBox(8, coast("colonies", 196), voyages,
-                coast("harbor", 346));
+        colonies = coast("colonies", 196);
+        homePort = coast("harbor", 346);
+        final HBox panorama = new HBox(8, colonies, voyages, homePort);
         panorama.setAlignment(Pos.BOTTOM_CENTER);
 
         dockTitle.setId("europe-dock-count");
@@ -206,8 +210,14 @@ public final class EuropePanel
         // Keep room for a scrollable ship and a complete destination at 900 px.
         coast.fitWidthProperty().bind(javafx.beans.binding.Bindings.min(width,
                 mainPanel.widthProperty().multiply(width / 1024.0)));
-        coast.setMouseTransparent(true);
+        // Keep the hint steady across transparent gaps in the drawing.
+        coast.setPickOnBounds(true);
         return coast;
+    }
+
+    void bindCoastHints(final InGamePage page) {
+        page.bindStatusHint(colonies);
+        page.bindStatusHint(homePort);
     }
 
     private static StackPane withPlaceholder(final Region content,
@@ -272,6 +282,8 @@ public final class EuropePanel
 
     @Override
     public void updateLanguage(final I18n i18n) {
+        colonies.setAccessibleText(i18n.get(Europe.statusBarColonies));
+        homePort.setAccessibleText(i18n.get(Europe.statusBarHomePort));
         depart.setText(i18n.get(Europe.sailToNewWorld));
         dockTitle.setText(i18n.get(Europe.harborDock));
         pierTitle.setText(i18n.get(Europe.harborPier));

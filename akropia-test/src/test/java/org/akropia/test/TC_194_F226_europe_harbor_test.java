@@ -41,6 +41,22 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
         // Check both directions between the colonies and Home port.
         harbor.verifyVoyageHeadingSpacing();
 
+        // The island explains the destination, then restores the port context.
+        harbor.moveAboveCoast("colonies");
+        harbor.showContextMessage("Port context");
+        harbor.hoverCoast("colonies");
+        port.verifyStatusMessage(
+                "New colonies. Ships from your home port bring people and goods here.");
+        harbor.moveAboveCoast("colonies");
+        port.verifyStatusMessage("Port context");
+
+        // The other end of the voyage explains trade and recruitment.
+        harbor.hoverCoast("harbor");
+        port.verifyStatusMessage(
+                "Home port. Trade goods, buy units and recruit new colonists here.");
+        new InGameLayoutPage(getContext()).saveEvidence("home-port-hint.png");
+        harbor.verifyScrollPositions(0, 0, 0, 0);
+
         // Every sell/buy price shares the center of its goods icon.
         harbor.verifyGoodsPricesCentered();
         harbor.verifyContentAlignment();
@@ -184,6 +200,22 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
         harbor.verifyImmigrationAppearance();
         harbor.verifyLayoutAndNativeImages();
         harbor.verifyVoyageHeadingSpacing();
+
+        // Both destinations explain their purpose in the selected language.
+        harbor.hoverCoast("colonies");
+        port.verifyStatusMessage(
+                "Nové kolonie. Sem připlouvají lodě z domovského přístavu s lidmi a zbožím.");
+        new InGameLayoutPage(getContext()).saveEvidence("colonies-hint-cs.png");
+        harbor.hoverCoast("harbor");
+        port.verifyStatusMessage(
+                "Domovský přístav. Zde můžeš obchodovat, nakupovat jednotky a verbovat nové kolonisty.");
+
+        // Leaving the drawing reveals the latest message, even if it arrived
+        // while the player was reading the hint.
+        harbor.showContextMessage("Nová zpráva");
+        harbor.moveAboveCoast("harbor");
+        port.verifyStatusMessage("Nová zpráva");
+
         harbor.dragGroupToEnd("dock");
         harbor.selectShip(3142, false);
         harbor.verifySelectedCargo(3142, 0, Goods.of(GoodsType.ORE, 43));

@@ -25,6 +25,8 @@
 	<entry key="recruitUnitDialogTitle">Nábor v domovském přístavu</entry>
 	<entry key="recruitUnitDialogButton">Zaplatit cestu:</entry>
 	<entry key="statusBarEuropeDock">Domovský přístav, zde mohou být lodě nakládány a vykládány</entry>
+	<entry key="statusBarColonies">Nové kolonie. Sem připlouvají lodě z domovského přístavu s lidmi a zbožím.</entry>
+	<entry key="statusBarHomePort">Domovský přístav. Zde můžeš obchodovat, nakupovat jednotky a verbovat nové kolonisty.</entry>
 	<entry key="statusBarShipsToNewWorld">Lodě plující do nových kolonií</entry>
 	<entry key="statusBarShipsToEurope">Plavba do domovského přístavu</entry>
 	<entry key="statusBarPier">Lidé čekající na plavbu do nových kolonií</entry>

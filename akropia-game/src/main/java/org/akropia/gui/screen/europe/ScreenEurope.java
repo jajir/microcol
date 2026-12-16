@@ -32,6 +32,7 @@ public class ScreenEurope implements GameScreen, Repaintable {
         this.page = Preconditions.checkNotNull(page);
         this.europePanel = Preconditions.checkNotNull(europePanel);
         page.setStatusSource(Source.EUROPE);
+        europePanel.bindCoastHints(page);
 
         page.getContent().getStylesheets().add(STYLE_SHEET_EUROPE);
         VBox.setVgrow(europePanel.getContent(), Priority.ALWAYS);

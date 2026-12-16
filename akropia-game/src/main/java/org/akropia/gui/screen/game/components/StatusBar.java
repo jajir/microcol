@@ -19,8 +19,8 @@ public class StatusBar implements JavaFxComponent, UpdatableLanguage {
 
     private final StatusBarView statusBarView;
 
-    private Runnable refreshHint = () -> {
-    };
+    private Supplier<String> hoveredHint;
+    private Supplier<String> focusedHint;
 
     @Inject
     public StatusBar(final StatusBarView statusBarView,
@@ -39,17 +39,25 @@ public class StatusBar implements JavaFxComponent, UpdatableLanguage {
     @Override
     public void updateLanguage(I18n i18n) {
         statusBarPresenter.updateLanguage(i18n);
-        refreshHint.run();
+        refreshHint();
     }
 
-    /** Temporarily explain a heading without losing the previous context. */
-    public void bindHint(final Node heading, final Supplier<String> text) {
-        refreshHint = () -> statusBarPresenter.setHint(
-                heading.isHover() || heading.isFocused() ? text.get() : null);
-        heading.hoverProperty()
-                .addListener((value, before, after) -> refreshHint.run());
-        heading.focusedProperty()
-                .addListener((value, before, after) -> refreshHint.run());
+    /** Explain the hovered or focused element without losing page context. */
+    public void bindHint(final Node node, final Supplier<String> text) {
+        node.hoverProperty().addListener((value, before, hovered) -> {
+            hoveredHint = hovered ? text : null;
+            refreshHint();
+        });
+        node.focusedProperty().addListener((value, before, focused) -> {
+            focusedHint = focused ? text : null;
+            refreshHint();
+        });
+    }
+
+    private void refreshHint() {
+        final Supplier<String> hint = hoveredHint != null ? hoveredHint
+                : focusedHint;
+        statusBarPresenter.setHint(hint == null ? null : hint.get());
     }
 
     /**
