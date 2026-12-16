@@ -1389,29 +1389,35 @@ nepředstírají identitu dosud neexistujícího pracovníka.
 
 ### Zarovnání evropského přístavu
 
-Navazuje přistěhovalectví, příchozí lodě,
-přístav a náklad na společný levý okraj lišt. Trh rovnoměrně rozmístí ikony
-od levého k pravému okraji při zachování vystředěných cen. Vstup do Evropy,
-výběr lodi, obchod, samostatné posouvání seznamů a návrat do hry se nemění.
-Ověření zahrnuje široké i úzké okno a oba jazyky; automatické kontroly rozložení
-nejsou pozorováním nezávislého hráče.
+1. Hráč vidí počet pochodní a práh přistěhovalectví vedle názvu. Oba texty
+   sedí na úrovni spodní hrany rámečku návratu do hry. Čekající rozhodnutí
+   má vlastní zprávu pod lištou. Dostupnost akcí nadále určuje stav tahu.
+2. [Panorama](graphics.md#recky-pristav-s-chramem) drží kolonie vlevo a domov
+   vpravo. Horní řada vede domů, spodní ke koloniím. Každý směr, zakotvené
+   lodě a lidé na molu mají vlastní vodorovný posuv. Posun nemění výběr.
+   Pravé tlačítko, klávesa nabídky nebo Shift+F10 otevřou příkazy konkrétní
+   plující lodi. Escape nabídku zavře bez obratu či odhození nákladu.
+3. Hráč v přístavu vybere loď myší nebo mezerníkem. U nadpisu vidí počet
+   obsazených míst a kapacitu. Přímo pod loděmi vidí náklad a pod ním ikonu,
+   jméno a číslo vybrané lodi s povelem **Vyslat do nových kolonií**.
+   Změna výběru aktualizuje celý detail. Bez lodi se ukáže zpráva, bedny
+   i povel zmizí. Před odplutím lze změnit výběr nebo se vrátit do hry.
+   Povel i přetažení na dolní trasu zahájí stejnou plavbu. Po úspěchu
+   se loď objeví na trase, při odmítnutí hra vysvětlí překážku.
+4. Nábor a nákup jednotek jsou u lidí na molu. Sloupec přístavních služeb
+   se zobrazí jen pro dostupný [přehled oprav](#prehled-oprav-lodi)
+   nebo vyplacení pokladu. Obě akce platí pro celý přístav bez ohledu
+   na vybranou loď. Poklad se vyplatí až po potvrzení nabídky.
 
 ### Ceny evropského zboží
 
-1. Hráč při prohlížení evropského trhu přiřadí dvojici prodej/nákup k ikoně přímo nad ní podle [společného středu](graphics.md#evropsky-pristav-namorni-skicar-28-rijna-2026). Jde o uživatelem vybranou prezentaci R-0346, bez nové akce nebo potvrzení; pravidla nákupu, prodeje a bojkotu se nemění.
-2. Obsah zboží přebírá také [šířku a boční odsazení herních lišt](#sirka-obsahu-hernich-list), aby při rozšiřování okna udržel stejné okraje.
-3. Rozhodnutí není výsledkem hráčské studie.
-
-### Evropský přístav — R-0335 a
-
-1. Přijatý směr z 28. října 2026: [Námořní skicář](graphics.md#evropsky-pristav-namorni-skicar-28-rijna-2026). Hráč vybere loď v levé části mola a v jeho stěně prohlíží či plní její náklad; lidé čekají vpravo, trh s prodejní/nákupní cenou je vždy pod kresbou.
-2. Každá skupina má nadpis, aktuální počet a vlastní vodorovné posouvání. Průhledný ruční rámeček rozlišuje vybranou loď; identifikátor zůstává v popisku, přístupném názvu a detailu. Pod lodí není samostatné číslo. Posouvání nemění výběr ani náklad; prázdná skupina zůstává dosažitelným cílem příslušného přetažení.
-3. Předpoklady a odmítnutí určují dosavadní pravidla. Výběr sám nic nekupuje; množství, potvrzení, zrušení, daně, bojkot a uzavření Evropy používají existující cesty. Menší okno posouvá stránku, nikoli zmenšené jednotky. Klávesnice nadále ovládá výběr, nabídky i návrat.
-4. Náklad vybrané lodi tvoří šest plochých okrových beden přímo na kameni: obsah a množství, prázdná dostupná místa a kříž pro nedostupná. Bez lodi nadpis vyzývá k výběru. Přetahování používá původní pravidla a cíle.
-5. Příkazy plující lodi se otevírají pravým tlačítkem nebo klávesou nabídky / Shift+F10; tooltip tuto cestu vysvětluje. Otevření vybere správnou loď. Escape zavře nabídku beze změny, potvrzení či zrušení operace zůstává v původním dialogu. Velká tlačítka pod plavbami se nezobrazují.
-6. Vlastní původní implementaci, R-0336 její následné vizuální upřesnění a nabídku příkazů. Zde je zaznamenaná přijatá specifikace; nejde o novou studii ani pozorování skutečného hráče.
-
-7. Přebírá uživatelem vybranou teplou paletu 7. Přistěhovalecký údaj je přímo na nebi bez světlého pásu; aktuální pochodně, práh a případná čekající volba zůstávají čitelné v obou jazycích. Jde o vizuální úpravu existující cesty, bez nové akce či potvrzování.
+1. Šestnáct ikon vyplňuje jednu řadu mezi [okraji lišt](#sirka-obsahu-hernich-list).
+   Pod každou je vystředěná prodejní a nákupní cena. Stavový řádek při
+   najetí vysvětlí obchod nebo bojkot.
+2. Přeškrtnuté ikony a výčet bojkotovaného zboží v záhlaví trhu ukazují,
+   čeho se týká doplacení daní. Zrušení platby zachová bojkot i zlato.
+   Po zaplacení zmizí značka jen u příslušného zboží.
+3. Jde o zvolený návrh a automaticky ověřitelné chování. Neproběhlo pozorování hráčů.
 
 ### Náhled plavby a zrušení
 
@@ -1513,12 +1519,13 @@ Přejímku hráčských cest a jejich výsledky vede R-0080.
 
 ### Přehled oprav lodí
 
-Hráč najde tlačítko **Opravy lodí** v Evropě i pro opravy v koloniích.
+Má-li hráč poškozené lodě, najde v přístavních službách **Opravy lodí**
+s jejich počtem. Počítají se i opravy v koloniích.
 Přehled ukazuje vlastní lodě, jejich cíl, přepravu/opravu a počet tahů
 vlastníka do zprovoznění. Vysvětluje bezplatnost i nedostupnost pohybu,
 boje a nákladu; nezobrazuje ovládání, které by opravu obešlo. Zavřít nebo
-Escape vrátí hráče do Evropy bez změny průběhu. Prázdný seznam má výslovnou
-zprávu. Příjezd, dokončení, změna cíle a potopení se ztrátami se oznamují
+Escape vrátí hráče do Evropy bez změny průběhu. Po dokončení poslední opravy
+tlačítko zmizí. Příjezd, dokončení, změna cíle a potopení se ztrátami se oznamují
 v běžném hlášení tahu. Nejde o nové zvukové události.
 
 Čtyři scénáře TC63 i vizuální kontrola EN/CZ přehledu prošly 17. října

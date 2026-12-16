@@ -1,6 +1,7 @@
 package org.akropia.gui.dock;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 
 import org.akropia.gui.image.ImageProvider;
 import org.akropia.gui.util.JavaFxComponent;
@@ -12,7 +13,6 @@ import org.akropia.model.unit.UnitWithCargo;
 import com.google.common.base.Preconditions;
 
 import javafx.scene.layout.Region;
-import javafx.scene.control.Button;
 
 /**
  * Contains ships in port. Good from ships could be loaded/unloaded.
@@ -30,6 +30,7 @@ public abstract class AbstractPanelDock
     private final PanelDockCratesPresenter panelDockCratesPresenter;
 
     private final PanelDockView view;
+    private Consumer<Optional<UnitWithCargo>> selectionListener;
 
     private final PanelDockBehavior panelDockBehavior;
 
@@ -48,6 +49,9 @@ public abstract class AbstractPanelDock
             panelDockCratesPresenter.setCratesForShip(oShip.get());
         } else {
             panelDockCratesPresenter.closeAllCrates();
+        }
+        if (selectionListener != null) {
+            selectionListener.accept(oShip);
         }
     }
 
@@ -75,8 +79,9 @@ public abstract class AbstractPanelDock
         view.enableHarborLayout(includeWagons);
     }
 
-    public void setHarborAction(final Button action) {
-        view.setHarborAction(action);
+    public void setSelectionListener(
+            final Consumer<Optional<UnitWithCargo>> listener) {
+        selectionListener = listener;
     }
 
     public void selectShip(final UnitWithCargo ship) {

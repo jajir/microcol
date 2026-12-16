@@ -24,6 +24,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
+import javafx.scene.shape.SVGPath;
 
 /**
  * Contains image of of type of good.
@@ -39,6 +40,7 @@ public final class PanelGood implements JavaFxComponent, Repaintable {
     private final GameModelController gameModelController;
 
     private final Label labelPrice;
+    private final SVGPath strike = new SVGPath();
 
     private final QuickBuyShortcut quickBuyShortcut;
 
@@ -58,12 +60,15 @@ public final class PanelGood implements JavaFxComponent, Repaintable {
         this.eventBus = Preconditions.checkNotNull(eventBus);
         this.i18n = Preconditions.checkNotNull(i18n);
         imageView = new ImageView(imageProvider.getGoodsTypeImage(goodsType));
-        final Pane paneImage = new Pane(imageView);
+        strike.setContent("M 4 41 Q 24 22 41 4");
+        strike.setMouseTransparent(true);
+        strike.getStyleClass().add("boycott-strike");
+        final Pane paneImage = new Pane(imageView, strike);
         paneImage.setMinWidth(Region.USE_PREF_SIZE);
         paneImage.setOnDragDetected(this::onDragDetected);
         labelPrice = new Label();
         labelPrice.setId("europePrice" + goodsType.name());
-        labelPrice.setWrapText(true);
+        labelPrice.setMinWidth(Region.USE_PREF_SIZE);
         labelPrice.setAlignment(Pos.CENTER);
         labelPrice.setTextAlignment(TextAlignment.CENTER);
         mainPanel = new VBox();
@@ -80,9 +85,15 @@ public final class PanelGood implements JavaFxComponent, Repaintable {
             @SuppressWarnings("unused") final MouseEvent event) {
         final GoodsTrade goodsTrade = getGoodsTrade();
         eventBus.post(new StatusBarMessageEvent(
-                i18n.get(Europe.goodsToSell,
-                        i18n.get(GoodsTypeName.getNameForGoodsType(goodsType)),
-                        goodsTrade.getSellPrice(), goodsTrade.getBuyPrice()),
+                gameModelController.getHumanPlayer().isBoycotted(goodsType)
+                        ? i18n.get(Europe.goodsBoycotted,
+                                i18n.get(GoodsTypeName
+                                        .getNameForGoodsType(goodsType)))
+                        : i18n.get(Europe.goodsToSell,
+                                i18n.get(GoodsTypeName
+                                        .getNameForGoodsType(goodsType)),
+                                goodsTrade.getSellPrice(),
+                                goodsTrade.getBuyPrice()),
                 Source.EUROPE));
     }
 
@@ -118,10 +129,8 @@ public final class PanelGood implements JavaFxComponent, Repaintable {
         final boolean boycotted = gameModelController.getHumanPlayer()
                 .isBoycotted(goodsType);
         labelPrice.setText(
-                goodsTrade.getSellPrice() + "/" + goodsTrade.getBuyPrice()
-                        + (boycotted
-                                ? "\n" + i18n.get(Europe.goodsBoycottedMark)
-                                : ""));
+                goodsTrade.getSellPrice() + "/" + goodsTrade.getBuyPrice());
+        strike.setVisible(boycotted);
         mainPanel.getStyleClass().remove("boycotted");
         if (boycotted) {
             mainPanel.getStyleClass().add("boycotted");

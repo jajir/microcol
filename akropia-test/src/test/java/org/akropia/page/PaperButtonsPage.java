@@ -241,19 +241,27 @@ public final class PaperButtonsPage extends AbstractScreen {
         });
     }
 
-    public void verifyOriginalShipButtons() {
+    public void verifyPortShipButtons() {
         getRobot().interact(() -> {
             final java.util.List<ToggleButton> ships = getListOfNodes(
                     ".paneShip");
             assertFalse(ships.isEmpty());
             for (final ToggleButton ship : ships) {
                 assertEquals(ToggleButtonSkin.class, ship.getSkin().getClass());
-                assertEquals(new javafx.geometry.Insets(6), ship.getPadding());
+                assertEquals(new javafx.geometry.Insets(1, 5, 9, 5),
+                        ship.getPadding());
                 assertEquals(javafx.scene.control.ContentDisplay.GRAPHIC_ONLY,
                         ship.getContentDisplay());
                 assertTrue(ship.getText().isEmpty());
-                assertTrue(ship.getBackground().getFills().stream().allMatch(
-                        fill -> Color.TRANSPARENT.equals(fill.getFill())));
+                assertEquals(
+                        ship.isSelected() ? Color.web("#E4EBCB")
+                                : Color.TRANSPARENT,
+                        ship.getBackground().getFills().get(0).getFill());
+                if (ship.isSelected()) {
+                    assertTrue(
+                            ship.getBackground().getImages().get(0).getImage()
+                                    .getUrl().endsWith("europe-pointer.png"));
+                }
                 assertEquals(ship.isSelected(), ship.getBorder() != null
                         && !ship.getBorder().getImages().isEmpty());
                 if (ship.isSelected()) {

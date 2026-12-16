@@ -31,8 +31,7 @@ public class TC_47_F38_immigration_test extends AbstractAkropiaTest {
                 .openEuroperPort();
         ImmigrationPage immigration = new ImmigrationPage(getContext());
         RecruitmentPage recruit = new RecruitmentPage(getContext());
-        immigration.verifyProgress("Immigration: 99 / 100 torches", 99, 100,
-                false);
+        immigration.verifyProgress("Immigration 99 / 100", 99, 100, false);
         String before = recruit.poolSnapshot();
         europe.close().openEuroperPort();
         recruit.verifyPool(before, 500);
@@ -41,8 +40,8 @@ public class TC_47_F38_immigration_test extends AbstractAkropiaTest {
         GamePage game = europe.close();
         game.nextTurnAndCloseDialogs();
         europe = game.openEuroperPort();
-        immigration.verifyProgress("Immigration: 100 / 100 torches\n" + PENDING,
-                100, 100, true);
+        immigration.verifyProgress("Immigration 100 / 100", 100, 100, true);
+        immigration.verifyPendingNotice(PENDING);
         immigration.captureDialog("immigration-progress",
                 "immigration-pending-english.png");
         String pending = recruit.poolSnapshot();
@@ -55,8 +54,8 @@ public class TC_47_F38_immigration_test extends AbstractAkropiaTest {
         europe.close().exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         europe = game.openEuroperPort();
-        immigration.verifyProgress("Immigration: 100 / 100 torches\n" + PENDING,
-                100, 100, true);
+        immigration.verifyProgress("Immigration 100 / 100", 100, 100, true);
+        immigration.verifyPendingNotice(PENDING);
         recruit.verifyPool(pending, 500);
         // Next turn brings one saved candidate free of charge, then produces
         // one torch.
@@ -66,8 +65,7 @@ public class TC_47_F38_immigration_test extends AbstractAkropiaTest {
                 "Religious production attracted an immigrant");
         report.close();
         europe = game.openEuroperPort();
-        immigration.verifyProgress("Immigration: 1 / 125 torches", 1, 125,
-                false);
+        immigration.verifyProgress("Immigration 1 / 125", 1, 125, false);
         immigration.verifyArrival(103, 500, 1, 0, 5);
         String arrived = recruit.poolSnapshot();
         recruit.open();
@@ -79,8 +77,7 @@ public class TC_47_F38_immigration_test extends AbstractAkropiaTest {
         new FreePlayAuditPage(getContext()).continueGame().openEuroperPort();
         immigration.verifyArrival(103, 500, 1, 0, 5);
         recruit.verifyPool(arrived, 500);
-        immigration.verifyProgress("Immigration: 1 / 125 torches", 1, 125,
-                false);
+        immigration.verifyProgress("Immigration 1 / 125", 1, 125, false);
     }
 
     @Test
@@ -92,8 +89,7 @@ public class TC_47_F38_immigration_test extends AbstractAkropiaTest {
         settings.setCzechLanguage();
         settings.goBack().loadGame().openEuroperPort("Domovský přístav");
         ImmigrationPage immigration = new ImmigrationPage(getContext());
-        immigration.verifyProgress("Přistěhovalectví: 99 / 100 pochodní", 99,
-                100, false);
+        immigration.verifyProgress("Přistěhovalectví 99 / 100", 99, 100, false);
         immigration.captureDialog("immigration-progress",
                 "immigration-czech.png");
     }

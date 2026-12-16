@@ -60,8 +60,8 @@ public class PanelCrateView implements JavaFxComponent {
         if (harborCrate != null) {
             harborCrate.getStyleClass().addAll("crate", "harbor-crate-face");
             harborCrate
-                    .setFill(colony ? Color.TRANSPARENT : Color.web("#C99638"));
-            harborCrate.setStroke(colony ? Color.BLACK : Color.web("#25231F"));
+                    .setFill(colony ? Color.TRANSPARENT : Color.web("#F5D99A"));
+            harborCrate.setStroke(Color.BLACK);
             harborCrate.setStrokeWidth(2);
             harborCrate.setStrokeLineJoin(StrokeLineJoin.ROUND);
             harborCrate.setMouseTransparent(true);
@@ -163,8 +163,7 @@ public class PanelCrateView implements JavaFxComponent {
             crateImage.setImage(
                     imageProvider.getImage(ImageProvider.IMG_CRATE_OPEN));
         } else {
-            harborCrate.setContent(CRATE_OUTLINE
-                    + (colony ? "" : "M 13 3 L 12 43 M 32 2 L 33 42"));
+            harborCrate.setContent(CRATE_OUTLINE);
             mainPane.pseudoClassStateChanged(
                     PseudoClass.getPseudoClass("closed"), false);
         }

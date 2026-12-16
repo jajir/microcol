@@ -1,112 +1,163 @@
-.europe-harbor {
+.europe-page, .europe-page .screen-scroll, .europe-page .screen-scroll > .viewport,
+.europe-harbor, .europe-harbor .goods {
     -fx-background-color: #FFF9EC;
 }
-.europe-harbor .immigration-progress {
+/* Same baselines as the colony heading, level with the Back frame. */
+.europe-page .screen-toolbar .screen-title { -fx-translate-y: 15; }
+.europe-page #immigration-progress {
+    -fx-translate-y: 21;
+    -fx-graphic-text-gap: 6;
     -fx-background-color: transparent;
-    -fx-text-fill: #27271f;
-    -fx-padding: 4 0;
+    -fx-padding: 0;
+}
+.europe-page #immigration-progress, .europe-harbor #europe-cargo-count,
+.europe-harbor .voyage-detail .label {
+    -fx-text-fill: #445b36;
+}
+.europe-page .europe-harbor { -fx-min-width: 844; -fx-padding: 18 0 24 0; }
+.europe-harbor .harbor-heading {
+    -fx-font-size: 24;
+    -fx-text-fill: #25231f;
+    -fx-padding: 0;
+}
+.europe-harbor .harbor-rule {
+    -fx-min-height: 8;
+    -fx-max-height: 8;
+    -fx-background-image: url("../images/colony-rule.png");
+    -fx-background-size: 100% 8px;
+    -fx-background-repeat: no-repeat;
+}
+.europe-harbor .ships-container {
+    -fx-background-position: center;
+    -fx-background-repeat: no-repeat;
+    -fx-padding: 0 26;
+    -fx-min-height: 84;
+}
+.europe-harbor .to-europe {
+    -fx-background-image: url("../images/europe-arrival-route.png");
+    -fx-background-size: 100% 54px;
+}
+.europe-harbor .to-new-world {
+    -fx-background-image: url("../images/europe-departure-route.png");
+    -fx-background-size: 100% 56px;
+}
+.europe-harbor .voyage-caption {
+    -fx-padding: 0 10;
+    -fx-background-color: #FFF9EC;
     -fx-alignment: center-left;
 }
-.europe-harbor .harbor-heading {
-    -fx-font-size: 16;
-    -fx-text-fill: #172b2e;
-    -fx-padding: 0;
-}
-.europe-harbor .bordered-titled-border {
-    -fx-background-color: transparent;
-    -fx-border-width: 0;
-    -fx-padding: 0;
-    -fx-spacing: 4;
-}
-.europe-harbor .harbor-scroll,
-.europe-harbor .harbor-scroll > .viewport {
+.europe-harbor .voyage-heading { -fx-font-size: 18; }
+.europe-harbor .voyage-detail { -fx-spacing: 0; }
+.europe-harbor .harbor-scroll, .europe-harbor .harbor-scroll > .viewport {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
     -fx-padding: 0;
 }
-/* Keep units on the same horizon when an unneeded scrollbar disappears. */
-.europe-harbor .voyage-ships {
-    -fx-max-height: 76;
-    -fx-spacing: 16;
-    -fx-alignment: bottom-center;
-    -fx-padding: 0 2 5 2;
+.europe-harbor .harbor-scroll {
+    -fx-min-height: 84;
+    -fx-pref-height: 84;
+    -fx-max-height: 84;
 }
-.europe-harbor .ships,
-.europe-harbor .panel-port-pier {
-    -fx-max-height: 76;
+.europe-harbor .ships-container .harbor-scroll { -fx-background-color: #FFF9EC; }
+.europe-harbor .voyage-ships, .europe-harbor .ships, .europe-harbor .panel-port-pier {
     -fx-spacing: 10;
-    -fx-alignment: bottom-left;
-    -fx-padding: 0 2 5 2;
+    -fx-alignment: center-left;
+    -fx-padding: 0 2;
 }
-.europe-harbor .panel-port-pier > * {
-    -fx-min-width: 45;
-    -fx-alignment: bottom-left;
-}
+.europe-harbor .panel-port-pier > * { -fx-min-width: 45; -fx-alignment: center-left; }
+.europe-harbor .panel-port-pier { -fx-fill-height: false; }
 .europe-harbor .unit-icon {
     -fx-min-width: 45;
     -fx-pref-width: 45;
     -fx-min-height: 45;
     -fx-pref-height: 45;
 }
-.europe-harbor .panel-dock {
-    -fx-spacing: 5;
-}
+.europe-harbor .harbor-placeholder { -fx-text-fill: #696956; }
+.europe-harbor .panel-dock { -fx-spacing: 10; }
 .europe-harbor .harbor-cargo {
     -fx-background-color: transparent;
     -fx-border-width: 0;
-    -fx-padding: 6 0;
-    -fx-spacing: 3;
+    -fx-padding: 4 0;
 }
-.europe-harbor .goods {
-    -fx-padding: 8 0 10 0;
+.europe-harbor .harbor-cargo > .cargo-slots { -fx-spacing: 5; }
+.europe-harbor .harbor-cargo .cargo-amount {
     -fx-background-color: #FFF9EC;
-    -fx-border-color: #393a2d;
-    -fx-border-width: 2 0 0 0;
+    -fx-text-fill: #25231f;
+    -fx-padding: 0 1;
 }
+.europe-harbor #europe-depart { -fx-background-color: #E4EBCB; }
+.europe-harbor #europe-depart:hover, .europe-harbor #europe-depart:focused {
+    -fx-background-color: #D4DFB6;
+}
+.europe-harbor #europe-services .button {
+    -fx-alignment: center-left;
+    -fx-min-width: 188;
+}
+.europe-harbor .goods { -fx-padding: 0; }
 .europe-harbor .panelGoods {
     -fx-min-width: 45;
     -fx-pref-width: 45;
     -fx-max-width: 45;
     -fx-alignment: top-center;
 }
-.europe-harbor .panelGoods.boycotted {
-    -fx-border-color: #b00020;
-    -fx-border-width: 2;
-    -fx-background-color: rgba(176,0,32,0.25);
+.europe-harbor .panelGoods.boycotted .label, .europe-harbor #europe-boycotts {
+    -fx-text-fill: #A4261E;
+}
+.europe-harbor .boycott-strike {
+    -fx-fill: transparent;
+    -fx-stroke: #B82C23;
+    -fx-stroke-width: 3;
+    -fx-stroke-line-cap: round;
 }
 .europe-harbor .sentry-marker {
     -fx-background-color: #FFF9EC;
-    -fx-text-fill: #27271f;
+    -fx-text-fill: #25231f;
     -fx-padding: 1 3;
 }
-
-/* Unit selection has a transparent face; application actions keep paper buttons. */
-.europe-harbor .harbor-unit,
-.europe-harbor .harbor-unit:hover,
-.europe-harbor .harbor-unit:focused,
-.europe-harbor .harbor-unit:armed,
+.europe-harbor .harbor-unit, .europe-harbor .harbor-unit:hover,
+.europe-harbor .harbor-unit:focused, .europe-harbor .harbor-unit:armed,
 .europe-harbor .harbor-unit:selected {
     -fx-background-color: transparent;
     -fx-border-image-source: null;
-    -fx-padding: 6;
+    -fx-padding: 5;
     -fx-underline: false;
     -fx-translate-y: 0;
 }
 .europe-harbor .harbor-unit:selected {
+    -fx-background-color: #E4EBCB;
+    -fx-background-insets: 3;
     -fx-border-image-source: url("../images/game-toolbar-frame.png");
     -fx-border-image-width: 6;
 }
 .europe-harbor .harbor-unit:focused {
-    -fx-border-color: #253A41;
-    -fx-border-style: dashed;
+    -fx-border-color: #445b36;
+    -fx-border-style: dotted;
     -fx-border-insets: 1;
 }
-.europe-harbor .harbor-cargo .cargo-amount {
-    -fx-background-color: #C99638;
-    -fx-text-fill: #25231F;
-    -fx-padding: 0 1;
-}
 
-.europe-harbor .panel-dock .harbor-scroll {
-    -fx-min-height: 96; -fx-pref-height: 96; -fx-max-height: 96;
+.europe-harbor .panel-dock .harbor-scroll, .europe-harbor #europe-pier-scroll {
+    -fx-min-height: 96;
+    -fx-pref-height: 96;
+    -fx-max-height: 96;
+}
+.europe-harbor .ships .harbor-unit {
+    -fx-padding: 1 5 9 5;
+    -fx-border-image-insets: 0 0 8 0;
+    -fx-background-insets: 3 3 11 3;
+    -fx-background-repeat: no-repeat;
+}
+.europe-harbor .ships .harbor-unit:selected {
+    -fx-background-image: url("../images/europe-pointer.png");
+    -fx-background-position: center bottom;
+    -fx-background-size: 16px 9px;
+}
+.europe-harbor .ships .carries-treasure {
+    -fx-background-image: url("../images/status-gold.png");
+    -fx-background-position: right 4px top 4px;
+    -fx-background-size: 18px 18px;
+}
+.europe-harbor .ships .carries-treasure:selected {
+    -fx-background-image: url("../images/europe-pointer.png"), url("../images/status-gold.png");
+    -fx-background-position: center bottom, right 4px top 4px;
+    -fx-background-size: 16px 9px, 18px 18px;
 }

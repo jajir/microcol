@@ -63,14 +63,14 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
     private final HBox shipsContainer;
     private final ScrollPane scroll;
     private final ToggleGroup selection = new ToggleGroup();
-    private final VBox voyageDetail = new VBox(4);
+    private final VBox voyageDetail = new VBox();
     private int selectedShipId = -1;
 
     private final ImageProvider imageProvider;
 
     private final GameModelController gameModelController;
 
-    private final VBox titledPanel;
+    private final HBox titledPanel;
     private final Label title = new Label();
 
     private final EventBus eventBus;
@@ -111,31 +111,38 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
         shipsContainer = new HBox();
         shipsContainer.setMinWidth(Region.USE_PREF_SIZE);
         shipsContainer.getStyleClass().add("voyage-ships");
-        final BackgroundHighlighter backgroundHighlighter = new BackgroundHighlighter(
-                shipsContainer, this::isItCorrectObject);
-        shipsContainer.setOnDragEntered(backgroundHighlighter::onDragEntered);
-        shipsContainer.setOnDragExited(backgroundHighlighter::onDragExited);
-        shipsContainer.setOnDragOver(this::onDragOver);
-        shipsContainer.setOnDragDropped(this::onDragDropped);
-        shipsContainer.minHeightProperty().set(60);
-
-        title.getStyleClass().add("screen-title");
-        title.setMaxWidth(Double.MAX_VALUE);
-        title.setAlignment(Pos.CENTER);
-        titledPanel = new VBox(4, title);
-        titledPanel.getStyleClass().add("ships-container");
         scroll = new ScrollPane(shipsContainer);
         scroll.getStyleClass().add("harbor-scroll");
         scroll.setFitToHeight(true);
         scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
         scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
-        shipsContainer.minWidthProperty()
-                .bind(scroll.widthProperty().subtract(4));
-        // A selected frame plus the scrollbar, keeping ships near the title.
-        scroll.setMinHeight(96);
-        scroll.setPrefHeight(96);
-        scroll.setMaxHeight(96);
-        titledPanel.getChildren().addAll(scroll, voyageDetail);
+        scroll.managedProperty().bind(javafx.beans.binding.Bindings
+                .isNotEmpty(shipsContainer.getChildren()));
+        // Only cover as much of the route as the ships actually use.
+        scroll.setPrefViewportHeight(64);
+        scroll.setMinWidth(76);
+        scroll.setMaxWidth(Region.USE_PREF_SIZE);
+        title.getStyleClass().add("voyage-heading");
+        title.setMinWidth(Region.USE_PREF_SIZE);
+        final VBox description = new VBox(title, voyageDetail);
+        description.setAlignment(Pos.CENTER_LEFT);
+        description.getStyleClass().add("voyage-caption");
+        // Keep the full Czech destination readable even beside a crowded
+        // scroll.
+        description.setMinWidth(Region.USE_PREF_SIZE);
+        description.setMaxWidth(248);
+        voyageDetail.getStyleClass().add("voyage-detail");
+        titledPanel = new HBox(scroll, description);
+        titledPanel.setAlignment(Pos.CENTER);
+        titledPanel.getStyleClass().add("ships-container");
+        // The entire outward route accepts drops, including when there are no
+        // ships.
+        final BackgroundHighlighter backgroundHighlighter = new BackgroundHighlighter(
+                titledPanel, this::isItCorrectObject);
+        titledPanel.setOnDragEntered(backgroundHighlighter::onDragEntered);
+        titledPanel.setOnDragExited(backgroundHighlighter::onDragExited);
+        titledPanel.setOnDragOver(this::onDragOver);
+        titledPanel.setOnDragDropped(this::onDragDropped);
         titledPanel.setOnMouseEntered(this::onMouseEntered);
         titledPanel.setOnMouseExited(this::onMouseExited);
     }
@@ -231,7 +238,7 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
                     remaining.setId("voyage-remaining-" + unit.getId());
                     remaining.setWrapText(true);
                     remaining.setMinHeight(Region.USE_PREF_SIZE);
-                    remaining.setMaxWidth(200);
+                    remaining.setMaxWidth(215);
                     final MenuItem reverse = new MenuItem(
                             i18n.get(Europe.voyageReverse));
                     reverse.setGraphic(ButtonIcon.BACK.createView());
@@ -255,9 +262,11 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
                                     .getCurrentPlayer() != unit.getOwner());
                     jettison.setOnAction(event -> jettisonCargo((Ship) unit));
                     final Label identity = new Label(
-                            i18n.get(UnitTypes.getUnitName(unit.getType()))
-                                    + " #" + unit.getId());
+                            UnitTypes.label(i18n, unit) + " #" + unit.getId());
                     identity.setId("voyage-identity-" + unit.getId());
+                    identity.setMaxWidth(226);
+                    identity.setTextOverrun(
+                            javafx.scene.control.OverrunStyle.CENTER_ELLIPSIS);
                     final ImageView icon = new ImageView(
                             imageProvider.getUnitImage(unit));
                     icon.setFitWidth(45);
@@ -280,9 +289,7 @@ public final class PanelHighSeas<T extends Enum<T> & MessageKeyResource>
                     ship.setOnAction(event -> {
                         ship.setSelected(true);
                         selectedShipId = unit.getId();
-                        final HBox detail = new HBox(12, identity, remaining);
-                        detail.setAlignment(Pos.CENTER);
-                        voyageDetail.getChildren().setAll(detail);
+                        voyageDetail.getChildren().setAll(identity, remaining);
                     });
                     final UnitContextMenu orders = new UnitContextMenu();
                     orders.setUnit(unitLabels, unit);

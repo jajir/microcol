@@ -931,36 +931,57 @@
       ]
     },
     "harbor": {
-      "family": "Europe harbour and voyage routes, R-0380/R-0390",
+      "family": "Home port, colonies and voyage routes",
       "outputs": [
+        {
+          "output": "europe-pointer.png",
+          "source": "europe-pointer.svg",
+          "render": "size",
+          "size": [32, 18],
+          "transparent": true,
+          "consumer": "Home port selected ship",
+          "display": "2x export, 16 x 9 logical pixels",
+          "stroke": "2 logical px"
+        },
         {
           "output": "europe-harbor.png",
           "source": "europe-harbor.svg",
           "render": "size",
-          "size": [1586, 992],
-          "consumer": "EuropeBackground",
-          "display": "native, centred in the content area",
-          "stroke": "about 3 px at native size"
+          "size": [692, 328],
+          "transparent": true,
+          "consumer": "Home port panorama",
+          "display": "2x export, 346 x 164 logical pixels at reference width",
+          "stroke": "2 logical px"
+        },
+        {
+          "output": "europe-colonies.png",
+          "source": "europe-colonies.svg",
+          "render": "size",
+          "size": [392, 272],
+          "transparent": true,
+          "consumer": "Home port panorama",
+          "display": "2x export, 196 x 136 logical pixels at reference width",
+          "stroke": "2 logical px"
         },
         {
           "output": "europe-arrival-route.png",
           "source": "europe-arrival-route.svg",
           "render": "size",
-          "size": [800, 440],
+          "size": [1100, 108],
           "transparent": true,
-          "consumer": "EuropePanel arrival ImageView",
-          "display": "2x export fitted to the content area",
-          "stroke": "dashed route line, half of the PNG width at 1x"
+          "consumer": "Home port panorama",
+          "display": "2x export, 550 x 54 logical pixels at reference width",
+          "stroke": "2 logical px"
         },
         {
           "output": "europe-departure-route.png",
           "source": "europe-departure-route.svg",
           "render": "size",
-          "size": [2000, 600],
+          "size": [1100, 112],
           "transparent": true,
-          "consumer": "EuropePanel departure ImageView",
-          "display": "2x export fitted to the content area",
-          "stroke": "dashed route line, half of the PNG width at 1x"
+          "consumer": "Home port panorama",
+          "display": "2x export, 550 x 56 logical pixels at reference width",
+          "stroke": "2 logical px"
         }
       ]
     },

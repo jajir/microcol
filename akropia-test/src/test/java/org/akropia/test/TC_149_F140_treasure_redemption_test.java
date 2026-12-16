@@ -43,6 +43,13 @@ class TC_149_F140_treasure_redemption_test extends AbstractAkropiaTest {
         // Europe shows exact proceeds; closing leaves the train and treasury
         // intact.
         GamePage.of(getContext()).openEuroperPort();
+        final org.akropia.page.EuropeHarborPage harbor = new org.akropia.page.EuropeHarborPage(
+                getContext());
+        harbor.verifyServices(0, true);
+        // The narrow dock still shows the whole command beside the galleon.
+        harbor.verifyDepartureDesign();
+        new org.akropia.page.InGameLayoutPage(getContext())
+                .saveEvidence("home-port-treasure.png");
         treasure.open();
         // The modal content uses the shared paper surface.
         final DialogSurfacesPage surfaces = new DialogSurfacesPage(
@@ -60,6 +67,7 @@ class TC_149_F140_treasure_redemption_test extends AbstractAkropiaTest {
         treasure.verifyTrainPresent(false);
         treasure.verifySixHoldsFree();
         treasure.close();
+        harbor.verifyServices(0, false);
         EuropePortScreen.of(getContext()).close();
         GamePage.of(getContext()).exitToMenu();
         new FreePlayAuditPage(getContext()).continueGame();

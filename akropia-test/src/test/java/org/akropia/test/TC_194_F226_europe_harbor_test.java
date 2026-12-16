@@ -27,7 +27,7 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
     @Test
     @Tag("local")
     void TC_01_independent_scrolls_and_last_ship_trade() throws Exception {
-        // R-0390: retain all four lists over the Greek sanctuary artwork.
+        // All four independent rows remain reachable in a crowded port.
         final EuropePortScreen port = WelcomePage.of(getContext()).loadGame()
                 .openEuroperPort();
         final EuropeHarborPage harbor = new EuropeHarborPage(getContext());
@@ -38,7 +38,7 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
         harbor.verifyLayoutAndNativeImages();
         harbor.verifyScrollPositions(0, 0, 0, 0);
 
-        // Both voyage headings sit below the horizon, close to their ships.
+        // Check both directions between the colonies and Home port.
         harbor.verifyVoyageHeadingSpacing();
 
         // Every sell/buy price shares the center of its goods icon.
@@ -90,6 +90,7 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
 
         // Resizing keeps cargo, all prices and the original image size usable.
         harbor.resize(1000, 760);
+        harbor.verifyImmigrationAppearance();
         harbor.showGoods();
         harbor.verifyHorizontalScrollbars(true);
         harbor.verifyPageVerticalScrollbar();
@@ -144,11 +145,12 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
     @Test
     @Tag("local")
     void TC_04_depart_loaded_ship_with_shared_button() throws Exception {
-        // The departure action shares the toolbar's appearance and title font.
+        // Check the selected ship and the order below its cargo.
         WelcomePage.of(getContext()).loadGame().openEuroperPort();
         final EuropeHarborPage harbor = new EuropeHarborPage(getContext());
         harbor.resize(1280, 900);
         harbor.verifyDepartureDesign();
+        harbor.verifyLayoutAndNativeImages();
 
         // Select the last loaded ship and depart using the keyboard.
         harbor.dragGroupToEnd("dock");
@@ -195,6 +197,7 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
 
         // Czech voyage headings keep the same compact spacing when narrow.
         harbor.resize(1000, 760);
+        harbor.verifyImmigrationAppearance();
         harbor.verifyVoyageHeadingSpacing();
         new InGameLayoutPage(getContext())
                 .saveEvidence("r0390-harbor-czech-narrow.png");

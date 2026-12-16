@@ -48,6 +48,7 @@ public class TC_06_F06_buy_and_sell_goods_test extends AbstractAkropiaTest {
                 getContext());
         harbor.resize(1280, 900);
         harbor.verifyGroups(0);
+        harbor.verifyEmptyDock();
         harbor.verifyHorizontalScrollbars(false);
         harbor.verifyVoyageHeadingSpacing();
         harbor.verifyImmigrationAppearance();
@@ -142,6 +143,10 @@ public class TC_06_F06_buy_and_sell_goods_test extends AbstractAkropiaTest {
         europePort = europePort.openBuyUnitScreen().buyUnitByName("Galleon");
         europePort.verifyGoodsInShip(0, Goods.of(GoodsType.GRAIN, 0));
 
+        // Check the default viewport after the first ship adds cargo and an
+        // order.
+        new InGameLayoutPage(getContext())
+                .saveEvidence("home-port-before-purchase.png");
         // Open the purchase choice; the offer is the full 100 units.
         ScreenMarketBuy screenMarketBuy = europePort
                 .buyGoodsAndMoveItToCargoSlotWithPressedControl(0, 0);

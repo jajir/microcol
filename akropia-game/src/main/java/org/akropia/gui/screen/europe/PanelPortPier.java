@@ -123,6 +123,10 @@ public final class PanelPortPier
                                 ordinationDialog, unitLabels)));
     }
 
+    boolean isEmpty() {
+        return panelUnits.getChildren().isEmpty();
+    }
+
     @Override
     public void updateLanguage(final I18n i18n) {
         // panelUnits.setTitle(i18n.get(Europe.europePier));

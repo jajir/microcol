@@ -2,6 +2,7 @@ package org.akropia.page;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
@@ -446,11 +447,25 @@ public final class TaxDemandPage extends AbstractScreen {
         assertTrue(dutch().isBoycotted(skipped));
     }
 
+    public void verifyMarketBoycotts(final String expected) {
+        final var message = getLabeledById("europe-boycotts");
+        assertTrue(message.isVisible());
+        assertEquals(expected, message.getText());
+        assertSame(message.getParent(),
+                getButtonById("backTaxButtonId").getParent());
+    }
+
     public void verifyBoycottMarked(final GoodsType type,
             final boolean marked) {
         assertEquals(marked, getNodeFinder().lookup("#europeGood" + type.name())
                 .query().getStyleClass().contains("boycotted"));
         assertEquals(marked, dutch().isBoycotted(type));
+        final var strike = getNodeFinder()
+                .lookup("#europeGood" + type.name() + " .boycott-strike")
+                .query();
+        assertEquals(marked, strike.isVisible());
+        assertFalse(getLabeledById("europePrice" + type.name()).getText()
+                .contains("\n"));
     }
 
     public void verifyColonyLiberty(final long expected) {

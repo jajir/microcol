@@ -115,7 +115,8 @@ public class TC_83_F74_wooden_buttons_test extends AbstractAkropiaTest {
         congress.verifyReturnedToGame();
         final org.akropia.page.EuropePortScreen europe = game.openEuroperPort();
         europe.verifyGold(10000);
-        page.verifyOriginalShipButtons();
+        // The selected vessel points to the cargo below its frame.
+        page.verifyPortShipButtons();
         europe.close();
     }
 

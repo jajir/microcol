@@ -92,12 +92,13 @@ public final class InGameLayoutPage extends AbstractScreen {
     public void verifyEuropeActionLabels(final String... expectedLabels) {
         getRobot().interact(() -> {
             final String[] ids = { "recruitButtonId", "buyButtonId",
-                    "shipRepairsButton", "treasureOpen", "closeButtonId" };
+                    "closeButtonId" };
             assertEquals(ids.length, expectedLabels.length);
-            final Node toolbar = page().lookup(".screen-toolbar");
-            final Bounds bounds = toolbar
-                    .localToScene(toolbar.getLayoutBounds());
             for (int i = 0; i < ids.length; i++) {
+                final Node section = page()
+                        .lookup(i == 2 ? ".screen-toolbar" : "#europe-quay");
+                final Bounds bounds = section
+                        .localToScene(section.getLayoutBounds());
                 final Button button = getButtonById(ids[i]);
                 assertEquals(expectedLabels[i], button.getText(), ids[i]);
                 assertEquals(ContentDisplay.LEFT, button.getContentDisplay(),

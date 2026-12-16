@@ -43,7 +43,7 @@ public class TC_44_F35_voyage_reversal_test extends AbstractAkropiaTest {
         // Cancel and Escape leave the route and cargo untouched.
         voyage.openReverse();
         voyage.verifyConfirmation("Reverse course",
-                "Send this ship to new coast? Turns remaining: 1.");
+                "Send this ship to the new colonies? Turns remaining: 1.");
         voyage.cancelReverse();
         voyage.verifyTransit(true, 1, 3, "Turns remaining: 3");
         voyage.openReverse();
@@ -139,7 +139,7 @@ public class TC_44_F35_voyage_reversal_test extends AbstractAkropiaTest {
         voyage.verifyReverseAction("Obrátit směr");
         voyage.openReverse();
         voyage.verifyConfirmation("Obrátit směr",
-                "Poslat tuto loď do: Nové pobřeží? Zbývající tahy: 1.");
+                "Poslat tuto loď do: Nové kolonie? Zbývající tahy: 1.");
         voyage.captureDialog("voyageReverseConfirm",
                 "voyage-reversal-czech.png");
         voyage.escapeReverse();

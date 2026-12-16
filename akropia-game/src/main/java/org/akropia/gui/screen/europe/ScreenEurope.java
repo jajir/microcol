@@ -11,6 +11,8 @@ import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
 import javafx.scene.layout.Region;
+import javafx.scene.layout.HBox;
+import javafx.geometry.Pos;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
@@ -31,11 +33,16 @@ public class ScreenEurope implements GameScreen, Repaintable {
         this.europePanel = Preconditions.checkNotNull(europePanel);
         page.setStatusSource(Source.EUROPE);
 
-        europePanel.getContent().getStylesheets().add(STYLE_SHEET_EUROPE);
+        page.getContent().getStylesheets().add(STYLE_SHEET_EUROPE);
         VBox.setVgrow(europePanel.getContent(), Priority.ALWAYS);
         page.getContent().getStyleClass().addAll("illustrated-page",
                 "europe-page");
-        page.setToolbar(buttons.getContent());
+        final HBox actions = new HBox(europePanel.getImmigration(),
+                buttons.getContent());
+        actions.setAlignment(Pos.CENTER_LEFT);
+        buttons.getContent().setMinSize(0, 0);
+        HBox.setHgrow(buttons.getContent(), Priority.ALWAYS);
+        page.setToolbar(actions);
         page.setContent(europePanel.getContent());
     }
 

@@ -1,7 +1,6 @@
 package org.akropia.page;
 
 import static org.junit.jupiter.api.Assertions.*;
-import java.util.ArrayList;
 import java.util.List;
 import org.akropia.gui.image.ImageProvider;
 import org.akropia.gui.screen.europe.Europe;
@@ -12,7 +11,6 @@ import org.akropia.model.unit.UnitWithCargo;
 import org.testfx.util.WaitForAsyncUtils;
 import javafx.geometry.Bounds;
 import javafx.geometry.Orientation;
-import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.Button;
@@ -233,16 +231,20 @@ public final class EuropeHarborPage extends AbstractScreen {
             assertEquals(32, icon.getFitWidth());
             assertEquals(32, icon.getFitHeight());
             assertFalse(button.isDisabled());
-            final Label pageTitle = getNodeFinder()
-                    .lookup(".screen-toolbar .screen-title")
-                    .queryAs(Label.class);
+            assertEquals(1, icon.getScaleX(), 0.01,
+                    "Departure points left toward the colonies");
             final I18n i18n = getContext().getClassFromGuice(I18n.class);
             assertEquals(i18n.get(Europe.sailToNewWorld), button.getText());
+            assertEquals(button.getText(),
+                    ((Text) button.lookup(".text")).getText());
+            assertTrue(bounds(node("#europe-dock")).contains(bounds(button)));
+            assertTrue(bounds(node("#europe-cargo-title"))
+                    .getMaxX() < bounds(button).getMinX());
             for (final String name : List.of("europe", "new-world")) {
                 final Label heading = getNodeFinder()
-                        .lookup(".to-" + name + " .screen-title")
+                        .lookup(".to-" + name + " .voyage-heading")
                         .queryAs(Label.class);
-                assertEquals(pageTitle.getFont(), heading.getFont());
+                assertEquals(18, heading.getFont().getSize(), 0.1);
                 assertEquals(
                         i18n.get(name.equals("europe")
                                 ? Europe.shipsTravelingToEurope
@@ -300,8 +302,24 @@ public final class EuropeHarborPage extends AbstractScreen {
         final ToggleButton selected = getNodeFinder()
                 .lookup("#europe-dock-ship-" + id).queryAs(ToggleButton.class);
         assertTrue(selected.isSelected());
-        assertTrue(getLabeledById("europe-cargo-title").getText()
-                .endsWith("#" + id));
+        final UnitWithCargo ship = (UnitWithCargo) getModel().getUnitById(id);
+        final Label identity = getNodeFinder().lookup("#europe-cargo-title")
+                .queryAs(Label.class);
+        final I18n i18n = getContext().getClassFromGuice(I18n.class);
+        assertEquals(org.akropia.gui.UnitTypes.label(i18n, ship) + " #" + id,
+                identity.getText());
+        assertSame(
+                getContext().getClassFromGuice(ImageProvider.class)
+                        .getUnitImage(ship),
+                ((ImageView) identity.getGraphic()).getImage());
+        assertTrue(getButtonById("europe-depart").isVisible());
+        assertFalse(getButtonById("europe-depart").isDisabled());
+        final var slots = ship.getCargo().getSlots();
+        assertEquals(
+                i18n.get(Europe.harborCargo,
+                        slots.stream().filter(hold -> !hold.isEmpty()).count(),
+                        slots.size()),
+                getLabeledById("europe-cargo-count").getText());
         new ShipWrapper((UnitWithCargo) getModel().getUnitById(id))
                 .verifyCargoGoods(slot, expected);
         final javafx.scene.layout.StackPane crate = PageComponentPanelDock
@@ -323,40 +341,107 @@ public final class EuropeHarborPage extends AbstractScreen {
                         .equals(Integer.toString(expected.getAmount()))));
     }
 
+    private Bounds bounds(final Node node) {
+        return node.localToScene(node.getLayoutBounds());
+    }
+
+    private Node node(final String selector) {
+        return getNodeFinder().lookup(selector).query();
+    }
+
+    public void verifyServices(final int damaged, final boolean canRedeem) {
+        getRobot().interact(() -> {
+            final Node section = node("#europe-services");
+            assertEquals(damaged > 0 || canRedeem, section.isManaged());
+            assertEquals(section.isManaged(), section.isVisible());
+            final Button repair = (Button) node("#shipRepairsButton");
+            final Button treasure = (Button) node("#treasureOpen");
+            assertEquals(damaged > 0, repair.isVisible());
+            assertEquals(canRedeem, treasure.isVisible());
+            if (damaged > 0) {
+                final I18n i18n = getContext().getClassFromGuice(I18n.class);
+                assertEquals(
+                        i18n.get(Europe.repairsOpen) + " (" + damaged + ")",
+                        repair.getText());
+            }
+            if (canRedeem) {
+                final I18n i18n = getContext().getClassFromGuice(I18n.class);
+                assertEquals(i18n.get(org.akropia.gui.dialog.TreasureText.open),
+                        treasure.getText());
+            }
+            for (final Button action : List.of(repair, treasure)) {
+                assertEquals(action.isVisible(), action.isManaged());
+                if (action.isVisible()) {
+                    assertTrue(bounds(section).contains(bounds(action)));
+                    assertTrue(bounds(section)
+                            .getMinX() > bounds(node("#europe-quay"))
+                                    .getMaxX());
+                    assertEquals(action.getText(),
+                            ((Text) action.lookup(".text")).getText());
+                    assertEquals(ContentDisplay.LEFT,
+                            action.getContentDisplay());
+                    assertNotNull(action.getGraphic());
+                }
+            }
+        });
+    }
+
+    public void verifyEmptyDock() {
+        assertFalse(node("#europe-order").isVisible());
+        assertFalse(node("#europe-order").isManaged());
+        assertTrue(getButtonById("europe-depart").isDisabled());
+        assertFalse(node(".harbor-cargo").isVisible());
+        assertFalse(node("#europe-cargo-count").isVisible());
+        assertTrue(node("#europe-dock .harbor-placeholder").isVisible());
+        assertTrue(node("#europe-quay .harbor-placeholder").isVisible());
+    }
+
     public void verifyImmigrationAppearance() {
         getRobot().interact(() -> {
-            final Label progress = getNodeFinder()
-                    .lookup("#immigration-progress").queryAs(Label.class);
+            final Label progress = (Label) node("#immigration-progress");
             assertTrue(progress.isVisible());
             assertFalse(progress.getText().isBlank());
-            assertEquals(Color.web("#27271f"), progress.getTextFill());
+            assertNotNull(progress.getGraphic());
+            assertEquals(Color.web("#445b36"), progress.getTextFill());
             assertTrue(progress.getBackground().getFills().stream().allMatch(
                     fill -> Color.TRANSPARENT.equals(fill.getFill())));
-            final ScrollPane page = getNodeFinder().lookup(".screen-scroll")
-                    .queryAs(ScrollPane.class);
-            final Node viewport = page.lookup(".viewport");
-            assertTrue(viewport.localToScene(viewport.getBoundsInLocal())
-                    .contains(progress
-                            .localToScene(progress.getBoundsInLocal())));
+            final Label title = (Label) node(".screen-toolbar .screen-title");
+            final Bounds back = bounds(node("#closeButtonId"));
+            assertTrue(bounds(title).getMaxX() < bounds(progress).getMinX());
+            assertTrue(bounds(progress).getMaxX() < back.getMinX());
+            for (final Label label : List.of(title, progress)) {
+                assertEquals(back.getMaxY() - 2,
+                        label.localToScene(0, label.getBaselineOffset()).getY(),
+                        1.5, label.getText());
+                assertEquals(label.getText(),
+                        ((Text) label.lookup(".text")).getText());
+                assertTrue(bounds(node(".screen-toolbar"))
+                        .contains(bounds(label)));
+            }
         });
     }
 
     public void verifyLayoutAndNativeImages() {
         getRobot().interact(() -> {
-            final Region scene = getNodeFinder().lookup("#europe-harbor-scene")
-                    .queryAs(Region.class);
-            final Bounds incoming = group("incoming")
-                    .localToScene(group("incoming").getBoundsInLocal());
-            final Bounds outgoing = group("outgoing")
-                    .localToScene(group("outgoing").getBoundsInLocal());
-            assertTrue(incoming.getMaxX() < outgoing.getMinX());
-            assertEquals(incoming.getMinY(), outgoing.getMinY(), 1);
+            final Bounds ships = bounds(group("dock"));
+            final Bounds pier = bounds(group("pier"));
+            assertTrue(ships.getMaxX() < pier.getMinX());
+            assertEquals(ships.getMinY(), pier.getMinY(), 1);
             final Region cargo = getNodeFinder().lookup(".harbor-cargo")
                     .queryAs(Region.class);
-            final Bounds cargoBounds = scene
-                    .sceneToLocal(cargo.localToScene(cargo.getBoundsInLocal()));
-            assertTrue(cargoBounds.getMinY() >= scene.getHeight() - 112);
-            assertTrue(cargoBounds.getMaxY() <= scene.getHeight());
+            final Bounds cargoBounds = bounds(cargo);
+            final Bounds command = bounds(node("#europe-depart"));
+            final Bounds identity = bounds(node("#europe-cargo-title"));
+            assertTrue(ships.getMaxY() <= cargoBounds.getMinY());
+            assertTrue(cargoBounds.getMaxY() < command.getMinY());
+            assertTrue(cargoBounds.getMaxY() < identity.getMinY());
+            assertEquals(identity.getCenterY(), command.getCenterY(), 1);
+            assertTrue(identity.getMaxX() < command.getMinX());
+            assertTrue(command.getMaxX() <= ships.getMaxX() + 1);
+            assertTrue(command.getMaxY() < bounds(node("#europeMarketFrame"))
+                    .getMinY());
+            assertTrue(pier.getMaxY() < bounds(node("#recruitButtonId"))
+                    .getMinY());
             assertTrue(cargo.getBackground().getFills().stream().allMatch(
                     fill -> Color.TRANSPARENT.equals(fill.getFill())));
             assertTrue(
@@ -372,9 +457,10 @@ public final class EuropeHarborPage extends AbstractScreen {
                     assertEquals(ContentDisplay.GRAPHIC_ONLY,
                             ship.getContentDisplay());
                     assertTrue(ship.getText().isEmpty());
-                    assertTrue(ship.getBackground().getFills().stream()
-                            .allMatch(fill -> Color.TRANSPARENT
-                                    .equals(fill.getFill())));
+                    assertEquals(
+                            ship.isSelected() ? Color.web("#E4EBCB")
+                                    : Color.TRANSPARENT,
+                            ship.getBackground().getFills().get(0).getFill());
                     assertEquals(ship.isSelected(), ship.getBorder() != null
                             && !ship.getBorder().getImages().isEmpty());
                     assertNotNull(ship.getAccessibleText());
@@ -422,71 +508,45 @@ public final class EuropeHarborPage extends AbstractScreen {
                         .get(0).lookup("ImageView");
                 assertEquals(45, icon.getBoundsInLocal().getWidth());
                 assertEquals(45, icon.getBoundsInLocal().getHeight());
-                final Bounds feet = scene.sceneToLocal(
-                        icon.localToScene(icon.getBoundsInLocal()));
-                assertTrue(feet.getMaxY() >= scene.getHeight() - 138,
-                        "People stand on the quay: " + feet + " scene: "
-                                + scene.getHeight());
-                assertTrue(feet.getMaxY() <= scene.getHeight() - 114);
+                assertTrue(bounds(icon).getMinY() >= pier.getMinY());
+                assertTrue(bounds(icon).getMaxY() <= pier.getMaxY());
             }
             assertEquals(16, getListOfNodes(".panelGoods").size());
         });
     }
 
     /**
-     * Both voyage headings sit below the painted horizon, centered above their
-     * own list, with a small visible gap above the ship frames.
+     * Both directions run between the colonies on the left and home on the
+     * right.
      */
     public void verifyVoyageHeadingSpacing() {
         getRobot().interact(() -> {
-            final Region scene = getNodeFinder().lookup("#europe-harbor-scene")
-                    .queryAs(Region.class);
-            // The horizon is painted a quarter down the sea above the quay.
-            final double horizon = (scene.getHeight() - 112) * 0.25;
-            final List<Double> tops = new ArrayList<>();
+            final Bounds colonies = bounds(node("#europe-colonies"));
+            final Bounds home = bounds(node("#europe-harbor"));
+            final Bounds incoming = bounds(node(".to-europe"));
+            final Bounds outgoing = bounds(node(".to-new-world"));
+            assertTrue(incoming.getMaxY() < outgoing.getMinY());
+            assertEquals(incoming.getMinX(), outgoing.getMinX(), 1);
+            assertEquals(incoming.getMaxX(), outgoing.getMaxX(), 1);
+            assertTrue(colonies.getMaxX() < incoming.getMinX());
+            assertTrue(incoming.getMaxX() < home.getMinX());
+            assertTrue(outgoing.getMaxY() < bounds(node("#europe-dock-count"))
+                    .getMinY());
             for (final String name : List.of("europe", "new-world")) {
-                final Label heading = getNodeFinder()
-                        .lookup(".to-" + name + " .screen-title")
-                        .queryAs(Label.class);
-                final Text text = (Text) heading.lookup(".text");
+                final Label heading = (Label) node(
+                        ".to-" + name + " .voyage-heading");
+                final Bounds route = bounds(node(".to-" + name));
+                assertTrue(route.contains(bounds(heading)));
+                assertEquals(heading.getText(),
+                        ((Text) heading.lookup(".text")).getText(), name);
                 final ScrollPane scroll = group(
                         name.equals("europe") ? "incoming" : "outgoing");
-                final Bounds title = scene.sceneToLocal(
-                        heading.localToScene(heading.getLayoutBounds()));
-                final Bounds row = scene.sceneToLocal(
-                        scroll.localToScene(scroll.getLayoutBounds()));
-                assertEquals(heading.getText(), text.getText(),
-                        name + " heading is not truncated");
-                assertEquals(Pos.CENTER, heading.getAlignment());
-                assertEquals(row.getCenterX(),
-                        scene.sceneToLocal(
-                                text.localToScene(text.getBoundsInLocal()))
-                                .getCenterX(),
-                        1, name + " heading is centered above its list");
-                assertTrue(title.getMinY() >= horizon + 4,
-                        name + " heading is below the horizon: " + title
-                                + " horizon: " + horizon);
-                final double listGap = row.getMinY() - title.getMaxY();
-                assertTrue(listGap >= 2 && listGap <= 12,
-                        name + " list gap: " + listGap);
-                for (final Node node : ((Pane) scroll.getContent())
-                        .getChildren()) {
-                    final ToggleButton ship = (ToggleButton) node;
-                    final double gap = scene
-                            .sceneToLocal(
-                                    ship.localToScene(ship.getLayoutBounds()))
-                            .getMinY() - title.getMaxY();
-                    assertTrue(gap >= 2, ship.getId()
-                            + " frame keeps a visible gap: " + gap);
-                    if (ship.isSelected()) {
-                        assertTrue(gap <= 12, ship.getId()
-                                + " selected frame stays compact: " + gap);
-                    }
+                if (!((Pane) scroll.getContent()).getChildren().isEmpty()) {
+                    assertTrue(bounds(scroll).getMaxX() < bounds(heading)
+                            .getMinX());
+                    assertTrue(bounds(scroll).getMinX() > route.getMinX());
                 }
-                tops.add(title.getMinY());
             }
-            assertEquals(tops.get(0), tops.get(1), 1,
-                    "Both voyage groups share one placement");
         });
     }
 
@@ -519,9 +579,9 @@ public final class EuropeHarborPage extends AbstractScreen {
             final Node content = frame.lookup(".game-bar-content");
             final Bounds edges = content
                     .localToScene(content.getLayoutBounds());
-            for (final String selector : List.of("#immigration-progress",
-                    ".to-europe .screen-title", "#europe-dock-count",
-                    "#europe-cargo-title")) {
+            for (final String selector : List.of("#europe-dock-count",
+                    "#europe-cargo-title",
+                    "#europeMarketFrame .harbor-heading")) {
                 final Label label = getNodeFinder().lookup(selector)
                         .queryAs(Label.class);
                 final Bounds bounds = label
@@ -536,9 +596,11 @@ public final class EuropeHarborPage extends AbstractScreen {
                     "Cargo starts at the common left edge");
             final List<Node> goods = getListOfNodes(".panelGoods");
             assertEquals(16, goods.size());
+            final double rowTop = bounds(goods.get(0)).getMinY();
             double previousRight = 0;
             double expectedGap = 0;
             for (int index = 0; index < goods.size(); index++) {
+                assertEquals(rowTop, bounds(goods.get(index)).getMinY(), 1);
                 final ImageView icon = (ImageView) goods.get(index)
                         .lookup("ImageView");
                 final Bounds bounds = icon.localToScene(icon.getLayoutBounds());
@@ -558,14 +620,10 @@ public final class EuropeHarborPage extends AbstractScreen {
             }
             assertEquals(edges.getMaxX(), previousRight, 1,
                     "Last goods icon ends at the right edge");
-            for (final String selector : List.of(".to-new-world .screen-title",
-                    "#europe-pier-count")) {
-                final Node heading = getNodeFinder().lookup(selector).query();
-                assertEquals(edges.getCenterX() + 16,
-                        heading.localToScene(heading.getLayoutBounds())
-                                .getMinX(),
-                        1, "Right headings keep the second column");
-            }
+            final Bounds pier = bounds(node("#europe-pier-count"));
+            assertTrue(pier.getMinX() > bounds(node("#europe-dock")).getMaxX());
+            assertEquals(bounds(node("#europe-dock-count")).getMinY(),
+                    pier.getMinY(), 1);
         });
     }
 

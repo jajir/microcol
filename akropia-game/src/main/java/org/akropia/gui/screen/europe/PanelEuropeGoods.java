@@ -16,7 +16,6 @@ import org.akropia.gui.util.ClipboardEval;
 import org.akropia.gui.util.From;
 import org.akropia.gui.util.JavaFxComponent;
 import org.akropia.gui.util.Repaintable;
-import org.akropia.gui.util.TitledPanel;
 import org.akropia.gui.util.UpdatableLanguage;
 import org.akropia.i18n.I18n;
 import org.akropia.model.CargoSlot;
@@ -51,7 +50,8 @@ public final class PanelEuropeGoods
 
     private final Label tradeRestriction = new Label();
 
-    private final TitledPanel titledPanel;
+    private final Label title = new Label();
+    private final Label boycotts = new Label();
 
     private final StackPane frame = new StackPane();
 
@@ -70,7 +70,7 @@ public final class PanelEuropeGoods
             final GameModelController gameModelController,
             final ImageProvider imageProvider,
             final QuickBuyShortcut quickBuyShortcut, final EventBus eventBus,
-            final I18n i18n) {
+            final EuropeButtonsPanel actions, final I18n i18n) {
         this.gameModelController = Preconditions
                 .checkNotNull(gameModelController);
         this.europeDialogCallback = Preconditions
@@ -99,19 +99,30 @@ public final class PanelEuropeGoods
         mainPanel.setOnDragOver(this::onDragOver);
         mainPanel.setOnDragDropped(this::onDragDropped);
 
-        titledPanel = new TitledPanel();
-        final VBox content = new VBox(mainPanel, tradeRestriction);
-        HBox.setHgrow(content, javafx.scene.layout.Priority.ALWAYS);
-        titledPanel.getContentPane().getChildren().add(content);
-        titledPanel.getStyleClass().add("game-bar-content");
+        boycotts.setId("europe-boycotts");
+        boycotts.setWrapText(true);
+        boycotts.setMinHeight(Region.USE_PREF_SIZE);
+        boycotts.visibleProperty().bind(boycotts.textProperty().isNotEmpty());
+        boycotts.managedProperty().bind(boycotts.visibleProperty());
+        actions.getButtonBackTax().setMinWidth(Region.USE_PREF_SIZE);
+        final HarborHeading heading = new HarborHeading(title, boycotts,
+                actions.getButtonBackTax());
+        final VBox content = new VBox(12, heading, mainPanel, tradeRestriction);
+        content.getStyleClass().add("game-bar-content");
         frame.setId("europeMarketFrame");
         frame.getStyleClass().add("goods");
-        frame.getChildren().add(titledPanel);
+        frame.getChildren().add(content);
     }
 
     @Override
     public void repaint() {
         panelGoods.forEach(PanelGood::repaint);
+        final String banned = GoodsType.BUYABLE_GOOD_TYPES.stream()
+                .filter(gameModelController.getHumanPlayer()::isBoycotted)
+                .map(type -> i18n.get(GoodsTypeName.getNameForGoodsType(type)))
+                .collect(java.util.stream.Collectors.joining(", "));
+        boycotts.setText(banned.isEmpty() ? ""
+                : i18n.get(Europe.goodsBoycottedMark, banned));
         final boolean available = gameModelController.getHumanPlayer()
                 .canTradeInEurope();
         mainPanel.setDisable(!available);
@@ -121,7 +132,7 @@ public final class PanelEuropeGoods
 
     @Override
     public void updateLanguage(final I18n i18n) {
-        titledPanel.setTitle(i18n.get(Europe.goodsPanelTitle));
+        title.setText(i18n.get(Europe.goodsPanelTitle));
         tradeRestriction.setText(i18n.get(Europe.equipmentTRADE_RESTRICTED));
     }
 

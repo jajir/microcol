@@ -44,7 +44,7 @@ public final class ShipRepairPage extends AbstractScreen {
         new AtlanticAuditPage(getContext()).verifyCargo();
     }
 
-    public void verifyComplete(boolean europe, String emptyText) {
+    public void verifyComplete(boolean europe) {
         Ship ship = (Ship) getModel().getUnitById(3);
         assertFalse(ship.isDamaged());
         assertEquals(europe, ship.isAtEuropePort());
@@ -54,7 +54,7 @@ public final class ShipRepairPage extends AbstractScreen {
                     ship.getLocation());
         }
         assertTrue(ship.getActionPoints() > 0);
-        assertEquals(emptyText, getLabeledById("shipRepairsEmpty").getText());
+        assertFalse(getButtonById("shipRepairsButton").isManaged());
         new AtlanticAuditPage(getContext()).verifyCargo();
     }
 

@@ -199,10 +199,9 @@ public class EuropePortScreen extends AbstractScreen {
             final javafx.scene.shape.SVGPath face = getNodeFinder()
                     .from(crates.get(index)).lookup(".harbor-crate-face")
                     .queryAs(javafx.scene.shape.SVGPath.class);
-            assertEquals(javafx.scene.paint.Color.web("#C99638"),
+            assertEquals(javafx.scene.paint.Color.web("#F5D99A"),
                     face.getFill());
-            assertEquals(javafx.scene.paint.Color.web("#25231F"),
-                    face.getStroke());
+            assertEquals(javafx.scene.paint.Color.BLACK, face.getStroke());
             assertTrue(face.getBoundsInLocal().getWidth() <= 45);
             assertTrue(face.getBoundsInLocal().getHeight() <= 45);
             assertEquals(index >= holds,
@@ -385,11 +384,10 @@ public class EuropePortScreen extends AbstractScreen {
         final javafx.scene.Node goods = getGoodsImage(goodsIndex);
         final javafx.scene.Node crate = pageComponentPanelDock.getListOfCrates()
                 .get(cargoIndex);
-        revealGameContent(goods);
+        // Position both ends before pressing the mouse. Moving the viewport
+        // during a full drag can change the gesture target.
+        revealGameContent(goods, crate);
         getRobot().drag(goods, MouseButton.PRIMARY);
-        // Narrow windows cannot show the last market good and first hold
-        // together.
-        revealGameContent(crate);
         getRobot().moveTo(crate);
     }
 

@@ -56,7 +56,7 @@ public class TC_173_F202_fleet_reversal_test extends AbstractAkropiaTest {
         voyage.verifyTransit(true, 1, 3, "Turns remaining: 3");
         voyage.openReverse();
         voyage.verifyConfirmation("Reverse course",
-                "Send this ship to new coast? Turns remaining: 1.");
+                "Send this ship to the new colonies? Turns remaining: 1.");
         voyage.confirmReverse();
         voyage.verifyTransit(false, 1, 1, "Turns remaining: 1");
         game = europe.close();

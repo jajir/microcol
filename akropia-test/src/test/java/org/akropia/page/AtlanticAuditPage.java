@@ -148,7 +148,7 @@ public final class AtlanticAuditPage extends AbstractScreen {
                 .queryAs(Parent.class);
         final var incoming = inbound.localToScene(inbound.getBoundsInLocal());
         final var outgoing = outbound.localToScene(outbound.getBoundsInLocal());
-        assertTrue(incoming.getMaxX() < outgoing.getMinX(),
+        assertTrue(incoming.getMaxY() < outgoing.getMinY(),
                 "Incoming voyage controls must not cover the departure area: incoming="
                         + incoming + "; outgoing=" + outgoing);
     }

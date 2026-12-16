@@ -17,10 +17,6 @@ import com.google.common.base.Preconditions;
 
 import javafx.beans.value.ObservableValue;
 import javafx.scene.control.Toggle;
-import javafx.scene.control.Button;
-import javafx.geometry.Pos;
-import javafx.geometry.Insets;
-import javafx.scene.layout.Priority;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.control.ScrollPane;
@@ -74,7 +70,7 @@ public class PanelDockView implements JavaFxComponent {
     private void onToggleGroupWasChanged(
             final ObservableValue<? extends Toggle> object,
             final Toggle oldValue, final Toggle newValue) {
-        if (includeWagons && !updatingShips && newValue == null
+        if (harborLayout && !updatingShips && newValue == null
                 && oldValue != null) {
             toggleGroup.selectToggle(oldValue);
             return;
@@ -113,7 +109,7 @@ public class PanelDockView implements JavaFxComponent {
     void enableHarborLayout(final boolean includeWagons) {
         harborLayout = true;
         this.includeWagons = includeWagons;
-        final Region crates = (Region) mainPanel.getChildren().remove(1);
+        mainPanel.getChildren().remove(crates);
         final ScrollPane scroll = new ScrollPane(panelShips);
         scroll.setId("europe-dock-scroll");
         scroll.getStyleClass().add("harbor-scroll");
@@ -122,17 +118,20 @@ public class PanelDockView implements JavaFxComponent {
         scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         panelShips.setMinWidth(Region.USE_PREF_SIZE);
         cargoTitle.setId("europe-cargo-title");
-        final VBox cargo = new VBox(cargoTitle, crates);
+        final VBox cargo = new VBox(crates);
+        crates.getStyleClass().add("cargo-slots");
         cargo.getStyleClass().add("harbor-cargo");
+        scroll.setMinWidth(0);
+        scroll.setPrefViewportWidth(60);
+        crates.visibleProperty()
+                .bind(toggleGroup.selectedToggleProperty().isNotNull());
+        cargo.visibleProperty().bind(crates.visibleProperty());
+        cargo.managedProperty().bind(crates.visibleProperty());
         if (includeWagons) {
-            cargo.getChildren().remove(cargoTitle);
             scroll.visibleProperty().bind(javafx.beans.binding.Bindings
                     .isNotEmpty(panelShips.getChildren()));
             scroll.managedProperty().bind(scroll.visibleProperty());
-            crates.visibleProperty()
-                    .bind(toggleGroup.selectedToggleProperty().isNotNull());
             crates.managedProperty().bind(crates.visibleProperty());
-            cargo.managedProperty().bind(crates.visibleProperty());
             mainPanel.getChildren().setAll(cargoTitle, scroll, cargo);
         } else {
             mainPanel.getChildren().setAll(scroll, cargo);
@@ -144,40 +143,18 @@ public class PanelDockView implements JavaFxComponent {
         updateCargoTitle();
     }
 
-    void setHarborAction(final Button action) {
-        final ScrollPane scroll = (ScrollPane) mainPanel.getChildren()
-                .remove(0);
-        scroll.setMinWidth(0);
-        scroll.setPrefViewportWidth(60);
-        scroll.maxWidthProperty().bind(panelShips.widthProperty().add(4));
-        final HBox row = new HBox(12, scroll, action);
-        row.setAlignment(Pos.BOTTOM_LEFT);
-        HBox.setHgrow(scroll, Priority.ALWAYS);
-        HBox.setMargin(action, new Insets(0, 5, 25, 0));
-        action.setMinWidth(Region.USE_PREF_SIZE);
-        action.disableProperty()
-                .bind(toggleGroup.selectedToggleProperty().isNull());
-        mainPanel.getChildren().add(0, row);
-    }
-
     private String shipLabel(final UnitWithCargo ship) {
         return (i18n == null ? ship.getType().name()
                 : UnitTypes.label(i18n, ship)) + " #" + ship.getId();
     }
 
     private void updateCargoTitle() {
-        if (harborLayout && i18n != null) {
-            cargoTitle.setText(getSelectedShip()
-                    .map(ship -> includeWagons
-                            ? i18n.get(Loc.selectedCarrierCargo,
-                                    shipLabel(ship))
-                            : i18n.get(Loc.selectedShipCargo, ship.getId()))
-                    .orElseGet(() -> includeWagons && panelShips.getChildren()
-                            .isEmpty() ? i18n.get(
-                                    org.akropia.gui.screen.colony.ColonyMsg.emptyHarbor)
-                                    : i18n.get(includeWagons
-                                            ? Loc.selectCarrierCargo
-                                            : Loc.selectShipCargo)));
+        if (includeWagons && i18n != null) {
+            cargoTitle.setText(getSelectedShip().map(
+                    ship -> i18n.get(Loc.selectedCarrierCargo, shipLabel(ship)))
+                    .orElseGet(() -> panelShips.getChildren().isEmpty() ? i18n
+                            .get(org.akropia.gui.screen.colony.ColonyMsg.emptyHarbor)
+                            : i18n.get(Loc.selectCarrierCargo)));
         }
     }
 
@@ -199,6 +176,11 @@ public class PanelDockView implements JavaFxComponent {
             toggleButtonShip.getStyleClass().add("harbor-unit");
             toggleButtonShip.setContentDisplay(ContentDisplay.GRAPHIC_ONLY);
             toggleButtonShip.setAccessibleText(shipLabel(ship));
+            if (!includeWagons && ship.getCargo().getSlots().stream()
+                    .anyMatch(slot -> slot.getUnit().orElse(
+                            null) instanceof org.akropia.model.unit.UnitTreasure)) {
+                toggleButtonShip.getStyleClass().add("carries-treasure");
+            }
             toggleButtonShip.setMinWidth(Region.USE_PREF_SIZE);
         }
         panelShips.getChildren().add(toggleButtonShip);

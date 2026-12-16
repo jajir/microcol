@@ -23,8 +23,13 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
     void TC_01_europe_transfer_repair_continue_and_cargo() throws Exception {
         GamePage game = WelcomePage.of(getContext()).loadGame();
         ShipRepairPage repairs = new ShipRepairPage(getContext());
+        final org.akropia.page.EuropeHarborPage harbor = new org.akropia.page.EuropeHarborPage(
+                getContext());
         EuropePortScreen europe = game.openEuroperPort();
         europe.verifyNumberOfShipsInPort(0);
+        harbor.verifyServices(1, false);
+        new org.akropia.page.InGameLayoutPage(getContext())
+                .saveEvidence("home-port-repairs.png");
         repairs.open();
         // The modal content uses the shared paper surface.
         final DialogSurfacesPage surfaces = new DialogSurfacesPage(
@@ -40,6 +45,7 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
         game.exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         europe = game.openEuroperPort();
+        harbor.verifyServices(1, false);
         repairs.open();
         repairs.verifyProgress("TRANSFER", 3,
                 "Galleon #3 — Home port\nTransfer; your turns until operational: 3");
@@ -53,6 +59,7 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
         // inaccessible.
         europe = game.openEuroperPort();
         europe.verifyNumberOfShipsInPort(0);
+        harbor.verifyServices(1, false);
         repairs.open();
         repairs.verifyProgress("REPAIR", 2,
                 "Galleon #3 — Home port\nRepair; your turns until operational: 2");
@@ -62,6 +69,7 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
         game.exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         europe = game.openEuroperPort();
+        harbor.verifyServices(1, false);
         repairs.open();
         repairs.verifyProgress("REPAIR", 1,
                 "Galleon #3 — Home port\nRepair; your turns until operational: 1");
@@ -73,9 +81,9 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
         completed.close();
         europe = game.openEuroperPort();
         europe.verifyNumberOfShipsInPort(1);
-        repairs.open();
-        repairs.verifyComplete(true, "No ships are being repaired.");
-        repairs.close();
+        // No remaining repair means the service disappears.
+        harbor.verifyServices(0, false);
+        repairs.verifyComplete(true);
         // Repaired cargo is accessible again through the ordinary port
         // controls.
         europe.selectUnitFromPort(0);
@@ -92,9 +100,12 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
         settings.setCzechLanguage();
         settings.goBack().loadGame();
         ShipRepairPage repairs = new ShipRepairPage(getContext());
+        final org.akropia.page.EuropeHarborPage harbor = new org.akropia.page.EuropeHarborPage(
+                getContext());
         repairs.loadDrydockFixture();
         GamePage game = GamePage.of(getContext());
         EuropePortScreen europe = game.openEuroperPort("Domovský přístav");
+        harbor.verifyServices(1, false);
         repairs.open();
         repairs.verifyProgress("TRANSFER", 4,
                 "galeona #3 — New Amsterdam\nPřeprava; do zprovoznění zbývá tahů vlastníka: 4");
@@ -105,6 +116,7 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
         game.nextTurnAndCloseDialogs();
         for (int remaining = 3; remaining > 0; remaining--) {
             europe = game.openEuroperPort("Domovský přístav");
+            harbor.verifyServices(1, false);
             repairs.open();
             repairs.verifyProgress("REPAIR", remaining,
                     "galeona #3 — New Amsterdam\nOprava; do zprovoznění zbývá tahů vlastníka: "
@@ -114,9 +126,9 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
             game.nextTurnAndCloseDialogs();
         }
         game.openEuroperPort("Domovský přístav");
-        repairs.open();
-        repairs.verifyComplete(false, "Žádné lodě se neopravují.");
-        repairs.close();
+        // No remaining repair means the service disappears.
+        harbor.verifyServices(0, false);
+        repairs.verifyComplete(false);
     }
 
     @Test
@@ -125,6 +137,8 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
             throws Exception {
         WelcomePage.of(getContext()).loadGame();
         ShipRepairPage repairs = new ShipRepairPage(getContext());
+        final org.akropia.page.EuropeHarborPage harbor = new org.akropia.page.EuropeHarborPage(
+                getContext());
         repairs.loadLostDestinationFixture(true);
         GamePage game = GamePage.of(getContext());
         // A saved lost destination remains valid data until the next owner
@@ -136,6 +150,7 @@ public class TC_63_F54_ship_repair_test extends AbstractAkropiaTest {
                 "was rerouted for repair to Home port");
         rerouted.close();
         game.openEuroperPort();
+        harbor.verifyServices(1, false);
         repairs.open();
         repairs.verifyProgress("TRANSFER", 3,
                 "Galleon #3 — Home port\nTransfer; your turns until operational: 3");

@@ -779,7 +779,7 @@ Pozadí menu, Evropy, tržiště a kolonie mají společný princip: barevné pl
 | Obrazovka a kód | Střed | Opakované kraje a posun Y | Barevné výplně |
 | --- | --- | --- | --- |
 | [GameMenuBackground](../akropia-game/src/main/java/org/akropia/gui/screen/menu/GameMenuBackground.java) | `menu-sun.png`, pevná velikost a pravý odstup 16 px | `menu-boundary.png`, opakování na hranách vody 100 px od horního a dolního okraje | Obloha, moře, tráva; [současné rozložení](#compact-menu-2026-11-30) |
-| [EuropeBackground](../akropia-game/src/main/java/org/akropia/gui/screen/europe/EuropeBackground.java) | `europe.png` | `europe-left.png` vlevo a `europe-right.png` vpravo, obě −312 | Obloha, moře, hlína |
+| [EuropePanel](../akropia-game/src/main/java/org/akropia/gui/screen/europe/EuropePanel.java) | [Panorama přístavu](#recky-pristav-s-chramem) | `europe-colonies.png` vlevo a `europe-harbor.png` vpravo | Dvě trasy mezi břehy |
 | [MarketBackground](../akropia-game/src/main/java/org/akropia/gui/screen/market/MarketBackground.java) | `market.png` | `market-top.png` vlevo, `market-bottom.png` vpravo, obě −299 | Obloha, moře, tráva |
 | [ColonyBackground](https://github.com/jajir/microcol/blob/75a75a4e/microcol-game/src/main/java/org/microcol/gui/screen/colony/ColonyBackground.java) | `colony.png` | `colony-top1.png` vlevo −305; `colony-top2.png` vpravo −298; `colony-bottom.png` obě strany +265 | Obloha, tráva, tráva |
 
@@ -1002,14 +1002,30 @@ aktuálním manifestem exportu, pravidly výše a skutečnou velikostí v rozhra
 
 ## Řecký přístav s chrámem
 
-1. **Vybráno 1. listopadu 2026:** uživatel schválil variantu 7 z přehledu návrhů — malý chrám na návrší, olivovníky a nízké řecké domy. R-0390 vlastní tuto úpravu ilustrace; názvy a herní pravidla se nemění.
-2. Editovatelný [vektorový zdroj](../akropia-game/src/graphics/europe-harbor.svg) má pojmenované skupiny chrámu, jednotlivých domů a původního okolí. Neobsahuje bitmapy. Původní zástavba zůstává ve zdroji pod ořezem jako reference; zobrazenou zástavbu tvoří nové vektorové tvary. Přední molo, jeřáb, moře a obloha se zachovávají. Samostatná směrová grafika ani UI nejsou změněné.
-3. Tlumené krémové omítky, terakotové střechy, olivová zeleň a písková skála používají tmavé obrysy přibližně 3 px v původním plátně. Export zachovává rozměry 1586 × 992 a současné vykreslení EuropeBackground.
-4. Opakovatelný export z kořene repozitáře:
+Od 16. prosince 2026 používá domovský přístav stejný papír, písmo a ručně
+kreslené dělicí linky jako detail kolonie. Varianta **Povel pod nákladem**
+nahrazuje starší celoplošnou scénu. Základny názvu a údaje o přistěhovalectví
+lícují se spodním tahem tlačítka pro návrat do hry.
 
-   ```sh
-   rsvg-convert -w 1586 -h 992 -o akropia-game/src/main/resources/images/europe-harbor.png akropia-game/src/graphics/europe-harbor.svg
-   ```
+1. Na levé straně je [ostrov kolonií](../akropia-game/src/graphics/europe-colonies.svg),
+   vpravo [město s chrámem a jeřábem](../akropia-game/src/graphics/europe-harbor.svg).
+   Horní [příjezd](../akropia-game/src/graphics/europe-arrival-route.svg) směřuje doprava,
+   dolní [odplutí](../akropia-game/src/graphics/europe-departure-route.svg) doleva.
+   Lodě a údaje o plavbě se vykreslují nad trasami z živého stavu hry.
+2. Vybranou loď označuje světlá olivová plocha, ruční rámeček a
+   [značka směrem k nákladu](../akropia-game/src/graphics/europe-pointer.svg).
+   Šest beden má černý obrys, nedostupné pozice jsou přeškrtnuté.
+   Obrázek lodi se opakuje u jejího jména vedle povelu k odplutí.
+   [Rozmístění a ovládání](ux.md#zarovnani-evropskeho-pristavu) zahrnuje i prázdný přístav.
+3. Všech pět SVG má editovatelné cesty s černým tahem přibližně 2 logické px
+   a jednobarevné výplně. Rozměry dvojnásobných exportů určuje skupina
+   `harbor` v [manifestu](../akropia-game/src/graphics/export-manifest.json).
+   Z kořene repozitáře se exportuje a kontroluje takto.
+
+    ```sh
+    python3 scripts/graphics/export-graphics.py --install harbor
+    python3 scripts/graphics/export-graphics.py --check harbor
+    ```
 
 ## Atlas řeckých jednotek
 
@@ -1538,30 +1554,23 @@ a [výběr poznání](graphics-assets/knowledge-2026-11-17/knowledge-en.png).
 
 ## Evropský přístav — vybrané rozestupy varianty C
 
+> Historický návrh. Aktuální podobu popisuje [Řecký přístav s chrámem](#recky-pristav-s-chramem).
+
 1. Uživatel 31. října 2026 vybral **variantu C**: obě sekce plavby mírně níže pod horizontem a nejmenší navržená mezera mezi nadpisem a řádkem lodí. Písmo, velikost lodí, barvy a společné ovládání zůstávají podle R-0380. Autoritativní rozsah zaznamenává R-0381, stav `done`.
 2. [Uložená varianta C](graphics-assets/europe-voyage-spacing-2026-10-31/variant-c.png) je rastrová návrhová reference vytvořená vestavěným ImageGen z uživatelova snímku. Není herním assetem, pixelově závazným měřením ani důkazem implementace. Přesné odsazení bylo doladěno při implementaci; reference zachovává vybraný návrh.
 3. Lokálně přijatá implementace z 31. října 2026 mění jen rozvržení JavaFX: skupiny se umísťují pod namalovaný horizont (čtvrtina výšky moře nad molem) a horní konce obou tras se posouvají s nimi. SVG zdroje a PNG exporty tras i přístavu zůstávají beze změny, nový export není potřeba. Shoda s variantou C byla zkontrolována na runtime snímcích TC194 a TC06; výsledky vede [funkční evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6036).
 
 ## Evropský přístav — objevitelné odplutí
 
-1. R-0380, implementace 31. října 2026, používá vybranou tlumenou barevnost: slonovinové nebe, neutrální světle šedé moře a původní teplé město s molem. Nahrazuje níže popsanou paletu R-0343. Nadpisy plavby jsou skutečné popisky bez stuh a štítů, společným písmem titulku stránky; lodě mají stále 45 × 45 bodů.
-2. Původní ilustrace přístavu měla jen rastrový zdroj. Nový [europe-harbor.svg](../akropia-game/src/graphics/europe-harbor.svg) obsahuje editovatelné trasované křivky, pojmenované `paint-*`, a jemné vektorové přechody. Neobsahuje vložený bitmapový obrázek. Trasování zachovává kompozici a zjednodušuje texturu; původ, parametry a rozměry exportů zaznamenává [europe-harbor-r0380.json](../akropia-game/src/graphics/europe-harbor-r0380.json).
-3. Samostatné zdroje [příjezdové šipky](../akropia-game/src/graphics/europe-arrival-route.svg) a [odjezdové šipky s ostrovem](../akropia-game/src/graphics/europe-departure-route.svg) používají křivky, nepravidelně střídané čárky a ručně tvarované hroty. Příjezd míří na skutečný seznam lodí v přístavu; samostatná ikonka Evropy není součástí návrhu. Dekorace neodchytávají vstup a přizpůsobují se obsahové ploše.
-4. Opakovatelný export z kořene repozitáře používá `rsvg-convert`:
-
-    ```sh
-    rsvg-convert -w 1586 -h 992 -o akropia-game/src/main/resources/images/europe-harbor.png akropia-game/src/graphics/europe-harbor.svg
-    rsvg-convert -w 800 -h 440 -o akropia-game/src/main/resources/images/europe-arrival-route.png akropia-game/src/graphics/europe-arrival-route.svg
-    rsvg-convert -w 2000 -h 600 -o akropia-game/src/main/resources/images/europe-departure-route.png akropia-game/src/graphics/europe-departure-route.svg
-    ```
+Původní návrh R-0380 z 31. října 2026 umisťoval tlačítko vedle seznamu
+lodí. [Současná varianta](#recky-pristav-s-chramem) spojuje povel pod
+nákladem s označením konkrétní lodi.
 
 ## Společné okraje přístavu
 
-Schválený náhled R-0348 zarovnává přistěhovalectví,
-příchozí lodě, přístav a náklad s levým okrajem nadpisu Evropy a obsahu lišt.
-Krajní ikony zboží dosahují k oběma okrajům; mezery mezi ikonami jsou rovnoměrné
-a ceny zůstávají uprostřed pod nimi. Pozadí zůstává celoplošné, pravé skupiny
-ve druhém sloupci. Červená vodítka z náhledu nejsou součástí hry.
+Název přístavu, nadpis zakotvených lodí, bedny a první ikona zboží
+začínají na levém okraji obsahu lišt. Krajní ikony zboží dosahují k oběma
+okrajům, mezery mezi ikonami jsou rovnoměrné a ceny jsou vystředěné pod nimi.
 
 Od 29. října 2026 platí pro všechny obrazovky [pravidlo bez vyskakovacích bublin](ux.md#zadne-vyskakovaci-bubliny). Starší zmínky tooltipů níže popisují historický stav.
 
@@ -1571,6 +1580,8 @@ Od 29. října 2026 platí pro všechny obrazovky [pravidlo bez vyskakovacích b
 2. Skutečný běh Docker/Xvfb zachycuje [Mappa Mundi s nápovědou](graphics-assets/game-headings-2026-10-29/mappa-mundi.png), [Evropu na širokém okně](graphics-assets/game-headings-2026-10-29/europe-wide.png) a [českou nápovědu na širokém okně](graphics-assets/game-headings-2026-10-29/help-czech-wide.png).
 
 ## Teplý přístav — vybraná paleta 7, 29. října 2026
+
+> Historický návrh. Aktuální podobu popisuje [Řecký přístav s chrámem](#recky-pristav-s-chramem).
 
 1. Uživatel vybral sedmý návrh „Teplý přístav“. R-0343 nahrazuje pouze `images/europe-harbor.png`: tlumená zelenomodrá voda, světlé šedozelené nebe, teplý kámen, olivová zeleň a několik cihlových střech. Rozměr 1586 × 992 a rozdělení čela mola na 82,5 % výšky zůstávají stejné.
 2. Ukazatel přistěhovalectví má průhledné pozadí a dosavadní tmavý text `#27271f` přímo na nebi. Lodě, lidé, nákladové bedny, zboží i společné lišty a ovládání používají dosavadní grafiku a barvy. Hlavní mapa se nemění.
@@ -1592,6 +1603,8 @@ Od 29. října 2026 platí pro všechny obrazovky [pravidlo bez vyskakovacích b
 
 ## Evropský přístav — Námořní skicář (28. října 2026)
 
+> Historický návrh. Aktuální podobu popisuje [Řecký přístav s chrámem](#recky-pristav-s-chramem).
+
 Aktuální zarovnání podle výběru uživatele z 29. října 2026: dvojice cen prodej/nákup má společný vodorovný střed s ikonou příslušného zboží. Platí pro všech 16 položek i řádky s označením bojkotu. Pořadí cen, písmo, velikost ikon a jejich atlas zůstávají zachované. Obsah zboží včetně nadpisu má podle následného zadání stejné nejméně 16pixelové boční odsazení a vystředěnou maximální šířku 1 440 pixelů jako horní a spodní lišta; krémový podklad zůstává přes celou šířku.
 
 Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 × 1 000](graphics-assets/europe-goods-2026-10-29/r0346-goods-wide.png) a [užší okno 1 000 × 1 000](graphics-assets/europe-goods-2026-10-29/r0346-goods-narrow.png).
@@ -1605,7 +1618,7 @@ Skutečné snímky R-0346 z Docker/Xvfb, 29. října 2026: [široké okno 2 560 
 6. Upřesnění z 28. října: průhledné okolí lodí bez čísel pod obrázky, ruční rámeček výběru, světle modré nebe a ploché kamenné čelo. Trh používá krémovou `#FFF9EC` jako lišty. Jednotkové přepínače jsou výslovně vybranou výjimkou z papírových akčních tlačítek. Příkazy plavby jsou v místní nabídce.
 7. Vybraná varianta 2 má šest plochých okrových čel: ruční obvod, svislé spáry prken nebo kříž pro nedostupné místo. `dock.PanelCrateView` kreslí evropská čela pomocí SVGPath v nativní velikosti; kolonie zachovává původní obrázky. Množství leží nad nákladem na malé okrové ploše, nikoli na světlé kartičce. Pozadí bylo upraveno nástrojem ImageGen; stále neobsahuje ovládání ani herní data.
 
-8. Aktuální snímky R-0336 z Docker/Xvfb: [anglický přístav](graphics-assets/europe-harbor-2026-10-28/r0336-harbor-full.png), [menší okno](graphics-assets/europe-harbor-2026-10-28/r0336-harbor-small.png) a český přístav níže. Zachycují původní velikost jednotek, průhledné okolí, ruční výběr a šest plochých čel beden.
+8. Historické snímky R-0336 z Docker/Xvfb: [anglický přístav](graphics-assets/europe-harbor-2026-10-28/r0336-harbor-full.png), [menší okno](graphics-assets/europe-harbor-2026-10-28/r0336-harbor-small.png) a český přístav níže. Zachycují původní velikost jednotek, průhledné okolí, ruční výběr a šest plochých čel beden.
 
 ![Český evropský přístav s průhlednými loděmi a plochými bednami](graphics-assets/europe-harbor-2026-10-28/r0336-harbor-czech.png)
 

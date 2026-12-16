@@ -1269,13 +1269,24 @@ nenahrazuje.
 
 ### UC-018/023–025/054–059/081/114/119: evropský přístav
 
-Zarovnání cen UC-054/055/059/119 rozšiřuje R-0346: TC194 měří společný střed všech 16 cen a ikon v obou jazycích a velikostech okna; TC194/03 porovnává šířku a okraje obsahu zboží s oběma lištami, TC06 zachovává nákup/prodej a TC79/01 také bojkot. [Stav přejímky](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6404) nemění stav celých UC.
-
-1. Mění prezentaci přístavu a společné ikony zboží. Pravidla, ceny, stavy a existující identifikátory UC zůstávají beze změny.
-2. Navazuje plochými bednami a průhledným výběrem; UC-026 (odhození) a UC-028 (obrat) používají nabídku konkrétní plující lodi. TC194 ověřuje její otevření myší/klávesnicí a Escape, TC44 obrat včetně zrušení a zastaralého stavu, TC107 odhození, TC154 omezení uzavřené Evropy.
-3. TC194/F226 přidává přejímku zaplněných seznamů, nezávislého posouvání, konkrétní lodi/nákladu a malého okna; TC06 ověřuje i prázdné skupiny. Doplňující regrese a skutečné výsledky jsou v [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6581).
-
-4. Mění pouze paletu přístavní ilustrace a odstraňuje podklad přistěhovaleckého textu. TC194 a TC06 kontrolují průhledný, viditelný údaj nad nebeskou částí; TC47 zachovává kontroly aktuálních hodnot a čekajícího přistěhovalce v češtině i angličtině. TC192 doplňuje rozložení a návrat na mapu. [Skutečné výsledky](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6439) neznamenají změnu přistěhovaleckých ani obchodních pravidel.
+1. TC194/F226 kontroluje [přístav](ux.md#zarovnani-evropskeho-pristavu)
+   se 43 jednotkami v každé ze čtyř posuvných skupin. Ověřuje kolonie vlevo,
+   příjezd nad odplutím, polohu textů vůči rámečku návratu, přístup k poslední
+   lodi, obrázek, identitu, zaplnění nákladu a polohu povelu pod bednami.
+   TC194/04 odešle dvě různé lodě klávesnicí a myší a zkontroluje směr
+   i zachování nákladu. TC83/02 ověřuje zvýraznění výběru a značku
+   směřující k nákladu. TC06 začíná bez lodí, nákladu a povelu k odplutí.
+2. TC194/01–03 a TC06 kontrolují jednu řadu 16 položek, středy cen, okraje
+   a čitelnost v úzkém i širokém okně. TC79 ověřuje dva současné bojkoty
+   u doplacení daní, samostatné značky a jejich změnu po platbě.
+3. TC47 kontroluje pochodně a samostatnou zprávu o příštím příchodu.
+   TC192 ověřuje nábor a nákup u mola i návrat v hlavičce v EN a CZ.
+   TC63 pro poškozenou loď zpřístupní přehled a po opravě ověří jeho skrytí.
+   TC149 ověřuje dostupnost služby před vyplacením pokladu a její skrytí poté.
+4. UC-026 a UC-028 zachovávají příkazy v nabídce konkrétní plující lodi.
+   TC194 ověřuje otevření myší a klávesnicí, TC44 a TC173 potvrzení obratu,
+   TC107 odhození a TC154 omezení po vyhlášení nezávislosti.
+   Automatické scénáře neměří, jak rychle hráč rozpozná vazbu povelu na loď.
 
 ## Soupeři, vztahy a výsledek hry
 
@@ -1537,7 +1548,7 @@ Replaces the font glyph with user-selected drawing A. TC26/10 retains its stable
 
 ### UC-119: Europe action labels
 
-1. Doplňuje název nákupu jednotek. TC192/05 a TC192/06 kontrolují celé EN/CZ názvy v širokém okně i při šířce 1000 px a po opětovném otevření. TC48/01 zachovává zrušení a skutečný nákup; výsledky jsou ve [funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19489).
+1. TC192/05 a TC192/06 kontrolují celé EN/CZ názvy akcí u mola a návratu do hry v širokém okně i při šířce 1000 px a po opětovném otevření. TC48/01 zachovává zrušení a skutečný nákup; výsledky jsou ve [funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L19489).
 
 ### Cíl plavby a upozornění před koncem tahu
 

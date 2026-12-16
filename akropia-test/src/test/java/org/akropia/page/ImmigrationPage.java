@@ -15,6 +15,12 @@ public final class ImmigrationPage extends AbstractScreen {
         super(context);
     }
 
+    public void verifyPendingNotice(final String expected) {
+        final var pending = getLabeledById("europe-pending");
+        assertTrue(pending.isVisible());
+        assertEquals(expected, pending.getText());
+    }
+
     public void verifyProgress(String expected, int torches, int target,
             boolean pending) {
         Player player = getModel().getPlayerByName("Dutch");

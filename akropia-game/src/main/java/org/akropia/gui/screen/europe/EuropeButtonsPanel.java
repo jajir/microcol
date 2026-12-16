@@ -46,7 +46,7 @@ public class EuropeButtonsPanel extends AbstractButtonsPanel {
     @Inject
     EuropeButtonsPanel(final ImageProvider imageProvider,
             final EventBus eventBus, final I18n i18n,
-            final ShipRepairDialog repairDialog,
+            final ShipRepairDialog repairDialog, final EuropeCallback callback,
             final org.akropia.gui.dialog.TreasureDialog treasureDialog,
             final KeyboardShortcuts shortcuts) {
         super(imageProvider, eventBus, Source.EUROPE, i18n);
@@ -60,7 +60,10 @@ public class EuropeButtonsPanel extends AbstractButtonsPanel {
         buttonBuyUnit.setId(BUY_BUTTON_ID);
 
         treasure.setId("treasureOpen");
-        treasure.setOnAction(event -> treasureDialog.showFor(null));
+        treasure.setOnAction(event -> {
+            treasureDialog.showFor(null);
+            callback.repaint();
+        });
         buttonRecruit.setId("recruitButtonId");
         buttonRepairs.setId("shipRepairsButton");
         buttonRepairs.setOnAction(event -> repairDialog.showRepairs());
@@ -72,11 +75,10 @@ public class EuropeButtonsPanel extends AbstractButtonsPanel {
         buttonBackTax.setManaged(false);
         updateLanguage(i18n);
         getButtonPanel().getChildren().add(buttonTax);
-        getButtonPanel().getChildren().add(buttonBackTax);
-        getButtonPanel().getChildren().add(buttonRecruit);
-        getButtonPanel().getChildren().add(buttonBuyUnit);
-        getButtonPanel().getChildren().add(buttonRepairs);
-        getButtonPanel().getChildren().add(treasure);
+        for (final Button action : java.util.List.of(buttonRecruit,
+                buttonBuyUnit, buttonBackTax, buttonRepairs, treasure)) {
+            action.getStyleClass().add("toolbar-action");
+        }
         getButtonPanel().getChildren().add(buttonClose);
         final Map<ShortcutAction, Supplier<? extends Button>> commands = new EnumMap<>(
                 ShortcutAction.class);
@@ -114,6 +116,14 @@ public class EuropeButtonsPanel extends AbstractButtonsPanel {
     /** @return the action that pays the back taxes of boycotted goods */
     public Button getButtonBackTax() {
         return buttonBackTax;
+    }
+
+    Button getButtonRepairs() {
+        return buttonRepairs;
+    }
+
+    Button getButtonTreasure() {
+        return treasure;
     }
 
     public Button getButtonRecruit() {
