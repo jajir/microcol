@@ -989,8 +989,8 @@ Průběžné ověření 2026-11-01 (UC-113/SUPPORT-001, navigace UC-114/115): R-
    Dvě řady zboží, tři sloupce okolí a společná řada správy města
    se posouvají společně. Pravidla práce, přepravy a plánování se nemění.
 2. TC195/02 a TC195/10 kontrolují v češtině a angličtině společné účaří
-   názvu a údajů ve výši spodního okraje návratového tlačítka a zarovnání
-   viditelného pobřeží. TC195/10 ověřuje i užší záhlaví bez ilustrace,
+   názvu a údajů. Spodní okraj vykresleného názvu i viditelného pobřeží
+   lícuje s rámečkem návratového tlačítka. TC195/10 ověřuje i užší záhlaví bez ilustrace,
    linky, sousední šířky okna, dvě řady zboží,
    posun k pravému okraji a odstranění přesahu po rozšíření. TC195/02 a
    TC195/09 zachovávají češtinu, dlouhá jména a ovládání jednotek.
@@ -1758,8 +1758,9 @@ Navazují TC24, TC39, TC40, TC61, TC76, TC112 a stávající scénáře instrukc
 
 ### UC-079/114–119: nadpisy herních pohledů
 
-1. Přesouvá existující názvy vlevo do společné horní lišty, zachovává akce vpravo a na mapě přidává **Mappa Mundi**. TC188 ověřuje českou i anglickou nápovědu při najetí myší a zaměření klávesnicí, návrat kontextu a ochranu před nechtěným rozkazem jednotce.
+1. Přesouvá existující názvy vlevo do společné horní lišty, zachovává akce vpravo a na mapě přidává **Mappa mundi**. TC188 ověřuje českou i anglickou nápovědu při najetí myší a zaměření klávesnicí, návrat kontextu a ochranu před nechtěným rozkazem jednotce.
 2. TC192, TC21, TC100 a TC176 kontrolují společný rám a navigaci; TC20 zachovává přejmenování kolonie. TC11 a TC107 nadále ověřují skutečné rozkazy, zrušení a obnovu uložené hry. [Evidence](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L6449) odděluje implementaci od výsledků místní přejímky; celý obsah jednotlivých UC tím není automaticky uzavřen.
+3. TC188, TC116/05–06, TC21/10 a TC192 porovnávají spodní okraj vykreslených písmen s rámečkem tlačítka. Přepnutí mezi **Mappa mundi** a **Mappa mercatoria** zachovává zarovnání i vysvětlení ve zvoleném jazyce. TC192/05 v širokém okně zvlášť kontroluje podtržení při najetí na název kolonie a zarovnání písmen po odjetí myši. TC194 a TC195 ověřují také společné účaří nadpisu a sousedního údaje v přístavu a kolonii.
 
 ### UC-114/115/119: společná šířka herních lišt
 

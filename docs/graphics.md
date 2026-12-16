@@ -931,9 +931,9 @@ aktuálním manifestem exportu, pravidly výše a skutečnou velikostí v rozhra
 
 1. [Detail kolonie](ux.md#colony-axes) zachovává 72px horní lištu, název
    Playpen Sans 28 a světlý stavový pruh bez modrého lemu. Název a údaje
-   o obyvatelstvu, svobodě a podílu krále (14 px) mají společné účaří
-   přibližně 9 px nad dělicí linkou. Na stejné úrovni končí kresba pobřeží
-   a rámeček tlačítka Zpět do hry. Popisky uvnitř tlačítek zůstávají
+   o obyvatelstvu, svobodě a podílu krále (14 px) mají společné účaří.
+   Spodní okraj písmen názvu lícuje s kresbou pobřeží a rámečkem tlačítka
+   Zpět do hry přibližně 9 px nad dělicí linkou. Popisky uvnitř tlačítek zůstávají
    vycentrované. Pobřeží má při zobrazení výšku 60 px. Motiv „Návrat do
    zátoky“ zobrazuje loď s příčnou plachtou a okem na přídi, slunce a osadu
    s cypřiši. Nadpisy sekcí používají velikost 24.
@@ -1004,8 +1004,9 @@ aktuálním manifestem exportu, pravidly výše a skutečnou velikostí v rozhra
 
 Od 16. prosince 2026 používá domovský přístav stejný papír, písmo a ručně
 kreslené dělicí linky jako detail kolonie. Varianta **Povel pod nákladem**
-nahrazuje starší celoplošnou scénu. Základny názvu a údaje o přistěhovalectví
-lícují se spodním tahem tlačítka pro návrat do hry.
+nahrazuje starší celoplošnou scénu. Název a údaj o přistěhovalectví
+mají společné účaří. Spodní okraj písmen názvu lícuje se spodním tahem
+tlačítka pro návrat do hry.
 
 1. Na levé straně je [ostrov kolonií](../akropia-game/src/graphics/europe-colonies.svg),
    vpravo [město s chrámem a jeřábem](../akropia-game/src/graphics/europe-harbor.svg).
@@ -1577,7 +1578,8 @@ Od 29. října 2026 platí pro všechny obrazovky [pravidlo bez vyskakovacích b
 ## Nadpisy herních pohledů, 29. října 2026
 
 1. Používá společný Playpen Sans Regular 28 v levé části horní lišty, existující tlačítka zarovnává doprava a ponechává jejich vzhled. Horní výška 72, boční odsazení 16 a společný limit obsahu 1 440 logických pixelů mají jediného vlastníka v `GameScreenBars.css`.
-2. Skutečný běh Docker/Xvfb zachycuje [Mappa Mundi s nápovědou](graphics-assets/game-headings-2026-10-29/mappa-mundi.png), [Evropu na širokém okně](graphics-assets/game-headings-2026-10-29/europe-wide.png) a [českou nápovědu na širokém okně](graphics-assets/game-headings-2026-10-29/help-czech-wide.png).
+2. `GameScreenHeader` zarovnává viditelný spodní okraj nadpisu podle [společného pravidla záhlaví](ux.md#nadpisy-hernich-pohledu-navrh-2026-10-29). Zohledňuje tvar písmen v aktuálním textu.
+3. Původní snímky z Docker/Xvfb z října 2026 zachycují [mapu světa s nápovědou](graphics-assets/game-headings-2026-10-29/mappa-mundi.png), [Evropu na širokém okně](graphics-assets/game-headings-2026-10-29/europe-wide.png) a [českou nápovědu na širokém okně](graphics-assets/game-headings-2026-10-29/help-czech-wide.png).
 
 ## Teplý přístav — vybraná paleta 7, 29. října 2026
 

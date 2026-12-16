@@ -1,6 +1,7 @@
 package org.akropia.page;
 
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.Comparator;
 import java.util.List;
 import javafx.geometry.Bounds;
 import javafx.scene.Node;
@@ -10,6 +11,7 @@ import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.MenuButton;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.image.PixelReader;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.FlowPane;
 import org.akropia.model.Calendar.Season;
@@ -124,12 +126,44 @@ public final class GameToolbarPage extends AbstractScreen {
         assertTrue(title.getMaxX() <= actionBounds.getMinX());
         assertTrue(title.getMinY() >= frame.getMinY());
         assertTrue(title.getMaxY() <= frame.getMaxY());
-        final double rightmost = toolbar.lookupAll(".button").stream()
+        final Node rightmost = toolbar.lookupAll(".button").stream()
                 .filter(node -> node.isVisible() && node.isManaged())
-                .mapToDouble(node -> node.localToScene(node.getLayoutBounds())
-                        .getMaxX())
-                .max().orElse(actionBounds.getMaxX());
-        assertEquals(inner.getMaxX(), rightmost, 1);
+                .max(Comparator.comparingDouble(node -> node
+                        .localToScene(node.getLayoutBounds()).getMaxX()))
+                .orElse(null);
+        final Bounds right = rightmost == null ? actionBounds
+                : rightmost.localToScene(rightmost.getLayoutBounds());
+        assertEquals(inner.getMaxX(), right.getMaxX(), 1);
+        if (rightmost != null) {
+            verifyHeadingBottom(heading, rightmost);
+        }
+    }
+
+    static void verifyHeadingBottom(final Labeled heading, final Node button) {
+        // A node snapshot can resize the game to its preferred dimensions.
+        // Compare both marks in one frame at the actual window size.
+        final PixelReader pixels = snapshotScene(heading.getScene())
+                .getPixelReader();
+        final Bounds frame = button.localToScene(button.getLayoutBounds());
+        final Node text = heading.lookup(".text");
+        final Bounds letters = text.localToScene(text.getLayoutBounds());
+        final int bottom = (int) frame.getMaxY();
+        assertEquals(inkBottom(pixels, frame, bottom),
+                inkBottom(pixels, letters, bottom), 1.5,
+                "The visible title must end level with the button frame: "
+                        + heading.getText());
+    }
+
+    private static double inkBottom(final PixelReader pixels,
+            final Bounds bounds, final int bottom) {
+        for (int y = bottom; y >= bounds.getCenterY(); y--) {
+            for (int x = (int) bounds.getMinX(); x < bounds.getMaxX(); x++) {
+                if (pixels.getColor(x, y).getBrightness() < 0.5) {
+                    return y;
+                }
+            }
+        }
+        throw new IllegalStateException("No ink in " + bounds);
     }
 
     public void activateFocusedButton() {

@@ -97,10 +97,7 @@
 .colony-overview .action-icon { -fx-fit-width: 22; -fx-fit-height: 22; }
 .colony-stock .action-icon { -fx-fit-width: 22; -fx-fit-height: 22; }
 .colony-detail { -fx-padding: 0; -fx-border-width: 0; }
-/* Align the 28/14 px text baselines and the shore with the bottom of the
-   back button, 9 px above the rule. Keep the compact summary in the body. */
-.colony-page .screen-toolbar #colonyName { -fx-translate-y: 15; }
-.colony-page .screen-toolbar #colony-politics { -fx-translate-y: 21; }
+/* The shore ends at the lower stroke of the Back button. */
 .colony-page .screen-toolbar #colony-coast { -fx-translate-y: -1; }
 #colony-politics, .colony-support, .field-caption { -fx-text-fill: #445b36; }
 .panel-colony-goods { -fx-vgap: 10; -fx-hgap: 10; }

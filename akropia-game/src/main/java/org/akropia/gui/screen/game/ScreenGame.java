@@ -45,6 +45,8 @@ public class ScreenGame implements GameScreen {
     public static final String STYLE_SHEET_GAME_PANEL = ScreenGame.class
             .getResource("/gui/GamePanel.css").toExternalForm();
 
+    private static final String WORLD_MAP_TITLE = "Mappa mundi";
+
     private static final double PANEL_WIDTH = 260;
     private static final double PANEL_OUTER_MARGIN = 16;
     private static final double PANEL_PADDING = 16;
@@ -171,7 +173,7 @@ public class ScreenGame implements GameScreen {
         // Reserve the toolbar layout; its ink may overlap the map edge.
         header.setActions(buttonGamePanel.getContent());
         header.getTitle().setId("mapHeading");
-        header.getTitle().setText("Mappa Mundi");
+        header.getTitle().setText(WORLD_MAP_TITLE);
         header.getTitle().setFocusTraversable(true);
         statusBar.bindHint(header.getTitle(),
                 () -> i18n.get(tradeRoutePlanning.isActive()
@@ -205,7 +207,7 @@ public class ScreenGame implements GameScreen {
         if (panelContent.getChildren().get(0) != wanted) {
             header.getTitle()
                     .setText(tradeRoutePlanning.isActive() ? "Mappa mercatoria"
-                            : "Mappa Mundi");
+                            : WORLD_MAP_TITLE);
             statusBar.updateLanguage(i18n);
             panelContent.getChildren().set(0, wanted);
             panelContent.applyCss();

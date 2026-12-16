@@ -4,6 +4,7 @@ import com.google.common.base.Preconditions;
 import com.google.inject.Inject;
 
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.DoubleBinding;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
@@ -58,16 +59,19 @@ public final class TitledPage implements JavaFxComponent {
 
     public static void alignTitleBottom(final Label title,
             final Region viewport, final double bottom) {
+        title.translateYProperty().bind(viewport.heightProperty().divide(-2)
+                .add(bottom).subtract(titleBottomFromCenter(title)));
+    }
+
+    static DoubleBinding titleBottomFromCenter(final Label title) {
         final Text letters = new Text();
         letters.setBoundsType(TextBoundsType.VISUAL);
         letters.textProperty().bind(title.textProperty());
         letters.fontProperty().bind(title.fontProperty());
-        title.translateYProperty().bind(Bindings.createDoubleBinding(
-                () -> bottom - viewport.getHeight() / 2 + title.getHeight() / 2
-                        - title.getBaselineOffset()
-                        - letters.getLayoutBounds().getMaxY(),
-                viewport.heightProperty(), title.heightProperty(),
-                letters.layoutBoundsProperty()));
+        return Bindings.createDoubleBinding(
+                () -> title.getBaselineOffset() - title.getHeight() / 2
+                        + letters.getLayoutBounds().getMaxY(),
+                title.heightProperty(), letters.layoutBoundsProperty());
     }
 
     @Override

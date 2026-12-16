@@ -10,6 +10,9 @@ import javafx.scene.layout.StackPane;
 /** Shared heading and actions for every in-game screen. */
 public final class GameScreenHeader extends StackPane {
 
+    // A toolbar button is 57 px high, with its bottom stroke 2 px inside.
+    private static final double BUTTON_BOTTOM_FROM_CENTER = 57.0 / 2 - 2;
+
     private Label title;
     private final HBox content = new HBox();
 
@@ -29,12 +32,15 @@ public final class GameScreenHeader extends StackPane {
 
     public void setTitle(final Label heading) {
         if (title != null) {
+            title.translateYProperty().unbind();
             content.getChildren().remove(title);
         }
         title = heading;
         title.getStyleClass().add("screen-title");
         title.setWrapText(false);
         title.setMinWidth(0);
+        title.translateYProperty().bind(TitledPage.titleBottomFromCenter(title)
+                .negate().add(BUTTON_BOTTOM_FROM_CENTER));
         title.visibleProperty().bind(title.textProperty().isNotEmpty());
         title.managedProperty().bind(title.visibleProperty());
         content.getChildren().add(0, title);

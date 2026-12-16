@@ -409,10 +409,13 @@ public final class EuropeHarborPage extends AbstractScreen {
             final Bounds back = bounds(node("#closeButtonId"));
             assertTrue(bounds(title).getMaxX() < bounds(progress).getMinX());
             assertTrue(bounds(progress).getMaxX() < back.getMinX());
+            GameToolbarPage.verifyHeadingBottom(title, node("#closeButtonId"));
+            assertEquals(
+                    title.localToScene(0, title.getBaselineOffset()).getY(),
+                    progress.localToScene(0, progress.getBaselineOffset())
+                            .getY(),
+                    1.5, progress.getText());
             for (final Label label : List.of(title, progress)) {
-                assertEquals(back.getMaxY() - 2,
-                        label.localToScene(0, label.getBaselineOffset()).getY(),
-                        1.5, label.getText());
                 assertEquals(label.getText(),
                         ((Text) label.lookup(".text")).getText());
                 assertTrue(bounds(node(".screen-toolbar"))

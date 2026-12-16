@@ -141,7 +141,7 @@
     <entry key="congressExplanation">Open Knowledge and acquire a bonus with owls.</entry>
     <entry key="nextTurnExplanation">Finish this turn and start the next one.</entry>
     <entry key="plowProblemRiver">River squares cannot be plowed.</entry>
-    <entry key="mapHeadingExplanation">Mappa Mundi is Latin for “map of the world”. Latin was widely used at the time.</entry>
+    <entry key="mapHeadingExplanation">Mappa mundi is Latin for “map of the world”. Latin was widely used at the time.</entry>
     <entry key="tradeMapHeadingExplanation">Mappa mercatoria is Latin for “trade map”. This map shows your trade routes.</entry>
     <entry key="goToEurope">Home port</entry>
     <entry key="endTurnWarningTitle">Before ending the turn</entry>

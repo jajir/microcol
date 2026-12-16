@@ -57,11 +57,11 @@ public final class ColonyLayoutPage extends AbstractScreen {
             // wide.
             final double frameBottom = back.localToScene(back.getLayoutBounds())
                     .getMaxY() - 2;
-            for (Label label : List.of(name, politics)) {
-                assertEquals(frameBottom,
-                        label.localToScene(0, label.getBaselineOffset()).getY(),
-                        1.5, label.getId());
-            }
+            GameToolbarPage.verifyHeadingBottom(name, back);
+            assertEquals(name.localToScene(0, name.getBaselineOffset()).getY(),
+                    politics.localToScene(0, politics.getBaselineOffset())
+                            .getY(),
+                    1.5, politics.getId());
             final Node coast = toolbar.lookup("#colony-coast");
             assertEquals(coastVisible, coast.isVisible());
             if (coastVisible) {

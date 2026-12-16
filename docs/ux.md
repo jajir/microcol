@@ -506,7 +506,7 @@ Dohoda R-0283: hráč má při zmenšení okna dál vidět celý horní řádek 
 Od 30. listopadu 2026 má plánovač horní nadpis **Mappa mercatoria**
 v českém i anglickém rozhraní. Najetí myší nebo fokus klávesnicí vysvětlí
 v místním jazyce význam „obchodní mapa“ a zobrazení vlastních obchodních tras.
-Návrat přepínačem nebo Escape obnoví **Mappa Mundi** a jeho vysvětlení.
+Návrat přepínačem nebo Escape obnoví **Mappa mundi** a jeho vysvětlení.
 Přístup přes přepínač Obchodní trasy a práce s trasami zůstávají stejné.
 
 1. Přepínač běžné mapy a plánování obchodních tras sleduje levou hranu
@@ -2268,8 +2268,9 @@ skutečného hráče; výsledky patří do [automatických reportů](functional-
 ### Nadpisy herních pohledů — návrh 2026-10-29
 
 1. Uživatel schválil R-0341: společný nadpis vlevo používá Playpen Sans 28, běžný řez; akce jsou vpravo. Pohled bez názvu má levou část prázdnou. Horní lišta má výšku 72 a obě lišty minimální boční odsazení 16. Jejich společně vycentrovaný obsah se zastaví na 1 440 logických pixelech podle R-0342. Vzhled tlačítek zůstává stejný.
-2. Mapa má přesný nadpis **Mappa Mundi**. Při najetí nebo fokusu se dole objeví lokalizované vysvětlení latinského názvu „mapa světa“ a dobového používání latiny. Opuštění nadpisu obnoví předchozí kontext, pokud mezitím nepřišla novější zpráva; zlato a rok zůstávají vpravo. Informace je dostupná také bez myši a neprovádí herní akci.
+2. V češtině i angličtině mají oba latinské nadpisy velké pouze první písmeno. Mapa světa se jmenuje **Mappa mundi** a [plánovač obchodních tras](#prepinac-mapy-obchodnich-tras) **Mappa mercatoria**. Při najetí nebo fokusu se dole objeví lokalizované vysvětlení latinského názvu „mapa světa“ a dobového používání latiny. Opuštění nadpisu obnoví předchozí kontext, pokud mezitím nepřišla novější zpráva; zlato a rok zůstávají vpravo. Informace je dostupná také bez myši a neprovádí herní akci.
 3. Název kolonie si zachovává přejmenování. Při úzkém okně přejdou akce na dosavadní ikonové zobrazení a nadpis s nimi nesmí kolidovat. Společné záhlaví a jeho CSS jsou vlastníkem umístění a typografie, obsah jednotlivých pohledů je nepřepisuje.
+4. Od 16. prosince 2026 má ve všech herních pohledech spodní okraj vykresleného nadpisu od dělicí linky stejný odstup jako spodní tah rámečku tlačítek. Počítají se i dolní tahy písmen jako „p“ v názvu **Home port**. Při změně jazyka či přejmenování kolonie se poloha nadpisu přizpůsobí textu. Výška lišty a poloha tlačítek se nemění.
 
 ### Názvy akcí v horní liště
 

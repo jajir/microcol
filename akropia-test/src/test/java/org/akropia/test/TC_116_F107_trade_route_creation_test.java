@@ -245,7 +245,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         // The normal map shows the planner switch in its upper-left corner;
         // New trade route belongs to the planner only.
         planner.verifyPlannerShown(false);
-        toolbar.verifyMapHeading("Mappa Mundi", false);
+        toolbar.verifyMapHeading("Mappa mundi", false);
         planner.verifyToggleText("Trade routes");
         planner.verifyToggleInMapCorner();
         planner.hoverToggle();
@@ -344,7 +344,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         // The corner switch returns to the normal map and right panel.
         planner.close();
         planner.verifyPlannerShown(false);
-        toolbar.verifyMapHeading("Mappa Mundi", false);
+        toolbar.verifyMapHeading("Mappa mundi", false);
         planner.verifyToggleText("Trade routes");
         planner.verifyNewRouteButton(null);
 
@@ -353,7 +353,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         game.exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         planner.verifyPlannerShown(false);
-        toolbar.verifyMapHeading("Mappa Mundi", false);
+        toolbar.verifyMapHeading("Mappa mundi", false);
         planner.open();
         planner.verifyPlannedRoutes("Wagon Road");
         planner.verifyNoSelection(
@@ -368,7 +368,7 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         // Escape leaves the planner as well.
         planner.pressEscape();
         planner.verifyPlannerShown(false);
-        toolbar.verifyMapHeading("Mappa Mundi", false);
+        toolbar.verifyMapHeading("Mappa mundi", false);
     }
 
     @Test
@@ -425,9 +425,9 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         planner.close();
         planner.verifyPlannerShown(false);
         toolbar.hover("mapHeading");
-        toolbar.verifyMapHeading("Mappa Mundi", false);
+        toolbar.verifyMapHeading("Mappa mundi", false);
         toolbar.verifyExplanation(
-                "Mappa Mundi je latinsky „mapa světa“. Latina se tehdy běžně používala.",
+                "Mappa mundi je latinsky „mapa světa“. Latina se tehdy běžně používala.",
                 null);
     }
 

@@ -58,25 +58,25 @@ public class TC_188_F221_game_toolbar_test extends AbstractAkropiaTest {
         toolbar.leaveMapHeading();
         layout.showContextMessage("Map context before the heading");
         toolbar.hover("mapHeading");
-        toolbar.verifyMapHeading("Mappa Mundi", false);
+        toolbar.verifyMapHeading("Mappa mundi", false);
         toolbar.verifyExplanation(
-                "Mappa Mundi is Latin for “map of the world”. Latin was widely used at the time.",
+                "Mappa mundi is Latin for “map of the world”. Latin was widely used at the time.",
                 null);
         layout.saveEvidence("r0341-mappa-mundi-hover.png");
         toolbar.moveOutsideMapHeading();
         toolbar.verifyExplanation("Map context before the heading", null);
         toolbar.focusMapHeadingWithKeyboard();
-        toolbar.verifyMapHeading("Mappa Mundi", true);
+        toolbar.verifyMapHeading("Mappa mundi", true);
         toolbar.activateFocusedButton();
         toolbar.verifyUnitUnchanged(3, 3, 41);
         toolbar.verifyExplanation(
-                "Mappa Mundi is Latin for “map of the world”. Latin was widely used at the time.",
+                "Mappa mundi is Latin for “map of the world”. Latin was widely used at the time.",
                 null);
         toolbar.hover("mapHeading");
         toolbar.moveOutsideMapHeading();
-        toolbar.verifyMapHeading("Mappa Mundi", true);
+        toolbar.verifyMapHeading("Mappa mundi", true);
         toolbar.verifyExplanation(
-                "Mappa Mundi is Latin for “map of the world”. Latin was widely used at the time.",
+                "Mappa mundi is Latin for “map of the world”. Latin was widely used at the time.",
                 null);
         toolbar.leaveMapHeading();
 
@@ -138,9 +138,9 @@ public class TC_188_F221_game_toolbar_test extends AbstractAkropiaTest {
         layout.resize(900, 700);
         toolbar.verifyControls(true, true);
         toolbar.hover("mapHeading");
-        toolbar.verifyMapHeading("Mappa Mundi", false);
+        toolbar.verifyMapHeading("Mappa mundi", false);
         toolbar.verifyExplanation(
-                "Mappa Mundi je latinsky „mapa světa“. Latina se tehdy běžně používala.",
+                "Mappa mundi je latinsky „mapa světa“. Latina se tehdy běžně používala.",
                 null);
 
         toolbar.verifySeason(Season.summer, 0xff71864b);

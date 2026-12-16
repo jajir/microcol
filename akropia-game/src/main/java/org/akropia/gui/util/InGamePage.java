@@ -55,6 +55,12 @@ public final class InGamePage implements JavaFxComponent, UpdatableLanguage {
         header.setActions(toolbar);
     }
 
+    /** Keep the 14 px detail on the same baseline as the 28 px heading. */
+    public void alignTitleDetail(final Label detail) {
+        detail.translateYProperty()
+                .bind(header.getTitle().translateYProperty().add(6));
+    }
+
     public void setContent(final Region content) {
         content.getStyleClass().add("screen-content-limit");
         body.getChildren().setAll(content);

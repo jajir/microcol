@@ -2,10 +2,7 @@
 .europe-harbor, .europe-harbor .goods {
     -fx-background-color: #FFF9EC;
 }
-/* Same baselines as the colony heading, level with the Back frame. */
-.europe-page .screen-toolbar .screen-title { -fx-translate-y: 15; }
 .europe-page #immigration-progress {
-    -fx-translate-y: 21;
     -fx-graphic-text-gap: 6;
     -fx-background-color: transparent;
     -fx-padding: 0;

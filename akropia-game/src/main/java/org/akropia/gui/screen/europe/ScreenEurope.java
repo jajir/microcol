@@ -43,6 +43,7 @@ public class ScreenEurope implements GameScreen, Repaintable {
         buttons.getContent().setMinSize(0, 0);
         HBox.setHgrow(buttons.getContent(), Priority.ALWAYS);
         page.setToolbar(actions);
+        page.alignTitleDetail(europePanel.getImmigration());
         page.setContent(europePanel.getContent());
     }
 

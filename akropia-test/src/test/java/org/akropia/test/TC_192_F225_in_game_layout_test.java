@@ -4,6 +4,7 @@ import java.io.File;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.akropia.page.ColonyScreen;
 import org.akropia.page.GamePage;
 import org.akropia.page.GameBarWidthPage;
 import org.akropia.page.HostedPanelPage;
@@ -297,10 +298,20 @@ public class TC_192_F225_in_game_layout_test extends AbstractAkropiaTest {
         bars.resizeContent(1000, 900);
         bars.verifyContents(1000, 968);
         page.closeWithEscape();
-        game.openColonyWithKeyboard(0, "New Amsterdam");
+        final ColonyScreen colony = game.openColonyWithKeyboard(0,
+                "New Amsterdam");
         bars.resizeContent(2560, 900);
         bars.verifyContents(2560, 1440);
+
+        // A resize can place the name under the pointer. Measure the letters
+        // separately from the underline that signals renaming.
+        colony.hoverColonyName(true);
+        colony.verifyColonyNameUnderline(true);
+        page.saveEvidence("colony-wide-heading-hover.png");
+        colony.hoverColonyName(false);
+        colony.verifyColonyNameUnderline(false);
         page.verifyFrame(484, 1);
+        page.saveEvidence("colony-wide-heading.png");
         bars.resizeContent(1000, 900);
         page.closeColonyWithEscape();
         game.openEuroperPort();

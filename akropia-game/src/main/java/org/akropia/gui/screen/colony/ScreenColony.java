@@ -72,6 +72,7 @@ public class ScreenColony implements GameScreen {
         coast.managedProperty().bind(coast.visibleProperty());
         page.setToolbar(bar);
         page.setTitle((javafx.scene.control.Label) colonyName.getContent());
+        page.alignTitleDetail(politics);
         page.setContent(colonyPanel.getContent());
         DetailNavigation.install(page.getContent(), shortcuts, direction -> {
             if (game.isGameModelReady()) {
