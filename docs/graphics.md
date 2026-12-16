@@ -2,10 +2,15 @@
 
 ## Současné zadání vzhledu
 
+**Akropia se odehrává v době starověké řecké kolonizace Středomoří.**
+Architektura, krajina, vegetace a kulturní prvky musí odpovídat
+době, místu a [zobrazovanému národu](game-rules.md#greek-player-identities).
+Platí to pro veškerou herní grafiku včetně návrhů, ilustrací a dekorativních prvků.
+
 1. **Trvalé zadání potvrzené 3. listopadu 2026:** veškerá herní grafika, včetně návrhů, ikon, jednotek, budov, vlajek a rámečků, má vypadat jako kresba **černým kuličkovým perem (`#000000`), přibližně 2 logické pixely ve výsledném UI**, s jednobarevně vyplněnými plochami. Toto konkrétní zadání zpřesňuje starší obecné formulace níže; není pouze návrhem palety.
 2. Ruční nepravidelnost patří do mírně nerovných křivek a drobné asymetrie, nikoli do proměnlivé šířky štětce. Obrys i vnitřní kresba používají opticky stejné pero; velké a malé varianty nemění jeho sílu jen kvůli své velikosti. U malé varianty ubírat detaily a zachovat rozpoznatelnou siluetu.
 3. Výplň každé plochy je jediná barva: bez gradientů, stínování, světelných odlesků, šrafování, zrna a simulace textury papíru či látky. Náhledový list nemá přidávat efekty, které do hry nepatří. Přirozené vyhlazení hran není stínování ploch.
-4. Pravidlo je také přímo v `AGENTS.md`. Použít ho při každém grafickém zadání, promptu a předání práce a výsledek podle něj zkontrolovat. Uživatel je nemusí znovu připomínat; starší odlišná kresba není výjimka. Přejímka produkčního zdroje nadále vyžaduje skutečné SVG, opakovatelný export a kontrolu ve výsledné velikosti.
+4. Každé grafické zadání, prompt i předání práce musí popsat prostředí hry i styl kresby. Před předložením návrhu zkontrolovat obojí. Tato pravidla jsou i v `AGENTS.md` a uživatel je nemusí znovu připomínat. Starší odlišná kresba není výjimka. Přejímka produkčního zdroje nadále vyžaduje skutečné SVG, opakovatelný export a kontrolu ve výsledné velikosti.
 
 Budovy mají jednoduché tvary, ručně kreslené obrysy a jednobarevné plochy. [Produkční SVG](#budovy-lehky-nadhled-produkce-30-rijna-2026) používají lehký nadhled.
 

@@ -231,6 +231,12 @@ are allowed; exceptions for production sources require explicit user authorizati
 
 Follow [the current visual brief](docs/graphics.md#soucasne-zadani-vzhledu)
 for every graphics task, including prompts, concept sheets and production assets.
+
+**Akropia is set during the ancient Greek colonization of the Mediterranean.**
+In all game art, including concepts, illustrations and decorative elements,
+match architecture, landscape, vegetation and cultural details to the period, place and
+[people depicted](docs/game-rules.md#greek-player-identities).
+
 **Standing visual rule, reaffirmed 2026-11-03:** all game graphics look drawn
 by hand with a **black ballpoint pen (#000000), approximately 2 logical UI
 pixels wide**, with gently irregular contours and **flat, single-color fills**.
@@ -238,10 +244,10 @@ Keep the same apparent pen width across assets and large/small versions.
 Hand-drawn means irregular path geometry, not variable-width brush strokes,
 shading, gradients, hatching, grain, material texture or lighting effects.
 Simplify details for small variants instead of merely shrinking a large raster.
-Include this rule in every graphics handoff and image-generation prompt, and
-review outputs against it before presenting them. Existing inconsistent art is
-not an exception or a style reference that overrides this rule. Do not ask the
-user to repeat it; changes require an explicit new user instruction. The SVG
+Include both the setting and the drawing style in every graphics handoff and
+image-generation prompt. Check both before presenting the result.
+Existing inconsistent art does not override either rule. Do not ask the user
+to repeat these rules. Changes require an explicit new user instruction. The SVG
 source contract above still applies; concept approval is not runtime acceptance.
 
 # Sound and feedback
