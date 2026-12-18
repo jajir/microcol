@@ -39,23 +39,27 @@ public class TC_150_F141_royal_roster_test extends AbstractAkropiaTest {
         // artillery and 2 war galleys, and 499 produced owls toward the next
         // unit.
         congress.open();
+        congress.showNation();
         congress.verifyRoyalForce(6, 4, 2, 2, 499);
         congress.close();
         // The unattended town hall makes one owl: the threshold of 500 adds
         // one infantry, and six ground units per ship require a third ship.
         game.nextTurnAndCloseDialogs();
         congress.open();
+        congress.showNation();
         congress.verifyRoyalForce(7, 4, 2, 3, 0);
         congress.close();
         game.exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         congress.open();
+        congress.showNation();
         congress.verifyRoyalForce(7, 4, 2, 3, 0);
         congress.close();
         // The next owl only banks in the remainder; Continue never adds a
         // second unit at the same threshold.
         game.nextTurnAndCloseDialogs();
         congress.open();
+        congress.showNation();
         congress.verifyRoyalForce(7, 4, 2, 3, 1);
         congress.close();
     }
@@ -72,6 +76,7 @@ public class TC_150_F141_royal_roster_test extends AbstractAkropiaTest {
         GamePage game = WelcomePage.of(getContext()).loadGame();
         CongressPage congress = new CongressPage(getContext());
         congress.open();
+        congress.showNation();
         congress.verifyRoyalForce(6, 4, 2, 2, 499);
         congress.verifyRoyalGrowthRunning();
         congress.close();
@@ -91,6 +96,7 @@ public class TC_150_F141_royal_roster_test extends AbstractAkropiaTest {
         game.nextTurnAndCloseDialogs();
         congress.verifyOwlsProducedSinceRemembered();
         congress.open();
+        congress.showNation();
         congress.verifyRoyalForce(6, 4, 2, 2, 499, true);
         congress.verifyRoyalGrowthStopped();
         congress.close();
@@ -98,6 +104,7 @@ public class TC_150_F141_royal_roster_test extends AbstractAkropiaTest {
         game.exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         congress.open();
+        congress.showNation();
         congress.verifyRoyalForce(6, 4, 2, 2, 499, true);
         congress.verifyRoyalGrowthStopped();
         congress.close();

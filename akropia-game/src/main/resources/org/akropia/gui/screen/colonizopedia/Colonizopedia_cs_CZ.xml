@@ -160,12 +160,12 @@ Zrušením před potvrzením zůstane hra beze změny.</entry>
   <entry key="knowledgeStepsTitle">Jak získat poznání</entry>
   <entry key="knowledgeSteps">1. Otevřete kolonii a přidělte pracovníka do agory.
 2. Shromažďujte sovy vyrobené každý tah.
-3. Otevřete Poznání a vyberte některou z nabídek.
+3. Otevřete Poznání a vyberte poznání ve stromu.
 4. Zkontrolujte účinek a cenu, pak potvrďte získání.</entry>
-  <entry key="knowledgeCancel">Samotný výběr sovy nespotřebuje. Zrušení nebo Escape zavře nabídku bez získání poznání.</entry>
+  <entry key="knowledgeCancel">Najetím na poznání zobrazíte nápovědu, kliknutím účinek a předpoklady vpravo. Samotný výběr sovy nespotřebuje. Escape vás vrátí do hry.</entry>
   <entry key="knowledgeRulesTitle">Společná pravidla</entry>
-  <entry key="knowledgeRules">Potřebujete svou první kolonii, aktuální nabídku, dostatek sov a svůj tah. Každá z pěti oblastí nabízí nejvýše jedno nezískané poznání. Nabídka se mění až po získání.
-Každé poznání získáte jednou. Účinky platí pro celou civilizaci a jednorázové odměny se neopakují. Přebytečné sovy zůstávají. Žádné předchozí poznání se nevyžaduje.</entry>
+  <entry key="knowledgeRules">První kolonie zdarma otevře šest větví. Sledujte spojnice shora dolů. K získání poznání potřebujete jeho předchůdce, dostatek sov a vlastní tah. Můžete dokončit všech šest větví.
+Každé poznání získáte jednou. Účinky platí pro celou civilizaci a jednorázové odměny se neopakují. Přebytečné sovy zůstávají.</entry>
   <entry key="knowledgePrice">Cena roste s počtem získaných poznání. Při koeficientu obtížnosti 1 stojí první poznání 100 sov, druhé 200 a třetí 300.
 Přesná cena: zaokrouhlení nahoru (100 × (počet získaných poznání + 1) × koeficient obtížnosti).
 Koeficienty obtížnosti: Objevitel 0,75; Průzkumník 0,90; Dobyvatel 1; Guvernér 1,15; Místokrál 1,30.</entry>

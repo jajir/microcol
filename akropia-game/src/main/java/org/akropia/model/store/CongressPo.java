@@ -9,7 +9,6 @@ public final class CongressPo {
     private Boolean activated;
     private Integer owls;
     private List<Founder> members;
-    private List<Founder> candidates;
     private Founder selected;
     private Integer generation;
     private Boolean jonesDeliveryPending;
@@ -36,14 +35,6 @@ public final class CongressPo {
 
     public void setMembers(final List<Founder> value) {
         members = value;
-    }
-
-    public List<Founder> getCandidates() {
-        return candidates;
-    }
-
-    public void setCandidates(final List<Founder> value) {
-        candidates = value;
     }
 
     public Founder getSelected() {

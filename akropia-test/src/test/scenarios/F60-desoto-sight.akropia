@@ -839,13 +839,6 @@
             "activated": true,
             "owls": 100,
             "members": [],
-            "candidates": [
-              "JOHN_PAUL_JONES",
-              "THOMAS_JEFFERSON",
-              "ADAM_SMITH",
-              "WILLIAM_PENN",
-              "HERNANDO_DE_SOTO"
-            ],
             "generation": 1,
             "jonesDeliveryPending": false
           }

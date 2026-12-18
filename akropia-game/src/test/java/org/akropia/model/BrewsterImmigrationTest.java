@@ -32,7 +32,8 @@ class BrewsterImmigrationTest {
                 .stream().filter(player -> "Dutch".equals(player.getName()))
                 .findFirst().orElseThrow();
         final CongressPo congress = dutch.getCongress();
-        congress.setMembers(List.of(Founder.WILLIAM_BREWSTER));
+        congress.setMembers(
+                List.of(Founder.WILLIAM_PENN, Founder.WILLIAM_BREWSTER));
         congress.setSelected(null);
         dutch.getRecruitment().setTorches(torches);
         dutch.getRecruitment().getCandidates().forEach(candidate -> {
@@ -280,12 +281,9 @@ class BrewsterImmigrationTest {
                 .stream().filter(player -> "Dutch".equals(player.getName()))
                 .findFirst().orElseThrow();
         final CongressPo congress = dutchPo.getCongress();
-        congress.setMembers(List.of());
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                Founder.WILLIAM_BREWSTER, Founder.FERDINAND_MAGELLAN));
+        congress.setMembers(List.of(Founder.WILLIAM_PENN));
         congress.setSelected(Founder.WILLIAM_BREWSTER);
-        congress.setOwls(99);
+        congress.setOwls(199);
         final RecruitmentPo pool = dutchPo.getRecruitment();
         pool.getCandidates().get(1).setType(UnitType.INDENTURED_SERVANT);
         pool.getCandidates().get(2).setType(UnitType.PETTY_CRIMINAL);

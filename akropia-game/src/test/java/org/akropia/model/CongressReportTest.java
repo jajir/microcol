@@ -30,15 +30,11 @@ import com.google.gson.JsonElement;
  * the viewer only. Reading changes nothing and a saved game reports the same.
  */
 class CongressReportTest {
-    private static final List<Founder> OFFER = List.of(Founder.JOHN_PAUL_JONES,
-            Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH, Founder.WILLIAM_PENN,
-            Founder.FERDINAND_MAGELLAN);
 
     private static CongressPo active(final int owls, final Founder selected) {
         final CongressPo po = Congress.initial();
         po.setActivated(true);
         po.setOwls(owls);
-        po.setCandidates(OFFER);
         po.setSelected(selected);
         po.setGeneration(1);
         return po;
@@ -149,7 +145,7 @@ class CongressReportTest {
 
     @Test
     void selectedFounderShowsOwlsTowardTheTargetAndWaitsUnjoined() {
-        final Model model = make(campaign(active(99, Founder.JOHN_PAUL_JONES)));
+        final Model model = make(campaign(active(99, Founder.HENRY_HUDSON)));
         final Player owner = dutch(model);
         final CongressReport report = model.getCongressReport(owner);
         assertEquals(99, report.getOwls());
@@ -157,7 +153,7 @@ class CongressReportTest {
         // 100.
         assertEquals(100, report.getTarget());
         assertEquals(owner.getCongressTarget(), report.getTarget());
-        assertEquals(Optional.of(Founder.JOHN_PAUL_JONES),
+        assertEquals(Optional.of(Founder.HENRY_HUDSON),
                 report.getSelectedFounder());
         assertEquals(List.of(), report.getMembers());
         assertFalse(report.isJonesDeliveryPending());
@@ -165,7 +161,7 @@ class CongressReportTest {
 
     @Test
     void reportKeepsItsOwnOwlsWhileALaterReportSeesNewOwls() {
-        final Model model = make(campaign(active(10, Founder.JOHN_PAUL_JONES)));
+        final Model model = make(campaign(active(10, Founder.HENRY_HUDSON)));
         final Player owner = dutch(model);
         final CongressReport before = model.getCongressReport(owner);
         // Five owls stay far below the target of 100, so no founder joins.
@@ -290,7 +286,7 @@ class CongressReportTest {
     @Test
     void repeatedReadChangesNothingAndReloadKeepsTheSameFigures(
             @TempDir final Path folder) {
-        final Model model = make(campaign(active(99, Founder.JOHN_PAUL_JONES)));
+        final Model model = make(campaign(active(99, Founder.HENRY_HUDSON)));
         final Player owner = dutch(model);
         final JsonElement before = json(model);
         final CongressReport first = model.getCongressReport(owner);

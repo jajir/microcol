@@ -4,26 +4,68 @@
     -fx-background-color: #FFF9EC;
 }
 
-/* The same pen strokes and slice scale as the map and action buttons. */
-#congressPage .congress-metrics,
-#congressPage .congress-decision {
+#congressPage .screen-body { -fx-padding: 0; }
+#congressPage .screen-actions { -fx-alignment: center-left; }
+#knowledgeDetail {
+    -fx-background-color: #FAF3E2;
+    -fx-border-color: #302D27;
+    -fx-border-width: 0 0 0 2;
+    -fx-padding: 14;
+}
+#knowledgeCount, #congressProgress { -fx-font-size: 16; }
+#knowledgeState, #congressFeedback { -fx-text-fill: #506331; }
+#congressPage .knowledge-section {
+    -fx-text-fill: #716044;
+    -fx-padding: 6 0 0 0;
+}
+#congressPage .knowledge-report { -fx-padding: 18; }
+#congressPage .congress-founder-name { -fx-font-size: 20; }
+#congressPage .knowledge-node {
+    -fx-background-color: transparent;
     -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-border-image-source: null;
+    -fx-padding: 0;
+    -fx-alignment: top-center;
+    -fx-content-display: graphic-only;
+    -fx-effect: null;
+}
+#congressPage .knowledge-caption {
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-background-color: #FFF9EC;
+    -fx-padding: 2 0;
+}
+#congressPage .knowledge-disk {
+    -fx-shape: "M35 1 C54 1 69 14 69 35 Q70 49 59 59 Q49 69 35 69 C15 69 1 56 1 35 Q0 20 12 10 Q22 1 35 1 Z";
+    -fx-background-color: #000000, #FFF6DA;
+    -fx-background-insets: 0, 2;
+}
+#congressPage .acquired .knowledge-disk { -fx-background-color: #000000, #E0E8C3; }
+#congressPage .locked .knowledge-disk { -fx-background-color: #B5AB94, #F6F0E2; }
+#congressPage .locked .knowledge-caption { -fx-text-fill: #716858; }
+#congressPage .tooFew .knowledge-disk { -fx-background-color: #887450, #FFF8E9; }
+#congressPage .knowledge-node:hover .knowledge-disk,
+#congressPage .knowledge-node:focused .knowledge-disk {
+    -fx-background-color: #000000, #F2DFB2;
+}
+#congressPage .knowledge-node:selected .knowledge-disk {
+    -fx-background-color: #CE9234, #F4D591, #000000, #FFEDC3;
+    -fx-background-insets: -5, -3, 0, 2;
+}
+#congressPage #knowledgeRoot {
+    -fx-background-color: #FAF3E2;
     -fx-border-image-source: url("../images/game-toolbar-frame.png");
     -fx-border-image-slice: 12;
-    -fx-border-image-repeat: stretch;
-    -fx-border-image-width: 0 0 6 0;
-    -fx-border-image-insets: 0 0 -3 0;
+    -fx-border-image-width: 6;
+    -fx-padding: 4;
 }
-#congressPage .congress-metrics,
-#congressPage .congress-decision { -fx-padding: 0 0 18 0; }
-#congressPage .congress-founder-name { -fx-font-size: 20; }
-#congressPage .congress-card {
-    -fx-padding: 16;
-    -fx-alignment: top-left;
-    -fx-content-display: graphic-only;
+#congressPage #knowledgeRoot .knowledge-caption { -fx-background-color: transparent; }
+#congressPage #knowledgeRoot:selected, #congressPage #knowledgeRoot:hover {
+    -fx-background-color: #F7E5BC;
 }
-#congressPage .congress-card:selected { -fx-background-color: #E7E7D0; }
-#congressPage .congress-category { -fx-text-fill: #716858; }
+#congressPage .knowledge-node:focused .knowledge-caption { -fx-underline: true; }
+#knowledgeDetail .hyperlink { -fx-padding: 2 0; -fx-text-fill: #445B27; }
 #congressPage .progress-bar > .track {
     -fx-background-color: #EAE2CC;
     -fx-background-radius: 0;

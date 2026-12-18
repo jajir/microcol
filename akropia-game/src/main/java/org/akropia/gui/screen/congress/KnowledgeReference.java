@@ -83,6 +83,10 @@ public enum KnowledgeReference {
         return valueOf(founder.name());
     }
 
+    String artwork() {
+        return artwork;
+    }
+
     public String getSource() {
         return source;
     }

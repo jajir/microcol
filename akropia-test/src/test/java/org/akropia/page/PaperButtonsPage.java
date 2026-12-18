@@ -164,16 +164,25 @@ public final class PaperButtonsPage extends AbstractScreen {
                     && parent.getStyleClass().contains("colony-overview");
         }
         assertEquals(14, button.getFont().getSize(), button.getId());
-        assertEquals(
-                modal && finalAction ? new javafx.geometry.Insets(7, 14, 7, 14)
-                        : button.getStyleClass().contains("congress-card")
-                                ? new javafx.geometry.Insets(16)
+        final boolean treeNode = button.getStyleClass()
+                .contains("knowledge-node");
+        final boolean milestone = "knowledgeRoot".equals(button.getId());
+        assertEquals(modal && finalAction
+                ? new javafx.geometry.Insets(7, 14, 7, 14)
+                : milestone ? new javafx.geometry.Insets(4)
+                        : treeNode ? javafx.geometry.Insets.EMPTY
                                 : compactColonyButton
                                         ? new javafx.geometry.Insets(3, 4, 3, 4)
                                         : new javafx.geometry.Insets(6, 3, 7,
                                                 3),
                 button.getPadding(), button.getId());
-        if ("deleteSaveRow".equals(button.getId())) {
+        if (treeNode && !milestone) {
+            assertTrue(button instanceof ToggleButton);
+            assertNotNull(button.lookup(".knowledge-disk"));
+            assertNotNull(button.lookup(".knowledge-caption"));
+            assertTrue(button.getBorder() == null
+                    || button.getBorder().getImages().isEmpty());
+        } else if ("deleteSaveRow".equals(button.getId())) {
             assertTrue(button.getBorder() == null
                     || (button.getBorder().getImages().isEmpty()
                             && button.getBorder().getStrokes().isEmpty()));

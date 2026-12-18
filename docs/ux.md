@@ -1908,11 +1908,18 @@ Stav hráčské přejímky vede R-0111.
 ### Poznání a nápověda
 
 Hráč vyrábí sovy v agoře a chce za ně získat bonus. **Poznání** najde v liště,
-menu nebo přes K; na každé kartě vidí cenu, ilustraci a účinek. Volba karty
-není nákup. Nedostatek sov blokuje potvrzení, Escape a návrat nic nemění.
-Platné potvrzení odečte sovy a ihned zpřístupní bonus, zobrazí potvrzení a novou
-nabídku. Neplatná nabídka zobrazí výzvu k obnovení výběru. Tlačítko nápovědy
-vede na [historické předlohy](knowledge.md); externí čtení je dobrovolné.
+menu nebo přes K. Od prvního města vede svislý kmen ke třem dvojicím větví.
+Při najetí nebo zaměření uzlu ukáže stavový řádek jeho účinek. Kliknutí
+zobrazí vpravo detail a odkazy na předchůdce i následníky. Hráč si tak
+může naplánovat cestu i k zatím zamčenému cíli. Zámek značí chybějící
+předpoklad, fajfka získané poznání. Detail rozliší i nedostatek sov.
+
+Při posunu stromu zůstává vpravo účet a potvrzení nákupu. Po potvrzení
+se odečte cena, projeví účinek a zpřístupní další uzly. Změnu stavu před
+potvrzením hra ohlásí. Přepínač **Národ** ukáže místo stromu podporu,
+získaná poznání a vojenské síly. Opětovné stisknutí vrátí strom na stejné
+místo. Escape i návrat do hry zavřou stránku bez dalšího nákupu.
+Nápověda vede na [historické předlohy](knowledge.md).
 
 ## Ovládání, přístupnost a další rozhraní
 

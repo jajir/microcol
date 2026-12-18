@@ -52,12 +52,8 @@ class LasCasasConvertTest {
     /** Passenger of the Dutch galleon in the saved map. */
     private static final int PASSENGER = 16;
 
-    private static final List<Founder> OFFER = List.of(Founder.JOHN_PAUL_JONES,
-            Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-            Founder.BARTOLOME_DE_LAS_CASAS, Founder.FERDINAND_MAGELLAN);
-
-    private static final List<Founder> LAS_CASAS = List
-            .of(Founder.BARTOLOME_DE_LAS_CASAS);
+    private static final List<Founder> LAS_CASAS = List.of(Founder.WILLIAM_PENN,
+            Founder.WILLIAM_BREWSTER, Founder.BARTOLOME_DE_LAS_CASAS);
 
     /**
      * The Dutch converts of every placement, one ordinary colonist and a
@@ -96,8 +92,7 @@ class LasCasasConvertTest {
         final CongressPo po = Congress.initial();
         po.setActivated(true);
         po.setOwls(owls);
-        po.setMembers(List.of());
-        po.setCandidates(OFFER);
+        po.setMembers(List.of(Founder.WILLIAM_PENN, Founder.WILLIAM_BREWSTER));
         po.setSelected(selected);
         po.setGeneration(1);
         return po;
@@ -110,6 +105,8 @@ class LasCasasConvertTest {
                 .getPlayers()) {
             if (player.getName().equals(DUTCH_NAME)) {
                 player.setCongress(congress(selected, owls));
+                player.getRecruitment().getCandidates().forEach(
+                        candidate -> candidate.setType(UnitType.COLONIST));
             }
         }
         edit.accept(data.getModel());

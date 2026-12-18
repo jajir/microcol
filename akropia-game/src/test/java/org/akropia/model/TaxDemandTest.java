@@ -698,7 +698,8 @@ class TaxDemandTest {
         final GameModelPo data = data(Difficulty.CONQUISTADOR, 0, 1);
         final PlayerPo dutchPo = player(data.getModel(), "Dutch");
         final CongressPo congress = dutchPo.getCongress();
-        congress.setMembers(List.of(Founder.WILLIAM_BREWSTER));
+        congress.setMembers(
+                List.of(Founder.WILLIAM_PENN, Founder.WILLIAM_BREWSTER));
         congress.setSelected(null);
         dutchPo.getRecruitment().setTorches(230);
         dutchPo.getRecruitment().getCandidates().forEach(candidate -> {
@@ -781,10 +782,8 @@ class TaxDemandTest {
         final CongressPo congress = Congress.initial();
         congress.setActivated(true);
         congress.setOwls(owls);
-        congress.setMembers(List.of());
-        congress.setCandidates(List.of(Founder.HERNAN_CORTES,
-                Founder.THOMAS_JEFFERSON, Founder.JAKOB_FUGGER,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
+        congress.setMembers(
+                List.of(Founder.PETER_STUYVESANT, Founder.THOMAS_PAINE));
         congress.setSelected(selected);
         congress.setGeneration(1);
         dutchPo.setCongress(congress);
@@ -813,7 +812,7 @@ class TaxDemandTest {
         tax.getArrears().put("GRAPES", 100);
         player(data.getModel(), "France").getTax().getArrears().put("OLIVE_OIL",
                 FRANCE_OLIVE_OIL_ARREARS);
-        fuggerCongress(dutchPo, selected, 100);
+        fuggerCongress(dutchPo, selected, 300);
         return data;
     }
 
@@ -838,12 +837,12 @@ class TaxDemandTest {
     @Test
     void fuggerArrivalClearsExistingArrearsOnceAndLaterProtestsStillBoycott() {
         final Model model = load(
-                fuggerData(Founder.JAKOB_FUGGER, 100).getModel());
+                fuggerData(Founder.JAKOB_FUGGER, 300).getModel());
         final Player dutch = model.getPlayerByName("Dutch");
         assertTrue(dutch.isBoycotted(GoodsType.OLIVE_OIL));
         assertTrue(dutch.isBoycotted(GoodsType.GRAPES));
         // The same position without the choice isolates what the arrival does.
-        final Model control = load(fuggerData(null, 100).getModel());
+        final Model control = load(fuggerData(null, 300).getModel());
         nextDutchTurn(control);
         nextDutchTurn(model);
         assertTrue(model.isGameRunning());
@@ -888,7 +887,7 @@ class TaxDemandTest {
      */
     @Test
     void canceledOrUnearnedFuggerChoiceKeepsEveryArrearBoycotted() {
-        assertArrearsRemainAfterTurn(load(fuggerData(null, 100).getModel()));
+        assertArrearsRemainAfterTurn(load(fuggerData(null, 300).getModel()));
         assertArrearsRemainAfterTurn(
                 load(fuggerData(Founder.JAKOB_FUGGER, 0).getModel()));
     }

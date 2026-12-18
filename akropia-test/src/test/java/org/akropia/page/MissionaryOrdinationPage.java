@@ -78,6 +78,7 @@ public final class MissionaryOrdinationPage extends AbstractScreen {
                 final JsonObject player = entry.getAsJsonObject();
                 if (player.get("name").getAsString().equals("Dutch")) {
                     final JsonArray members = new JsonArray();
+                    members.add(Founder.WILLIAM_PENN.name());
                     members.add(Founder.JEAN_DE_BREBEUF.name());
                     player.getAsJsonObject("congress").add("members", members);
                 }

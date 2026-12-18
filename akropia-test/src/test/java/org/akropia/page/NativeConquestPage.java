@@ -348,10 +348,8 @@ public final class NativeConquestPage extends AbstractScreen {
                 final JsonObject congress = new JsonObject();
                 congress.addProperty("activated", true);
                 congress.addProperty("owls", 0);
-                congress.add("members", strings("HERNAN_CORTES"));
-                congress.add("candidates",
-                        strings("FRANCIS_DRAKE", "SIMON_BOLIVAR", "ADAM_SMITH",
-                                "JEAN_DE_BREBEUF", "HENRY_HUDSON"));
+                congress.add("members", strings("PAUL_REVERE",
+                        "GEORGE_WASHINGTON", "HERNAN_CORTES"));
                 congress.addProperty("generation", 1);
                 congress.addProperty("jonesDeliveryPending", false);
                 player.add("congress", congress);

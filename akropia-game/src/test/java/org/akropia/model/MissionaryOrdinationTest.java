@@ -36,10 +36,6 @@ import com.google.gson.JsonObject;
  */
 class MissionaryOrdinationTest {
 
-    private static final List<Founder> OFFER = List.of(Founder.JOHN_PAUL_JONES,
-            Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH, Founder.WILLIAM_PENN,
-            Founder.FERDINAND_MAGELLAN);
-
     private static final int PIER_ID = 900;
 
     private static final Location FREE_LAND = Location.of(24, 14);
@@ -53,8 +49,7 @@ class MissionaryOrdinationTest {
         final CongressPo po = Congress.initial();
         po.setActivated(true);
         po.setOwls(0);
-        po.setMembers(members);
-        po.setCandidates(OFFER);
+        po.setMembers(RealFounderJoin.withPrerequisites(members));
         po.setSelected(null);
         po.setGeneration(1);
         return po;

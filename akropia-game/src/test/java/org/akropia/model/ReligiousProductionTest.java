@@ -71,11 +71,6 @@ class ReligiousProductionTest {
                     congress.getMembers());
             members.add(Founder.WILLIAM_PENN);
             congress.setMembers(members);
-            final List<Founder> candidates = new ArrayList<>(
-                    congress.getCandidates());
-            candidates.set(candidates.indexOf(Founder.WILLIAM_PENN),
-                    Founder.JUAN_DE_SEPULVEDA);
-            congress.setCandidates(candidates);
         }
     }
 
@@ -223,17 +218,6 @@ class ReligiousProductionTest {
             congress.setSelected(null);
             congress.setJonesDeliveryPending(false);
             congress.setMembers(List.of(Founder.WILLIAM_PENN));
-            final List<Founder> candidates = new ArrayList<>();
-            for (final Founder.Category category : Founder.Category.values()) {
-                for (final Founder other : Founder.values()) {
-                    if (other.getCategory() == category
-                            && other != Founder.WILLIAM_PENN) {
-                        candidates.add(other);
-                        break;
-                    }
-                }
-            }
-            congress.setCandidates(candidates);
         }
         final Model model = load(data);
         model.startGame();

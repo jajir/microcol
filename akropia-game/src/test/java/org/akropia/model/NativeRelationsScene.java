@@ -361,10 +361,8 @@ final class NativeRelationsScene {
         final CongressPo congress = player(owner).getCongress();
         congress.setActivated(true);
         congress.setOwls(0);
-        congress.setMembers(List.of(Founder.PETER_MINUIT));
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
+        congress.setMembers(
+                List.of(Founder.BENJAMIN_FRANKLIN, Founder.PETER_MINUIT));
         congress.setSelected(null);
         congress.setGeneration(2);
         congress.setJonesDeliveryPending(false);
@@ -378,10 +376,8 @@ final class NativeRelationsScene {
         final CongressPo congress = player(owner).getCongress();
         congress.setActivated(true);
         congress.setOwls(0);
-        congress.setMembers(List.of(Founder.JEAN_DE_BREBEUF));
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
+        congress.setMembers(
+                List.of(Founder.WILLIAM_PENN, Founder.JEAN_DE_BREBEUF));
         congress.setSelected(null);
         congress.setGeneration(2);
         congress.setJonesDeliveryPending(false);
@@ -393,39 +389,16 @@ final class NativeRelationsScene {
         final CongressPo congress = player(owner).getCongress();
         congress.setActivated(true);
         congress.setOwls(0);
-        congress.setMembers(List.of(Founder.POCAHONTAS));
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
+        congress.setMembers(
+                List.of(Founder.BENJAMIN_FRANKLIN, Founder.POCAHONTAS));
         congress.setSelected(null);
         congress.setGeneration(2);
         congress.setJonesDeliveryPending(false);
         return this;
     }
 
-    /**
-     * Give the Dutch Congress an open objective list and enough owls. The offer
-     * keeps the rule of one candidate per category: the founder takes the place
-     * of the default candidate of its own category, so Pocahontas gives Jones,
-     * Pocahontas, Smith, Penn and Magellan.
-     */
     NativeRelationsScene dutchCongressReadyFor(final Founder founder) {
-        final CongressPo congress = player(DUTCH).getCongress();
-        congress.setActivated(true);
-        congress.setOwls(100);
-        congress.setMembers(List.of());
-        final List<Founder> candidates = new ArrayList<>();
-        for (final Founder fallback : List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN)) {
-            candidates.add(
-                    fallback.getCategory() == founder.getCategory() ? founder
-                            : fallback);
-        }
-        congress.setCandidates(candidates);
-        congress.setSelected(null);
-        congress.setGeneration(1);
-        congress.setJonesDeliveryPending(false);
+        RealFounderJoin.readyFor(player(DUTCH).getCongress(), founder);
         return this;
     }
 

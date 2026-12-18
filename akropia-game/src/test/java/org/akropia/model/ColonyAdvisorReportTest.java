@@ -86,9 +86,6 @@ class ColonyAdvisorReportTest {
                 .stream().filter(player -> DUTCH.equals(player.getName()))
                 .findFirst().orElseThrow().getCongress();
         congress.setMembers(List.of(Founder.PETER_STUYVESANT));
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.JAKOB_FUGGER,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
         congress.setGeneration(2);
         return data;
     }

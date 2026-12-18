@@ -20,26 +20,17 @@ import com.google.gson.Gson;
  * Fixture colonies: 0 New Amsterdam (5 residents), 1 Delft (1), 2 Haarlem (6).
  */
 class LaSalleStockadeTest {
-    private static final List<Founder> OFFER = List.of(Founder.JOHN_PAUL_JONES,
-            Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH, Founder.WILLIAM_PENN,
-            Founder.FERDINAND_MAGELLAN);
-
-    private static final List<Founder> OFFER_WITH_LA_SALLE = List.of(
-            Founder.JOHN_PAUL_JONES, Founder.THOMAS_JEFFERSON,
-            Founder.ADAM_SMITH, Founder.WILLIAM_PENN,
-            Founder.SIEUR_DE_LA_SALLE);
 
     private static final List<ConstructionType> DEFENSES = List.of(
             ConstructionType.STOCKADE, ConstructionType.FORT,
             ConstructionType.FORTRESS);
 
     private CongressPo congress(final List<Founder> members,
-            final List<Founder> offer, final Founder selected, final int owls) {
+            final Founder selected, final int owls) {
         final CongressPo po = Congress.initial();
         po.setActivated(true);
         po.setOwls(owls);
-        po.setMembers(members);
-        po.setCandidates(offer);
+        po.setMembers(RealFounderJoin.withPrerequisites(members));
         po.setSelected(selected);
         po.setGeneration(1);
         return po;
@@ -58,7 +49,7 @@ class LaSalleStockadeTest {
     }
 
     private GameModelPo memberData(final Founder founder) {
-        return data(congress(List.of(founder), OFFER, null, 0));
+        return data(congress(List.of(founder), null, 0));
     }
 
     private GameModelPo memberData() {
@@ -75,7 +66,7 @@ class LaSalleStockadeTest {
 
     private Model loadJoining(final Founder selected) {
         final GameModelPo data = data(
-                congress(List.of(), OFFER_WITH_LA_SALLE, selected, 1000));
+                congress(List.of(Founder.PAUL_REVERE), selected, 1000));
         addDefense(data, 2, ConstructionType.FORT);
         return load(data);
     }
@@ -166,7 +157,8 @@ class LaSalleStockadeTest {
         assertTrue(control.getCurrentPlayer().startTurn());
         assertTrue(joined.getCurrentPlayer().getCongressMembers()
                 .contains(Founder.SIEUR_DE_LA_SALLE));
-        assertTrue(control.getCurrentPlayer().getCongressMembers().isEmpty());
+        assertEquals(List.of(Founder.PAUL_REVERE),
+                control.getCurrentPlayer().getCongressMembers());
         // Five residents: granted. One resident: not eligible. Fort stays.
         assertDefenseOnly(colony(joined, 0), ConstructionType.STOCKADE);
         assertDefenseOnly(colony(joined, 1), null);
@@ -199,8 +191,8 @@ class LaSalleStockadeTest {
 
     @Test
     void otherMembershipsNeverGrantAStockade() {
-        final GameModelPo data = data(
-                congress(List.of(), OFFER, Founder.ADAM_SMITH, 1000));
+        final GameModelPo data = data(congress(List.of(Founder.HENRY_HUDSON),
+                Founder.ADAM_SMITH, 1000));
         final Model model = load(data);
         assertTrue(model.getCurrentPlayer().startTurn());
         assertTrue(model.getCurrentPlayer().getCongressMembers()
@@ -219,7 +211,7 @@ class LaSalleStockadeTest {
     @Test
     void canceledOrUnfinishedFounderChoiceChangesNoBuilding() {
         final Model model = load(
-                data(congress(List.of(), OFFER_WITH_LA_SALLE, null, 0)));
+                data(congress(List.of(Founder.PAUL_REVERE), null, 0)));
         final Player owner = model.getCurrentPlayer();
         final String before = gson(model.save());
         // Opening the offer and canceling it only reads the model.
@@ -237,7 +229,7 @@ class LaSalleStockadeTest {
         assertEquals(Founder.SIEUR_DE_LA_SALLE,
                 owner.getSelectedFounder().orElseThrow());
         assertTrue(owner.startTurn());
-        assertTrue(owner.getCongressMembers().isEmpty());
+        assertEquals(List.of(Founder.PAUL_REVERE), owner.getCongressMembers());
         for (int id = 0; id < 3; id++) {
             assertDefenseOnly(colony(model, id), null);
             assertEquals(buildings[id],

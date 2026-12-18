@@ -51,10 +51,9 @@ final class FreePlayObjectiveFixture {
         congress.setGeneration(25);
         List<Founder> members = new ArrayList<>(
                 Arrays.asList(Founder.values()));
-        members.remove(Founder.HERNANDO_DE_SOTO);
+        members.remove(Founder.FRANCISCO_DE_CORONADO);
         congress.setMembers(members);
-        congress.setCandidates(List.of(Founder.HERNANDO_DE_SOTO));
-        congress.setSelected(Founder.HERNANDO_DE_SOTO);
+        congress.setSelected(Founder.FRANCISCO_DE_CORONADO);
         congress.setOwls(10000);
         human.setCongress(congress);
         human.getRecruitment().getCandidates()

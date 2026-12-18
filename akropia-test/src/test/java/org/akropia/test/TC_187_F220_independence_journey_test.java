@@ -199,6 +199,7 @@ public class TC_187_F220_independence_journey_test extends AbstractAkropiaTest {
         journey.verifyDutchGold(GOLD);
         journey.verifyColonyStock(NEW_AMSTERDAM, GoodsType.ORE, ORE);
         congress.open();
+        congress.showNation();
         congress.verifyInterventionAwaiting();
         congress.close();
 
@@ -249,6 +250,7 @@ public class TC_187_F220_independence_journey_test extends AbstractAkropiaTest {
         intervention.verifyDeliveredForces(NEW_AMSTERDAM_AT, 2, 4, 2);
         intervention.rememberDeliveredForces();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionEarned(TARGET);
         congress.verifyInterventionForcesArrived();
         congress.close();
@@ -258,6 +260,7 @@ public class TC_187_F220_independence_journey_test extends AbstractAkropiaTest {
         game.exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionForcesArrived();
         congress.close();
         intervention.verifyDeliveredIdentityKept(INTERVENTION_UNITS);
@@ -371,6 +374,7 @@ public class TC_187_F220_independence_journey_test extends AbstractAkropiaTest {
         intervention.closeReport(arrival);
         intervention.verifyDeliveredForces(NEW_AMSTERDAM_AT, 2, 4, 2);
         congress.open();
+        congress.showNation();
         congress.verifyInterventionEarned(TARGET);
         congress.verifyInterventionForcesArrived();
         congress.close();

@@ -38,10 +38,6 @@ public class TC_110_F101_fugger_boycott_test extends AbstractAkropiaTest {
     private static final int CLOTH_ARREARS = 100;
     private static final int START_GOLD = 1000;
     private static final int TAX_RATE = 17;
-    /** One founder per category, so the offer list is valid. */
-    private static final List<Founder> OFFERS = List.of(Founder.JAKOB_FUGGER,
-            Founder.THOMAS_JEFFERSON, Founder.WILLIAM_PENN,
-            Founder.FERDINAND_MAGELLAN, Founder.JOHN_PAUL_JONES);
 
     @Start
     private void start(final Stage stage) throws Exception {
@@ -50,14 +46,15 @@ public class TC_110_F101_fugger_boycott_test extends AbstractAkropiaTest {
 
     /**
      * Weapons and cloth are already boycotted with their arrears. Congress
-     * holds the 100 owls needed to purchase debt settlement immediately.
+     * holds the 300 owls needed to purchase debt settlement immediately.
      */
     private Fixture fixture() {
         return new Fixture(FIXTURE, "fugger-boycott")
                 .warehouse(Map.of(GoodsType.WEAPONS, 100, GoodsType.GRAIN, 40))
                 .arrears(Map.of(GoodsType.WEAPONS, WEAPONS_ARREARS,
                         GoodsType.CLOTH, CLOTH_ARREARS))
-                .gold(START_GOLD).congress(100, OFFERS);
+                .gold(START_GOLD).congress(300, List
+                        .of(Founder.PETER_STUYVESANT, Founder.THOMAS_PAINE));
     }
 
     @Test
@@ -73,10 +70,13 @@ public class TC_110_F101_fugger_boycott_test extends AbstractAkropiaTest {
         // changes nothing in the world.
         congress.rememberWorld();
         congress.open();
-        congress.verifyOffer(OFFERS);
-        congress.verifyProgress(100, 100,
+        congress.verifyAvailableDiscoveries(Founder.HERNANDO_DE_SOTO,
+                Founder.PAUL_REVERE, Founder.HENRY_HUDSON, Founder.JAN_DE_WITT,
+                Founder.JAKOB_FUGGER, Founder.BENJAMIN_FRANKLIN,
+                Founder.WILLIAM_PENN);
+        congress.verifyProgress(300, 300,
                 "Choose a discovery. Acquiring it costs the displayed number of owls.",
-                "None");
+                "Trade stamps, Public accounts");
         congress.select(Founder.JAKOB_FUGGER);
         congress.close();
         congress.verifyWorldUnchanged();
@@ -93,9 +93,9 @@ public class TC_110_F101_fugger_boycott_test extends AbstractAkropiaTest {
         congress.open();
         congress.select(Founder.JAKOB_FUGGER);
         congress.choose();
-        congress.verifyProgress(0, 200,
+        congress.verifyProgress(0, 400,
                 "Choose a discovery. Acquiring it costs the displayed number of owls.",
-                "Debt settlement");
+                "Trade stamps, Public accounts, Debt settlement");
         congress.close();
         var report = java.util.Optional.of(game.openTurnReport());
         game.verifyTurnReportPresent(report);
@@ -106,9 +106,9 @@ public class TC_110_F101_fugger_boycott_test extends AbstractAkropiaTest {
         // Acquisition clears both debts without deducting gold or changing the
         // tax rate.
         congress.open();
-        congress.verifyProgress(1, 200,
+        congress.verifyProgress(1, 400,
                 "Choose a discovery. Acquiring it costs the displayed number of owls.",
-                "Debt settlement");
+                "Trade stamps, Public accounts, Debt settlement");
         congress.close();
         taxes.openEurope();
         taxes.verifyBoycottMarked(GoodsType.WEAPONS, false);
@@ -149,9 +149,9 @@ public class TC_110_F101_fugger_boycott_test extends AbstractAkropiaTest {
         europe.close().exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         congress.open();
-        congress.verifyProgress(1, 200,
+        congress.verifyProgress(1, 400,
                 "Choose a discovery. Acquiring it costs the displayed number of owls.",
-                "Debt settlement");
+                "Trade stamps, Public accounts, Debt settlement");
         congress.close();
         game.openEuroperPort();
         taxes.verifyBoycottMarked(GoodsType.WEAPONS, false);

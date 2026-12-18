@@ -373,16 +373,9 @@
           },
           "congress": {
             "activated": true,
-            "owls": 100,
-            "members": [],
-            "candidates": [
-              "JOHN_PAUL_JONES",
-              "THOMAS_JEFFERSON",
-              "ADAM_SMITH",
-              "WILLIAM_PENN",
-              "SIEUR_DE_LA_SALLE"
-            ],
-            "generation": 1,
+            "owls": 200,
+            "members": ["PAUL_REVERE"],
+            "generation": 2,
             "jonesDeliveryPending": false
           },
           "recruitment": {

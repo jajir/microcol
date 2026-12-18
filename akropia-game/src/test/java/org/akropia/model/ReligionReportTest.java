@@ -130,11 +130,6 @@ class ReligionReportTest {
         final List<Founder> members = new ArrayList<>(congress.getMembers());
         members.add(Founder.WILLIAM_PENN);
         congress.setMembers(members);
-        final List<Founder> candidates = new ArrayList<>(
-                congress.getCandidates());
-        candidates.set(candidates.indexOf(Founder.WILLIAM_PENN),
-                Founder.JUAN_DE_SEPULVEDA);
-        congress.setCandidates(candidates);
         final Model model = load(data);
         final Colony first = model.getColonyById(0).orElseThrow();
         final Colony second = model.getColonyById(1).orElseThrow();
@@ -173,7 +168,8 @@ class ReligionReportTest {
     void aPendingBrewsterChoiceShowsItsOffersWithoutSpendingTorches() {
         final GameModelPo data = withTorches(230);
         final CongressPo congress = dutchPo(data).getCongress();
-        congress.setMembers(List.of(Founder.WILLIAM_BREWSTER));
+        congress.setMembers(
+                List.of(Founder.WILLIAM_PENN, Founder.WILLIAM_BREWSTER));
         congress.setSelected(null);
         dutchPo(data).getRecruitment().getCandidates().forEach(candidate -> {
             if (candidate.getType() == UnitType.INDENTURED_SERVANT

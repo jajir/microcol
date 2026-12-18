@@ -6,10 +6,12 @@ import org.akropia.model.Founder;
 
 /** Localized Congress labels and founder names. */
 public enum CongressText implements MessageKeyResource {
-    title, choose, back, support, allMembers, jonesEffect, progress, objective,
-    chooseObjective, members, none, jonesPending, jonesDelivered, firstColony,
-    chosen, changed, founderJoined, royalInfantry, royalCavalry, royalArtillery,
-    royalWarGalleys, royalFamily, royalOwls, royalStopped,
+    milestone, milestoneEffect, prerequisite, requiresName, unlocks,
+    acquiredCount, acquired, available, locked, tooFew, missing, showDiscovery,
+    nation, title, choose, back, support, allMembers, jonesEffect, progress,
+    objective, chooseObjective, members, none, jonesPending, jonesDelivered,
+    firstColony, chosen, changed, founderJoined, royalInfantry, royalCavalry,
+    royalArtillery, royalWarGalleys, royalFamily, royalOwls, royalStopped,
     interventionAnnounced, interventionEarned, interventionProgress,
     interventionAwaiting, interventionDelivered, interventionPending, MILITARY,
     POLITICAL, TRADE, RELIGIOUS, EXPLORATION, HERNAN_CORTES, FRANCIS_DRAKE,
@@ -47,7 +49,20 @@ public enum CongressText implements MessageKeyResource {
     historyBARTOLOME_DE_LAS_CASAS, historyWILLIAM_PENN,
     historyJUAN_DE_SEPULVEDA, historyFRANCISCO_DE_CORONADO, historyHENRY_HUDSON,
     historySIEUR_DE_LA_SALLE, historyFERDINAND_MAGELLAN,
-    historyHERNANDO_DE_SOTO;
+    historyHERNANDO_DE_SOTO, hintMilestone, hintHERNANDO_DE_SOTO,
+    hintFERDINAND_MAGELLAN, hintFRANCIS_DRAKE, hintJOHN_PAUL_JONES,
+    hintFRANCISCO_DE_CORONADO, hintPAUL_REVERE, hintSIEUR_DE_LA_SALLE,
+    hintGEORGE_WASHINGTON, hintHERNAN_CORTES, hintHENRY_HUDSON, hintADAM_SMITH,
+    hintPETER_STUYVESANT, hintJAN_DE_WITT, hintTHOMAS_PAINE, hintJAKOB_FUGGER,
+    hintBENJAMIN_FRANKLIN, hintPETER_MINUIT, hintPOCAHONTAS,
+    hintTHOMAS_JEFFERSON, hintSIMON_BOLIVAR, hintWILLIAM_PENN,
+    hintJEAN_DE_BREBEUF, hintJUAN_DE_SEPULVEDA, hintWILLIAM_BREWSTER,
+    hintBARTOLOME_DE_LAS_CASAS;
+
+    static String hint(I18n i18n, Founder founder) {
+        return i18n.get(founder == null ? hintMilestone
+                : valueOf("hint" + founder.name()));
+    }
 
     public static String effect(I18n i18n, Founder founder) {
         return i18n.get(valueOf("effect" + founder.name()));

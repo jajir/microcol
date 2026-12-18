@@ -3,7 +3,6 @@ package org.akropia.test;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.List;
 
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -69,10 +68,6 @@ public class TC_143_F134_las_casas_converts_test extends AbstractAkropiaTest {
     /** The colony nearest to the capital by legal land route. */
     private static final Location NEAREST_COLONY = Location.of(24, 16);
 
-    private static final List<Founder> OFFER = List.of(Founder.JOHN_PAUL_JONES,
-            Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-            Founder.BARTOLOME_DE_LAS_CASAS, Founder.FERDINAND_MAGELLAN);
-
     private static final String LABEL_0_EN = "Local convert of the Egyptians.";
 
     private static final String FREED_EN = "The charter freed your existing native converts";
@@ -121,7 +116,10 @@ public class TC_143_F134_las_casas_converts_test extends AbstractAkropiaTest {
         // Canceling the founder dialog changes no person or convert.
         congress.rememberWorld();
         congress.open();
-        congress.verifyOffer(OFFER);
+        congress.verifyAvailableDiscoveries(Founder.HERNANDO_DE_SOTO,
+                Founder.PAUL_REVERE, Founder.HENRY_HUDSON,
+                Founder.PETER_STUYVESANT, Founder.BENJAMIN_FRANKLIN,
+                Founder.JEAN_DE_BREBEUF, Founder.BARTOLOME_DE_LAS_CASAS);
         congress.select(Founder.BARTOLOME_DE_LAS_CASAS);
         congress.close();
         congress.verifyWorldUnchanged();

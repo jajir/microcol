@@ -429,7 +429,8 @@ class DisbandTest {
         final PlayerPo dutch = data.getModel().getGameManager().getPlayers()
                 .stream().filter(player -> "Dutch".equals(player.getName()))
                 .findFirst().orElseThrow();
-        dutch.getCongress().setMembers(List.of(Founder.WILLIAM_BREWSTER));
+        dutch.getCongress().setMembers(
+                List.of(Founder.WILLIAM_PENN, Founder.WILLIAM_BREWSTER));
         dutch.getCongress().setSelected(null);
         dutch.getRecruitment().setTorches(230);
         return Model.make(data.getModel(), GameModel.gameOverEvaluators());

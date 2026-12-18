@@ -44,10 +44,8 @@ class CoronadoRevealTest {
                 final CongressPo congress = Congress.initial();
                 congress.setActivated(true);
                 congress.setOwls(owls);
+                congress.setMembers(List.of(Founder.HERNANDO_DE_SOTO));
                 congress.setGeneration(1);
-                congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                        Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                        Founder.WILLIAM_PENN, Founder.FRANCISCO_DE_CORONADO));
                 congress.setSelected(Founder.FRANCISCO_DE_CORONADO);
                 player.setCongress(congress);
             }
@@ -66,7 +64,7 @@ class CoronadoRevealTest {
      * grassland.
      */
     private static Model withFounderAt(final Location site) {
-        final ModelPo po = dutchCoronadoSave(100);
+        final ModelPo po = dutchCoronadoSave(200);
         po.getGameManager().setGameStarted(true);
         po.getGameManager().setCurrentPlayer("France");
         final Map<Location, TerrainType> terrain = po.getMap().getTerrainMap();
@@ -136,7 +134,7 @@ class CoronadoRevealTest {
 
     @Test
     void arrivalRemembersForeignColoniesWithTheirClippedNeighborsOnly() {
-        final Model model = load(100);
+        final Model model = load(200);
         final Player dutch = model.getPlayerByName("Dutch");
         model.startGame();
         final List<Colony> foreign = foreignColonies(model, dutch);
@@ -175,7 +173,7 @@ class CoronadoRevealTest {
 
     @Test
     void arrivalGrantsNoCurrentSightAndLeavesOtherPlayersUntouched() {
-        final Model model = load(100);
+        final Model model = load(200);
         final Player dutch = model.getPlayerByName("Dutch");
         final Player france = model.getPlayerByName("France");
         model.startGame();
@@ -208,7 +206,8 @@ class CoronadoRevealTest {
         reachTurnOf(model, dutch);
         assertEquals(Optional.of(Founder.FRANCISCO_DE_CORONADO),
                 dutch.getSelectedFounder());
-        assertTrue(dutch.getCongressMembers().isEmpty());
+        assertEquals(List.of(Founder.HERNANDO_DE_SOTO),
+                dutch.getCongressMembers());
         assertEquals(exploredBefore, explored(dutch));
         for (final Colony colony : foreign) {
             assertFalse(dutch.isVisible(colony.getLocation()));
@@ -218,7 +217,7 @@ class CoronadoRevealTest {
 
     @Test
     void savedArrivalIsRestoredWithoutReplay() {
-        final Model model = load(100);
+        final Model model = load(200);
         final Player dutch = model.getPlayerByName("Dutch");
         model.startGame();
         reachTurnOf(model, dutch);
@@ -232,7 +231,9 @@ class CoronadoRevealTest {
         assertEquals(exploredAfterArrival, explored(restoredDutch));
         assertEquals(sightingsAfterArrival,
                 gson.toJson(restoredDutch.save().getColonySightings()));
-        assertEquals(List.of(Founder.FRANCISCO_DE_CORONADO),
+        assertEquals(
+                List.of(Founder.HERNANDO_DE_SOTO,
+                        Founder.FRANCISCO_DE_CORONADO),
                 restoredDutch.getCongressMembers());
         assertEquals(dutch.getCongressOwls(), restoredDutch.getCongressOwls());
         for (final Colony colony : foreignColonies(restored, restoredDutch)) {
@@ -315,7 +316,9 @@ class CoronadoRevealTest {
         reachTurnOf(restored, restoredDutch);
         assertTrue(restoredDutch.getKnownColonyAt(site).isEmpty());
         assertEquals(exploredAfterArrival, explored(restoredDutch));
-        assertEquals(List.of(Founder.FRANCISCO_DE_CORONADO),
+        assertEquals(
+                List.of(Founder.HERNANDO_DE_SOTO,
+                        Founder.FRANCISCO_DE_CORONADO),
                 restoredDutch.getCongressMembers());
     }
 }

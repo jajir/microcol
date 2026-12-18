@@ -1028,9 +1028,6 @@ class AllianceModelTest {
                 .orElseThrow().getCongress();
         congress.setActivated(true);
         congress.setMembers(List.of(Founder.BENJAMIN_FRANKLIN));
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_PAINE, Founder.ADAM_SMITH, Founder.WILLIAM_PENN,
-                Founder.FERDINAND_MAGELLAN));
         congress.setGeneration(2);
         final Long random = data.getCombatRandomState();
         final Model model = scriptedModel(inProgress(data, 20));

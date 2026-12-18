@@ -56,7 +56,8 @@ public class TC_72_F64_la_salle_stockade_test extends AbstractAkropiaTest {
         defense.verifyStockadeBuilt(0);
         game.nextTurnAndCloseDialogs();
         // Two residents are below the stockade threshold: nothing is granted.
-        defense.verifyMembers(List.of(Founder.SIEUR_DE_LA_SALLE));
+        defense.verifyMembers(
+                List.of(Founder.PAUL_REVERE, Founder.SIEUR_DE_LA_SALLE));
         defense.verifyPopulation(2);
         defense.verifyStockadeBuilt(0);
         ColonyScreen colony = game.openColonyAt(COLONY, COLONY_NAME);
@@ -82,7 +83,8 @@ public class TC_72_F64_la_salle_stockade_test extends AbstractAkropiaTest {
         game.exitToMenu();
         new FreePlayAuditPage(getContext()).continueGame().openColonyAt(COLONY,
                 COLONY_NAME);
-        defense.verifyMembers(List.of(Founder.SIEUR_DE_LA_SALLE));
+        defense.verifyMembers(
+                List.of(Founder.PAUL_REVERE, Founder.SIEUR_DE_LA_SALLE));
         defense.verifyStockadeBuilt(1);
         defense.verifyStockadeShown(true);
         defense.verifyPopulation(3);
@@ -116,7 +118,8 @@ public class TC_72_F64_la_salle_stockade_test extends AbstractAkropiaTest {
         defense.verifyStock(58, 19, 10000);
         // Joining grants the already eligible colony without spending.
         game.nextTurnAndCloseDialogs();
-        defense.verifyMembers(List.of(Founder.SIEUR_DE_LA_SALLE));
+        defense.verifyMembers(
+                List.of(Founder.PAUL_REVERE, Founder.SIEUR_DE_LA_SALLE));
         defense.verifyStockadeBuilt(1);
         defense.verifyStock(58, 19, 10000);
         colony = game.openColonyAt(COLONY, COLONY_NAME);

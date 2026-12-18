@@ -106,9 +106,6 @@ class UnitSightTest {
                 congress.setActivated(true);
                 congress.setOwls(99);
                 congress.setGeneration(1);
-                congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                        Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                        Founder.WILLIAM_PENN, Founder.HERNANDO_DE_SOTO));
                 congress.setSelected(Founder.HERNANDO_DE_SOTO);
                 player.setCongress(congress);
             }

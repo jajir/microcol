@@ -28,17 +28,16 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-/** National Congress accounting and frozen-offer boundaries. */
+/** National Congress accounting and knowledge-tree boundaries. */
 class CongressTest {
-    private static final List<Founder> OFFER = List.of(Founder.JOHN_PAUL_JONES,
-            Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH, Founder.WILLIAM_PENN,
-            Founder.FERDINAND_MAGELLAN);
 
     private CongressPo active(final int owls, final Founder selected) {
         final CongressPo po = Congress.initial();
         po.setActivated(true);
         po.setOwls(owls);
-        po.setCandidates(OFFER);
+        if (selected == Founder.JOHN_PAUL_JONES)
+            po.setMembers(List.of(Founder.HERNANDO_DE_SOTO,
+                    Founder.FERDINAND_MAGELLAN));
         po.setSelected(selected);
         po.setGeneration(1);
         return po;
@@ -110,7 +109,11 @@ class CongressTest {
 
     @Test
     void knowledgePurchaseIsImmediateAndPreservesExcessOwls() {
-        final Model world = model(125, null);
+        final GameModelPo data = fixture(325, null);
+        RealFounderJoin.congressOf(data, "Dutch").setMembers(
+                List.of(Founder.HERNANDO_DE_SOTO, Founder.FERDINAND_MAGELLAN));
+        final Model world = Model.make(data.getModel(),
+                GameModel.gameOverEvaluators());
         final Player owner = world.getCurrentPlayer();
         final FounderOffer offer = owner.getFounderOffers().stream()
                 .filter(item -> item.getFounder() == Founder.JOHN_PAUL_JONES)
@@ -121,7 +124,7 @@ class CongressTest {
                 .count();
         owner.acquireKnowledge(offer);
         assertEquals(25, owner.getCongressOwls());
-        assertEquals(200, owner.getCongressTarget());
+        assertEquals(400, owner.getCongressTarget());
         assertTrue(
                 owner.getCongressMembers().contains(Founder.JOHN_PAUL_JONES));
         assertTrue(owner.getSelectedFounder().isEmpty());
@@ -174,7 +177,7 @@ class CongressTest {
     }
 
     @Test
-    void firstActivationDrawsOnceAndReadsNeverReroll() {
+    void firstColonyUnlocksSixStableBranches() {
         final Congress congress = new Congress(Congress.initial(),
                 Difficulty.CONQUISTADOR);
         assertTrue(congress.offers(null).isEmpty());
@@ -182,12 +185,19 @@ class CongressTest {
         final List<Founder> first = congress.offers(null).stream()
                 .map(FounderOffer::getFounder)
                 .collect(java.util.stream.Collectors.toList());
-        assertEquals(5, first.size());
+        assertEquals(
+                List.of(Founder.HERNANDO_DE_SOTO, Founder.PAUL_REVERE,
+                        Founder.HENRY_HUDSON, Founder.PETER_STUYVESANT,
+                        Founder.BENJAMIN_FRANKLIN, Founder.WILLIAM_PENN),
+                first);
         assertEquals(first,
                 congress.offers(null).stream().map(FounderOffer::getFounder)
                         .collect(java.util.stream.Collectors.toList()));
         congress.activate();
-        assertEquals(first, congress.save().getCandidates());
+        assertEquals(first,
+                new Congress(congress.save(), Difficulty.CONQUISTADOR)
+                        .offers(null).stream().map(FounderOffer::getFounder)
+                        .toList());
     }
 
     @ParameterizedTest
@@ -205,17 +215,17 @@ class CongressTest {
         final Player dutch = model.getCurrentPlayer();
         final String before = new Gson().toJson(model.save());
         final List<FounderOffer> offers = dutch.getFounderOffers();
-        assertEquals(5, offers.size());
+        assertEquals(6, offers.size());
         assertEquals(new HashSet<>(Arrays.asList(Founder.Category.values())),
                 offers.stream().map(offer -> offer.getFounder().getCategory())
                         .collect(java.util.stream.Collectors.toSet()));
         assertEquals(before, new Gson().toJson(model.save()));
         final FounderOffer choice = offers.stream()
-                .filter(offer -> offer.getFounder() == Founder.JOHN_PAUL_JONES)
+                .filter(offer -> offer.getFounder() == Founder.HENRY_HUDSON)
                 .findFirst().orElseThrow();
         assertTrue(dutch.canChooseFounder(choice));
         dutch.chooseFounder(choice);
-        assertEquals(Founder.JOHN_PAUL_JONES,
+        assertEquals(Founder.HENRY_HUDSON,
                 dutch.getSelectedFounder().orElseThrow());
         assertTrue(dutch.getFounderOffers().isEmpty());
         final String selected = new Gson().toJson(model.save());
@@ -252,7 +262,7 @@ class CongressTest {
     @Test
     void ordinaryOwlProductionJoinsJonesOnceAndPreservesLocalOwls() {
         final int produced = oneUpdateOwlProduction();
-        final Model model = model(100 - produced, Founder.JOHN_PAUL_JONES);
+        final Model model = model(300 - produced, Founder.JOHN_PAUL_JONES);
         final Player owner = model.getCurrentPlayer();
         final Colony colony = model.getColonyByName("Delft").orElseThrow();
         final int localBefore = colony.getWarehouse().getGoods(GoodsType.OWLS)
@@ -263,9 +273,10 @@ class CongressTest {
                 .count();
         owner.startTurn();
         assertEquals(0, owner.getCongressOwls());
-        assertEquals(List.of(Founder.JOHN_PAUL_JONES),
+        assertEquals(List.of(Founder.HERNANDO_DE_SOTO,
+                Founder.FERDINAND_MAGELLAN, Founder.JOHN_PAUL_JONES),
                 owner.getCongressMembers());
-        assertEquals(200, owner.getCongressTarget());
+        assertEquals(400, owner.getCongressTarget());
         assertEquals(localBefore + 1,
                 colony.getWarehouse().getGoods(GoodsType.OWLS).getAmount());
         assertEquals(shipsBefore + 1,
@@ -289,18 +300,18 @@ class CongressTest {
     @Test
     void surplusIsCarriedToNextObjectiveAndOnlyOneJoins() {
         final int produced = oneUpdateOwlProduction();
-        final Model model = model(120 - produced, Founder.JOHN_PAUL_JONES);
+        final Model model = model(320 - produced, Founder.JOHN_PAUL_JONES);
         final Player owner = model.getCurrentPlayer();
         owner.startTurn();
         assertEquals(20, owner.getCongressOwls());
-        assertEquals(200, owner.getCongressTarget());
-        assertEquals(1, owner.getCongressMembers().size());
+        assertEquals(400, owner.getCongressTarget());
+        assertEquals(3, owner.getCongressMembers().size());
     }
 
     @Test
     void exactNinetyNinePlusOneAndOneHundredTwentyCarry() {
-        final Congress first = new Congress(active(99, Founder.JOHN_PAUL_JONES),
-                Difficulty.CONQUISTADOR);
+        final Congress first = new Congress(
+                active(299, Founder.JOHN_PAUL_JONES), Difficulty.CONQUISTADOR);
         first.credit(1);
         assertTrue(first.canJoin(Difficulty.CONQUISTADOR));
         assertEquals(Founder.JOHN_PAUL_JONES,
@@ -308,31 +319,33 @@ class CongressTest {
         assertEquals(0, first.owls());
 
         final Congress surplus = new Congress(
-                active(120, Founder.JOHN_PAUL_JONES), Difficulty.CONQUISTADOR);
+                active(320, Founder.JOHN_PAUL_JONES), Difficulty.CONQUISTADOR);
         assertEquals(Founder.JOHN_PAUL_JONES,
                 surplus.join(Difficulty.CONQUISTADOR));
         assertEquals(20, surplus.owls());
-        assertEquals(200, surplus.target(Difficulty.CONQUISTADOR));
+        assertEquals(400, surplus.target(Difficulty.CONQUISTADOR));
     }
 
     @Test
-    void malformedStateAndFinalCategoryExhaustion() {
+    void malformedStateAndFinalDiscovery() {
         final CongressPo malformed = active(0, null);
-        malformed.setCandidates(
-                List.of(Founder.JOHN_PAUL_JONES, Founder.FRANCIS_DRAKE));
+        malformed.setMembers(List.of(Founder.JOHN_PAUL_JONES));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Congress(malformed, Difficulty.CONQUISTADOR));
+        malformed.setMembers(List.of());
+        malformed.setSelected(Founder.FERDINAND_MAGELLAN);
         assertThrows(IllegalArgumentException.class,
                 () -> new Congress(malformed, Difficulty.CONQUISTADOR));
 
-        final CongressPo last = active(2500, Founder.HERNANDO_DE_SOTO);
+        final CongressPo last = active(2500, Founder.FRANCISCO_DE_CORONADO);
         final List<Founder> members = new ArrayList<>(
                 Arrays.asList(Founder.values()));
-        members.remove(Founder.HERNANDO_DE_SOTO);
+        members.remove(Founder.FRANCISCO_DE_CORONADO);
         last.setMembers(members);
-        last.setCandidates(List.of(Founder.HERNANDO_DE_SOTO));
         last.setGeneration(25);
         final Congress congress = new Congress(last, Difficulty.CONQUISTADOR);
         assertEquals(2500, congress.target(Difficulty.CONQUISTADOR));
-        assertEquals(Founder.HERNANDO_DE_SOTO,
+        assertEquals(Founder.FRANCISCO_DE_CORONADO,
                 congress.join(Difficulty.CONQUISTADOR));
         assertEquals(25, congress.members().size());
         assertEquals(0, congress.target(Difficulty.CONQUISTADOR));
@@ -341,7 +354,7 @@ class CongressTest {
 
     @Test
     void independentJonesWithoutReachablePortKeepsOnePendingDelivery() {
-        final GameModelPo data = fixture(100, Founder.JOHN_PAUL_JONES);
+        final GameModelPo data = fixture(300, Founder.JOHN_PAUL_JONES);
         final PlayerPo dutch = data.getModel().getGameManager().getPlayers()
                 .stream().filter(player -> player.getName().equals("Dutch"))
                 .findFirst().orElseThrow();
@@ -352,7 +365,8 @@ class CongressTest {
         final Player owner = model.getPlayerStore().getPlayerByName("Dutch");
         assertFalse(owner.getColonies().isEmpty());
         owner.startTurn();
-        assertEquals(List.of(Founder.JOHN_PAUL_JONES),
+        assertEquals(List.of(Founder.HERNANDO_DE_SOTO,
+                Founder.FERDINAND_MAGELLAN, Founder.JOHN_PAUL_JONES),
                 owner.getCongressMembers());
         assertTrue(owner.isJonesDeliveryPending());
         assertEquals(0,
@@ -370,7 +384,7 @@ class CongressTest {
     }
 
     @Test
-    void foundingFirstColonyFreezesOffersImmediately() {
+    void foundingFirstColonyOpensSixBranchesImmediately() {
         final GameModelPo data = new GameModelPoDao()
                 .loadFromClassPath("/maps/free-play-rival-expedition.akropia");
         data.getModel().getGameManager().setGameStarted(true);
@@ -404,7 +418,7 @@ class CongressTest {
         final Player france = model.getPlayerStore().getPlayerByName("France");
         assertTrue(france.getFounderOffers().isEmpty());
         model.buildColony(france, model.getUnitById(4), "Quebec");
-        assertEquals(5, france.getFounderOffers().size());
+        assertEquals(6, france.getFounderOffers().size());
         final List<Founder> offers = france.getFounderOffers().stream()
                 .map(FounderOffer::getFounder)
                 .collect(java.util.stream.Collectors.toList());
@@ -420,7 +434,7 @@ class CongressTest {
 
     @Test
     void pendingJonesDeliversOnceWhenSeaRouteReturns() {
-        final GameModelPo data = fixture(100, Founder.JOHN_PAUL_JONES);
+        final GameModelPo data = fixture(300, Founder.JOHN_PAUL_JONES);
         final PlayerPo dutch = data.getModel().getGameManager().getPlayers()
                 .stream().filter(player -> player.getName().equals("Dutch"))
                 .findFirst().orElseThrow();
@@ -432,7 +446,7 @@ class CongressTest {
         final Player owner = blocked.getCurrentPlayer();
         owner.startTurn();
         assertTrue(owner.isJonesDeliveryPending());
-        assertEquals(1, owner.getCongressMembers().size());
+        assertEquals(3, owner.getCongressMembers().size());
         final ModelPo repairedPo = blocked.save();
         repairedPo.getMap().setTerrainType(original);
         final Model repaired = Model.make(repairedPo,
@@ -458,5 +472,56 @@ class CongressTest {
                         .filter(unit -> unit.getOwner() == repairedOwner
                                 && unit.getType() == UnitType.FRIGATE)
                         .count());
+    }
+
+    @Test
+    void everyBranchCanBeCompletedWithoutRerollOrSkippedPrerequisites() {
+        Model world = model(32500, null);
+        Player owner = world.getCurrentPlayer();
+        for (Founder f : Founder.values()) {
+            final FounderOffer offer = owner.getFounderOffers().stream()
+                    .filter(o -> o.getFounder() == f).findFirst().orElseThrow();
+            int cost = owner.getCongressTarget();
+            int balance = owner.getCongressOwls();
+            owner.acquireKnowledge(offer);
+            assertEquals(balance - cost, owner.getCongressOwls());
+            assertTrue(owner.getCongressMembers().contains(f));
+            assertFalse(owner.canAcquireKnowledge(offer));
+        }
+        assertEquals(0, owner.getCongressOwls());
+        assertEquals(0, owner.getCongressTarget());
+        assertTrue(owner.getFounderOffers().isEmpty());
+        assertEquals(List.of(Founder.values()),
+                Model.make(world.save(), GameModel.gameOverEvaluators())
+                        .getCurrentPlayer().getCongressMembers());
+    }
+
+    @Test
+    void lockedAndOutdatedOffersCannotBePlannedOrPurchased() {
+        Model world = model(1000, null);
+        Player owner = world.getCurrentPlayer();
+        FounderOffer forged = new FounderOffer(owner, Founder.JOHN_PAUL_JONES,
+                1);
+        String before = new Gson().toJson(world.save());
+        assertFalse(owner.canAcquireKnowledge(forged));
+        assertThrows(IllegalStateException.class,
+                () -> owner.acquireKnowledge(forged));
+        assertThrows(IllegalStateException.class,
+                () -> owner.chooseFounder(forged));
+        assertEquals(before, new Gson().toJson(world.save()));
+        FounderOffer stale = owner.getFounderOffers().get(1);
+        owner.acquireKnowledge(owner.getFounderOffers().get(0));
+        assertFalse(owner.canAcquireKnowledge(stale));
+        assertThrows(IllegalStateException.class,
+                () -> owner.acquireKnowledge(stale));
+        List<Founder> next = owner.getFounderOffers().stream()
+                .map(FounderOffer::getFounder).toList();
+        assertTrue(next.containsAll(List.of(Founder.FERDINAND_MAGELLAN,
+                Founder.FRANCISCO_DE_CORONADO, stale.getFounder())));
+        assertFalse(next.contains(Founder.JOHN_PAUL_JONES));
+        assertEquals(next,
+                Model.make(world.save(), GameModel.gameOverEvaluators())
+                        .getCurrentPlayer().getFounderOffers().stream()
+                        .map(FounderOffer::getFounder).toList());
     }
 }

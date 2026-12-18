@@ -842,16 +842,7 @@
           "congress": {
             "activated": true,
             "owls": 0,
-            "members": [
-              "PETER_STUYVESANT"
-            ],
-            "candidates": [
-              "JOHN_PAUL_JONES",
-              "THOMAS_JEFFERSON",
-              "ADAM_SMITH",
-              "WILLIAM_PENN",
-              "FERDINAND_MAGELLAN"
-            ],
+            "members": ["PETER_STUYVESANT"],
             "generation": 2,
             "jonesDeliveryPending": false
           }

@@ -1,7 +1,6 @@
 package org.akropia.page;
 
 import static org.junit.jupiter.api.Assertions.*;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -9,7 +8,8 @@ import org.akropia.model.*;
 import org.testfx.util.WaitForAsyncUtils;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.TitledPane;
-import javafx.scene.layout.TilePane;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.Region;
 
 /** Congress choices and persistent outcomes through the player's screen. */
 public final class CongressPage extends AbstractScreen {
@@ -138,46 +138,91 @@ public final class CongressPage extends AbstractScreen {
                 new com.google.gson.Gson().toJsonTree(getModel().save()));
     }
 
-    public void verifyOffer(List<Founder> expected) {
-        final TilePane cards = getNodeFinder().lookup("#congressCandidates")
-                .queryAs(TilePane.class);
-        final List<Founder> actual = cards.getChildren().stream()
-                .map(node -> ((FounderOffer) node.getUserData()).getFounder())
-                .collect(Collectors.toList());
-        assertEquals(expected, actual);
-        assertEquals(expected.size(),
-                actual.stream().map(Founder::getCategory).distinct().count());
-        for (javafx.scene.Node node : cards.getChildren()) {
-            final ToggleButton card = (ToggleButton) node;
-            assertTrue(card.getStyleClass().contains("congress-card"));
-            assertNotNull(card.getGraphic());
-            assertTrue(card.getAccessibleText().length() > 20);
-            assertTrue(card.getWidth() <= cards.getWidth() + 1);
-            assertTrue(
-                    card.getHeight() + 1 >= card.prefHeight(card.getWidth()));
-        }
+    private ToggleButton node(Founder founder) {
+        return getNodeFinder()
+                .lookup(founder == null ? "#knowledgeRoot"
+                        : "#founder-" + founder.name())
+                .queryAs(ToggleButton.class);
     }
 
-    public void verifyCardColumns(final int columns) {
-        final TilePane cards = getNodeFinder().lookup("#congressCandidates")
-                .queryAs(TilePane.class);
-        final double firstRow = cards.getChildren().get(0).getLayoutY();
-        final var row = cards.getChildren().stream()
-                .filter(node -> Math.abs(node.getLayoutY() - firstRow) < 1)
-                .collect(Collectors.toList());
-        assertEquals(columns, row.size(), "Cards in the first row");
-        assertEquals(cards.prefHeight(cards.getWidth()), cards.getHeight(), 1,
-                "Card panel must fit its current rows after resizing");
-        final javafx.scene.layout.Region bar = getNodeFinder()
-                .lookup("#congressOwlProgress")
-                .queryAs(javafx.scene.layout.Region.class);
-        assertTrue(bar.getHeight() > 0
-                && bar.getHeight() + 1 >= bar.prefHeight(bar.getWidth()),
-                "Owl progress must retain its height");
-        final double right = row.get(row.size() - 1).getBoundsInParent()
-                .getMaxX();
-        assertTrue(Math.abs(cards.getWidth() - right) < columns + 1,
-                "Cards must use the row width");
+    public void hoverDiscovery(Founder founder) {
+        revealGameContent(node(founder));
+        getRobot().moveTo(node(founder));
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
+    public void followDiscovery(Founder founder) {
+        clickOnButtonWithId("knowledgeLink-" + founder.name());
+    }
+
+    public void showNation() {
+        if (!getNodeFinder().lookup("#knowledgeReport")
+                .queryAs(ToggleButton.class).isSelected())
+            clickOnButtonWithId("knowledgeReport");
+    }
+
+    public void verifyAvailableDiscoveries(Founder... expected) {
+        getRobot().interact(() -> {
+            Set<Founder> actual = java.util.EnumSet.noneOf(Founder.class);
+            for (Founder founder : Founder.values()) {
+                var style = node(founder).getGraphic().getStyleClass();
+                if (style.contains("available") || style.contains("tooFew"))
+                    actual.add(founder);
+            }
+            assertEquals(Set.of(expected), actual);
+            assertEquals(actual, player().getFounderOffers().stream()
+                    .map(FounderOffer::getFounder).collect(Collectors.toSet()));
+        });
+    }
+
+    public void verifyTreeLayout() {
+        getRobot().interact(() -> {
+            final Region tree = getNodeFinder().lookup("#congressCandidates")
+                    .queryAs(Region.class);
+            final ScrollPane scroll = getNodeFinder().lookup("#knowledgeScroll")
+                    .queryAs(ScrollPane.class);
+            final Region panel = getNodeFinder().lookup("#knowledgeDetail")
+                    .queryAs(Region.class);
+            assertTrue(scroll.isVisible());
+            assertTrue(scroll.localToScene(scroll.getLayoutBounds())
+                    .getMaxX() <= panel.localToScene(panel.getLayoutBounds())
+                            .getMinX() + 1);
+            assertTrue(tree.getWidth() <= scroll.getViewportBounds().getWidth()
+                    + 1, "Tree fits the viewport width");
+            assertEquals(26, tree.lookupAll(".knowledge-node").size());
+            assertEquals(6, Founder.firstDiscoveries().size());
+            assertTrue(node(null).getGraphic().getStyleClass()
+                    .contains("acquired"));
+            assertTrue(node(null).isSelected());
+            for (Founder f : Founder.values()) {
+                ToggleButton button = node(f);
+                assertEquals(f, button.getUserData());
+                assertNotNull(button.getGraphic());
+                assertTrue(button.getAccessibleText().length() > 20);
+                assertTrue(button.getHeight() + 1 >= button
+                        .prefHeight(button.getWidth()), f.name());
+                assertTrue(button
+                        .getLayoutY() > node(f.getPrerequisite().orElse(null))
+                                .getBoundsInParent().getMaxY(),
+                        f.name());
+                assertTrue(button.getBoundsInParent().getMaxY() <= tree
+                        .getHeight(), f.name());
+            }
+            final Region bar = getNodeFinder().lookup("#congressOwlProgress")
+                    .queryAs(Region.class);
+            assertTrue(bar.getHeight() > 0
+                    && bar.getHeight() + 1 >= bar.prefHeight(bar.getWidth()),
+                    "Owl bar must not shrink");
+            assertTrue(insideScene(getButtonById("congressChoose")));
+        });
+    }
+
+    public void verifyDiscoveryState(Founder founder, String style,
+            String state, boolean canAcquire) {
+        assertTrue(node(founder).isSelected());
+        assertTrue(node(founder).getGraphic().getStyleClass().contains(style));
+        assertEquals(state, getLabeledById("knowledgeState").getText());
+        assertEquals(!canAcquire, getButtonById("congressChoose").isDisabled());
     }
 
     public void verifyFounderSelection(final Founder founder,
@@ -234,7 +279,9 @@ public final class CongressPage extends AbstractScreen {
         assertEquals(gold, player().getGold());
         assertEquals(colonyOwls, getModel().getColonyById(0).orElseThrow()
                 .getWarehouse().getGoods(GoodsType.OWLS).getAmount());
-        assertEquals(Set.of(Founder.JOHN_PAUL_JONES),
+        assertEquals(
+                Set.of(Founder.HERNANDO_DE_SOTO, Founder.FERDINAND_MAGELLAN,
+                        Founder.JOHN_PAUL_JONES),
                 Set.copyOf(player().getCongressMembers()));
         assertFalse(player().isJonesDeliveryPending());
         assertEquals("Master shipbuilding: the free ship has been delivered.",
@@ -399,13 +446,13 @@ public final class CongressPage extends AbstractScreen {
     }
 
     /** Every line of the Congress report, the ones that may wrap included. */
-    private static final String[] TEXT_IDS = { "congressSupport",
-            "congressProgress", "congressObjective", "congressMembers",
-            "congressReward", "congressRoyalInfantry", "congressRoyalCavalry",
+    private static final String[] TEXT_IDS = { "congressDetail",
+            "congressFeedback", "congressSupport", "congressProgress",
+            "congressObjective", "congressMembers", "congressReward",
+            "congressRoyalInfantry", "congressRoyalCavalry",
             "congressRoyalArtillery", "congressRoyalWarGalleys",
             "congressRoyalOwls", "congressRoyalStopped", "congressIntervention",
-            "congressInterventionForces", "congressDetail",
-            "congressFeedback" };
+            "congressInterventionForces" };
 
     /** The primary window is no larger than the given size (R-0203). */
     public void verifyWindowFits(int width, int height) {
@@ -461,8 +508,9 @@ public final class CongressPage extends AbstractScreen {
 
     public void verifyFounderDecisionVisible() throws Exception {
         final javafx.scene.Node choose = getButtonById("congressChoose");
-        final boolean reachable = WaitForAsyncUtils
-                .asyncFx(() -> insideViewport(choose)).get(5, TimeUnit.SECONDS);
+        final boolean reachable = WaitForAsyncUtils.asyncFx(
+                () -> insideScene(choose) && !insideViewportArea(choose))
+                .get(5, TimeUnit.SECONDS);
         assertTrue(reachable, "Founder confirmation must be reachable");
     }
 
@@ -496,6 +544,7 @@ public final class CongressPage extends AbstractScreen {
     }
 
     public void showRoyalDetails() throws Exception {
+        showNation();
         final TitledPane details = getNodeFinder()
                 .lookup("#congressRoyalDetails").queryAs(TitledPane.class);
         if (details.isVisible() && !details.isExpanded()) {

@@ -12,7 +12,6 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import org.akropia.model.Founder;
 import org.akropia.model.Location;
 import org.akropia.model.Model;
 import org.akropia.model.Player;
@@ -27,7 +26,6 @@ import com.google.gson.JsonObject;
 
 import javafx.scene.Node;
 import javafx.scene.Parent;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseButton;
@@ -188,24 +186,18 @@ public final class NativeConvertPage extends AbstractScreen {
     }
 
     /**
-     * The Dutch Congress offers Las Casas beside four other founders, one of
-     * each category, with enough owls for one join at the next turn.
+     * The The settlement charter unlocks the Las Casas discovery.
      */
     private static void offerLasCasas(final JsonObject model) {
-        final List<Founder> offer = List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                Founder.BARTOLOME_DE_LAS_CASAS, Founder.FERDINAND_MAGELLAN);
         for (final JsonElement element : model.getAsJsonObject("gameManager")
                 .getAsJsonArray("players")) {
             final JsonObject player = element.getAsJsonObject();
             if (DUTCH.equals(player.get("name").getAsString())) {
                 final JsonObject congress = player.getAsJsonObject("congress");
                 congress.addProperty("owls", 1000);
-                final JsonArray candidates = new JsonArray();
-                for (final Founder founder : offer) {
-                    candidates.add(founder.name());
-                }
-                congress.add("candidates", candidates);
+                final JsonArray members = congress.getAsJsonArray("members");
+                members.add("WILLIAM_PENN");
+                members.add("WILLIAM_BREWSTER");
             }
         }
     }

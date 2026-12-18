@@ -1,6 +1,6 @@
 package org.akropia.model;
 
-/** A selection bound to one player's frozen candidate generation. */
+/** A selection bound to one player's current tree and price. */
 public final class FounderOffer {
     private final Player owner;
     private final Founder founder;

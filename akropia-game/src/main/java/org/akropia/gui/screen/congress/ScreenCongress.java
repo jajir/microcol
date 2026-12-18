@@ -15,11 +15,13 @@ import org.akropia.i18n.I18n;
 import org.akropia.model.*;
 import javafx.geometry.Pos;
 import javafx.beans.binding.Bindings;
+import javafx.scene.image.ImageView;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import java.util.stream.Collectors;
+import java.util.List;
 
-/** Read-only Congress overview until an explicit candidate confirmation. */
+/** Inspecting discoveries and national statistics does not spend owls. */
 public final class ScreenCongress implements GameScreen {
     private final GameModelController game;
     private final I18n i18n;
@@ -40,8 +42,19 @@ public final class ScreenCongress implements GameScreen {
             "congressInterventionForces");
     private final Label feedback = label("congressFeedback");
     private final Label detail = label("congressDetail");
-    private final TilePane candidates = new TilePane(12, 12);
-    private final ToggleGroup selection = new ToggleGroup();
+    private final KnowledgeTree tree;
+    private final ScrollPane treeScroll = new ScrollPane();
+    private final ScrollPane reportScroll = new ScrollPane();
+    private final ScrollPane descriptionScroll = new ScrollPane();
+    private final Label count = label("knowledgeCount");
+    private final Label state = label("knowledgeState");
+    private final Label price = label("knowledgePrice");
+    private final Label rules = label("knowledgeRules");
+    private final VBox related = new VBox(4);
+    private final StackPane illustration = new StackPane();
+    private final ToggleButton reportButton = ActionButtons
+            .toggle(ButtonIcon.REPORT);
+    private Founder inspected;
     private final Label founderName = label("congressFounderName");
     private final ProgressBar owlProgress = new ProgressBar();
     private final Label royalSummary = label("congressRoyalSummary");
@@ -57,31 +70,20 @@ public final class ScreenCongress implements GameScreen {
         this.i18n = i18n;
         this.game = game;
         this.page = page;
-        candidates.setId("congressCandidates");
-        candidates.setPrefColumns(5);
-        candidates.setTileAlignment(Pos.TOP_LEFT);
-        candidates.setMinHeight(Region.USE_PREF_SIZE);
-        candidates.setMaxHeight(Region.USE_PREF_SIZE);
-        // TilePane otherwise measures wrapped button graphics without a width.
-        candidates.prefTileHeightProperty()
-                .bind(Bindings.createDoubleBinding(
-                        () -> candidates.getChildren().stream()
-                                .mapToDouble(node -> node.prefHeight(
-                                        candidates.getPrefTileWidth()))
-                                .max().orElse(0),
-                        candidates.prefTileWidthProperty(),
-                        candidates.getChildren(),
-                        selection.selectedToggleProperty()));
-        selection.selectedToggleProperty().addListener((obs, old, value) -> {
-            final FounderOffer offer = value == null ? null
-                    : (FounderOffer) value.getUserData();
-            choose.setDisable(offer == null || !isCurrent()
-                    || !player.canAcquireKnowledge(offer));
-            founderName.setText(offer == null ? ""
-                    : CongressText.name(i18n, offer.getFounder()));
-            detail.setText(offer == null ? ""
-                    : CongressText.effect(i18n, offer.getFounder()));
-        });
+        tree = new KnowledgeTree(page, i18n, this::inspect);
+        treeScroll.setContent(new StackPane(tree));
+        treeScroll.setId("knowledgeScroll");
+        treeScroll.setPannable(true);
+        treeScroll.setFitToWidth(true);
+        reportButton.setId("knowledgeReport");
+        treeScroll.visibleProperty()
+                .bind(reportButton.selectedProperty().not());
+        reportScroll.visibleProperty().bind(reportButton.selectedProperty());
+        reportScroll.setId("congressScroll");
+        reportScroll.setFitToWidth(true);
+        StackPane left = new StackPane(treeScroll, reportScroll);
+        left.setMinSize(0, 0);
+        HBox.setHgrow(left, Priority.ALWAYS);
         choose.setId("congressChoose");
         close.setId("congressClose");
         choose.setOnAction(event -> choose());
@@ -91,43 +93,37 @@ public final class ScreenCongress implements GameScreen {
         owlProgress.setId("congressOwlProgress");
         owlProgress.setMaxWidth(Double.MAX_VALUE);
         owlProgress.setMinHeight(Region.USE_PREF_SIZE);
-        final VBox owls = new VBox(10, progress, owlProgress);
-        final HBox metrics = new HBox(24, owls, support, members);
-        metrics.getStyleClass().add("congress-metrics");
-        for (Region metric : new Region[] { owls, support, members }) {
-            metric.setMinWidth(0);
-            metric.setMaxWidth(Double.MAX_VALUE);
-            HBox.setHgrow(metric, Priority.ALWAYS);
-            metric.prefWidthProperty()
-                    .bind(metrics.widthProperty().subtract(48).divide(3));
-        }
+        progress.setGraphic(ButtonIcon.CONGRESS.createView());
         founderName.getStyleClass().add("congress-founder-name");
-        final VBox description = new VBox(8, founderName, detail);
-        description.setMinWidth(0);
-        HBox.setHgrow(description, Priority.ALWAYS);
-        choose.setMinWidth(Region.USE_PREF_SIZE);
-        final HBox decision = new HBox(24, description, choose);
-        decision.setAlignment(Pos.CENTER_LEFT);
-        decision.getStyleClass().add("congress-decision");
+        descriptionScroll.setContent(new VBox(8, illustration, state,
+                founderName, detail, rules, related));
+        descriptionScroll.setFitToWidth(true);
+        descriptionScroll.setMinHeight(0);
+        VBox.setVgrow(descriptionScroll, Priority.ALWAYS);
+        choose.setMaxWidth(Double.MAX_VALUE);
+        choose.setMinHeight(Region.USE_PREF_SIZE);
+        VBox right = new VBox(9, progress, owlProgress, descriptionScroll,
+                feedback, price, choose);
+        right.setId("knowledgeDetail");
+        right.setMinWidth(245);
+        right.setMaxWidth(325);
         royalDetails.setId("congressRoyalDetails");
         royalDetails.setAnimated(false);
         royalDetails.setExpanded(false);
         royalDetails.setContent(new VBox(8, royalInfantry, royalCavalry,
                 royalArtillery, royalWarGalleys));
-        final VBox royal = new VBox(8, royalSummary, royalDetails, royalOwls,
-                royalStopped, intervention, interventionForces);
-        royal.getStyleClass().add("congress-royal");
-        final VBox root = new VBox(18, metrics, objective, candidates, decision,
-                feedback, reward, royal);
+        final VBox report = new VBox(14, support, members, objective, reward,
+                royalSummary, royalDetails, royalOwls, royalStopped,
+                intervention, interventionForces);
+        report.getStyleClass().add("knowledge-report");
+        reportScroll.setContent(report);
+        final HBox root = new HBox(left, right);
+        right.prefWidthProperty().bind(Bindings.max(245,
+                Bindings.min(325, root.widthProperty().multiply(.29))));
         root.setId("congressDialog");
-        root.setMinWidth(0);
-        candidates.prefTileWidthProperty()
-                .bind(Bindings.createDoubleBinding(() -> {
-                    final double width = Math.max(210, root.getWidth());
-                    final int columns = Math.max(1,
-                            Math.min(5, (int) ((width + 12) / 222)));
-                    return Math.floor((width - (columns - 1) * 12) / columns);
-                }, root.widthProperty()));
+        root.setMinSize(0, 0);
+        root.setPrefHeight(0);
+        VBox.setVgrow(root, Priority.ALWAYS);
         final Label heading = new Label();
         heading.setId("congressHeading");
         heading.setGraphic(ButtonIcon.CONGRESS.createView());
@@ -137,7 +133,19 @@ public final class ScreenCongress implements GameScreen {
         help.setOnAction(
                 event -> eventBus.post(new org.akropia.gui.event.ShowHelpEvent(
                         org.akropia.gui.screen.colonizopedia.ColonizopediaTopic.KNOWLEDGE)));
-        final HBox actions = new HBox(12, help, close);
+        final Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        final HBox actions = new HBox(10, count, spacer, reportButton, help,
+                close);
+        actions.setAlignment(Pos.CENTER_LEFT);
+        for (ButtonBase control : List.of(choose, reportButton, help, close)) {
+            control.accessibleTextProperty().bind(control.textProperty());
+            page.bindStatusHint(control);
+        }
+        progress.accessibleTextProperty().bind(progress.textProperty());
+        page.bindStatusHint(progress);
+        page.bindStatusHint(illustration);
+        page.bindStatusHint(owlProgress);
         actions.setId("congressActions");
         page.getContent().addEventFilter(
                 javafx.scene.input.KeyEvent.KEY_PRESSED, event -> {
@@ -151,63 +159,81 @@ public final class ScreenCongress implements GameScreen {
         page.getContent().setId("congressPage");
         page.getContent().getStylesheets().add(ScreenCongress.class
                 .getResource("/gui/Congress.css").toExternalForm());
-        page.getContent().lookup(".screen-scroll").setId("congressScroll");
     }
 
-    private ToggleButton candidate(final FounderOffer offer) {
-        final Founder founder = offer.getFounder();
-        final Label category = label("");
-        category.setText(
-                i18n.get(CongressText.valueOf(founder.getCategory().name())));
-        category.getStyleClass().add("congress-category");
-        final Label name = label("");
-        name.setText(CongressText.name(i18n, founder));
-        name.getStyleClass().add("congress-founder-name");
-        final Label effect = label("");
-        effect.setText(CongressText.effect(i18n, founder));
-        final Label selected = label("");
-        final ToggleButton card = ActionButtons.toggle(categoryIcon(founder));
-        final javafx.scene.image.ImageView artwork = KnowledgeReference
-                .of(founder).createView(220);
-        artwork.fitWidthProperty()
-                .bind(candidates.prefTileWidthProperty().subtract(40));
-        artwork.setFitHeight(160);
-        final Label cost = label("");
-        cost.setText(i18n.get(CongressText.cost, player.getCongressTarget()));
-        final VBox content = new VBox(10, artwork, category, name, effect, cost,
-                selected);
-        content.setMouseTransparent(true);
-        card.setId("founder-" + founder.name());
-        card.setUserData(offer);
-        card.setToggleGroup(selection);
-        card.getStyleClass().add("congress-card");
-        card.setGraphic(content);
-        card.setAccessibleText(CongressText.name(i18n, founder) + ". "
-                + category.getText() + ". " + effect.getText());
-        card.setMinWidth(0);
-        card.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-        content.prefWidthProperty()
-                .bind(candidates.prefTileWidthProperty().subtract(32));
-        selected.textProperty().bind(Bindings.when(card.selectedProperty())
-                .then(i18n.get(CongressText.selected)).otherwise(""));
-        return card;
-    }
-
-    private static ButtonIcon categoryIcon(final Founder founder) {
-        switch (founder.getCategory()) {
-        case MILITARY:
-            return ButtonIcon.MILITARY;
-        case POLITICAL:
-            return ButtonIcon.DIPLOMACY;
-        case TRADE:
-            return ButtonIcon.TRADE;
-        case RELIGIOUS:
-            return ButtonIcon.RELIGION;
-        case EXPLORATION:
-            return ButtonIcon.CENTER;
-        default:
-            throw new IllegalArgumentException("Unknown founder category");
+    private void inspect(Founder f) {
+        inspected = f;
+        feedback.setText("");
+        tree.select(f);
+        descriptionScroll.setVvalue(0);
+        related.getChildren().clear();
+        boolean root = f == null;
+        boolean obtained = root ? player.hasFoundedFirstColony()
+                : player.getCongressMembers().contains(f);
+        FounderOffer offer = tree.offer(f);
+        founderName.setText(root ? i18n.get(CongressText.milestone)
+                : CongressText.name(i18n, f));
+        detail.setText(root ? i18n.get(CongressText.milestoneEffect)
+                : CongressText.effect(i18n, f));
+        rules.setText(root ? "" : CongressText.rules(i18n, f));
+        ImageView view = root ? KnowledgeTree.image("discoveries/colony", 64)
+                : KnowledgeReference.of(f).createHelpView();
+        illustration.getChildren().setAll(view);
+        illustration.setAccessibleText(
+                founderName.getText() + " · " + detail.getText());
+        boolean shortfall = offer != null
+                && player.getCongressOwls() < player.getCongressTarget();
+        state.setText(i18n.get(obtained ? CongressText.acquired
+                : offer == null ? CongressText.locked
+                        : shortfall ? CongressText.tooFew
+                                : CongressText.available));
+        if (!root) {
+            related.getChildren().add(section(CongressText.prerequisite));
+            jump(f.getPrerequisite().orElse(null));
         }
+        List<Founder> next = root ? Founder.firstDiscoveries()
+                : f.getSuccessors();
+        if (!next.isEmpty()) {
+            related.getChildren().add(section(CongressText.unlocks));
+            next.forEach(this::jump);
+        }
+        price.setText(offer == null ? ""
+                : shortfall
+                        ? i18n.get(CongressText.missing,
+                                player.getCongressTarget()
+                                        - player.getCongressOwls())
+                        : i18n.get(CongressText.cost,
+                                player.getCongressTarget()));
+        choose.setDisable(offer == null || !isCurrent()
+                || !player.canAcquireKnowledge(offer));
+    }
+
+    private Label section(CongressText key) {
+        Label label = new Label(i18n.get(key));
+        label.getStyleClass().add("knowledge-section");
+        return label;
+    }
+
+    private void jump(Founder target) {
+        boolean acquired = target == null ? player.hasFoundedFirstColony()
+                : player.getCongressMembers().contains(target);
+        String name = target == null ? i18n.get(CongressText.milestone)
+                : CongressText.name(i18n, target);
+        Hyperlink link = new Hyperlink(name);
+        link.setId(
+                "knowledgeLink-" + (target == null ? "root" : target.name()));
+        link.setWrapText(true);
+        link.setMinHeight(Region.USE_PREF_SIZE);
+        link.setAccessibleText(i18n.get(CongressText.showDiscovery, name));
+        page.bindStatusHint(link);
+        if (acquired)
+            link.setGraphic(KnowledgeTree.image("states/done", 17));
+        link.setOnAction(event -> {
+            reportButton.setSelected(false);
+            inspect(target);
+            tree.reveal(treeScroll, target);
+        });
+        related.getChildren().add(link);
     }
 
     private static Label label(String id) {
@@ -227,7 +253,10 @@ public final class ScreenCongress implements GameScreen {
         boundModel = game.getModel();
         player = game.getHumanPlayer();
         royalDetails.setExpanded(false);
-        ((ScrollPane) page.getContent().lookup("#congressScroll")).setVvalue(0);
+        reportScroll.setVvalue(0);
+        reportButton.setSelected(false);
+        treeScroll.setVvalue(0);
+        inspected = player.getSelectedFounder().orElse(null);
         feedback.setText("");
         page.beforeShow();
         updateLanguage(i18n);
@@ -251,6 +280,7 @@ public final class ScreenCongress implements GameScreen {
         ((Button) page.getContent().lookup("#knowledgeHelp"))
                 .setText(texts.get(CongressText.help));
         royalDetails.setText(texts.get(CongressText.deployment));
+        reportButton.setText(texts.get(CongressText.nation));
         choose.setText(texts.get(CongressText.choose));
         close.setText(texts.get(Loc.backToGame));
         page.updateLanguage(texts);
@@ -281,18 +311,13 @@ public final class ScreenCongress implements GameScreen {
                         report.getMembers().size() == Founder.values().length
                                 ? CongressText.allMembers
                                 : CongressText.chooseObjective)));
-        selection.getToggles().clear();
-        candidates.getChildren().clear();
-        player.getFounderOffers().forEach(
-                offer -> candidates.getChildren().add(candidate(offer)));
-        candidates.setManaged(!candidates.getChildren().isEmpty());
-        founderName.setText(report.getSelectedFounder()
-                .map(founder -> CongressText.name(i18n, founder)).orElse(""));
-        detail.setText(report.getSelectedFounder()
-                .map(founder -> CongressText.effect(i18n, founder)).orElse(""));
+        count.setText(i18n.get(CongressText.acquiredCount,
+                report.getMembers().size(), Founder.values().length));
+        owlProgress.setAccessibleText(progress.getText());
+        tree.update(player);
+        inspect(inspected);
         owlProgress.setProgress(report.getTarget() == 0 ? 0
                 : Math.min(1, (double) report.getOwls() / report.getTarget()));
-        choose.setDisable(true);
         members.setText(i18n.get(CongressText.members,
                 report.getMembers().isEmpty() ? i18n.get(CongressText.none)
                         : report.getMembers().stream().map(
@@ -390,8 +415,7 @@ public final class ScreenCongress implements GameScreen {
     }
 
     private void choose() {
-        FounderOffer offer = selection.getSelectedToggle() == null ? null
-                : (FounderOffer) selection.getSelectedToggle().getUserData();
+        FounderOffer offer = tree.offer(inspected);
         if (offer == null)
             return;
         try {

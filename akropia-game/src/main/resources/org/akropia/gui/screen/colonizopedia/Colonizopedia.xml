@@ -160,12 +160,12 @@ Cancel before confirming to leave the game unchanged.</entry>
   <entry key="knowledgeStepsTitle">How to acquire knowledge</entry>
   <entry key="knowledgeSteps">1. Open a colony and assign a worker to the agora.
 2. Collect the owls produced each turn.
-3. Open Knowledge and select an offered discovery.
+3. Open Knowledge and select a discovery in the tree.
 4. Review its effect and price, then confirm acquisition.</entry>
-  <entry key="knowledgeCancel">Selecting an offer does not spend owls. Cancel or press Escape to leave without acquiring it.</entry>
+  <entry key="knowledgeCancel">Point to a discovery for a hint. Select it to see its effect and prerequisites on the right. Escape leaves without spending owls.</entry>
   <entry key="knowledgeRulesTitle">Shared rules</entry>
-  <entry key="knowledgeRules">You need your first colony, a current offer, enough owls and your turn. Each of five areas offers at most one unacquired discovery. The offer stays fixed until acquisition.
-Each discovery is acquired once. Effects apply across your civilisation, and one-time rewards do not repeat. Excess owls remain. No prerequisite discovery is required.</entry>
+  <entry key="knowledgeRules">Your first colony unlocks six branches free of charge. Follow the links down the tree. Each discovery requires its predecessor, enough owls and your own turn. You can complete all six branches.
+Each discovery is acquired once. Effects apply across your civilisation, and one-time rewards do not repeat. Excess owls remain.</entry>
   <entry key="knowledgePrice">The price rises with each acquired discovery. At difficulty factor 1, the first costs 100 owls, the second 200 and the third 300.
 Exact cost: round up (100 × (acquired discoveries + 1) × difficulty factor).
 Difficulty factors: Discoverer 0.75; Explorer 0.90; Conquistador 1; Governor 1.15; Viceroy 1.30.</entry>

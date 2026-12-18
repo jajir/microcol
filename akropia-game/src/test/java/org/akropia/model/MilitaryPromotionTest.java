@@ -49,7 +49,8 @@ class MilitaryPromotionTest {
             data.getGameManager().getPlayers().stream()
                     .filter(player -> player.getName().equals("France"))
                     .findFirst().orElseThrow().getCongress().getMembers()
-                    .add(Founder.GEORGE_WASHINGTON);
+                    .addAll(java.util.List.of(Founder.PAUL_REVERE,
+                            Founder.GEORGE_WASHINGTON));
         }
         final Model model = Model.make(data, GameModel.gameOverEvaluators());
         model.startGame();
@@ -306,7 +307,8 @@ class MilitaryPromotionTest {
         @SuppressWarnings("unchecked")
         final List<Founder> members = (List<Founder>) membersField
                 .get(congress);
-        members.add(Founder.GEORGE_WASHINGTON);
+        members.addAll(java.util.List.of(Founder.PAUL_REVERE,
+                Founder.GEORGE_WASHINGTON));
         final String changedFounder = new Gson().toJson(founderModel.save());
         assertThrows(IllegalStateException.class, founderOffer::execute);
         assertEquals(changedFounder, new Gson().toJson(founderModel.save()));

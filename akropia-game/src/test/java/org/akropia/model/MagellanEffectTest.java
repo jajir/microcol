@@ -2,7 +2,6 @@ package org.akropia.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -33,11 +32,8 @@ class MagellanEffectTest {
                 .findFirst().orElseThrow();
         if (member) {
             final CongressPo congress = dutch.getCongress();
-            congress.setMembers(List.of(Founder.FERDINAND_MAGELLAN));
-            final List<Founder> candidates = new ArrayList<>(
-                    congress.getCandidates());
-            candidates.set(4, Founder.HERNANDO_DE_SOTO);
-            congress.setCandidates(candidates);
+            congress.setMembers(List.of(Founder.HERNANDO_DE_SOTO,
+                    Founder.FERDINAND_MAGELLAN));
         }
         return data;
     }
@@ -92,7 +88,8 @@ class MagellanEffectTest {
                 .filter(player -> "Dutch".equals(player.getName())).findFirst()
                 .orElseThrow().getCongress();
         congress.setSelected(Founder.FERDINAND_MAGELLAN);
-        congress.setOwls(99);
+        congress.setMembers(List.of(Founder.HERNANDO_DE_SOTO));
+        congress.setOwls(199);
         final Model model = load(data);
         final Ship ship = (Ship) model.getUnitById(3);
         final int ordinaryVoyage = ((PlaceHighSea) ship.getPlace())

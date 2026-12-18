@@ -21,7 +21,7 @@ import javafx.stage.Stage;
 /**
  * Jefferson, Paine and Hudson change the town-hall total and the clay field of
  * the Dutch colony. The scenario is the printing scenario with three real
- * Congress members, valid candidates and a 20 percent tax rate.
+ * Congress members, their prerequisites and a 20 percent tax rate.
  */
 @ExtendWith(ApplicationExtension.class)
 public class TC_97_F88_founder_production_test extends AbstractAkropiaTest {
@@ -46,11 +46,9 @@ public class TC_97_F88_founder_production_test extends AbstractAkropiaTest {
                 .findFirst().orElseThrow();
         dutch.getTax().setRate(TAX_RATE);
         final CongressPo congress = dutch.getCongress();
-        congress.setMembers(List.of(Founder.THOMAS_JEFFERSON,
+        congress.setMembers(List.of(Founder.BENJAMIN_FRANKLIN,
+                Founder.PETER_STUYVESANT, Founder.THOMAS_JEFFERSON,
                 Founder.THOMAS_PAINE, Founder.HENRY_HUDSON));
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.SIMON_BOLIVAR, Founder.ADAM_SMITH, Founder.WILLIAM_PENN,
-                Founder.FERDINAND_MAGELLAN));
         final Path directory = Files
                 .createDirectories(Path.of("target", "functional-fixtures"));
         final File file = directory.resolve("F88-founder-production.akropia")

@@ -38,11 +38,6 @@ class FranklinPeaceOfferTest {
             congress.setGeneration(hasFranklin ? 2 : 1);
             congress.setMembers(hasFranklin ? List.of(Founder.BENJAMIN_FRANKLIN)
                     : List.of());
-            congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                    hasFranklin ? Founder.THOMAS_JEFFERSON
-                            : Founder.BENJAMIN_FRANKLIN,
-                    Founder.ADAM_SMITH, Founder.WILLIAM_PENN,
-                    Founder.FERDINAND_MAGELLAN));
             congress.setSelected(
                     joinsThisUpdate ? Founder.BENJAMIN_FRANKLIN : null);
             congress.setOwls(joinsThisUpdate ? 1000 : 0);
@@ -266,9 +261,6 @@ class FranklinPeaceOfferTest {
         frenchCongress.setActivated(true);
         frenchCongress.setGeneration(2);
         frenchCongress.setMembers(List.of(Founder.BENJAMIN_FRANKLIN));
-        frenchCongress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
         frenchCongress.setSelected(null);
         frenchCongress.setOwls(0);
 

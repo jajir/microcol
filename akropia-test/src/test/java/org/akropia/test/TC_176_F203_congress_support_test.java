@@ -53,6 +53,7 @@ public class TC_176_F203_congress_support_test extends AbstractAkropiaTest {
         // Opening and cancelling the report neither recruits nor advances.
         congress.rememberWorld();
         congress.open();
+        congress.showNation();
         congress.verifySupport("National rebel support: 0% (32 residents)", 0);
         congress.verifyRoyalForce(6, 4, 2, 2, 499);
         congress.verifyWindowFits(900, 750);
@@ -64,6 +65,7 @@ public class TC_176_F203_congress_support_test extends AbstractAkropiaTest {
         game.nextTurnAndCloseDialogs();
         congress.verifyOwlsProducedSinceRemembered();
         congress.open();
+        congress.showNation();
         congress.verifyRoyalForceMatchesModel();
         congress.verifySupport("National rebel support: 0% (32 residents)", 0);
         congress.close();
@@ -71,6 +73,7 @@ public class TC_176_F203_congress_support_test extends AbstractAkropiaTest {
         game.exitToMenu();
         game = new FreePlayAuditPage(getContext()).continueGame();
         congress.open();
+        congress.showNation();
         congress.verifyRoyalForceMatchesModel();
         congress.verifySupport("National rebel support: 0% (32 residents)", 0);
         congress.close();
@@ -88,6 +91,7 @@ public class TC_176_F203_congress_support_test extends AbstractAkropiaTest {
         GamePage game = WelcomePage.of(getContext()).loadGame();
         CongressPage congress = new CongressPage(getContext());
         congress.open();
+        congress.showNation();
         congress.verifySupport("National rebel support: 49% (32 residents)",
                 49);
         congress.verifyWindowFits(900, 750);
@@ -114,6 +118,7 @@ public class TC_176_F203_congress_support_test extends AbstractAkropiaTest {
                 END_YEAR, new long[] { HALF, HALF, HALF, HALF }, 499);
         game.exitToMenu().loadGame();
         congress.open();
+        congress.showNation();
         congress.verifySupport("National rebel support: 50% (32 residents)",
                 50);
         congress.verifyWindowFits(900, 750);
@@ -148,6 +153,8 @@ public class TC_176_F203_congress_support_test extends AbstractAkropiaTest {
         game.verifyThatStatusBarContains(
                 "Otevřít Poznání a získat bonus za sovy.");
         congress.openWithShortcut();
+        congress.captureDialog("congressDialog", "knowledge-tree-cs.png");
+        congress.showNation();
         congress.verifyWorldUnchanged();
         congress.verifySupport(
                 "Celostátní podpora povstání: 49 % (32 obyvatel)", 49);

@@ -74,18 +74,8 @@ class IndependenceCapturedColonyTest {
         congress.setOwls(0);
         congress.setSelected(null);
         congress.setJonesDeliveryPending(false);
-        congress.setMembers(List.of(Founder.SIMON_BOLIVAR));
-        final List<Founder> candidates = new ArrayList<>();
-        for (final Founder.Category category : Founder.Category.values()) {
-            for (final Founder founder : Founder.values()) {
-                if (founder.getCategory() == category
-                        && founder != Founder.SIMON_BOLIVAR) {
-                    candidates.add(founder);
-                    break;
-                }
-            }
-        }
-        congress.setCandidates(candidates);
+        congress.setMembers(List.of(Founder.BENJAMIN_FRANKLIN,
+                Founder.THOMAS_JEFFERSON, Founder.SIMON_BOLIVAR));
     }
 
     /** The Dutch armed veterans standing on the colony square, by ID. */

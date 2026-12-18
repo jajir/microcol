@@ -47,7 +47,7 @@
  * GameManager orders registered nation identities and associated Crowns. Player
  * prepares voyages/immigration, tax decisions, colonies and then unit work;
  * individual rule owners retain their own accounting. AtlanticVoyageDuration
- * owns the ordinary crossing formula; Congress keeps frozen founder offers, a
+ * owns the ordinary crossing formula; Congress tracks discovery progress, a
  * separate national owl account and durable membership; colony production
  * credits it once per update. Each Crown's RoyalRoster holds its prewar force
  * (identities, reserve/shipped/destroyed state, owl remainder) and grows from

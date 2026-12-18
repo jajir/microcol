@@ -265,7 +265,6 @@
             "activated": false,
             "owls": 0,
             "members": [],
-            "candidates": [],
             "generation": 0,
             "jonesDeliveryPending": false
           },
@@ -303,7 +302,6 @@
             "activated": false,
             "owls": 0,
             "members": [],
-            "candidates": [],
             "generation": 0,
             "jonesDeliveryPending": false
           },

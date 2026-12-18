@@ -103,6 +103,7 @@ public class TC_156_F190_intervention_delivery_test
         final InterventionPage intervention = new InterventionPage(
                 getContext());
         congress.open();
+        congress.showNation();
         congress.verifyInterventionProgress(TARGET - 1, TARGET);
         congress.close();
 
@@ -114,6 +115,7 @@ public class TC_156_F190_intervention_delivery_test
         intervention.verifyDeliveredForces(PORT, 2, 4, 2);
         intervention.rememberDeliveredForces();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionEarned(TARGET);
         congress.verifyInterventionForcesArrived();
         congress.close();
@@ -129,6 +131,7 @@ public class TC_156_F190_intervention_delivery_test
         final GamePage continued = new FreePlayAuditPage(getContext())
                 .continueGame();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionForcesArrived();
         congress.close();
         intervention.verifyDeliveredIdentityKept(DELIVERED_UNITS);
@@ -156,6 +159,7 @@ public class TC_156_F190_intervention_delivery_test
         final InterventionPage intervention = new InterventionPage(
                 getContext());
         congress.open();
+        congress.showNation();
         congress.verifyInterventionEarned(TARGET);
         congress.verifyInterventionForcesPending();
         congress.close();
@@ -169,6 +173,7 @@ public class TC_156_F190_intervention_delivery_test
         intervention.verifyDeliveredForces(PORT, 2, 4, 2);
         intervention.rememberDeliveredForces();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionForcesArrived();
         congress.close();
 
@@ -183,6 +188,7 @@ public class TC_156_F190_intervention_delivery_test
         gamePage.exitToMenu();
         new FreePlayAuditPage(getContext()).continueGame();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionForcesArrived();
         congress.close();
         intervention.verifyDeliveredIdentityKept(DELIVERED_UNITS);
@@ -212,6 +218,7 @@ public class TC_156_F190_intervention_delivery_test
         final AttackPage attack = new AttackPage(getContext());
         final NavalBattlePage naval = new NavalBattlePage(getContext());
         congress.open();
+        congress.showNation();
         congress.verifyInterventionEarned(TARGET);
         congress.verifyInterventionForcesPending();
         congress.close();
@@ -225,6 +232,7 @@ public class TC_156_F190_intervention_delivery_test
         intervention.verifyShipAt(BLOCKER_NORTH_ID, NORTH_APPROACH);
         intervention.verifyShipAt(BLOCKER_SOUTH_ID, SOUTH_APPROACH);
         congress.open();
+        congress.showNation();
         congress.verifyInterventionForcesPending();
         congress.close();
 
@@ -233,6 +241,7 @@ public class TC_156_F190_intervention_delivery_test
         final GamePage continued = new FreePlayAuditPage(getContext())
                 .continueGame();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionForcesPending();
         congress.close();
         intervention.verifyNothingDelivered();
@@ -257,6 +266,7 @@ public class TC_156_F190_intervention_delivery_test
         intervention.verifyDeliveredForces(PORT, 2, 4, 2);
         intervention.rememberDeliveredForces();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionForcesArrived();
         congress.close();
 
@@ -267,6 +277,7 @@ public class TC_156_F190_intervention_delivery_test
         intervention.verifyDeliveredIdentityKept(DELIVERED_UNITS);
         intervention.verifyDeliveredForces(PORT, 2, 4, 2);
         congress.open();
+        congress.showNation();
         congress.verifyInterventionForcesArrived();
         congress.close();
     }

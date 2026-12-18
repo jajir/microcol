@@ -24,8 +24,10 @@ public final class FounderConstructionPage extends AbstractScreen {
         JsonObject congress = model.getAsJsonObject("gameManager")
                 .getAsJsonArray("players").get(0).getAsJsonObject()
                 .getAsJsonObject("congress");
-        congress.getAsJsonArray("candidates").set(2,
-                new JsonPrimitive(founder.name()));
+        if (founder == Founder.ADAM_SMITH) {
+            congress.getAsJsonArray("members").add("HENRY_HUDSON");
+            congress.addProperty("owls", 200);
+        }
         if (queued) {
             JsonObject entry = new JsonObject();
             entry.addProperty("id", 9);

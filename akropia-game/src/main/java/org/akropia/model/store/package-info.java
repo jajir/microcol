@@ -21,9 +21,9 @@
  * purchase history uses a sparse type-name/count map, independent of
  * recruitment; the model rejects unsupported types and invalid counts.
  *
- * Congress stores the frozen offer, selected objective, separate owl account,
- * membership and pending Jones delivery. Colonial state is required; loading
- * restores it without rerolling candidates or dispatching an arrival.
+ * Congress stores the first colony milestone, planned discovery, national owl
+ * balance, acquired discoveries and pending Jones delivery. Loading validates
+ * prerequisites without repeating acquisition effects.
  *
  * TaxPo stores one colonial tax rate, cadence, frozen pending demand and
  * commodity arrears. Loading requires explicit valid state and never answers a

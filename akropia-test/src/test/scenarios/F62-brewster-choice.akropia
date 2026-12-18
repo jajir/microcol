@@ -839,17 +839,8 @@
           "congress": {
             "activated": true,
             "owls": 0,
-            "members": [
-              "WILLIAM_BREWSTER"
-            ],
-            "candidates": [
-              "JOHN_PAUL_JONES",
-              "THOMAS_JEFFERSON",
-              "ADAM_SMITH",
-              "WILLIAM_PENN",
-              "FERDINAND_MAGELLAN"
-            ],
-            "generation": 1,
+            "members": ["WILLIAM_PENN", "WILLIAM_BREWSTER"],
+            "generation": 3,
             "jonesDeliveryPending": false,
             "selected": null
           }

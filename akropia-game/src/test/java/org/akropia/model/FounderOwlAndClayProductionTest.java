@@ -65,18 +65,7 @@ class FounderOwlAndClayProductionTest {
         congress.setOwls(0);
         congress.setSelected(null);
         congress.setJonesDeliveryPending(false);
-        congress.setMembers(members);
-        final List<Founder> candidates = new ArrayList<>();
-        for (final Founder.Category category : Founder.Category.values()) {
-            for (final Founder other : Founder.values()) {
-                if (other.getCategory() == category
-                        && !members.contains(other)) {
-                    candidates.add(other);
-                    break;
-                }
-            }
-        }
-        congress.setCandidates(candidates);
+        congress.setMembers(RealFounderJoin.withPrerequisites(members));
     }
 
     /** Move a saved resident from its field into a town-hall slot. */
@@ -483,9 +472,9 @@ class FounderOwlAndClayProductionTest {
         final Colony reloaded = colony(resumed);
         assertEquals("Dutch", reloaded.getOwner().getName());
         assertEquals(afterOwls, planned(reloaded, GoodsType.OWLS));
-        assertEquals(priorMembers,
+        assertEquals(RealFounderJoin.withPrerequisites(priorMembers),
                 resumed.getPlayerByName("France").getCongressMembers());
-        assertEquals(newMembers,
+        assertEquals(RealFounderJoin.withPrerequisites(newMembers),
                 resumed.getPlayerByName("Dutch").getCongressMembers());
     }
 

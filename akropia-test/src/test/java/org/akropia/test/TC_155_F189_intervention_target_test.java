@@ -57,6 +57,7 @@ public class TC_155_F189_intervention_target_test extends AbstractAkropiaTest {
         final InterventionPage intervention = new InterventionPage(
                 getContext());
         congress.open();
+        congress.showNation();
         congress.verifyInterventionAwaiting();
         congress.close();
 
@@ -67,6 +68,7 @@ public class TC_155_F189_intervention_target_test extends AbstractAkropiaTest {
         intervention.verifyAnnouncement(report, TARGET);
         intervention.closeReport(report);
         congress.open();
+        congress.showNation();
         congress.verifyInterventionProgress(planned, TARGET);
         congress.close();
 
@@ -74,6 +76,7 @@ public class TC_155_F189_intervention_target_test extends AbstractAkropiaTest {
         gamePage.exitToMenu();
         new FreePlayAuditPage(getContext()).continueGame();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionProgress(planned, TARGET);
         congress.close();
     }
@@ -93,6 +96,7 @@ public class TC_155_F189_intervention_target_test extends AbstractAkropiaTest {
         final InterventionPage intervention = new InterventionPage(
                 getContext());
         congress.open();
+        congress.showNation();
         congress.verifyInterventionProgress(TARGET - 1, TARGET);
         congress.close();
 
@@ -101,6 +105,7 @@ public class TC_155_F189_intervention_target_test extends AbstractAkropiaTest {
         intervention.verifyEarnedNotice(earning, TARGET);
         intervention.closeReport(earning);
         congress.open();
+        congress.showNation();
         congress.verifyInterventionEarned(TARGET);
         congress.close();
 
@@ -109,6 +114,7 @@ public class TC_155_F189_intervention_target_test extends AbstractAkropiaTest {
         intervention.verifyNoEarnedNotice(later);
         intervention.closeReport(later);
         congress.open();
+        congress.showNation();
         congress.verifyInterventionEarned(TARGET);
         congress.close();
 
@@ -116,6 +122,7 @@ public class TC_155_F189_intervention_target_test extends AbstractAkropiaTest {
         gamePage.exitToMenu();
         new FreePlayAuditPage(getContext()).continueGame();
         congress.open();
+        congress.showNation();
         congress.verifyInterventionEarned(TARGET);
         congress.close();
     }

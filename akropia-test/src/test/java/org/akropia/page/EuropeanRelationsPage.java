@@ -26,7 +26,6 @@ import javafx.geometry.Bounds;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.VBox;
@@ -355,11 +354,8 @@ public final class EuropeanRelationsPage extends AbstractScreen {
             if ("Dutch".equals(
                     player.getAsJsonObject().get("name").getAsString())) {
                 player.getAsJsonObject().add("congress",
-                        gson.fromJson("{\"activated\": true, \"owls\": 100, "
-                                + "\"members\": [], "
-                                + "\"candidates\": [\"JOHN_PAUL_JONES\", "
-                                + "\"THOMAS_JEFFERSON\", \"JAN_DE_WITT\", "
-                                + "\"WILLIAM_PENN\", \"FERDINAND_MAGELLAN\"], "
+                        gson.fromJson("{\"activated\": true, \"owls\": 200, "
+                                + "\"members\": [\"PETER_STUYVESANT\"], "
                                 + "\"generation\": 1, "
                                 + "\"jonesDeliveryPending\": false}",
                                 JsonObject.class));

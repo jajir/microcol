@@ -14,7 +14,6 @@ import org.akropia.model.ColonyJobChoice;
 import org.akropia.model.GoodsType;
 import org.akropia.model.Location;
 import org.akropia.model.Model;
-import org.akropia.model.FounderOffer;
 import org.akropia.model.Path;
 import org.akropia.model.Player;
 import org.akropia.model.TerrainType;
@@ -194,12 +193,9 @@ public final class SimpleAiPlayer extends AbstractRobotPlayer {
     void turnStarted() {
         founder = null;
         carrier = null;
-        if (!getPlayer().getFounderOffers().isEmpty()) {
-            final FounderOffer offer = getPlayer().getFounderOffers().get(0);
-            if (getPlayer().canChooseFounder(offer)) {
-                getPlayer().chooseFounder(offer);
-            }
-        }
+        getPlayer().getFounderOffers().stream()
+                .filter(getPlayer()::canChooseFounder).findFirst()
+                .ifPresent(getPlayer()::chooseFounder);
         if (getPlayer().isKing()) {
             return;
         }

@@ -958,8 +958,10 @@ aktuálním manifestem exportu, pravidly výše a skutečnou velikostí v rozhra
    husté nápisy a drobné architektonické linky jsou zjednodušené. Obrys
    je černý (#000000), 2 logické px při zobrazení 160 × 120, výplně ploché.
 2. Skupina manifestu `knowledge-small` exportuje PNG 320 × 240 do
-   `images/knowledge-small/`. Používá je pouze `KnowledgeReference.createHelpView`;
-   karty Poznání zachovávají dosavadní velké ilustrace.
+   `images/knowledge-small/`. `KnowledgeReference.createHelpView` je používá
+   v nápovědě i v pravém detailu. Skupina `knowledge-tree` má v adresáři
+   `akropia-game/src/graphics/knowledge-tree/` vlastní kresby pro 64 × 48 px
+   (24 motivů a první město) a tři značky stavu pro 20 × 20 px.
 3. Opakovatelný export a jeho ověření popisuje [stránka poznání](knowledge.md).
 
 <a id="trade-route-paper-tabs-2026-12-05"></a>

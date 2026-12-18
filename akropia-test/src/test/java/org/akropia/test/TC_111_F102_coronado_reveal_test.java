@@ -97,9 +97,9 @@ public class TC_111_F102_coronado_reveal_test extends AbstractAkropiaTest {
         fog.verifyObservedUnits(CROWN_POST, 0);
         fog.verifyRevealedPixels(WEST_NEIGHBOR);
         congress.open();
-        congress.verifyProgress(1, 200,
+        congress.verifyProgress(1, 300,
                 "Choose a discovery. Acquiring it costs the displayed number of owls.",
-                "Register of cities");
+                "Prudent exploration, Register of cities");
         congress.close();
     }
 }

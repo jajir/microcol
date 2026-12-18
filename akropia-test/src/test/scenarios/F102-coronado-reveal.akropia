@@ -98,7 +98,7 @@
         "mounted": false,
         "placeMap": {
           "location": {
-            "x": 29,
+            "x": 28,
             "y": 16
           },
           "orientation": "west"
@@ -694,16 +694,9 @@
           },
           "congress": {
             "activated": true,
-            "owls": 100,
-            "members": [],
-            "candidates": [
-              "JOHN_PAUL_JONES",
-              "THOMAS_JEFFERSON",
-              "ADAM_SMITH",
-              "WILLIAM_PENN",
-              "FRANCISCO_DE_CORONADO"
-            ],
-            "generation": 1,
+            "owls": 200,
+            "members": ["HERNANDO_DE_SOTO"],
+            "generation": 2,
             "jonesDeliveryPending": false
           }
         },

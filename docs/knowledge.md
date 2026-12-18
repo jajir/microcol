@@ -16,7 +16,7 @@
    `akropia-game/src/graphics/knowledge-small/`: 160 × 120 logických px,
    PNG exporty 320 × 240. Husté nápisy a drobné stavební detaily jsou
    zjednodušené, černý obrys zůstává široký 2 logické px. Velké předlohy
-   a obrázky na kartách Poznání zůstávají zachované.
+   zůstávají zachované. Stejné malé ilustrace používá i detail ve stromu.
 5. Export a kontrola: `python3 scripts/graphics/export-graphics.py knowledge-small --install`
    a tentýž příkaz s `--check`. Manifest obsahuje samostatnou skupinu
    `knowledge-small`. Skutečné výsledky přejímky vlastní
@@ -34,18 +34,20 @@ tvrzení, že daná památka skutečně způsobovala herní efekt.
    do národního účtu od založení první kolonie. Místní podpora nezávislosti
    a její dosavadní vztah k sovám se nemění.
 2. Obrazovku **Poznání** otevře hráč z lišty, menu nebo klávesou **K**.
-   Nabídka má nejvýše jednu položku z každé z pěti kategorií. Je neměnná
-   až do získání poznání; prázdná vyčerpaná kategorie už nic nenabízí.
-3. Kliknutí na kartu pouze vybere nabídku. Potvrzení **Získat poznání**
-   se zpřístupní, když jde o aktuální nabídku ve vlastním tahu a hráč má
-   dost sov. Zavření nebo Escape nic nekupuje. Potvrzení ihned odečte cenu,
-   zapíše poznání a uplatní účinek; na další tah se nečeká. Oznámení je
-   dostupné v přehledu událostí právě probíhajícího tahu.
+   Založení prvního města automaticky otevře šest větví. Tento společný
+   začátek je zdarma a nepočítá se do 25 poznání. I po ztrátě města zůstává
+   otevřený. Celý strom je vidět předem.
+3. Každé další poznání vyžaduje svého přímého předchůdce. Sourozenecké
+   možnosti se navzájem nevylučují. Výběr uzlu jen zobrazí detail, a to
+   i u zamčeného poznání. **Získat poznání** je dostupné ve vlastním tahu,
+   pokud je poznání odemčené, dosud nezískané a hráč má dost sov. Zavření
+   ani Escape nic nekupuje. Potvrzení ihned odečte cenu, uplatní účinek
+   a otevře navazující možnosti. Událost se zapíše do přehledu aktuálního tahu.
 4. Cena je `ceil(100 × (počet získaných poznání + 1) × koeficient obtížnosti)`.
    Koeficienty od nejnižší obtížnosti jsou 0,75 / 0,90 / 1 / 1,15 / 1,30.
-   Přebytek zůstává na účtu. Žádné poznání nevyžaduje jiné předchozí poznání.
-   Další nákup potřebuje novou platnou nabídku a její vyšší cenu.
-5. Výběr z neplatné nabídky nebo bez potřebných sov nezmění stav hry.
+   Přebytek zůstává na účtu. Nová cena platí napříč všemi větvemi.
+5. Pokus o nákup s chybějícím předpokladem, s neaktuální volbou nebo
+   s nedostatkem sov nezmění stav hry.
    Uložení a načtení zachová poznání, účet a případné čekající doručení lodi.
    Jednorázové odměny se načtením neopakují. Cíl volné hry je získat všech
    25 poznání; bodování dál používá dosavadní počet získaných bonusů.
@@ -57,6 +59,20 @@ tvrzení, že daná památka skutečně způsobovala herní efekt.
    má vlevo ilustraci, vpravo účinek, podmínky a pod nimi historický kontext.
    Hledání zahrnuje názvy poznání i památek. Odkazy otevře výchozí prohlížeč;
    nápověda nemění partii. Návrat vede zpět do hry.
+
+## Větve stromu
+
+Každá řádka začíná u společného kmene. Poznání ve druhém sloupci lze
+získat v libovolném pořadí. Šipka označuje další nutnou návaznost.
+
+| Po založení města | Přímí následníci | Další krok |
+| --- | --- | --- |
+| Obezřetný průzkum | Hvězdné výpočty, Soupis obcí | Hvězdné výpočty → Taktika triér a Mistrovské loďařství |
+| Občanská hotovost | Městské opevnění, Válečné zásluhy | Válečné zásluhy → Válečná pokladnice |
+| Dobývání jílu | Velké řemeslné dílny | — |
+| Obchodní pečetě | Zámořské obchodní styky, Veřejné účty | Veřejné účty → Dluhové vyrovnání |
+| Diplomatický protokol | Pozemkové dohody, Občanské soužití, Veřejná rozprava | Veřejná rozprava → Svobodná obec |
+| Chrámové obřady | Posvátné učení, Přistěhovalecká charta | Posvátné učení → Prestiž vítězné svatyně<br>Přistěhovalecká charta → Charta svobodných obyvatel |
 
 ## Katalog
 
@@ -110,7 +126,8 @@ prokázaná technickým exportem.
 
 ## Implementace a grafika
 
-1. `Player.acquireKnowledge` vlastní validaci a okamžité přiznání účinku.
+1. `Founder` určuje pořadí větví a přímé předchůdce. `Congress` odvozuje
+   dostupné volby z postupu hráče. `Player.acquireKnowledge` vlastní validaci a okamžité přiznání účinku.
    UI a encyklopedie používají společné lokalizované názvy a popisy.
    `KnowledgeReference` obsahuje pouze vazby na ilustrace, historické popisy
    a odkazy; nevlastní herní pravidla.
@@ -129,7 +146,9 @@ prokázaná technickým exportem.
    Kontrola shody: stejný příkaz s `--check`. PNG 480 × 360 jsou odvozené
    exporty pro displeje s vyšší hustotou. Původní nápověda je zobrazovala v šířce
    240 logických px; od 6. prosince používá menší variantu popsanou výše.
-   Karty přizpůsobují velikost dostupnému místu.
+   Skupina `knowledge-tree` používá vlastní zjednodušené předlohy uzlů,
+   značek stavu a prvního města. Kontrola všech tří velikostí se spustí
+   příkazem `python3 scripts/graphics/export-graphics.py knowledge-tree knowledge-small knowledge --check`.
 5. Ověření nákupu, bonusů a nápovědy je vedeno v
    [aktuální funkční evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L21300).
    Starší výsledky zůstávají historickou evidencí původních pravidel.

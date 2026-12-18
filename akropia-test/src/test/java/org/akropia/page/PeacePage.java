@@ -26,10 +26,6 @@ public final class PeacePage extends AbstractScreen {
                 congress.addProperty("generation", 2);
                 congress.add("members", new com.google.gson.Gson()
                         .toJsonTree(java.util.List.of("BENJAMIN_FRANKLIN")));
-                congress.add("candidates",
-                        new com.google.gson.Gson().toJsonTree(java.util.List.of(
-                                "JOHN_PAUL_JONES", "THOMAS_PAINE", "ADAM_SMITH",
-                                "WILLIAM_PENN", "FERDINAND_MAGELLAN")));
             }
         }
         for (var element : model.getAsJsonArray("units")) {

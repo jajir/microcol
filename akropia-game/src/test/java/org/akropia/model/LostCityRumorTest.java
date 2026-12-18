@@ -925,9 +925,6 @@ class LostCityRumorTest {
         congress.setActivated(true);
         congress.setOwls(0);
         congress.setMembers(List.of(Founder.HERNANDO_DE_SOTO));
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
         congress.setSelected(null);
         congress.setGeneration(2);
         congress.setJonesDeliveryPending(false);

@@ -1030,6 +1030,39 @@
         }
       ]
     },
+    "knowledge-tree": {
+      "family": "Discovery tree icons and states",
+      "outputs": [
+        {
+          "output": "knowledge-tree/discoveries/*.png",
+          "source": "knowledge-tree/discoveries/*.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            128,
+            96
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeTree",
+          "display": "64 x 48 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "knowledge-tree/states/*.png",
+          "source": "knowledge-tree/states/*.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            40,
+            40
+          ],
+          "transparent": true,
+          "consumer": "KnowledgeTree",
+          "display": "20 x 20 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        }
+      ]
+    },
     "knowledge-small": {
       "family": "Compact Knowledge help illustrations",
       "outputs": [

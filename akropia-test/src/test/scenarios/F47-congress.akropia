@@ -837,16 +837,9 @@
           },
           "congress": {
             "activated": true,
-            "owls": 99,
-            "members": [],
-            "candidates": [
-              "JOHN_PAUL_JONES",
-              "THOMAS_JEFFERSON",
-              "ADAM_SMITH",
-              "WILLIAM_PENN",
-              "FERDINAND_MAGELLAN"
-            ],
-            "generation": 1,
+            "owls": 299,
+            "members": ["HERNANDO_DE_SOTO", "FERDINAND_MAGELLAN"],
+            "generation": 3,
             "jonesDeliveryPending": false
           }
         },

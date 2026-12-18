@@ -116,19 +116,19 @@ class NativeTreasureTest {
         assertEquals(1, trains.size());
         assertEquals(1000, trains.get(0).getValue());
         // Only the battle and its promotion roll were drawn.
-        assertEquals(seed + BATTLE_AND_PROMOTION * GOLDEN, random(model));
+        assertEquals(seed + GOLDEN, random(model));
     }
 
     @Test
     void cortesGuaranteesADoubleCapitalTrainEvenWhenTheDrawWouldFail() {
         final double chance = chance(true, true);
         final long seed = seedWhere(s -> roll(s, 1) < chance / 2
-                && roll(s, TREASURE_DRAW) >= NativeTreasureRules.CHANCE);
+                && roll(s, 2) >= NativeTreasureRules.CHANCE);
         final Model model = model(world(true, true, seed));
 
         assertEquals(Optional.of(2000), attack(model).getTreasureValue());
         assertEquals(2000, treasures(model).get(0).getValue());
-        assertEquals(seed + BATTLE_AND_PROMOTION * GOLDEN, random(model));
+        assertEquals(seed + GOLDEN, random(model));
     }
 
     @Test
@@ -341,17 +341,14 @@ class NativeTreasureTest {
     }
 
     /**
-     * An active Congress with Hernan Cortes as its only member and one offer of
-     * each remaining category, as a saved state that the model accepts.
+     * The complete path to Cortes includes guaranteed military promotion.
      */
     private static CongressPo cortesCongress() {
         final CongressPo congress = new CongressPo();
         congress.setActivated(true);
         congress.setOwls(0);
-        congress.setMembers(List.of(Founder.HERNAN_CORTES));
-        congress.setCandidates(List.of(Founder.FRANCIS_DRAKE,
-                Founder.SIMON_BOLIVAR, Founder.ADAM_SMITH,
-                Founder.JEAN_DE_BREBEUF, Founder.HENRY_HUDSON));
+        congress.setMembers(List.of(Founder.PAUL_REVERE,
+                Founder.GEORGE_WASHINGTON, Founder.HERNAN_CORTES));
         congress.setSelected(null);
         congress.setGeneration(1);
         congress.setJonesDeliveryPending(false);

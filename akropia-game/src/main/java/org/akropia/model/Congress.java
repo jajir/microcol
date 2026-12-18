@@ -1,22 +1,21 @@
 package org.akropia.model;
 
 import java.util.ArrayList;
-import java.util.EnumSet;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
-import java.util.Random;
 import java.util.Set;
 
 import org.akropia.model.store.CongressPo;
 
 import com.google.common.base.Preconditions;
 
-/** Persistent national owl account, membership, and frozen founder offer. */
+/**
+ * Persistent national owl account, discoveries and optional planned discovery.
+ */
 public final class Congress {
-    private final Random random = new Random();
     private final List<Founder> members;
-    private final List<Founder> candidates;
     private boolean activated;
     private int owls;
     private Founder selected;
@@ -28,7 +27,6 @@ public final class Congress {
         Preconditions.checkArgument(
                 po.getActivated() != null && po.getOwls() != null
                         && po.getOwls() >= 0 && po.getMembers() != null
-                        && po.getCandidates() != null
                         && po.getGeneration() != null && po.getGeneration() >= 0
                         && po.getJonesDeliveryPending() != null,
                 "Incomplete Congress state");
@@ -38,39 +36,30 @@ public final class Congress {
         jonesDeliveryPending = po.getJonesDeliveryPending();
         selected = po.getSelected();
         members = new ArrayList<>(po.getMembers());
-        candidates = new ArrayList<>(po.getCandidates());
         final Set<Founder> uniqueMembers = new HashSet<>(members);
-        final Set<Founder.Category> categories = EnumSet
-                .noneOf(Founder.Category.class);
         Preconditions.checkArgument(
                 !members.contains(null)
                         && uniqueMembers.size() == members.size()
                         && members.size() <= Founder.values().length,
                 "Invalid Congress membership");
-        for (final Founder candidate : candidates) {
-            Preconditions.checkArgument(
-                    candidate != null && !uniqueMembers.contains(candidate)
-                            && categories.add(candidate.getCategory()),
-                    "Invalid Congress candidate");
+        for (final Founder member : members) {
+            Preconditions.checkArgument(hasPrerequisite(member),
+                    "Missing prerequisite for %s", member);
         }
-        Preconditions.checkArgument(
-                selected == null || candidates.contains(selected),
-                "Selected founder is not offered");
+        Preconditions.checkArgument(selected == null || available(selected),
+                "Planned discovery is not available");
         Preconditions.checkArgument(
                 !jonesDeliveryPending
                         || members.contains(Founder.JOHN_PAUL_JONES),
                 "Jones delivery has no member");
         Preconditions.checkArgument(
                 activated
-                        ? generation > 0
-                                && (remainingFounders() == 0
-                                        || generation < Integer.MAX_VALUE)
-                                && candidates.size() == remainingCategories()
+                        ? generation > 0 && (remainingFounders() == 0
+                                || generation < Integer.MAX_VALUE)
                         : generation == 0 && owls == 0 && members.isEmpty()
-                                && candidates.isEmpty() && selected == null
-                                && !jonesDeliveryPending,
-                "Invalid Congress activation or category offer");
-        if (activated && !members.isEmpty() && members.size() < 25) {
+                                && selected == null && !jonesDeliveryPending,
+                "Invalid Congress activation");
+        if (activated && !members.isEmpty() && remainingFounders() > 0) {
             target(difficulty);
         }
     }
@@ -85,7 +74,6 @@ public final class Congress {
         po.setActivated(false);
         po.setOwls(0);
         po.setMembers(List.of());
-        po.setCandidates(List.of());
         po.setSelected(null);
         po.setGeneration(0);
         po.setJonesDeliveryPending(false);
@@ -97,7 +85,6 @@ public final class Congress {
         po.setActivated(activated);
         po.setOwls(owls);
         po.setMembers(List.copyOf(members));
-        po.setCandidates(List.copyOf(candidates));
         po.setSelected(selected);
         po.setGeneration(generation);
         po.setJonesDeliveryPending(jonesDeliveryPending);
@@ -112,52 +99,27 @@ public final class Congress {
         if (!activated) {
             activated = true;
             generation = 1;
-            redraw();
         }
     }
 
-    private long remainingFounders() {
-        return List.of(Founder.values()).stream().filter(
-                founder -> founder.isAvailable() && !members.contains(founder))
-                .count();
+    private int remainingFounders() {
+        return Founder.values().length - members.size();
     }
 
-    private int remainingCategories() {
-        int count = 0;
-        for (final Founder.Category category : Founder.Category.values()) {
-            if (List.of(Founder.values()).stream()
-                    .anyMatch(founder -> founder.isAvailable()
-                            && founder.getCategory() == category
-                            && !members.contains(founder))) {
-                count++;
-            }
-        }
-        return count;
+    private boolean hasPrerequisite(final Founder founder) {
+        return founder.getPrerequisite().map(members::contains).orElse(true);
     }
 
-    private void redraw() {
-        candidates.clear();
-        for (final Founder.Category category : Founder.Category.values()) {
-            final List<Founder> eligible = new ArrayList<>();
-            for (final Founder founder : Founder.values()) {
-                if (founder.isAvailable() && founder.getCategory() == category
-                        && !members.contains(founder)) {
-                    eligible.add(founder);
-                }
-            }
-            if (!eligible.isEmpty()) {
-                candidates.add(eligible.get(random.nextInt(eligible.size())));
-            }
-        }
+    private boolean available(final Founder founder) {
+        return activated && founder != null && !members.contains(founder)
+                && hasPrerequisite(founder);
     }
 
     List<FounderOffer> offers(final Player owner) {
-        final List<FounderOffer> out = new ArrayList<>();
-        if (activated && selected == null) {
-            candidates.forEach(founder -> out
-                    .add(new FounderOffer(owner, founder, generation)));
-        }
-        return List.copyOf(out);
+        if (!activated || selected != null)
+            return List.of();
+        return Arrays.stream(Founder.values()).filter(this::available)
+                .map(f -> new FounderOffer(owner, f, generation)).toList();
     }
 
     List<Founder> members() {
@@ -171,7 +133,7 @@ public final class Congress {
     boolean canChoose(final Player owner, final FounderOffer offer) {
         return activated && selected == null && offer != null
                 && offer.belongsTo(owner, generation)
-                && candidates.contains(offer.getFounder());
+                && available(offer.getFounder());
     }
 
     void choose(final Player owner, final FounderOffer offer) {
@@ -247,7 +209,6 @@ public final class Congress {
             jonesDeliveryPending = true;
         }
         generation++;
-        redraw();
         return joined;
     }
 

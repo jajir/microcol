@@ -142,18 +142,7 @@ class ColonyDefenseTest {
         congress.setOwls(0);
         congress.setSelected(null);
         congress.setJonesDeliveryPending(false);
-        congress.setMembers(members);
-        final List<Founder> candidates = new ArrayList<>();
-        for (final Founder.Category category : Founder.Category.values()) {
-            for (final Founder other : Founder.values()) {
-                if (other.getCategory() == category
-                        && !members.contains(other)) {
-                    candidates.add(other);
-                    break;
-                }
-            }
-        }
-        congress.setCandidates(candidates);
+        congress.setMembers(RealFounderJoin.withPrerequisites(members));
     }
 
     /**

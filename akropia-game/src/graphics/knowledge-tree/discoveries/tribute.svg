@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 240 180">
+  <title>tribute</title>
+  <desc>Discovery tree icon. Black ballpoint pen on a flat fill.</desc>
+  <g stroke="#000000" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 58 L49 35 L77 38 L84 28 L117 35 L137 29 L170 40 L199 38 L211 63 L204 151 L29 153 Z" fill="#E8DFC8" />
+    <path d="M65 64l1 14 M92 65v12 M146 63v14 M174 66l-1 13 M65 100v16 M92 102l-1 13 M146 101v13 M173 102v14" fill="none" />
+  </g>
+</svg>

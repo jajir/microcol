@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 64 48">
+ <title>colony</title>
+ <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path fill="#f3e7c8" d="M8 37L9 19 24 12 38 20 38 39 22 42Z M39 38L39 26 49 19 58 26 57 37Z"/>
+ <path fill="#cc7649" d="M5 21L23 6 40 20 22 22Z M35 26L49 16 61 26Z"/>
+ <path fill="#a68858" d="M18 41L18 29 26 28 26 41Z M45 38L45 31 51 31 51 37Z"/>
+ <path d="M32 21L32 39" fill="none"/>
+ </g>
+</svg>

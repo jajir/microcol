@@ -172,20 +172,12 @@ class NavalCombatTest {
                 .orElseThrow();
     }
 
-    /**
-     * Valid activated Congress: one candidate per category, never a member. The
-     * military candidate is the selected founder, otherwise John Paul Jones.
-     */
     private static CongressPo congress(final List<Founder> members,
             final Founder selected) {
         final CongressPo po = Congress.initial();
         po.setActivated(true);
         po.setOwls(0);
-        po.setMembers(members);
-        po.setCandidates(
-                List.of(selected == null ? Founder.JOHN_PAUL_JONES : selected,
-                        Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                        Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
+        po.setMembers(RealFounderJoin.withPrerequisites(members));
         po.setSelected(selected);
         po.setGeneration(1);
         return po;
@@ -273,8 +265,9 @@ class NavalCombatTest {
     void staleDrakeMembershipRejectsFrozenOrderBeforeRandomDraw() {
         final GameModelPo data = prepared(3L, UnitType.SEA_RAIDER,
                 UnitType.SEA_RAIDER, false, false, null, List.of(), List.of());
-        playerNamed(data.getModel(), "Dutch")
-                .setCongress(congress(List.of(), Founder.FRANCIS_DRAKE));
+        playerNamed(data.getModel(), "Dutch").setCongress(congress(
+                List.of(Founder.HERNANDO_DE_SOTO, Founder.FERDINAND_MAGELLAN),
+                Founder.FRANCIS_DRAKE));
         final Model model = start(data);
         final Player owner = model.getPlayerByName("Dutch");
         final AttackOrder order = ((Ship) model.getUnitById(3))
@@ -285,7 +278,8 @@ class NavalCombatTest {
         // the production path.
         owner.creditProducedOwls(owner.getCongressTarget());
         owner.startTurn();
-        assertEquals(List.of(Founder.FRANCIS_DRAKE),
+        assertEquals(List.of(Founder.HERNANDO_DE_SOTO,
+                Founder.FERDINAND_MAGELLAN, Founder.FRANCIS_DRAKE),
                 owner.getCongressMembers());
         final String before = new Gson().toJson(model.save());
         final long randomState = model.save().getCombatRandomState();

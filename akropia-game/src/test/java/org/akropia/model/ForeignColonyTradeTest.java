@@ -717,10 +717,8 @@ class ForeignColonyTradeTest {
                 congress.setActivated(true);
                 congress.setOwls(0);
                 congress.setGeneration(1);
-                congress.setMembers(List.of(Founder.JAN_DE_WITT));
-                congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                        Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                        Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
+                congress.setMembers(
+                        List.of(Founder.PETER_STUYVESANT, Founder.JAN_DE_WITT));
                 congress.setJonesDeliveryPending(false);
                 player.setCongress(congress);
             }

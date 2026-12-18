@@ -187,10 +187,7 @@ final class DiplomacyJourneyFixture {
                 player.addProperty("gold", DUTCH_GOLD);
                 player.add("congress",
                         gson.fromJson("{\"activated\": true, \"owls\": 0, "
-                                + "\"members\": [\"JAN_DE_WITT\"], "
-                                + "\"candidates\": [\"JOHN_PAUL_JONES\", "
-                                + "\"THOMAS_JEFFERSON\", \"ADAM_SMITH\", "
-                                + "\"WILLIAM_PENN\", \"FERDINAND_MAGELLAN\"], "
+                                + "\"members\": [\"PETER_STUYVESANT\", \"JAN_DE_WITT\"], "
                                 + "\"generation\": 1, "
                                 + "\"jonesDeliveryPending\": false}",
                                 JsonObject.class));

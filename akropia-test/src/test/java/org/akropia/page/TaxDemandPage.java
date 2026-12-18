@@ -50,7 +50,7 @@ public final class TaxDemandPage extends AbstractScreen {
         private boolean expandedWarehouse;
         private Integer gold;
         private Integer congressOwls;
-        private List<Founder> congressOffers;
+        private List<Founder> congressMembers;
 
         public Fixture(final File source, final String name) {
             this.source = source;
@@ -100,12 +100,12 @@ public final class TaxDemandPage extends AbstractScreen {
         }
 
         /**
-         * The Dutch Congress holds these owls and offers these founders, with
-         * no choice made yet.
+         * The Dutch Congress starts with these owls and discoveries, with no
+         * choice made yet.
          */
-        public Fixture congress(final int owls, final List<Founder> offers) {
+        public Fixture congress(final int owls, final List<Founder> members) {
             congressOwls = owls;
-            congressOffers = List.copyOf(offers);
+            congressMembers = List.copyOf(members);
             return this;
         }
     }
@@ -149,10 +149,10 @@ public final class TaxDemandPage extends AbstractScreen {
         if (fixture.congressOwls != null) {
             final JsonObject congress = player.getAsJsonObject("congress");
             congress.addProperty("owls", fixture.congressOwls);
-            final JsonArray offers = new JsonArray();
-            fixture.congressOffers
-                    .forEach(founder -> offers.add(founder.name()));
-            congress.add("candidates", offers);
+            final JsonArray members = new JsonArray();
+            fixture.congressMembers
+                    .forEach(founder -> members.add(founder.name()));
+            congress.add("members", members);
         }
         final JsonObject colony = model.getAsJsonArray("colonies").get(0)
                 .getAsJsonObject();

@@ -3,7 +3,6 @@ package org.akropia.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -139,17 +138,8 @@ class PoliticalProductionIntegrationTest {
         congress.setOwls(0);
         congress.setSelected(null);
         congress.setJonesDeliveryPending(false);
-        congress.setMembers(List.of(founder));
-        final List<Founder> candidates = new ArrayList<>();
-        for (final Founder.Category category : Founder.Category.values()) {
-            for (final Founder other : Founder.values()) {
-                if (other.getCategory() == category && other != founder) {
-                    candidates.add(other);
-                    break;
-                }
-            }
-        }
-        congress.setCandidates(candidates);
+        congress.setMembers(
+                RealFounderJoin.withPrerequisites(List.of(founder)));
     }
 
     @ParameterizedTest

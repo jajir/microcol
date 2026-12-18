@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -138,18 +137,7 @@ class BaseScoreTest {
         po.setOwls(0);
         po.setSelected(null);
         po.setJonesDeliveryPending(false);
-        po.setMembers(members);
-        final List<Founder> candidates = new ArrayList<>();
-        for (final Founder.Category category : Founder.Category.values()) {
-            for (final Founder founder : Founder.values()) {
-                if (founder.getCategory() == category
-                        && !members.contains(founder)) {
-                    candidates.add(founder);
-                    break;
-                }
-            }
-        }
-        po.setCandidates(candidates);
+        po.setMembers(RealFounderJoin.withPrerequisites(members));
         return po;
     }
 
@@ -240,10 +228,10 @@ class BaseScoreTest {
     void aRecruitedFatherAddsFivePointsOnceAndChangesNoOtherComponent() {
         final BaseScore without = france(load(data())).getBaseScore();
 
-        // Adam Smith has no effect on rebel support, so only the father
+        // Henry Hudson has no effect on rebel support, so only the father
         // component moves.
         final GameModelPo data = data();
-        playerPo(data, FRANCE).setCongress(congress(Founder.ADAM_SMITH));
+        playerPo(data, FRANCE).setCongress(congress(Founder.HENRY_HUDSON));
         final BaseScore with = france(load(data)).getBaseScore();
         assertEquals(0, without.getFathers());
         assertEquals(1, with.getFathers());
@@ -256,7 +244,10 @@ class BaseScoreTest {
 
     @Test
     void bolivarAddsFivePointsAsAFatherAndTwentyPointsThroughDisplayedSupport() {
-        final BaseScore without = france(load(data())).getBaseScore();
+        final GameModelPo before = data();
+        playerPo(before, FRANCE)
+                .setCongress(congress(Founder.THOMAS_JEFFERSON));
+        final BaseScore without = france(load(before)).getBaseScore();
 
         // Bolivar adds 40 of 200 points per resident to every colony of his
         // nation, i.e. 20 displayed percent: a separate, correct effect of the
@@ -264,8 +255,8 @@ class BaseScoreTest {
         final GameModelPo data = data();
         playerPo(data, FRANCE).setCongress(congress(Founder.SIMON_BOLIVAR));
         final BaseScore with = france(load(data)).getBaseScore();
-        assertEquals(1, with.getFathers());
-        assertEquals(5, with.getFatherPoints());
+        assertEquals(without.getFathers() + 1, with.getFathers());
+        assertEquals(without.getFatherPoints() + 5, with.getFatherPoints());
         assertEquals(without.getPopulationPoints(), with.getPopulationPoints());
         assertEquals(without.getGoldPoints(), with.getGoldPoints());
         assertEquals(without.getSupportPercent() + 20,

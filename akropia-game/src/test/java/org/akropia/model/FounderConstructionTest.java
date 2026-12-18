@@ -38,10 +38,8 @@ class FounderConstructionTest {
         final var congress = data.getModel().getGameManager().getPlayers()
                 .stream().filter(player -> player.getName().equals("Dutch"))
                 .findFirst().orElseThrow().getCongress();
-        congress.setMembers(List.of(founder));
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.JAKOB_FUGGER,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
+        congress.setMembers(
+                RealFounderJoin.withPrerequisites(List.of(founder)));
         congress.setGeneration(2);
     }
 
@@ -51,7 +49,8 @@ class FounderConstructionTest {
         final var congress = data.getModel().getGameManager().getPlayers()
                 .stream().filter(player -> player.getName().equals("Dutch"))
                 .findFirst().orElseThrow().getCongress();
-        congress.setOwls(100);
+        congress.setMembers(List.of(Founder.HENRY_HUDSON));
+        congress.setOwls(200);
         final Model model = load(data);
         final Player owner = model.getCurrentPlayer();
         final Colony colony = model.getColonyByName("Delft").orElseThrow();
@@ -168,9 +167,6 @@ class FounderConstructionTest {
                 .filter(player -> player.getName().equals("Dutch")).findFirst()
                 .orElseThrow().getCongress();
         congress.setMembers(List.of());
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.PETER_STUYVESANT,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
         congress.setGeneration(1);
         final Model paused = Model.make(pausedPo,
                 GameModel.gameOverEvaluators());
@@ -192,9 +188,6 @@ class FounderConstructionTest {
                 .stream().filter(player -> player.getName().equals("Dutch"))
                 .findFirst().orElseThrow().getCongress();
         restoredCongress.setMembers(List.of(Founder.PETER_STUYVESANT));
-        restoredCongress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.JAKOB_FUGGER,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
         restoredCongress.setGeneration(2);
         final Model resumed = Model.make(restoredPo,
                 GameModel.gameOverEvaluators());

@@ -44,9 +44,6 @@ public class TC_144_F135_foreign_power_report_test extends AbstractAkropiaTest {
             "6,5", "16", "12");
     private static final String LOCKED_CZ = "Zamčeno: získejte Zámořské obchodní styky pro srovnání mocností.";
     private static final String UNKNOWN_CZ = "Neznámé: zatím žádný kontakt s touto mocností.";
-    private static final List<Founder> OFFER = List.of(Founder.JOHN_PAUL_JONES,
-            Founder.THOMAS_JEFFERSON, Founder.JAN_DE_WITT, Founder.WILLIAM_PENN,
-            Founder.FERDINAND_MAGELLAN);
 
     @Start
     private void start(final Stage stage) throws Exception {
@@ -74,7 +71,10 @@ public class TC_144_F135_foreign_power_report_test extends AbstractAkropiaTest {
 
         // Purchasing the discovery immediately unlocks the known power.
         congress.open();
-        congress.verifyOffer(OFFER);
+        congress.verifyAvailableDiscoveries(Founder.HERNANDO_DE_SOTO,
+                Founder.PAUL_REVERE, Founder.HENRY_HUDSON, Founder.JAN_DE_WITT,
+                Founder.THOMAS_PAINE, Founder.BENJAMIN_FRANKLIN,
+                Founder.WILLIAM_PENN);
         congress.select(Founder.JAN_DE_WITT);
         congress.choose();
         congress.close();

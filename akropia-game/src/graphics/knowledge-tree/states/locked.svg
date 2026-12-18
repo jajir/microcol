@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20">
+ <title>locked</title>
+ <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M5 9V6Q5 1 10 1.5Q15 1 15 7L15 10" fill="#fff9ec"/>
+ <path d="M3 9Q11 8 17 9L17 18 3 18Z" fill="#ddceb1"/><path d="M10 12L10 15"/>
+ </g>
+</svg>

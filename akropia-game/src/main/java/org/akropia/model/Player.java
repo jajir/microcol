@@ -989,6 +989,11 @@ public abstract class Player {
         }
     }
 
+    /** First colony milestone, retained even after loss of the colony. */
+    public boolean hasFoundedFirstColony() {
+        return congress != null && congress.isActivated();
+    }
+
     public List<FounderOffer> getFounderOffers() {
         return congress == null ? List.of() : congress.offers(this);
     }

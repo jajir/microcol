@@ -4351,13 +4351,6 @@
           "activated": true,
           "owls": 0,
           "members": [],
-          "candidates": [
-            "JOHN_PAUL_JONES",
-            "THOMAS_JEFFERSON",
-            "ADAM_SMITH",
-            "WILLIAM_PENN",
-            "FERDINAND_MAGELLAN"
-          ],
           "generation": 1,
           "jonesDeliveryPending": false
         },
@@ -4415,7 +4408,6 @@
           "activated": false,
           "owls": 0,
           "members": [],
-          "candidates": [],
           "generation": 0,
           "jonesDeliveryPending": false
         },

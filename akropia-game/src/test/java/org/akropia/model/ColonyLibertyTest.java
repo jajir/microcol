@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -71,18 +70,8 @@ class ColonyLibertyTest {
         congress.setOwls(0);
         congress.setSelected(null);
         congress.setJonesDeliveryPending(false);
-        congress.setMembers(List.of(Founder.SIMON_BOLIVAR));
-        final List<Founder> candidates = new ArrayList<>();
-        for (final Founder.Category category : Founder.Category.values()) {
-            for (final Founder founder : Founder.values()) {
-                if (founder.getCategory() == category
-                        && founder != Founder.SIMON_BOLIVAR) {
-                    candidates.add(founder);
-                    break;
-                }
-            }
-        }
-        congress.setCandidates(candidates);
+        congress.setMembers(List.of(Founder.BENJAMIN_FRANKLIN,
+                Founder.THOMAS_JEFFERSON, Founder.SIMON_BOLIVAR));
     }
 
     private long capacity(final Colony colony) {

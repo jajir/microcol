@@ -188,10 +188,7 @@ class NativeConvertColonyTest {
                 .findFirst().orElseThrow().getCongress();
         congress.setActivated(true);
         congress.setOwls(0);
-        congress.setMembers(founders);
-        congress.setCandidates(List.of(Founder.JOHN_PAUL_JONES,
-                Founder.THOMAS_JEFFERSON, Founder.ADAM_SMITH,
-                Founder.WILLIAM_PENN, Founder.FERDINAND_MAGELLAN));
+        congress.setMembers(RealFounderJoin.withPrerequisites(founders));
         congress.setSelected(null);
         congress.setGeneration(founders.size() + 1);
         congress.setJonesDeliveryPending(false);

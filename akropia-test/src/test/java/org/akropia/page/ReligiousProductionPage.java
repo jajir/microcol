@@ -29,8 +29,6 @@ public final class ReligiousProductionPage extends AbstractScreen {
                 JsonArray members = new JsonArray();
                 members.add("WILLIAM_PENN");
                 congress.add("members", members);
-                JsonArray candidates = congress.getAsJsonArray("candidates");
-                candidates.set(3, new JsonPrimitive("JUAN_DE_SEPULVEDA"));
             }
         }
         Path file = Files.createTempFile("religious-penn-", ".akropia");

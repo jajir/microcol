@@ -3,7 +3,6 @@ package org.akropia.model;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import org.akropia.model.game.po.GameModelPo;
@@ -32,27 +31,32 @@ final class RealFounderJoin {
                 .orElseThrow().getCongress();
     }
 
-    /**
-     * Ready the Congress so that one owner update joins the founder: no member
-     * yet, the target owls, and one offer per category including the founder.
-     */
+    static List<Founder> withPrerequisites(List<Founder> discoveries) {
+        final List<Founder> result = new ArrayList<>();
+        for (Founder discovery : discoveries) {
+            addPath(result, discovery);
+        }
+        return result;
+    }
+
+    private static void addPath(List<Founder> result, Founder discovery) {
+        if (!result.contains(discovery)) {
+            discovery.getPrerequisite()
+                    .ifPresent(parent -> addPath(result, parent));
+            result.add(discovery);
+        }
+    }
+
+    /** Pay for the next available discovery on the next owner update. */
     static void readyFor(final CongressPo congress, final Founder founder) {
         congress.setActivated(true);
         congress.setGeneration(1);
-        // Above any difficulty's first target; a surplus carries over.
+        // Above any fixture target; a surplus carries over.
         congress.setOwls(1000);
-        congress.setMembers(List.of());
+        congress.setMembers(
+                withPrerequisites(founder.getPrerequisite().stream().toList()));
         congress.setSelected(null);
         congress.setJonesDeliveryPending(false);
-        final List<Founder> candidates = new ArrayList<>();
-        for (final Founder.Category category : Founder.Category.values()) {
-            candidates.add(category == founder.getCategory() ? founder
-                    : Arrays.stream(Founder.values())
-                            .filter(other -> other.getCategory() == category
-                                    && other != founder)
-                            .findFirst().orElseThrow());
-        }
-        congress.setCandidates(candidates);
     }
 
     /**

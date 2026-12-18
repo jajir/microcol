@@ -31,14 +31,10 @@ public final class MilitaryPromotionPage extends AbstractScreen {
                 congress.addProperty("generation", 2);
                 congress.addProperty("owls", 0);
                 JsonArray members = new JsonArray();
+                members.add("PAUL_REVERE");
                 members.add("GEORGE_WASHINGTON");
                 congress.add("members", members);
-                JsonArray candidates = new JsonArray();
-                for (String name : new String[] { "JOHN_PAUL_JONES",
-                        "THOMAS_JEFFERSON", "JAKOB_FUGGER", "WILLIAM_PENN",
-                        "FERDINAND_MAGELLAN" })
-                    candidates.add(name);
-                congress.add("candidates", candidates);
+
             }
         }
         Path file = Files.createTempFile("military-washington-", ".akropia");

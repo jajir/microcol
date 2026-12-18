@@ -179,10 +179,8 @@ public class TC_64_F55_naval_combat_test extends AbstractAkropiaTest {
         final JsonObject congress = new JsonObject();
         congress.addProperty("activated", true);
         congress.addProperty("owls", 0);
-        congress.add("members", strings("FRANCIS_DRAKE"));
-        congress.add("candidates",
-                strings("JOHN_PAUL_JONES", "THOMAS_JEFFERSON", "ADAM_SMITH",
-                        "WILLIAM_PENN", "FERDINAND_MAGELLAN"));
+        congress.add("members", strings("HERNANDO_DE_SOTO",
+                "FERDINAND_MAGELLAN", "FRANCIS_DRAKE"));
         congress.addProperty("generation", 1);
         congress.addProperty("jonesDeliveryPending", false);
         return congress;
