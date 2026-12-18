@@ -1284,7 +1284,9 @@ nenahrazuje.
    příjezd nad odplutím, polohu textů vůči rámečku návratu, přístup k poslední
    lodi, obrázek, identitu, zaplnění nákladu a polohu povelu pod bednami.
    TC194/01 a TC194/02 ověřují anglickou a českou [nápovědu ve stavovém
-   řádku](ux.md#napoveda-ve-stavovem-radku) po najetí na ostrov i město.
+   řádku](ux.md#napoveda-ve-stavovem-radku) po najetí na osadu i město.
+   TC194/01 ověřuje stejnou nápovědu k novým koloniím také nad plachtou
+   lodi nakreslené v zátoce.
    Po odjetí myši se vrátí původní zpráva (01) nebo novější zpráva,
    která přišla během prohlížení (02).
    TC194/04 odešle dvě různé lodě klávesnicí a myší a zkontroluje směr

@@ -41,14 +41,19 @@ public class TC_194_F226_europe_harbor_test extends AbstractAkropiaTest {
         // Check both directions between the colonies and Home port.
         harbor.verifyVoyageHeadingSpacing();
 
-        // The island explains the destination, then restores the port context.
+        // The settlement explains the destination, then restores the port
+        // context.
+        final String coloniesHint = "New colonies. Ships from your home port bring people and goods here.";
         harbor.moveAboveCoast("colonies");
         harbor.showContextMessage("Port context");
         harbor.hoverCoast("colonies");
-        port.verifyStatusMessage(
-                "New colonies. Ships from your home port bring people and goods here.");
+        port.verifyStatusMessage(coloniesHint);
         harbor.moveAboveCoast("colonies");
         port.verifyStatusMessage("Port context");
+
+        // The painted ship belongs to the same destination as the houses.
+        harbor.hoverColonySail();
+        port.verifyStatusMessage(coloniesHint);
 
         // The other end of the voyage explains trade and recruitment.
         harbor.hoverCoast("harbor");

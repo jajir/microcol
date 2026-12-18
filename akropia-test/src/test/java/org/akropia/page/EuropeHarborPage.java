@@ -67,6 +67,15 @@ public final class EuropeHarborPage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
+    /** Centre of the decorative sail in the 196 x 136 colony illustration. */
+    public void hoverColonySail() {
+        final Node coast = node("#europe-colonies");
+        final Bounds bounds = coast.localToScreen(coast.getLayoutBounds());
+        getRobot().moveTo(bounds.getMinX() + bounds.getWidth() * 164 / 196,
+                bounds.getMinY() + bounds.getHeight() * 82 / 136);
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
     /** Leave the drawing without crossing the adjacent voyage rows. */
     public void moveAboveCoast(final String name) {
         final Node coast = node("#europe-" + name);

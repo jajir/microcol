@@ -1015,8 +1015,10 @@ nahrazuje starší celoplošnou scénu. Název a údaj o přistěhovalectví
 mají společné účaří. Spodní okraj písmen názvu lícuje se spodním tahem
 tlačítka pro návrat do hry.
 
-1. Na levé straně je [ostrov kolonií](../akropia-game/src/graphics/europe-colonies.svg),
-   vpravo [město s chrámem a jeřábem](../akropia-game/src/graphics/europe-harbor.svg).
+1. Nové kolonie vlevo představuje [řecká osada nad zátokou](../akropia-game/src/graphics/europe-colonies.svg).
+   Na skalnatém břehu stojí tři domky s terakotovými střechami a dva cypřiše.
+   Plachetnice v zátoce je součástí ilustrace. Vpravo je
+   [mateřské město s chrámem a jeřábem](../akropia-game/src/graphics/europe-harbor.svg).
    Horní [příjezd](../akropia-game/src/graphics/europe-arrival-route.svg) směřuje doprava,
    dolní [odplutí](../akropia-game/src/graphics/europe-departure-route.svg) doleva.
    Lodě a údaje o plavbě se vykreslují nad trasami z živého stavu hry.

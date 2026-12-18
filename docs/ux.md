@@ -1436,8 +1436,10 @@ nepředstírají identitu dosud neexistujícího pracovníka.
    se zobrazí jen pro dostupný [přehled oprav](#prehled-oprav-lodi)
    nebo vyplacení pokladu. Obě akce platí pro celý přístav bez ohledu
    na vybranou loď. Poklad se vyplatí až po potvrzení nabídky.
-5. Po najetí na ostrov vlevo [stavový řádek](#napoveda-ve-stavovem-radku)
+5. Po najetí na osadu vlevo nebo na plachetnici v její zátoce
+   [stavový řádek](#napoveda-ve-stavovem-radku)
    vysvětlí, že do nových kolonií připlouvají lodě s lidmi a zbožím.
+   Plachetnici v ilustraci nelze vybrat ani jí zadávat příkazy.
    U města vpravo představí domovský přístav jako místo pro obchod,
    nákup jednotek a nábor kolonistů. Obě ilustrace slouží k orientaci.
    Kliknutí na ně loď nevyšle.
