@@ -259,13 +259,16 @@ public final class CongressPage extends AbstractScreen {
         assertTrue(player().getSelectedFounder().isEmpty());
     }
 
+    public void verifyAcquiredKnowledge(String expected) {
+        assertEquals(expected, getLabeledById("congressMembers").getText());
+    }
+
     public void verifyProgress(int owls, int target, String objective,
             String members) {
         assertEquals("Owls: " + owls + " / " + target,
                 getLabeledById("congressProgress").getText());
         assertEquals(objective, getLabeledById("congressObjective").getText());
-        assertEquals("Acquired knowledge: " + members,
-                getLabeledById("congressMembers").getText());
+        verifyAcquiredKnowledge("Acquired knowledge: " + members);
         assertEquals(owls, player().getCongressOwls());
         assertEquals(target, player().getCongressTarget());
     }

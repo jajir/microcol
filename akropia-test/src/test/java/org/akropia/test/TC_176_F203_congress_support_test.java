@@ -4,6 +4,7 @@ import java.io.File;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.akropia.model.Founder;
 import org.akropia.page.*;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
@@ -154,7 +155,20 @@ public class TC_176_F203_congress_support_test extends AbstractAkropiaTest {
                 "Otevřít Poznání a získat bonus za sovy.");
         congress.openWithShortcut();
         congress.captureDialog("congressDialog", "knowledge-tree-cs.png");
+
+        // A locked discovery explains its effect and prerequisite in Czech.
+        congress.select(Founder.FERDINAND_MAGELLAN);
+        congress.hoverDiscovery(Founder.FERDINAND_MAGELLAN);
+        game.verifyThatStatusBarContains(
+                "Lodě získají pohyb navíc a rychlejší návrat ze západu. Vyžaduje Obezřetný průzkum");
+        congress.verifyDiscoveryState(Founder.FERDINAND_MAGELLAN, "locked",
+                "Zamčeno", false);
+        congress.captureDialog("congressDialog", "knowledge-detail-cs.png");
+
+        // The city milestone is free and does not appear among acquired
+        // discoveries.
         congress.showNation();
+        congress.verifyAcquiredKnowledge("Získaná poznání: zatím žádná");
         congress.verifyWorldUnchanged();
         congress.verifySupport(
                 "Celostátní podpora povstání: 49 % (32 obyvatel)", 49);

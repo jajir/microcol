@@ -1343,8 +1343,9 @@ zakladatelé, zachovávají 25 účinků a stabilní UC/TC ID. TC56/01–04 ově
 společný začátek, šest větví, všech 25 uzlů, stavový řádek, detail vpravo,
 přechod ze zamčeného cíle k předpokladu, cenu a nedostatek sov, zrušení,
 zamítnutí zastaralé volby, okamžitý nákup a zpřístupnění následníků.
-Continue nesmí zopakovat odměnu. TC176 ověřuje přepnutí na národní přehled
-a dosažitelnost údajů v malém okně v češtině i angličtině. Průchod všemi
+Continue nesmí zopakovat odměnu. TC176 ověřuje českou nápovědu zamčeného uzlu,
+prázdný seznam získaných poznání a dostupnost údajů národního přehledu
+v malém okně v češtině i angličtině. Průchod všemi
 25 nákupy pokrývá modelový test.
 TC100 ověřuje řádkovou nápovědu s obrázky vlevo, popisem vpravo, hledáním památek
 a odkazy. Dosavadní scénáře bonusů kontrolují zachované účinky při okamžitém
