@@ -144,6 +144,9 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         management.setId("colony-management");
         overview.getChildren().addAll(addSection("area", detail), management);
         final HBox stockHeader = heading("goods");
+        goodsLegend.setId("colony-stock-legend");
+        goodsLegend.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(goodsLegend, Priority.ALWAYS);
         stockHeader.getChildren().addAll(goodsLegend,
                 buttons.getExportsButton());
         final VBox stock = new VBox(8, stockHeader, goods.getContent());
@@ -157,7 +160,9 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         compactPolitics.managedProperty()
                 .bind(compactPolitics.visibleProperty());
         compactPolitics.getStyleClass().add("colony-support");
-        mainPanel = new VBox(20, compactPolitics, buildings, stock, overview);
+        // The ruled headings use 8 px of the existing 20 px section gap.
+        VBox.setMargin(compactPolitics, new Insets(0, 0, 8, 0));
+        mainPanel = new VBox(12, compactPolitics, buildings, stock, overview);
         mainPanel.getStyleClass().add("colony-layout");
         updateLanguage(i18n);
 
@@ -275,11 +280,10 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
         label.setId("colony-title-" + key);
         label.getStyleClass().add("colony-heading");
         label.setMinWidth(Region.USE_PREF_SIZE);
-        final Region line = new Region();
-        line.getStyleClass().add("colony-rule");
-        line.setMouseTransparent(true);
-        HBox.setHgrow(line, Priority.ALWAYS);
-        final HBox header = new HBox(12, label, line);
+        final HBox header = new HBox(12, label);
+        if (!"buildings".equals(key)) {
+            header.getStyleClass().add("colony-rule");
+        }
         header.setAlignment(javafx.geometry.Pos.CENTER_LEFT);
         header.setMinHeight(Region.USE_PREF_SIZE);
         return header;
@@ -310,7 +314,7 @@ public final class ColonyPanel implements JavaFxComponent, UpdatableLanguage {
                 }
             });
             sections.put(key, title);
-            header.getChildren().add(1, title);
+            header.getChildren().add(title);
             if (!"construction".equals(key)) {
                 final ScrollPane scroll = new ScrollPane(body);
                 scroll.setId("colony-scroll-" + key);

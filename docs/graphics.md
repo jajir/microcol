@@ -944,7 +944,9 @@ aktuálním manifestem exportu, pravidly výše a skutečnou velikostí v rozhra
    s cypřiši. Nadpisy sekcí používají velikost 24.
 2. Vektorové zdroje `akropia-game/src/graphics/colony-coast.svg` a
    `colony-rule.svg` mají černé pero o výsledné šířce přibližně 2 px
-   a ploché výplně. Linka se natahuje jen vodorovně na volnou šířku.
+   a ploché výplně. V kolonii se linka natahuje jen vodorovně přes celou
+   šířku příslušné sekce. Nad nadpisem zabírá pruh vysoký 8 logických px.
+   U budov stačí spodní okraj horní lišty.
    Export PNG v dvojnásobném rozlišení obnoví příkaz
    `python3 scripts/graphics/export-graphics.py colony-axes --install`.
    Shodu ověří stejný příkaz s `--check` místo `--install`.

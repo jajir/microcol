@@ -990,8 +990,10 @@ Průběžné ověření 2026-11-01 (UC-113/SUPPORT-001, navigace UC-114/115): R-
    se posouvají společně. Pravidla práce, přepravy a plánování se nemění.
 2. TC195/02 a TC195/10 kontrolují v češtině a angličtině společné účaří
    názvu a údajů. Spodní okraj vykresleného názvu i viditelného pobřeží
-   lícuje s rámečkem návratového tlačítka. TC195/10 ověřuje i užší záhlaví bez ilustrace,
-   linky, sousední šířky okna, jednu řadu všech 19 položek skladu a výroby,
+   lícuje s rámečkem návratového tlačítka. Oba scénáře ověřují budovy bez
+   vlastní linky, linku nad každým z dalších pěti nadpisů přes šířku sekce
+   a vysvětlivku vedle nadpisu skladu. TC195/10 ověřuje i užší záhlaví bez
+   ilustrace, sousední šířky okna, jednu řadu všech 19 položek skladu a výroby,
    posun k pravému okraji a odstranění přesahu po rozšíření. TC195/02 a
    TC195/09 zachovávají češtinu, dlouhá jména a ovládání jednotek.
 

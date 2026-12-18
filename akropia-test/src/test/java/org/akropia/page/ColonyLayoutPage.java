@@ -12,6 +12,8 @@ import javafx.scene.Node;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.RadioButton;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.Region;
 import org.akropia.model.ColonyJobChoice;
 import org.akropia.model.Direction;
@@ -78,13 +80,45 @@ public final class ColonyLayoutPage extends AbstractScreen {
                 assertEquals(24, title.getFont().getSize(), 0.1);
                 assertEquals(title.getText(),
                         ((Text) title.lookup(".text")).getText());
-                final Region line = (Region) title.getParent()
-                        .lookup(".colony-rule");
-                assertTrue(line.getWidth() > 0 && line.getLayoutX() >= title
-                        .getBoundsInParent().getMaxX());
-                assertEquals(1, line.getBackground().getImages().size());
+                verifyHeadingRule((Region) title.getParent(), section);
             }
+            final Label stock = (Label) getLabeledById("colony-title-goods");
+            final Label legend = (Label) getLabeledById("colony-stock-legend");
+            assertSame(stock.getParent(), legend.getParent());
+            assertEquals(stock.getBoundsInParent().getMaxX() + 12,
+                    legend.getLayoutX(), 1);
+            assertEquals(legend.getText(),
+                    ((Text) legend.lookup(".text")).getText());
         });
+    }
+
+    private void verifyHeadingRule(final Region header, final String section) {
+        if ("buildings".equals(section)) {
+            assertNull(header.lookup(".colony-rule"));
+            assertTrue(header.getBackground() == null
+                    || header.getBackground().getImages().isEmpty());
+            return;
+        }
+        assertEquals(header.getParent().getLayoutBounds().getWidth(),
+                header.getWidth(), 1, section);
+        assertNotNull(header.getBackground(), section);
+        assertEquals(1, header.getBackground().getImages().size(), section);
+        final BackgroundImage rule = header.getBackground().getImages().get(0);
+        assertFalse(rule.getImage().isError(), section);
+        assertTrue(rule.getImage().getUrl().endsWith("/colony-rule.png"),
+                section);
+        assertEquals(new BackgroundSize(1, 8, true, false, false, false),
+                rule.getSize(), section);
+        assertEquals(javafx.geometry.Side.TOP,
+                rule.getPosition().getVerticalSide(), section);
+        assertEquals(0, rule.getPosition().getVerticalPosition(), 0.01,
+                section);
+        for (Node child : header.getChildrenUnmodifiable()) {
+            if (child.isManaged()) {
+                assertTrue(child.getLayoutY() >= rule.getSize().getHeight(),
+                        section);
+            }
+        }
     }
 
     public void verifyNoSectionSeparators() {
@@ -961,7 +995,7 @@ public final class ColonyLayoutPage extends AbstractScreen {
                     .localToScene(depot.getBoundsInLocal());
             assertTrue(titleBounds.getMinY() >= areaBounds.getMaxY());
             final Node depotHeading = depot.lookup("#colony-title-depot");
-            assertEquals(depotBounds.getMinY() + depot.getInsets().getTop(),
+            assertEquals(depotBounds.getMinY() + depot.getInsets().getTop() + 8,
                     depotHeading.localToScene(depotHeading.getLayoutBounds())
                             .getMinY(),
                     2);

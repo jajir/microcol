@@ -659,11 +659,12 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
         final ColonyJobPage jobs = new ColonyJobPage(getContext());
         jobs.rememberWorld();
 
-        // Adjacent widths exercise all three pixel-rounding remainders.
+        // Only the Buildings heading has no rule above it.
         window.resizeContent(1379, 1000);
         layout.verifyColonyHeadings(true);
         new InGameLayoutPage(getContext())
                 .saveEvidence("colony-shared-headings.png");
+        // Adjacent widths exercise all three pixel-rounding remainders.
         layout.verifyOverviewRows();
         layout.verifyFieldColumns(224);
         town.verifyWarehouseGoodsLayout(19, 45);
@@ -689,6 +690,7 @@ public class TC_195_F227_colony_layout_test extends AbstractAkropiaTest {
                 .saveEvidence("colony-fixed-rows-left.png");
         layout.scrollWorkspaceRight();
         layout.verifyWorkspaceAtRightEdge();
+        layout.verifyColonyHeadings(false);
         layout.verifyOverviewControlVisible("colony-section-construction");
         layout.verifyOverviewRows();
         town.verifyWarehouseGoodsLayout(19, 45);

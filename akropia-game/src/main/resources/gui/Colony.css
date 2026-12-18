@@ -102,9 +102,9 @@
 #colony-politics, .colony-support, .field-caption { -fx-text-fill: #445b36; }
 .colony-heading { -fx-font-size: 24; -fx-text-fill: #25231f; }
 .colony-rule {
-    -fx-min-height: 8;
-    -fx-max-height: 8;
+    -fx-padding: 8 0 0 0;
     -fx-background-image: url("../images/colony-rule.png");
+    -fx-background-position: center top;
     -fx-background-size: 100% 8px;
     -fx-background-repeat: no-repeat;
 }

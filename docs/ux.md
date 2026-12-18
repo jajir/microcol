@@ -1029,7 +1029,10 @@ kolonie. Vnitřní panely Construction a School Escape nezachytávají.
 ### Detail kolonie se společnými osami
 
 1. Hráč vidí všech šestnáct rodin budov v osmi sloupcích a dvou řadách.
-   Šest částí spojuje stejně velký nadpis a ručně kreslená linka.
+   Všech šest nadpisů má stejnou velikost. Budovy od horní lišty odděluje
+   jen její spodní linka. Nad každým dalším nadpisem vede ručně kreslená
+   linka přes šířku dané sekce. V řádku se školou, překladištěm a výstavbou
+   má každý sloupec vlastní linku.
    Výuka a Plán sousedí s příslušným nadpisem. V prázdném překladišti
    nezabírají místo seznam lodí ani prostor pro náklad.
    Obrázky, názvy, výrobní údaje i pracovní místa zachovávají svou velikost.
@@ -1039,7 +1042,8 @@ kolonie. Vnitřní panely Construction a School Escape nezachytávají.
    Pod ikonou je vystředěná [zásoba se změnou za tah](#produkce-kolonie-ve-spodnim-radku).
    Při najetí myší se ve stavovém řádku zobrazí název položky. Stejný
    název má ikona i pro čtečku obrazovky. Pořadí i přetažení zboží zůstávají stejné.
-   Vývoz se v záhlaví skladu objeví jen v kolonii s celnicí. Zachovává
+   Vysvětlivka zásoby a změny za tah stojí hned vedle nadpisu skladu.
+   Vývoz se vpravo v záhlaví skladu objeví jen v kolonii s celnicí. Zachovává
    vysvětlení, klávesovou zkratku i dialog nastavení. Horní lišta nadále obsahuje
    návrat do hry a podmíněnou akci pokladu. Vedle názvu kolonie ukazuje
    počet obyvatel, svobodu a podíl krále. Při nedostatku místa nejprve
