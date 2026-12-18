@@ -46,7 +46,7 @@
 .colony-harbor .harbor-cargo { -fx-spacing: 3; }
 .colony-stock { -fx-padding: 6 0 0 0; -fx-border-width: 0; }
 .panel-colony-goods { -fx-alignment: top-center; }
-.warehouseGoods { -fx-min-width: 45; -fx-alignment: top-center; }
+.warehouseGoods { -fx-alignment: top-center; }
 .warehouseGoods .amount { -fx-text-fill: #25231f; }
 .warehouseGoods .diff { -fx-text-fill: #25231f; }
 .warehouseGoods .diffPositive { -fx-text-fill: #316b2f; }
@@ -100,7 +100,6 @@
 /* The shore ends at the lower stroke of the Back button. */
 .colony-page .screen-toolbar #colony-coast { -fx-translate-y: -1; }
 #colony-politics, .colony-support, .field-caption { -fx-text-fill: #445b36; }
-.panel-colony-goods { -fx-vgap: 10; -fx-hgap: 10; }
 .colony-heading { -fx-font-size: 24; -fx-text-fill: #25231f; }
 .colony-rule {
     -fx-min-height: 8;

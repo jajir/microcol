@@ -131,6 +131,8 @@ public class TC_106_F97_quick_cargo_test extends AbstractAkropiaTest {
         colony.verifyUnitInPortSelected(0, true);
         colony.showWarehouse();
         colony.verifyWarehouseGoodsLayout(19, 45);
+        colony.hoverWarehouseGood(GoodsType.ORE);
+        colony.verifyThatStatusBarContains("Ore in warehouse");
         colony.verifyGoodsForecast(GoodsType.HAMMERS, 46, 0);
         colony.verifyGoodsForecast(GoodsType.LUMBER, 0, 0);
         colony.verifyGoodsForecast(GoodsType.GRAIN, 0, 4);
@@ -183,6 +185,11 @@ public class TC_106_F97_quick_cargo_test extends AbstractAkropiaTest {
         czech.verifyLocalProduction(GoodsType.HAMMERS, "Kladiva", "46", "");
         czech.verifyLocalProduction(GoodsType.TORCHES, "Pochodně", "", "+1");
         czech.verifyLocalProduction(GoodsType.OWLS, "Sovy", "", "+1");
+
+        // Identify the local product and its transport restriction by hovering.
+        czech.hoverWarehouseGood(GoodsType.OWLS);
+        czech.verifyThatStatusBarContains(
+                "Sovy · produkce kolonie za tah; nelze převážet");
         new InGameLayoutPage(getContext())
                 .saveEvidence("r0400-production-cs.png");
         czech.close();

@@ -986,12 +986,12 @@ Průběžné ověření 2026-11-01 (UC-113/SUPPORT-001, navigace UC-114/115): R-
 
 1. Hráč si vedle názvu přečte stav kolonie. [Šest nadpisů](ux.md#colony-axes)
    odděluje budovy, zásoby, okolí, školu, překladiště a výstavbu.
-   Dvě řady zboží, tři sloupce okolí a společná řada správy města
+   Řada zboží, tři sloupce okolí a společná řada správy města
    se posouvají společně. Pravidla práce, přepravy a plánování se nemění.
 2. TC195/02 a TC195/10 kontrolují v češtině a angličtině společné účaří
    názvu a údajů. Spodní okraj vykresleného názvu i viditelného pobřeží
    lícuje s rámečkem návratového tlačítka. TC195/10 ověřuje i užší záhlaví bez ilustrace,
-   linky, sousední šířky okna, dvě řady zboží,
+   linky, sousední šířky okna, jednu řadu všech 19 položek skladu a výroby,
    posun k pravému okraji a odstranění přesahu po rozšíření. TC195/02 a
    TC195/09 zachovávají češtinu, dlouhá jména a ovládání jednotek.
 
@@ -1106,8 +1106,16 @@ nepoužívá Swing timer.
 
 ### UC-114/119: produkce ve spodním přehledu kolonie
 
-1. Přesouvá přehled zvonů a křížů dolů ke zboží a doplňuje kladiva. Všechny tři položky ukazují produkci za tah a nelze je táhnout do lodě; běžné zboží zachovává zásobu, změnu i přepravu. Horní souhrn i věta o obecních zdrojích nad zbožím se odstraní.
-2. Připravený TC106/03 pokrývá názvy a hodnoty, čitelnost v češtině a angličtině při dvou šířkách okna, neúčinné pokusy o naložení produkce a úspěšný přesun rudy. TC195 kontroluje devatenáct položek a nepřítomnost odstraněných řádků; TC02 a TC109 zachovávají stejné očekávané výnosy středu v detailu vybraného políčka.
+1. [Řada zásob a výroby](ux.md#colony-axes) zachovává pořadí zboží,
+   jeho stav, změnu za tah a možnost přepravy. Kladiva, pochodně a sovy
+   nelze naložit na loď. TC106/03 ověřuje odmítnutí i úspěšný přesun rudy.
+2. TC106/03, TC109/01–02 a TC195/01–02 a 10 kontrolují jedinou řadu
+   19 ikon o velikosti 45 × 45, rovnoměrné mezery a vystředění hodnot
+   pod ikonami. TC106/03 kontroluje také název zboží a vysvětlení místní
+   produkce ve stavovém řádku při najetí myší. TC202/01 a 04 ověřují
+   společnou zásobu jídla v obou jazycích a TC10 čitelnost varování před hladem.
+3. TC195 ověřuje i nepřítomnost odstraněných souhrnů. TC02 a TC109
+   zachovávají očekávané výnosy středu v detailu vybraného políčka.
 
 ### UC-114/119: kompaktní budovy kolonie
 

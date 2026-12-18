@@ -28,14 +28,12 @@ import javafx.scene.Node;
 import javafx.scene.input.DragEvent;
 import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.Region;
 
 /**
- * Show list of all available goods.
+ * Show warehouse stock and local production in a single row.
  */
 @Singleton
 public final class PanelColonyGoods implements JavaFxComponent {
@@ -46,8 +44,7 @@ public final class PanelColonyGoods implements JavaFxComponent {
 
     private final List<PanelColonyGood> panelColonyGoods;
 
-    private static final int COLUMNS = 10;
-    private final GridPane mainPanel = new GridPane();
+    private final HBox mainPanel = new HBox();
 
     private final ChooseGoodsDialog chooseGoods;
 
@@ -56,8 +53,6 @@ public final class PanelColonyGoods implements JavaFxComponent {
     private final I18n i18n;
 
     private ColonyWarehouse colonyWarehouse;
-
-    private final VBox content = new VBox();
 
     @Inject
     public PanelColonyGoods(final GameModelController gameModelController,
@@ -70,23 +65,21 @@ public final class PanelColonyGoods implements JavaFxComponent {
         this.chooseGoods = Preconditions.checkNotNull(chooseGoods);
         this.transferWarning = Preconditions.checkNotNull(transferWarning);
         this.i18n = Preconditions.checkNotNull(i18n);
-        for (int i = 0; i < COLUMNS; i++) {
-            final ColumnConstraints column = new ColumnConstraints();
-            column.setHgrow(Priority.ALWAYS);
-            column.setMinWidth(Region.USE_PREF_SIZE);
-            mainPanel.getColumnConstraints().add(column);
+
+        panelColonyGoods = GoodsType.GOOD_TYPES.stream()
+                .map(type -> new PanelColonyGood(
+                        imageProvider.getGoodsTypeImage(type), type, eventBus,
+                        i18n))
+                .collect(ImmutableList.toImmutableList());
+        for (final PanelColonyGood good : panelColonyGoods) {
+            if (!mainPanel.getChildren().isEmpty()) {
+                final Region gap = new Region();
+                gap.setMinWidth(4);
+                HBox.setHgrow(gap, Priority.ALWAYS);
+                mainPanel.getChildren().add(gap);
+            }
+            mainPanel.getChildren().add(good.getContent());
         }
-        panelColonyGoods = GoodsType.GOOD_TYPES.stream().map(goodsType -> {
-            final PanelColonyGood out = new PanelColonyGood(
-                    imageProvider.getGoodsTypeImage(goodsType), goodsType,
-                    eventBus, i18n);
-            final int index = mainPanel.getChildren().size();
-            mainPanel.add(out.getContent(), index % COLUMNS, index / COLUMNS);
-            return out;
-        }).collect(ImmutableList.toImmutableList());
-        content.getStyleClass().add("panel-colony-goods-column");
-        content.setPickOnBounds(false);
-        content.getChildren().add(mainPanel);
 
         final BackgroundHighlighter backgroundHighlighter = new BackgroundHighlighter(
                 mainPanel, this::isItGoods);
@@ -238,7 +231,7 @@ public final class PanelColonyGoods implements JavaFxComponent {
 
     @Override
     public Region getContent() {
-        return content;
+        return mainPanel;
     }
 
 }

@@ -18,7 +18,6 @@ import org.akropia.model.GoodsType;
 import com.google.common.base.Preconditions;
 import com.google.common.eventbus.EventBus;
 
-import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -31,15 +30,13 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
 /**
- * Contains image of of type of good.
+ * A goods icon with its stock and next-turn change.
  */
 public final class PanelColonyGood implements JavaFxComponent {
 
     public static final String IMAGE_GOODS_CLASS = "imageGoods";
 
     public static final String FAMINE_FORECAST_ID = "famineForecast";
-
-    private final Label name = new Label();
 
     private final Label labelAmount;
 
@@ -66,10 +63,8 @@ public final class PanelColonyGood implements JavaFxComponent {
         this.eventBus = Preconditions.checkNotNull(eventBus);
         this.i18n = Preconditions.checkNotNull(i18n);
         imageView = new ImageView(image);
-        imageView.setFitWidth(30);
-        imageView.setFitHeight(30);
-        imageView.setPreserveRatio(true);
         final Pane paneImage = new Pane(imageView);
+        paneImage.setMinSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
         if (goodsType.isCanBeBought()) {
             paneImage.setOnDragDetected(this::onDragDetected);
         }
@@ -83,24 +78,13 @@ public final class PanelColonyGood implements JavaFxComponent {
         }
         labelDiff.getStyleClass().add("diff");
         labelDiff.setMinWidth(Region.USE_PREF_SIZE);
-        // Stock and the next-turn change share one row under the name.
-        final HBox hlabels = new HBox(3, labelAmount, labelDiff);
-        hlabels.getStyleClass().add("goods-values");
-        hlabels.setAlignment(Pos.BASELINE_LEFT);
-        mainPanel = new VBox();
+        final HBox values = new HBox(3, labelAmount, labelDiff);
+        values.getStyleClass().add("goods-values");
+        mainPanel = new VBox(paneImage, values);
+        mainPanel.setFillWidth(false);
         mainPanel.setId("colony-good-" + goodsType.name());
         mainPanel.getStyleClass().add("warehouseGoods");
-        name.getStyleClass().add("goods-name");
-        name.setMinWidth(Region.USE_PREF_SIZE);
-        hlabels.setMinHeight(22);
-        final HBox item = new HBox(6, paneImage, new VBox(name, hlabels));
-        item.setAlignment(Pos.CENTER_LEFT);
-        mainPanel.getChildren().add(item);
-        mainPanel.setMinWidth(Region.USE_PREF_SIZE);
-        mainPanel.setMaxWidth(Region.USE_PREF_SIZE);
-        paneImage.setMinSize(30, 30);
-        paneImage.setPrefSize(30, 30);
-        paneImage.setMaxSize(30, 30);
+        mainPanel.setMinSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
         mainPanel.setOnMouseEntered(this::onMouseEntered);
         mainPanel.setOnMouseExited(this::onMouseExited);
     }
@@ -142,7 +126,8 @@ public final class PanelColonyGood implements JavaFxComponent {
     }
 
     void repaint() {
-        name.setText(i18n.get(GoodsTypeName.getNameForGoodsType(goodsType)));
+        imageView.setAccessibleText(
+                i18n.get(GoodsTypeName.getNameForGoodsType(goodsType)));
         final ColonyProductionStats stats = colony.getGoodsStats();
         final GoodsProductionStats goodsStats = stats.getStatsByType(goodsType);
         final boolean shared = GoodsType.TORCHES.equals(goodsType)

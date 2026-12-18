@@ -168,9 +168,7 @@ public final class WorldWorkersPage extends AbstractScreen {
         assertEquals(getContext()
                 .getClassFromGuice(org.akropia.gui.image.ImageProvider.class)
                 .getImage("good-food.png"), icon.getImage());
-        assertEquals(expectedName,
-                ((javafx.scene.control.Label) stock.lookup(".goods-name"))
-                        .getText());
+        assertEquals(expectedName, icon.getAccessibleText());
     }
 
     public void hoverFoodStock() {

@@ -46,7 +46,7 @@ public class TC_109_F100_town_commons_test extends AbstractAkropiaTest {
     private static final Location HAARLEM = Location.of(23, 17);
 
     /** A goods panel narrower than this is squeezed out of its row. */
-    private static final double MINIMUM_GOODS_WIDTH = 30;
+    private static final double GOODS_ICON_SIZE = 45;
 
     private static final String EN_NEW_AMSTERDAM = "Food: 6, Grapes: 3";
 
@@ -138,7 +138,7 @@ public class TC_109_F100_town_commons_test extends AbstractAkropiaTest {
         newAmsterdam.showWarehouse();
         newAmsterdam.verifyTownCommonsNotEllipsized(EN_NEW_AMSTERDAM);
         newAmsterdam.verifyWarehouseGoodsLayout(GoodsType.GOOD_TYPES.size(),
-                MINIMUM_GOODS_WIDTH);
+                GOODS_ICON_SIZE);
         newAmsterdam.captureDialog("colony-field-yield",
                 "town-commons-en-new-amsterdam.png");
         game = newAmsterdam.close();
@@ -192,7 +192,7 @@ public class TC_109_F100_town_commons_test extends AbstractAkropiaTest {
         newAmsterdam.showWarehouse();
         newAmsterdam.verifyTownCommonsNotEllipsized(CS_NEW_AMSTERDAM);
         newAmsterdam.verifyWarehouseGoodsLayout(GoodsType.GOOD_TYPES.size(),
-                MINIMUM_GOODS_WIDTH);
+                GOODS_ICON_SIZE);
         newAmsterdam.captureDialog("colony-field-yield",
                 "town-commons-cs-new-amsterdam.png");
         newAmsterdam.close();

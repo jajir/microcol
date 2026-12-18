@@ -126,64 +126,54 @@ public class ColonyScreen extends AbstractScreen {
         assertTrue(textBounds.getMaxX() <= labelBounds.getMaxX() + .5);
     }
 
-    /**
-     * The warehouse grid keeps its expected number of naturally sized goods
-     * cells, each with a usable width inside the window.
-     */
+    public void hoverWarehouseGood(final GoodsType type) {
+        final Node panel = getNodeFinder().lookup("#colony-good-" + type.name())
+                .query();
+        revealGameContent(panel);
+        getRobot().moveTo(panel.lookup(".imageGoods"));
+    }
+
+    /** One row spans the workspace, including when it scrolls horizontally. */
     public void verifyWarehouseGoodsLayout(final int expectedGoodsPanels,
-            final double minimumGoodsWidth) {
-        final List<VBox> panels = new ArrayList<>(
-                this.<VBox>getListOfNodes(".warehouseGoods"));
+            final double expectedIconSize) {
+        final List<VBox> panels = getListOfNodes(".warehouseGoods");
         assertEquals(expectedGoodsPanels, panels.size());
+        final VBox first = panels.get(0);
+        final double rowWidth = first.getParent().getLayoutBounds().getWidth();
+        final double occupied = panels.stream().mapToDouble(VBox::getWidth)
+                .sum();
+        final double gap = (rowWidth - occupied) / (panels.size() - 1);
+        assertTrue(gap > 0, "Room between goods");
+        double right = 0;
         for (int index = 0; index < panels.size(); index++) {
             final VBox panel = panels.get(index);
-            final Bounds bounds = panel.localToScene(panel.getBoundsInLocal());
-            assertEquals(Math.max(minimumGoodsWidth, panel.prefWidth(-1)),
-                    panel.getWidth(), 0.5, "Content-sized cell width");
-            assertEquals(panels.get(0).getHeight(), panel.getHeight(), 0.5,
-                    "Equal cell heights");
-            final Node name = panel.lookup(".goods-name");
+            assertEquals(
+                    "colony-good-" + GoodsType.GOOD_TYPES.get(index).name(),
+                    panel.getId());
+            assertEquals(first.getLayoutY(), panel.getLayoutY(), .5,
+                    "Single row");
+            assertEquals(first.getHeight(), panel.getHeight(), .5);
+            assertEquals(panel.prefWidth(-1), panel.getWidth(), .5,
+                    "Content-sized cell width");
+            assertEquals(index == 0 ? 0 : gap, panel.getLayoutX() - right, 1,
+                    "Even spacing between goods");
+            right = panel.getLayoutX() + panel.getWidth();
+
+            final Node icon = panel.lookup(".imageGoods .image-view");
+            final Bounds image = icon.localToScene(icon.getLayoutBounds());
+            assertEquals(expectedIconSize, image.getWidth(), .5);
+            assertEquals(expectedIconSize, image.getHeight(), .5);
+            assertFalse(icon.getAccessibleText().isBlank());
+            assertNull(panel.lookup(".goods-name"));
             final Node values = panel.lookup(".goods-values");
-            final javafx.scene.text.Text drawnName = (javafx.scene.text.Text) name
-                    .lookup(".text");
-            assertEquals(((Label) name).getText(), drawnName.getText(),
-                    "Product names are not truncated");
-            assertTrue(drawnName.getLayoutBounds()
-                    .getHeight() <= name.getLayoutBounds().getHeight() + 1);
-            assertEquals(panels.get(0).lookup(".goods-name").getLayoutY(),
-                    name.getLayoutY(), 0.5);
-            assertEquals(panels.get(0).lookup(".goods-values").getLayoutY(),
-                    values.getLayoutY(), 0.5);
-            assertTrue(bounds.getWidth() >= minimumGoodsWidth);
-            final Bounds row = panel.getParent()
-                    .localToScene(panel.getParent().getLayoutBounds());
-            assertTrue(bounds.getMinX() >= row.getMinX()
-                    && bounds.getMaxX() <= row.getMaxX() + 1);
-            final int gridRow = javafx.scene.layout.GridPane.getRowIndex(panel);
-            final int gridColumn = javafx.scene.layout.GridPane
-                    .getColumnIndex(panel);
-            assertEquals(index / 10, gridRow);
-            assertEquals(index % 10, gridColumn);
-            assertEquals(panels.get(gridRow * 10).getLayoutY(),
-                    panel.getLayoutY(), .5);
-            assertEquals(panels.get(gridColumn).getLayoutX(),
-                    panel.getLayoutX(), .5);
-            final Node icon = panel.lookup(".imageGoods");
-            final Bounds iconBounds = icon.localToScene(icon.getLayoutBounds());
-            assertEquals(6, name.localToScene(name.getLayoutBounds()).getMinX()
-                    - iconBounds.getMaxX(), 1);
-            for (int other = index + 1; other < panels.size(); other++) {
-                final VBox next = panels.get(other);
-                final Bounds second = next
-                        .localToScene(next.getBoundsInLocal());
-                assertTrue(
-                        bounds.getMaxX() <= second.getMinX() + 1
-                                || second.getMaxX() <= bounds.getMinX() + 1
-                                || bounds.getMaxY() <= second.getMinY() + 1
-                                || second.getMaxY() <= bounds.getMinY() + 1,
-                        "Goods panels do not overlap");
-            }
+            final Bounds row = values.localToScene(values.getLayoutBounds());
+            assertEquals(image.getMaxY(), row.getMinY(), 1);
+            assertEquals(image.getCenterX(), row.getCenterX(), 1,
+                    "Values centered under the icon");
+            assertTrue(panel.getWidth() >= Math.max(image.getWidth(),
+                    row.getWidth()));
         }
+        assertEquals(rowWidth, right, 1, "Last item reaches the right edge");
     }
 
     /** @return warehouse amount of the goods now, without asserting */
@@ -218,20 +208,18 @@ public class ColonyScreen extends AbstractScreen {
         getRobot().interact(() -> {
             final VBox panel = getNodeFinder()
                     .lookup("#colony-good-" + type.name()).queryAs(VBox.class);
-            final Label name = (Label) panel.lookup(".goods-name");
-            assertEquals(expectedName, name.getText());
+            final Node icon = panel.lookup(".imageGoods .image-view");
+            assertEquals(expectedName, icon.getAccessibleText());
             verifyGoodsValueRow(panel, expectedStock, expectedProduction);
             assertNull(panel.lookup(".imageGoods").getOnDragDetected(),
                     "Colony production cannot initiate cargo transport");
-            final Text text = (Text) name.lookup(".text");
-            assertEquals(name.getText(), text.getText());
             final Node viewport = panel.getScene()
                     .lookup(".screen-scroll > .viewport");
             final Bounds visible = viewport
                     .localToScene(viewport.getBoundsInLocal());
             assertTrue(
                     visible.contains(
-                            text.localToScene(text.getBoundsInLocal())),
+                            icon.localToScene(icon.getBoundsInLocal())),
                     "Production must fit in the viewport");
             for (final String value : List.of(".amount", ".diff")) {
                 final Node label = panel.lookup(value);
@@ -543,7 +531,7 @@ public class ColonyScreen extends AbstractScreen {
 
     private void verifyGoodsValueRow(final VBox panel,
             final String expectedStock, final String expectedChange) {
-        final Label name = (Label) panel.lookup(".goods-name");
+        final Node icon = panel.lookup(".imageGoods");
         final Label amount = (Label) panel.lookup(".amount");
         final Label diff = (Label) panel.lookup(".diff");
         assertTrue(
@@ -552,9 +540,10 @@ public class ColonyScreen extends AbstractScreen {
                 "Stock and change share one row");
         final Bounds row = amount.getParent()
                 .localToScene(amount.getParent().getLayoutBounds());
-        assertTrue(row.getMinY() + 0.5 >= name
-                .localToScene(name.getLayoutBounds()).getMaxY(),
-                "Values are under the name");
+        final Bounds image = icon.localToScene(icon.getLayoutBounds());
+        assertTrue(row.getMinY() + .5 >= image.getMaxY(),
+                "Values are under icon");
+        assertEquals(image.getCenterX(), row.getCenterX(), 1);
         assertEquals(!expectedStock.isEmpty(), amount.isVisible());
         assertEquals(!expectedChange.isEmpty(), diff.isVisible());
         assertEquals(expectedStock, amount.getText());
@@ -596,6 +585,10 @@ public class ColonyScreen extends AbstractScreen {
         final Labeled forecast = getLabeledById(
                 PanelColonyGood.FAMINE_FORECAST_ID);
         assertTrue(forecast.getText().contains("⚠"));
+        assertTrue(forecast.isVisible());
+        assertEquals(forecast.getText(),
+                ((Text) forecast.lookup(".text")).getText(),
+                "The full change and famine warning must be readable");
         assertTrue(forecast.getAccessibleHelp()
                 .contains("Final production and stocks depend"));
         assertEquals(forecast.getAccessibleHelp(),

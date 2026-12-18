@@ -1033,11 +1033,14 @@ kolonie. Vnitřní panely Construction a School Escape nezachytávají.
    Výuka a Plán sousedí s příslušným nadpisem. V prázdném překladišti
    nezabírají místo seznam lodí ani prostor pro náklad.
    Obrázky, názvy, výrobní údaje i pracovní místa zachovávají svou velikost.
-2. Pod budovami je všech 19 položek skladu ve dvou pevných řadách po
-   deseti a devíti položkách. U každé ikony je název a pod ním množství
-   se změnou za tah. Pořadí i přetažení zboží zůstávají stejné. Vývoz je
-   v jejich záhlaví, pouze pokud kolonie má celnici. Zachovává vysvětlení,
-   klávesovou zkratku i dialog nastavení. Horní lišta nadále obsahuje
+2. Pod budovami je všech 19 položek skladu a výroby v jedné řadě.
+   Stejně jako v domovském přístavu mají ikony velikost 45 × 45 logických
+   pixelů a mezery mezi položkami se rovnoměrně přizpůsobují šířce okna.
+   Pod ikonou je vystředěná [zásoba se změnou za tah](#produkce-kolonie-ve-spodnim-radku).
+   Při najetí myší se ve stavovém řádku zobrazí název položky. Stejný
+   název má ikona i pro čtečku obrazovky. Pořadí i přetažení zboží zůstávají stejné.
+   Vývoz se v záhlaví skladu objeví jen v kolonii s celnicí. Zachovává
+   vysvětlení, klávesovou zkratku i dialog nastavení. Horní lišta nadále obsahuje
    návrat do hry a podmíněnou akci pokladu. Vedle názvu kolonie ukazuje
    počet obyvatel, svobodu a podíl krále. Při nedostatku místa nejprve
    zmizí kresba pobřeží a potom se údaje přesunou nad budovy.
@@ -1047,7 +1050,7 @@ kolonie. Vnitřní panely Construction a School Escape nezachytávají.
    Všechny tři oblasti zůstávají v jednom řádku a mají stejnou podílovou
    šířku, nejméně 320 logických pixelů. Při zúžení se řádek nezalamuje;
    stránka zpřístupní přesah společným vodorovným posuvníkem. Stejný posun
-   platí pro obě řady zásob i okolí města; záhlaví a stavový pruh zůstávají na místě.
+   platí pro řadu zásob i okolí města. Záhlaví a stavový pruh zůstávají na místě.
 4. Přehledy školy a výstavby mají výšku 360 logických pixelů, aby se vedle
    sebe vešly i skutečné podrobné stavební údaje. Práce a nástroje mají
    samostatné řádky s množstvím a přírůstkem nad ukazatelem. Škola zachovává vlastní posuvník pro více kurzů.
@@ -1114,9 +1117,17 @@ přesné převody. Jde o návrh ověřovaný automatickými scénáři, ne o poz
 
 ### Produkce kolonie ve spodním řádku
 
-1. Umístil kladiva, pochodně a sovy do spodního přehledu zboží a odstranil horní souhrn i větu o obecních zdrojích. R-0400, vybraný k implementaci 3. listopadu 2026, rozlišuje zásobu města a čistou změnu za kolo i u kladiv; pouze pochodně a sovy ukazují samotný místní příspěvek.
-2. Podle R-0418 (implementováno a lokálně ověřeno 5. listopadu 2026) je pod názvem zboží jediný řádek hodnot: neutrální zásoba a za ní změna v příštím tahu bez závorek a bez `/kolo` (EN `/turn`), například `79 +19` nebo `12 -3`. Kladná změna má znaménko `+` a zelenou barvu, záporná znaménko `-` a červenou barvu; znaménko nese směr i bez barvy. Nulová změna se skrývá, nulová zásoba zůstává viditelná jako `0`. Pochodně a sovy ukazují jen nenulovou změnu, nikdy uložený stav. Varování před hladem zůstává u změny obilí.
-3. Kladiva, pochodně a sovy se nepřetahují do lodě; najetí ve stavové liště vysvětlí nepřepravitelnost. Běžné zboží zachovává přesuny. Údaje se obnovují ze stavu otevřeného města po práci, přepravě i novém kole; zobrazení samo nic nevyrábí.
+1. Za obchodovatelným zbožím následují kladiva, pochodně a sovy.
+   Kladiva mají stejně jako zboží vlastní zásobu a čistou změnu za tah.
+   Pochodně a sovy ukazují jen nenulový příspěvek kolonie.
+2. Pod ikonou hráč vidí zásobu a vedle ní změnu v příštím tahu, například
+   `79 +19` nebo `12 -3`. Zásoba má běžnou barvu písma. Přírůstek je zelený
+   se znaménkem `+`, úbytek červený se znaménkem `-`. Nulová změna se skrývá,
+   nulová zásoba zůstává viditelná jako `0`. Varování před hladem je u změny
+   zásoby jídla.
+3. Kladiva, pochodně a sovy nelze naložit na loď. Při najetí na jejich
+   ikony to vysvětlí stavový řádek. Údaje se obnovují po změně práce,
+   přepravě i na začátku dalšího tahu. Samotné zobrazení nic nevyrábí.
 4. Pravidla výroby a nákladu se nemění. Testy a vizuální kontrolu popisují [pravidla ověřování](functional-tests.md); historické vynechání testů R-0372 není přejímkou R-0400.
 
 ### Názvy a nápověda akcí města
@@ -1976,13 +1987,9 @@ vede na [historické předlohy](knowledge.md); externí čtení je dobrovolné.
 
 1. Schválený rozsah VD-01, VD-03–10 a VD-14–16 zachovává papírové plochy,
    písmo a černou propisku. VD-02 a VD-11–13 nejsou součástí změny.
-2. Buňky skladu obsahují ikonu, celý název a hned pod ním řádek zásoby
-   se změnou za tah. Od 22. listopadu 2026 se jejich šířka řídí obsahem
-   s minimem 45 logických pixelů. Šířku sloupce nyní určuje širší z jeho
-   položek. [Aktuální rozložení](#colony-axes) nahrazuje jediný řádek
-   z 14. prosince dvěma pevnými řadami se společným posunem stránky.
-   Sdílené pochodně a sovy nadále zobrazují jen produkci; nulové změny
-   a herní pravidla se nemění. Přetažení obchodovatelného zboží zůstává dostupné.
+2. [Řada zásob v detailu kolonie](#colony-axes) ponechává každé položce
+   místo pro celou hodnotu včetně znaménka a případného varování.
+   Při nedostatku místa se posouvá společně se stránkou.
 3. Při otevření kolonie jsou Okolí, Construction a School skryté.
    Přepínač otevře jedinou část včetně jejího souhrnu a zavře ostatní;
    opětovné stisknutí ji skryje. Přepnutí nic nepřesouvá ani neruší frontu
