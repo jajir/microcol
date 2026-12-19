@@ -736,4 +736,48 @@ public class TC_100_F91_colonizopedia_test extends AbstractAkropiaTest {
         advice.verifyCard("Kam vyplout?", false);
         help.verifyGameStateUnchanged(before);
     }
+
+    @Test
+    @Tag("local")
+    void TC_14_czech_prologue_and_philon_preserve_the_expedition()
+            throws Exception {
+        // Enable the illustrated introduction and choose a personal name.
+        final var settings = WelcomePage.of(getContext()).openSetting();
+        settings.setCzechLanguage();
+        new FramedSettingsPage(getContext()).click("settingHelpGuide");
+        final var setup = settings.goBack().openFreePlaySetup();
+        setup.selectMap(0);
+        setup.enterName("Iásón");
+        final var guide = setup.startWithGuide();
+        final var help = ColonizopediaPage.of(getContext());
+        final var before = help.snapshotGameState();
+        guide.verifyPage(1, "Iásón", "Dům Leóntovců", "Aristón", "Pokračovat");
+        guide.captureDialog("prologue", "guide-home-cs.png");
+
+        // Back returns to the preceding page, even in a smaller window.
+        guide.next();
+        new MainScreenLayoutPage(getContext()).resize(900, 700);
+        guide.verifyPage(2, "Iásón", "Králův dar", "král", "Pokračovat");
+        guide.captureDialog("prologue", "guide-king-cs.png");
+        guide.back();
+        guide.verifyPage(1, "Iásón", "Dům Leóntovců", "Kallistratos",
+                "Pokračovat");
+        guide.next();
+        guide.next();
+        guide.verifyPage(3, "Iásón", "Poslední otcův přítel", "Filón z Paru",
+                "Vyplout");
+        guide.captureDialog("prologue", "guide-voyage-cs.png");
+
+        // The first conversation leads to Movement and does not issue orders.
+        guide.next();
+        guide.verifyConversation("Filón z Paru, syn Dámónův", "Kam vyplout?",
+                "Přetáhni loď");
+        guide.captureDialog("guideDialog", "guide-sailing-cs.png");
+        guide.help();
+        help.verifySelectedTopic(MOVEMENT_CZ, MOVEMENT_PART_CZ);
+        help.closeWithEscape();
+        new MapAdvicePage(getContext()).verifyCard("Kam vyplout?", false);
+        help.verifyGameStateUnchanged(before);
+        guide.verifyMapUnobstructed();
+    }
 }

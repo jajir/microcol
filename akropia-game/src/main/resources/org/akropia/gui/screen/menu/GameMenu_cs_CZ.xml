@@ -21,11 +21,13 @@
 	<entry key="settingTurnSummary">Zobrazovat běžný přehled tahu na jeho začátku</entry>
 	<entry key="settingOpenEuropeOnArrival">Po příjezdu lodi automaticky otevřít Domovský přístav</entry>
 	<entry key="settingContextualHelp">Kontextová nápověda</entry>
-	<entry key="settingContextualHelpHint">Zvolte, kdy se mají zobrazovat kontextové rady.</entry>
-	<entry key="settingHelpAll">Všechny rady</entry>
+	<entry key="settingContextualHelpHint">Zvolte, jak vás bude Filón provázet výpravou.</entry>
+	<entry key="settingHelpGuide">Průvodce</entry>
+	<entry key="settingHelpAll">Pouze rady</entry>
 	<entry key="settingHelpProblems">Jen při potížích</entry>
 	<entry key="settingHelpOff">Vypnuto</entry>
-	<entry key="settingHelpAllHint">Zobrazovat rady k užitečným akcím i při potížích.</entry>
+	<entry key="settingHelpGuideHint">Zobrazovat úvod, rozhovory s Filónem a rady na mapě.</entry>
+	<entry key="settingHelpAllHint">Na mapě zobrazovat rady k užitečným akcím i při potížích.</entry>
 	<entry key="settingHelpProblemsHint">Zobrazovat rady jen při potížích.</entry>
 	<entry key="settingHelpOffHint">Skrýt kontextové rady. Nápověda ve stavovém řádku zůstane.</entry>
 	<entry key="settingShowFightAdvisor">Použít náhled před bojem</entry>

@@ -8,6 +8,67 @@
   "sourceRoot": "akropia-game/src/graphics",
   "runtimeRoot": "akropia-game/src/main/resources/images",
   "groups": {
+    "guide": {
+      "family": "Expedition prologue and guide portrait",
+      "outputs": [
+        {
+          "output": "guide/home.png",
+          "source": "guide/home.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            2400,
+            1040
+          ],
+          "transparent": false,
+          "consumer": "ScreenPrologue",
+          "display": "1200 x 520 logical pixels at design size, fitted to the game window",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "guide/king.png",
+          "source": "guide/king.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            2400,
+            1040
+          ],
+          "transparent": false,
+          "consumer": "ScreenPrologue",
+          "display": "1200 x 520 logical pixels at design size, fitted to the game window",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "guide/voyage.png",
+          "source": "guide/voyage.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            2400,
+            1040
+          ],
+          "transparent": false,
+          "consumer": "ScreenPrologue",
+          "display": "1200 x 520 logical pixels at design size, fitted to the game window",
+          "stroke": "2 logical px black pen, flat fills"
+        },
+        {
+          "output": "guide/philon.png",
+          "source": "guide/philon.svg",
+          "render": "zoom",
+          "zoom": 2,
+          "size": [
+            400,
+            480
+          ],
+          "transparent": true,
+          "consumer": "DialogGuide",
+          "display": "200 x 240 logical pixels",
+          "stroke": "2 logical px black pen, flat fills"
+        }
+      ]
+    },
     "free-play-worlds": {
       "family": "Prepared world coastline previews",
       "outputs": [

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <entry key="heir">%s  ·  House of the Leontids</entry>
+    <entry key="home">The House of the Leontids</entry>
+    <entry key="homeStory">From your courtyard you could see all the way to the harbour. Whenever a sail bearing the golden lion appeared, you ran to meet your father. Ariston’s ships brought grain, wine and precious metals. Yours was one of the richest families in the city. When people began to heed your father more than their king, Kallistratos grew afraid.</entry>
+    <entry key="king">The King’s Gift</entry>
+    <entry key="kingStory">One night your father was murdered. The funeral pyre had barely gone cold when the king summoned you. “I bestow a great honour on your house,” he said. “You shall fit out ships with your own silver, found colonies across the sea and share their wealth with me.” Two armed men stood by the door. He knew your answer.</entry>
+    <entry key="voyage">Your Father’s Last Friend</entry>
+    <entry key="voyageStory">On deck the old captain, Philon of Paros, son of Damon, presses your father’s signet ring into your hand. “Ariston and I sailed together all our lives. I promised him I’d stand by you. I know who paid his killers. The king himself. He expects you’ll never return. But first we must find land. These people have put their lives in our hands.”</entry>
+    <entry key="back">Back</entry>
+    <entry key="skip">Skip story</entry>
+    <entry key="next">Continue</entry>
+    <entry key="sail">Set sail</entry>
+</properties>

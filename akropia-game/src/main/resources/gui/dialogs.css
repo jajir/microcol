@@ -87,3 +87,20 @@
     -fx-control-inner-background: #FFF9EC;
     -fx-control-inner-background-alt: #FFF9EC;
 }
+
+#guideName {
+    -fx-text-fill: #784122;
+    -fx-font-family: "Playpen Sans Medium";
+}
+#guideTitle {
+    -fx-font-family: "Playpen Sans SemiBold";
+    -fx-font-size: 21;
+}
+#guideQuote {
+    -fx-font-size: 16;
+}
+#guideAction {
+    -fx-background-color: #F2E6CB;
+    -fx-padding: 10 12;
+    -fx-font-family: "Playpen Sans Medium";
+}

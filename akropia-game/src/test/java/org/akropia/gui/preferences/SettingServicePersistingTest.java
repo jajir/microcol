@@ -28,13 +28,16 @@ public class SettingServicePersistingTest {
     private SettingService settingService;
 
     @Test
-    void contextualHelpDefaultsToAllAndPersistsAcrossRestarts() {
+    void contextualHelpDefaultsToGuideAndPersistsAcrossRestarts() {
         when(persistingTool.getRootSaveDirectory())
                 .thenReturn(temporaryDirectory);
         final GamePreferences preferences = new GamePreferences(settingService);
-        preferences.setMapScrollSpeed(7);
-        assertEquals(ContextualHelpMode.ALL,
+        assertEquals(ContextualHelpMode.GUIDE,
                 preferences.getContextualHelpMode());
+        preferences.setMapScrollSpeed(7);
+        assertEquals(ContextualHelpMode.GUIDE,
+                new SettingService(new SettingDao(), persistingTool).load()
+                        .getContextualHelpMode());
         for (final ContextualHelpMode mode : ContextualHelpMode.values()) {
             preferences.setContextualHelpMode(mode);
             final SettingService reloaded = new SettingService(new SettingDao(),

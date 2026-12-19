@@ -205,4 +205,38 @@ public class TC_122_F113_generated_world_test extends AbstractAkropiaTest {
                 org.akropia.model.generation.GeneratedLandLayout.BIG_ISLANDS,
                 "Alex");
     }
+
+    @Test
+    @Tag("local")
+    void TC_07_escape_skips_generated_world_prologue_without_regenerating()
+            throws Exception {
+        // Enter the story through the asynchronous world creation path.
+        final var settings = WelcomePage.of(getContext()).openSetting();
+        new org.akropia.page.FramedSettingsPage(getContext())
+                .click("settingHelpGuide");
+        final var setup = settings.goBack().openGeneratedWorldSetup();
+        setup.selectSize(org.akropia.model.generation.GeneratedMapSize.MEDIUM);
+        setup.selectLayout(
+                org.akropia.model.generation.GeneratedLandLayout.ARCHIPELAGO);
+        setup.enterSeed("Nový svět 2024!");
+        setup.nextStep();
+        setup.enterName("Anna");
+        final var guide = setup.startWithGuide();
+        guide.verifyPage(1, "Anna", "The House of the Leontids", "golden lion",
+                "Continue");
+        guide.next();
+        guide.verifyPage(2, "Anna", "The King’s Gift", "colonies", "Continue");
+
+        // Skipping the remaining pages preserves the selected world and
+        // captain.
+        guide.escape();
+        guide.verifyConversation("Philon of Paros, son of Damon",
+                "Where do we sail?", "end the turn");
+        guide.accept();
+        setup.verifyWizardWorld("Nový svět 2024!",
+                org.akropia.model.generation.GeneratedMapSize.MEDIUM,
+                org.akropia.model.generation.GeneratedLandLayout.ARCHIPELAGO,
+                "Anna");
+        guide.verifyMapUnobstructed();
+    }
 }

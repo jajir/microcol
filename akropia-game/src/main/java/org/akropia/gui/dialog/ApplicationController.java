@@ -3,6 +3,7 @@ package org.akropia.gui.dialog;
 import org.akropia.gui.MusicController;
 import org.akropia.gui.event.model.GameController;
 import org.akropia.gui.preferences.GamePreferences;
+import org.akropia.gui.preferences.ContextualHelpMode;
 import org.akropia.gui.screen.Screen;
 import org.akropia.gui.screen.ShowScreenEvent;
 import org.akropia.model.Difficulty;
@@ -66,8 +67,7 @@ public final class ApplicationController {
             final java.util.List<org.akropia.model.FreePlayGoal> goals) {
         gameController.startFreePlay(map, playerName, difficulty, nation,
                 goals);
-        eventBus.post(new ShowScreenEvent(Screen.GAME));
-        persistingService.checkpointNewGame();
+        beginExpedition();
     }
 
     /**
@@ -81,8 +81,7 @@ public final class ApplicationController {
                 difficulty, nation)) {
             return false;
         }
-        eventBus.post(new ShowScreenEvent(Screen.GAME));
-        persistingService.checkpointNewGame();
+        beginExpedition();
         return true;
     }
 
@@ -90,7 +89,14 @@ public final class ApplicationController {
             final org.akropia.model.store.ModelPo world,
             final String playerName) {
         gameController.startGeneratedFreePlay(world, playerName);
-        eventBus.post(new ShowScreenEvent(Screen.GAME));
+        beginExpedition();
+    }
+
+    private void beginExpedition() {
+        final boolean guide = gamePreferences
+                .getContextualHelpMode() == ContextualHelpMode.GUIDE;
+        eventBus.post(
+                new ShowScreenEvent(guide ? Screen.PROLOGUE : Screen.GAME));
         persistingService.checkpointNewGame();
     }
 }

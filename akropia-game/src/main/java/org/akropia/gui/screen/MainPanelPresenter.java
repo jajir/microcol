@@ -21,6 +21,7 @@ import org.akropia.gui.screen.market.ScreenMarketBuy;
 import org.akropia.gui.screen.market.ScreenMarketSell;
 import org.akropia.gui.screen.menu.ScreenMenu;
 import org.akropia.gui.screen.menu.ScreenFreePlay;
+import org.akropia.gui.screen.menu.ScreenPrologue;
 import org.akropia.gui.screen.setting.ScreenSetting;
 import org.akropia.gui.screen.statistics.ScreenStatistics;
 import org.akropia.gui.screen.turnreport.ScreenTurnReport;
@@ -76,6 +77,7 @@ public final class MainPanelPresenter {
     private final ScreenGame screenGame;
     private final ScreenMenu screenMenu;
     private final ScreenFreePlay screenFreePlay;
+    private final ScreenPrologue prologue;
     private final ScreenSetting screenSetting;
     private final ScreenLoad screenLoad;
     private final SavedGamesDialog screenSave;
@@ -96,7 +98,7 @@ public final class MainPanelPresenter {
 
             final ScreenEurope screenEurope, final ScreenSetting screenSetting,
             final ScreenLoad screenLoad, final SavedGamesDialog screenSave,
-            final ScreenFreePlay screenFreePlay,
+            final ScreenFreePlay screenFreePlay, final ScreenPrologue prologue,
             final ScreenColony screenColony,
             final ScreenMarketBuy screenMarketBuy,
             final ScreenMarketSell screenMarketSell,
@@ -113,6 +115,7 @@ public final class MainPanelPresenter {
             final com.google.common.eventbus.EventBus eventBus,
             final org.akropia.gui.preferences.DeveloperMode developerMode) {
         this.visibility = visibility;
+        this.prologue = prologue;
         this.developerMode = Preconditions.checkNotNull(developerMode);
         this.shortcuts = Preconditions.checkNotNull(shortcuts);
         this.eventBus = Preconditions.checkNotNull(eventBus);
@@ -163,6 +166,9 @@ public final class MainPanelPresenter {
                     }
                     return null;
                 }, event -> {
+                    if (Screen.PROLOGUE == event.getScreen()) {
+                        return prologue;
+                    }
                     if (Screen.FREE_PLAY_SETUP == event.getScreen()) {
                         return screenFreePlay;
                     }
@@ -305,7 +311,7 @@ public final class MainPanelPresenter {
      */
     public void installShortcuts(final Scene scene) {
         scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
-            if (event.isConsumed()) {
+            if (event.isConsumed() || shownScreen == prologue) {
                 return;
             }
             final boolean blocked = scene

@@ -477,7 +477,9 @@ Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uv�
 [Zdroj PlantUML](diagrams/save-load/leave.puml)
 
 Uložená pozice zachová [odkryté funkce a témata](ux.md#progressive-disclosure)
-dané partie i ukončené [Filónovy rady](ux.md#contextual-advice). Změna
+dané partie, ukončené karty i již zobrazené [Filónovy rozhovory](ux.md#contextual-advice).
+Prolog se spouští pouze při vytvoření nové výpravy. Pokračování i načtení
+směřují rovnou do hry. Vyslechnutí rozhovoru, změna
 viditelnosti nebo zavření rady samo o sobě nevyvolá výzvu k uložení.
 Otevření pozice původní soubor nepřepisuje. Při návratu ke staršímu uložení
 platí stav rad v něm, režim rad se vždy bere z aktuálního Nastavení.

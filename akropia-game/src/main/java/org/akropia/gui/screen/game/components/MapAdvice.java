@@ -11,6 +11,7 @@ import org.akropia.gui.screen.colonizopedia.ColonizopediaTopic;
 import org.akropia.model.ColonyAdvisorReport.ColonyStatus;
 import org.akropia.model.GoodsType;
 import org.akropia.model.Player;
+import org.akropia.model.Unit;
 import org.akropia.model.game.GameModel;
 
 /**
@@ -18,9 +19,15 @@ import org.akropia.model.game.GameModel;
  * actions.
  */
 record MapAdvice(Kind kind, String place) {
+    AdviceText instruction() {
+        return kind == Kind.SAIL ? sailAction : kind.body;
+    }
+
     enum Kind {
         SAIL(sailing, sailingBody, ColonizopediaTopic.MOVEMENT),
+        COAST(coast, coastBody, ColonizopediaTopic.MOVEMENT),
         LAND(landing, landingBody, ColonizopediaTopic.CARGO),
+        SITE(site, siteBody, ColonizopediaTopic.COLONIES),
         FOUND(founding, foundingBody, ColonizopediaTopic.COLONIES),
         COLONY(colony, colonyBody, ColonizopediaTopic.COLONIES),
         WORK(work, workBody, ColonizopediaTopic.PRODUCTION),
@@ -98,21 +105,33 @@ record MapAdvice(Kind kind, String place) {
         if (mode == ContextualHelpMode.PROBLEMS_ONLY) {
             return Optional.empty();
         }
+        return progression(game, player, kind -> kind.available(game, visible));
+    }
+
+    static Optional<MapAdvice> guide(GameModel game, Player player,
+            Predicate<ColonizopediaTopic> visible) {
+        return progression(game, player, kind -> kind.available(game, visible)
+                && GuideMilestone.isNew(game, kind));
+    }
+
+    private static Optional<MapAdvice> progression(GameModel game,
+            Player player, Predicate<Kind> offer) {
+        var colonies = player.getColonies();
         if (!player.hasFoundedFirstColony() && colonies.isEmpty()) {
-            var journey = journey(player);
+            var journey = journey(game, player);
             if (journey.isPresent()) {
-                return journey.filter(kind -> kind.available(game, visible))
+                return journey.filter(offer)
                         .map(kind -> new MapAdvice(kind, ""));
             }
         }
         if (!colonies.isEmpty()) {
             if (game.hasRevealedFeature(FIRST_COLONY)
-                    && Kind.COLONY.available(game, visible)) {
+                    && offer.test(Kind.COLONY)) {
                 return Optional.of(new MapAdvice(Kind.COLONY,
                         colonies.getFirst().getName()));
             }
             if (game.hasRevealedFeature(FIRST_BUILDING)
-                    && Kind.BUILDING.available(game, visible)) {
+                    && offer.test(Kind.BUILDING)) {
                 return Optional.of(new MapAdvice(Kind.BUILDING, ""));
             }
             if (player.getCongressMembers().isEmpty()
@@ -120,43 +139,61 @@ record MapAdvice(Kind kind, String place) {
                 Kind knowledge = player.getFounderOffers().stream()
                         .anyMatch(player::canAcquireKnowledge) ? Kind.DISCOVERY
                                 : Kind.OWLS;
-                if (knowledge.available(game, visible)) {
+                if (offer.test(knowledge)) {
                     return Optional.of(new MapAdvice(knowledge, ""));
                 }
             }
-            if (game.hasRevealedFeature(FIRST_TURN)
-                    && Kind.WORK.available(game, visible)) {
+            if (game.hasRevealedFeature(FIRST_TURN) && offer.test(Kind.WORK)) {
                 return Optional.of(new MapAdvice(Kind.WORK, ""));
             }
             if (colonies.size() >= 2
                     && game.getModel().getTradeRoutes(player).isEmpty()
-                    && Kind.ROUTES.available(game, visible)) {
+                    && offer.test(Kind.ROUTES)) {
                 return Optional.of(new MapAdvice(Kind.ROUTES, ""));
             }
         }
-        if (Kind.CONTACT.available(game, visible)
-                && game.getModel().getPlayers().stream()
-                        .anyMatch(other -> other != player
-                                && other.isColonialNation()
-                                && player.hasContactWith(other))) {
+        if (offer.test(Kind.CONTACT) && game.getModel().getPlayers().stream()
+                .anyMatch(other -> other != player && other.isColonialNation()
+                        && player.hasContactWith(other))) {
             return Optional.of(new MapAdvice(Kind.CONTACT, ""));
         }
         return Optional.empty();
     }
 
-    private static Optional<Kind> journey(Player player) {
+    private static Optional<Kind> journey(GameModel game, Player player) {
         var settlers = player.getAllUnits().stream()
                 .filter(unit -> unit.getType().canBuildColony()).toList();
-        if (settlers.stream().anyMatch(unit -> unit.isAtPlaceLocation())) {
-            return Optional.of(Kind.FOUND);
+        if (settlers.stream().anyMatch(Unit::isAtPlaceLocation)) {
+            return Optional.of(settlers.stream()
+                    .anyMatch(game.getModel()::canUnitBuildColony) ? Kind.FOUND
+                            : Kind.SITE);
         }
-        boolean atSea = settlers.stream().filter(unit -> unit.isAtCargoSlot())
-                .map(unit -> unit.getPlaceCargoSlot().getOwnerUnit())
-                .anyMatch(carrier -> carrier.isShip()
-                        && carrier.isAtPlaceLocation());
+        boolean atSea = false;
+        for (Unit settler : settlers) {
+            if (!settler.isAtCargoSlot()) {
+                continue;
+            }
+            Unit ship = settler.getPlaceCargoSlot().getOwnerUnit();
+            if (!ship.isShip() || !ship.isAtPlaceLocation()) {
+                continue;
+            }
+            atSea = true;
+            // Going ashore starts by dragging the ship. A passenger may
+            // still have movement after that command has become unavailable.
+            if (ship.getMovementThirds() == 0 || ship.hasAssignedWork()) {
+                continue;
+            }
+            if (ship.getLocation().getNeighbors().stream()
+                    .filter(game.getModel().getMap()::isValid)
+                    .filter(player::isCurrentlyVisible)
+                    .anyMatch(at -> !ship.isPossibleToGoToPort(at)
+                            && settler.canUnitDisembarkAt(at))) {
+                return Optional.of(Kind.LAND);
+            }
+        }
         return atSea
                 ? Optional
-                        .of(player.hasDiscoveredLand() ? Kind.LAND : Kind.SAIL)
+                        .of(player.hasDiscoveredLand() ? Kind.COAST : Kind.SAIL)
                 : Optional.empty();
     }
 

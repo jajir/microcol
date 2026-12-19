@@ -34,12 +34,20 @@ public class TC_12_F11_start_free_game extends AbstractAkropiaTest {
     @Test
     @Tag("local")
     void TC_01_start_free_game() throws Exception {
-        // open Akropia and load defined game
-        GamePage gamePage = WelcomePage.of(getContext()).startFreeGame();
+        // A profile with no saved help preference starts with the guide.
+        final var setup = WelcomePage.of(getContext()).openFreePlaySetup();
+        setup.selectMap(0);
+        setup.enterName("Player");
+        final var guide = setup.startWithGuide();
+        guide.verifyPage(1, "Player", "The House of the Leontids", "Ariston",
+                "Continue");
+        guide.skip();
+        guide.verifyConversation("Philon of Paros, son of Damon",
+                "Where do we sail?", "Drag your ship");
+        guide.accept();
 
-        // Perform next turn and ignore turn events dialog. When it's possible
-        // new game
-        // was loaded.
+        // The new expedition is ready to advance through its first turn.
+        final GamePage gamePage = GamePage.of(getContext());
         gamePage.nextTurnAndCloseDialogs();
 
     }

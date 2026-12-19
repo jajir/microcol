@@ -526,10 +526,19 @@ public final class FreePlaySetupPage extends AbstractScreen {
     }
 
     public GamePage start() {
+        startWorld();
+        return GamePage.of(getContext());
+    }
+
+    public GuidePage startWithGuide() {
+        startWorld();
+        return new GuidePage(getContext());
+    }
+
+    private void startWorld() {
         objectivesStep();
         clickOnButtonWithId("freePlayStart");
         awaitStartedWorld();
-        return GamePage.of(getContext());
     }
 
     public GamePage startWithEnter() {

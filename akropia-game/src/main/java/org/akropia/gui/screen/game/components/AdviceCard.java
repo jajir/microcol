@@ -61,12 +61,14 @@ public final class AdviceCard {
     private MapAdvice current;
     private GameModel game;
     private boolean refreshPending;
+    private final GuidePresenter guide;
 
     @Inject
     AdviceCard(GameModelController controller, GameFeatureVisibility visibility,
             GamePreferences preferences, I18n i18n, EventBus events,
-            @Named("GamePanel") StatusBar status) {
+            GuidePresenter guide, @Named("GamePanel") StatusBar status) {
         this.controller = controller;
+        this.guide = guide;
         this.visibility = visibility;
         this.preferences = preferences;
         this.i18n = i18n;
@@ -161,7 +163,10 @@ public final class AdviceCard {
             toggle.setText(i18n.get(current.kind().title));
             dismiss.setAccessibleText(i18n.get(AdviceText.dismiss));
             friend.setText(i18n.get(AdviceText.friend));
-            body.setText(i18n.get(current.kind().body, current.place()));
+            body.setText(i18n.get(
+                    mode == ContextualHelpMode.GUIDE ? current.instruction()
+                            : current.kind().body,
+                    current.place()));
             more.setText(i18n.get(current.kind() == MapAdvice.Kind.DISCOVERY
                     ? AdviceText.knowledge
                     : AdviceText.more));
@@ -170,6 +175,9 @@ public final class AdviceCard {
     }
 
     private void refresh() {
+        if (mode == ContextualHelpMode.GUIDE && controller.isHumanTurnReady()) {
+            guide.onMapReady(card);
+        }
         if (controller.isHumanTurnReady()) {
             show(MapAdvice
                     .select(controller.getGameModel(),

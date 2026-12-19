@@ -24,9 +24,10 @@ public enum GameMenu implements MessageKeyResource {
     settingLanguageCz, settingLanguageEn, settingShowGrid,
     settingShowFightAdvisor, settingAutosave, settingTurnSummary,
     settingOpenEuropeOnArrival, settingContextualHelp,
-    settingContextualHelpHint, settingHelpAll, settingHelpProblems,
-    settingHelpOff, settingHelpAllHint, settingHelpProblemsHint,
-    settingHelpOffHint, settingDeveloperHeading, settingDeveloperMode,
-    settingDeveloperDescription, settingVersion, demoCaption, demoUnavailable;
+    settingContextualHelpHint, settingHelpGuide, settingHelpAll,
+    settingHelpProblems, settingHelpOff, settingHelpGuideHint,
+    settingHelpAllHint, settingHelpProblemsHint, settingHelpOffHint,
+    settingDeveloperHeading, settingDeveloperMode, settingDeveloperDescription,
+    settingVersion, demoCaption, demoUnavailable;
 
 }

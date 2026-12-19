@@ -525,14 +525,7 @@ public class TC_34_F26_rival_first_colony_test extends AbstractAkropiaTest {
             throws Exception {
         // Use the ordinary one-colony position with enough owls for a first
         // purchase.
-        final var files = new GameModelPoDao();
-        final var position = files.loadScenarioFromFile(
-                new File("src/test/scenarios/F19-europe-equipment.akropia"));
-        position.getModel().getGameManager().getPlayers().getFirst()
-                .getCongress().setOwls(150);
-        loadTarget = new File(System.getProperty("user.home"),
-                "first-discovery.akropia");
-        files.saveScenarioToFile(loadTarget.getPath(), position);
+        prepareFirstDiscovery();
         WelcomePage.of(getContext()).loadGame();
         final var advice = new MapAdvicePage(getContext());
         final var knowledge = new CongressPage(getContext());
@@ -548,5 +541,49 @@ public class TC_34_F26_rival_first_colony_test extends AbstractAkropiaTest {
         knowledge.closeWithEscape();
         advice.verifyCard("What can we learn?", true);
         knowledge.verifyWorldUnchanged();
+    }
+
+    @Test
+    @Tag("local")
+    void TC_12_guide_links_to_knowledge_without_buying_or_repeating()
+            throws Exception {
+        // Load an expedition with enough owls for a first discovery.
+        prepareFirstDiscovery();
+        final var settings = WelcomePage.of(getContext()).openSetting();
+        new org.akropia.page.FramedSettingsPage(getContext())
+                .click("settingHelpGuide");
+        settings.goBack().loadGame();
+        final var guide = new org.akropia.page.GuidePage(getContext());
+        final var knowledge = new CongressPage(getContext());
+        knowledge.rememberWorld();
+        guide.verifyConversation("Philon of Paros, son of Damon",
+                "What can we learn?", "Open Knowledge");
+        guide.captureDialog("guideDialog", "guide-discovery-en.png");
+
+        // The conversation links to the article. The ordinary card still
+        // leads to the choice and neither visit buys a discovery.
+        guide.help();
+        final var help = ColonizopediaPage.of(getContext());
+        help.verifySelectedTopic("Knowledge and historical references", "owls");
+        help.closeWithEscape();
+        final var advice = new MapAdvicePage(getContext());
+        advice.verifyCard("What can we learn?", false);
+        advice.toggle();
+        advice.follow();
+        knowledge.verifyWorldUnchanged();
+        knowledge.closeWithEscape();
+        guide.verifyMapUnobstructed();
+        knowledge.verifyWorldUnchanged();
+    }
+
+    private void prepareFirstDiscovery() throws Exception {
+        final var files = new GameModelPoDao();
+        final var position = files.loadScenarioFromFile(
+                new File("src/test/scenarios/F19-europe-equipment.akropia"));
+        position.getModel().getGameManager().getPlayers().getFirst()
+                .getCongress().setOwls(150);
+        loadTarget = new File(System.getProperty("user.home"),
+                "first-discovery.akropia");
+        files.saveScenarioToFile(loadTarget.getPath(), position);
     }
 }

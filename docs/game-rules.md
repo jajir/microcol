@@ -15,11 +15,13 @@ test coverage, follow the rule IDs in [use cases](use-cases.md).
 
 The founding city finances the expedition, trades with the new settlement
 and expects tribute and loyalty. The settlement can seek independence as a
-polis. [Philon’s optional map advice](ux.md#contextual-advice) adds a family
-story to this expedition. A fictional king had the protagonist’s father
-killed and sent the heir of a wealthy household to found colonies for his
-profit. Philon was the father’s close friend. The story grants no extra
-starting wealth and adds no victory condition. The following profiles
+polis. The optional [illustrated prologue and guide](ux.md#contextual-advice)
+present the player as the heir of the wealthy House of the Leontids.
+King Kallistratos has the merchant Ariston murdered and orders his heir
+to found colonies for the king’s profit. Ariston’s friend, the captain
+Philon of Paros, son of Damon, returns the family signet and advises the
+expedition. These fictional characters do not alter the selected city,
+starting wealth, tribute rules or victory conditions. The following profiles
 preserve the mechanics of the reference factions.
 
 | City-state | Reference profile | Effect | Expedition |

@@ -366,6 +366,21 @@ Cache nemá automatické sledování změn souborů. Přepsání PNG na disku ne
 
 Odkazy v této části otevírají editovatelné zdroje. **Skriptovaná vazba** znamená, že převod výslovně obsahuje `images.groovy`. **Exportní metadata** jsou uložené atributy `inkscape:export-filename` na dokumentu nebo jeho objektech. Dokládají zamýšlený výstup, ale samy nezaručují, že aktuální PNG lze přesně znovu vyrobit jedním exportem současného stavu SVG.
 
+### Příběh výpravy a Filón
+
+Ve skupině `guide` jsou [rodinný dům](../akropia-game/src/graphics/guide/home.svg),
+[královský palác](../akropia-game/src/graphics/guide/king.svg),
+[odplutí](../akropia-game/src/graphics/guide/voyage.svg) a
+[portrét kapitána](../akropia-game/src/graphics/guide/philon.svg).
+Lva z rodové lodi a spony najde hráč i na Aristónově pečetním prstenu.
+`ScreenPrologue` přizpůsobí scénu 1200 × 520 místu v okně se zachováním
+poměru stran. `DialogGuide` zobrazuje průhledný portrét 200 × 240.
+[Texty a ovládání](ux.md#contextual-advice) doplňuje JavaFX podle jazyka hry.
+
+Manifest exportuje PNG do `images/guide` s dvojnásobným rozlišením.
+Z kořene projektu porovnáte výstup s herními obrázky příkazem
+`python3 scripts/graphics/export-graphics.py --check guide`.
+
 ### Atlasy
 
 | SVG | Obsah a vrstvy | Výstup a způsob použití |
@@ -426,7 +441,7 @@ U `colony-frame.svg` jsou výslovná metadata `colony-warehouse.png` právě ve 
    spotřebitele, výslednou logickou velikost a roli tahu podle
    [sdílené dohody](#stejna-tloustka-car-na-obrazovce). Skupiny podle rodin:
    `buildings`, `goods`, `units`, `terrain-fog`, `colonies`, `controls`,
-   `menu`, `harbor` a `legacy-raster`. Další sekce tohoto katalogu zůstávají
+   `menu`, `guide`, `harbor` a `legacy-raster`. Další sekce tohoto katalogu zůstávají
    historií a vysvětlením; při rozporu rozhoduje manifest.
 2. Způsoby vykreslení přebírají dosavadní recepty beze změny kresby:
    `native` (`rsvg-convert` bez rozměru), `size` (`--width`/`--height`),

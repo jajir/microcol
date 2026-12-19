@@ -283,7 +283,7 @@ public class Setting {
     }
 
     public ContextualHelpMode getContextualHelpMode() {
-        return contextualHelpMode == null ? ContextualHelpMode.ALL
+        return contextualHelpMode == null ? ContextualHelpMode.GUIDE
                 : contextualHelpMode;
     }
 

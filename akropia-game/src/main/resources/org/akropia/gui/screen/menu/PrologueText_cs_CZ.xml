@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <entry key="heir">%s  ·  Rod Leóntovců</entry>
+    <entry key="home">Dům Leóntovců</entry>
+    <entry key="homeStory">Z nádvoří vašeho domu bylo vidět až do přístavu. Kdykoli se na obzoru objevila plachta se zlatým lvem, běžel jsi otci naproti. Aristónovy lodě přivážely obilí, víno i vzácné kovy. Váš rod patřil k nejbohatším ve městě. A když lidé začali víc naslouchat tvému otci než králi, Kallistratos dostal strach.</entry>
+    <entry key="king">Králův dar</entry>
+    <entry key="kingStory">Jedné noci tvého otce zavraždili. Sotva dohořela pohřební hranice, povolal tě král do paláce. „Tvému rodu svěřím velkou čest,“ pravil. „Za své stříbro vypravíš lodě, za mořem založíš kolonie a o jejich bohatství se se mnou rozdělíš.“ U dveří stáli dva ozbrojenci. Odpověď znal předem.</entry>
+    <entry key="voyage">Poslední otcův přítel</entry>
+    <entry key="voyageStory">Na palubě ti starý kapitán Filón z Paru, syn Dámónův, vtiskne do dlaně otcův pečetní prsten. „S Aristónem jsme se plavili celý život. Slíbil jsem mu, že tě neopustím. Vím, kdo zaplatil jeho vrahy. Sám král. Čeká, že se už nevrátíš. Nejdřív ale musíme najít pevninu. Ti lidé na palubě nám svěřili svůj osud.“</entry>
+    <entry key="back">Zpět</entry>
+    <entry key="skip">Přeskočit příběh</entry>
+    <entry key="next">Pokračovat</entry>
+    <entry key="sail">Vyplout</entry>
+</properties>

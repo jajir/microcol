@@ -15,6 +15,7 @@
   "showGrid": false,
   "developerMode": true,
   "showFightAdvisor": true,
+  "contextualHelpMode": "ALL",
   "version": "1.0",
   "gameInProgressSaveFile": "true"
 }

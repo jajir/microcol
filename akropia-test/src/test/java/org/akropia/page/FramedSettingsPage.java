@@ -182,7 +182,7 @@ public final class FramedSettingsPage extends AbstractScreen {
             for (final String id : new String[] { "settingGrid",
                     "settingFightAdvisor", "autosaveEnabled",
                     "settingTurnSummary", "settingOpenEuropeOnArrival",
-                    "settingHelpAll", "settingVolume", "settingEffectsVolume",
+                    "settingHelpGuide", "settingVolume", "settingEffectsVolume",
                     "settingAnimationSpeed", "settingMapScrollSpeed",
                     "settingMapScrollSensitivity", "settingKeyboardShortcuts",
                     "settingDeveloperMode" }) {
@@ -267,10 +267,10 @@ public final class FramedSettingsPage extends AbstractScreen {
                     "The visible Settings content must remain below the heading");
             for (final String id : new String[] { "settingDeveloperMode",
                     "settingGrid", "settingFightAdvisor", "settingTurnSummary",
-                    "settingHelpAll", "settingHelpProblems", "settingHelpOff",
-                    "settingOpenEuropeOnArrival", "autosaveEnabled", "rbCzech",
-                    "rbEnglish", "settingVolume", "settingEffectsVolume",
-                    "settingAnimationSpeed" }) {
+                    "settingHelpGuide", "settingHelpAll", "settingHelpProblems",
+                    "settingHelpOff", "settingOpenEuropeOnArrival",
+                    "autosaveEnabled", "rbCzech", "rbEnglish", "settingVolume",
+                    "settingEffectsVolume", "settingAnimationSpeed" }) {
                 final Control c = control(id);
                 assertTrue(c.getSkin() instanceof FramedCheckBoxSkin
                         || c.getSkin() instanceof FramedRadioButtonSkin
@@ -361,6 +361,8 @@ public final class FramedSettingsPage extends AbstractScreen {
     }
 
     public void verifyContextualHelpMode(final ContextualHelpMode expected) {
+        assertEquals(expected == ContextualHelpMode.GUIDE,
+                ((RadioButton) control("settingHelpGuide")).isSelected());
         assertEquals(expected == ContextualHelpMode.ALL,
                 ((RadioButton) control("settingHelpAll")).isSelected());
         assertEquals(expected == ContextualHelpMode.PROBLEMS_ONLY,
@@ -373,9 +375,11 @@ public final class FramedSettingsPage extends AbstractScreen {
     }
 
     public void verifyContextualHelpLabels(final String caption,
-            final String all, final String problems, final String off) {
+            final String guide, final String all, final String problems,
+            final String off) {
         assertEquals(caption,
                 getLabeledById("settingContextualHelpCaption").getText());
+        assertEquals(guide, getLabeledById("settingHelpGuide").getText());
         assertEquals(all, getLabeledById("settingHelpAll").getText());
         assertEquals(problems, getLabeledById("settingHelpProblems").getText());
         assertEquals(off, getLabeledById("settingHelpOff").getText());

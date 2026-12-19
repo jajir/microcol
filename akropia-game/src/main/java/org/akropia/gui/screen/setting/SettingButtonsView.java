@@ -53,6 +53,8 @@ public class SettingButtonsView implements JavaFxComponent, UpdatableLanguage {
     private final CheckBox openEuropeCheckBox;
     private final Label helpCaption = new Label();
     private final ToggleGroup helpModes = new ToggleGroup();
+    private final RadioButton helpGuide = helpChoice("settingHelpGuide",
+            ContextualHelpMode.GUIDE);
     private final RadioButton helpAll = helpChoice("settingHelpAll",
             ContextualHelpMode.ALL);
     private final RadioButton helpProblems = helpChoice("settingHelpProblems",
@@ -105,8 +107,8 @@ public class SettingButtonsView implements JavaFxComponent, UpdatableLanguage {
                 .setOpenEuropeOnArrival(openEuropeCheckBox.isSelected()));
 
         helpCaption.setId("settingContextualHelpCaption");
-        final HBox helpRow = new HBox(helpCaption, helpAll, helpProblems,
-                helpOff);
+        final HBox helpRow = new HBox(helpCaption, helpGuide, helpAll,
+                helpProblems, helpOff);
         SettingRow.align(helpRow, helpCaption);
         final ContextualHelpMode mode = gamePreferences.getContextualHelpMode();
         helpModes.getToggles().stream().filter(t -> t.getUserData() == mode)
@@ -174,6 +176,7 @@ public class SettingButtonsView implements JavaFxComponent, UpdatableLanguage {
 
     void bindStatusHints(final InGamePage page) {
         page.bindStatusHint(helpCaption);
+        page.bindStatusHint(helpGuide);
         page.bindStatusHint(helpAll);
         page.bindStatusHint(helpProblems);
         page.bindStatusHint(helpOff);
@@ -204,6 +207,8 @@ public class SettingButtonsView implements JavaFxComponent, UpdatableLanguage {
         helpCaption.setText(i18n.get(GameMenu.settingContextualHelp));
         helpCaption.setAccessibleText(
                 i18n.get(GameMenu.settingContextualHelpHint));
+        helpGuide.setText(i18n.get(GameMenu.settingHelpGuide));
+        helpGuide.setAccessibleText(i18n.get(GameMenu.settingHelpGuideHint));
         helpAll.setText(i18n.get(GameMenu.settingHelpAll));
         helpAll.setAccessibleText(i18n.get(GameMenu.settingHelpAllHint));
         helpProblems.setText(i18n.get(GameMenu.settingHelpProblems));

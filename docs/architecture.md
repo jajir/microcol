@@ -102,7 +102,16 @@ a při návratu na mapu načte režim z `GamePreferences`.
 vybere jednu [radu](ux.md#contextual-advice) podle dostupnosti článku,
 vlastních jednotek, nabídky poznání a předpovědi `ColonyAdvisorReport`.
 Klíče `advice.*` v těchže metadatech označují milníky a ukončené rady.
-Třídy pro mapu, články ani model nepotřebují vlastní sadu podmínek pro rady.
+`GuidePresenter` po ustálení mapy vyhodnotí tutéž posloupnost pro rozhovor
+s Filónem. Zohlední dostupnost výstupu konkrétního cestujícího a pravidla
+`Model.canUnitBuildColony`. `GuideMilestone` přiřazuje repliky a pamatuje si
+v `guide.seen.*` již představené nebo přeskočené kroky odděleně od zavření
+karty. Všechny podněty přicházejí přes dosavadní odběr v `AdviceCard`.
+
+`ApplicationController` otevírá `ScreenPrologue` výhradně při úspěšném
+vytvoření připravené nebo generované výpravy v režimu Průvodce.
+`gui.screen.menu` spravuje tři úvodní stránky, `gui.screen.game.components`
+rozhovory nad mapou. Model se při listování ani přeskočení znovu nevytváří.
 
 ### Identita kolonií a textové vstupy
 

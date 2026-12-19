@@ -1,5 +1,9 @@
 # Mapy volné hry
 
+Po dokončení nastavení nové výpravy na připravené či generované mapě
+předchází prvnímu tahu v režimu **Průvodce** [přeskočitelný příběh](ux.md#contextual-advice).
+Přeskočení ponechá stejný svět, jméno i zvolené cíle.
+
 ## Cíle a konec volné hry
 
 Dohoda z **16. listopadu 2026**: průvodce má kroky **Svět → Hráč → Cíle**.

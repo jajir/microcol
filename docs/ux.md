@@ -1940,13 +1940,46 @@ s vlastními možnostmi a nepřebírá ani vybraný skrytý článek.
 
 <a id="contextual-advice"></a>
 
-### Filónovy rady na mapě
+### Filónův příběh, rozhovory a rady na mapě
 
-Ve výpravě hráči radí Filón, dávný přítel jeho otce. První rozbalená rada
-k plavbě vysvětluje, proč výprava vyrazila. Král dal zavraždit hráčova otce
-a vyslal jeho potomka z bohaté rodiny zakládat kolonie pro královskou
-pokladnu. Jde o příběh vyprávěný v radách. Volba mateřského města,
-počáteční jmění, cíle hry i pravidla vztahů s panovníkem zůstávají stejné.
+Hráč je dědic bohatého obchodního rodu Leóntovců. Jeho otce Aristóna dal
+zavraždit král Kallistratos, který nyní žádá podíl z bohatství nových kolonií.
+Kapitán **Filón z Paru, syn Dámónův**, slíbil svému příteli Aristónovi, že
+jeho potomka neopustí. [Vyprávění](game-rules.md#greek-player-identities)
+nemění výběr města, majetek, cíle ani vztahy s panovníkem.
+
+V Nastavení platí **Kontextová nápověda** pro všechny partie. Při chybějící
+předvolbě je výchozí **Průvodce**. Uložená volba všech dosavadních rad
+(`ALL`) se jmenuje **Pouze rady** a dál zobrazuje jen karty. **Jen při
+potížích** vybírá první dvě situace z tabulky. **Vypnuto** skryje i ty.
+Vždy zůstane ruční nápověda, stavový řádek a běžná hlášení hry.
+
+#### Průvodce
+
+1. Po úspěšném založení [nové volné hry](free-play-maps.md) vyplní herní
+   okno postupně **Dům Leóntovců**, **Králův dar** a **Poslední otcův
+   přítel**. Ilustrace doprovází jméno hráče, číslo stránky a krátké
+   vyprávění. **Pokračovat** a **Zpět** mění stránku. Z poslední se
+   přes **Vyplout** přejde na mapu. **Přeskočit příběh** nebo Esc přeskočí
+   zbývající stránky a ponechá rozhovory. Pokračování ani načtení pozice
+   úvod nespustí.
+2. Na mapě vlastního tahu Filón při důležité změně jednou promluví a pod
+   přímou řečí uvede konkrétní ovládání. **Rozumím** nebo Esc rozhovor
+   ukončí. **Více v nápovědě** otevře příslušnou dostupnou kapitolu.
+   Hráč si sám vybere jednotku, pohyb i další kroky. Rozhovor nepohne
+   jednotkou, neukončí tah ani nepotvrdí nákup. Žádný krok není povinný.
+3. Na začátku plavby vysvětlí pohyb a konec tahu. Po spatření pevniny
+   poradí připlout blíž. Vylodění nabídne, až má osadník na palubě
+   skutečně kam vystoupit. Po výstupu pomůže hledat místo, založení
+   nabídne až při splnění podmínek včetně pohybu. Když je pozdější krok
+   už dostupný, starší výzvy se nedohrávají.
+4. Po návratu z první kolonie připomene jídlo a výrobu. Další příležitostí
+   je první hotová budova, první sovy, dostupnost prvního poznání a dvě
+   kolonie bez trasy. Rozhovor se nenabízí přes jiný dialog ani při
+   pohybu. Po návratu na mapu rozhoduje aktuální situace. Běžné potíže,
+   rozdělení práce a první kontakt zůstávají na kartách.
+
+#### Karta pod minimapou
 
 1. Pod minimapou se ve vlastním tahu objeví nejvýše jedna sbalená otázka.
    Sdílí posouvání s údaji o poli a jednotkách. Při plánování tras patří
@@ -1961,9 +1994,8 @@ počáteční jmění, cíle hry i pravidla vztahů s panovníkem zůstávají s
    se znovu vybírá podle současného stavu. Není třeba odklikávat starší
    rady. [Uložení](save-load-navigation.md) zachová odmítnutí, nová hra
    začíná s vlastním seznamem. Samotné rozbalení se neukládá.
-4. V Nastavení se volí **Všechny rady** (výchozí), **Jen při potížích**
-   nebo **Vypnuto**. Volba platí ihned pro všechny partie a zachová se po
-   restartu. Ruční nápověda, stavový řádek a běžná hlášení hry zůstávají.
+4. Karta je dostupná i po rozhovoru. V režimu **Pouze rady** obsahuje
+   úvodní karta plavby také stručné vysvětlení příběhu.
 
 | Situace | Co Filón vysvětlí |
 | --- | --- |

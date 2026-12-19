@@ -61,3 +61,20 @@
 }
 
 
+
+#prologue {
+    -fx-background-color: #FFF9EC;
+    -fx-padding: 18 32 22 32;
+}
+#prologueHeir, #prologueProgress {
+    -fx-text-fill: #784122;
+    -fx-font-size: 15;
+}
+#prologueTitle {
+    -fx-font-family: "Playpen Sans SemiBold";
+    -fx-font-size: 28;
+}
+#prologueStory {
+    -fx-font-size: 17;
+    -fx-line-spacing: 3;
+}

@@ -34,11 +34,12 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
     private static final java.util.List<String> SETTINGS_ORDER = java.util.List
             .of("rbCzech", "rbEnglish", "settingGrid", "settingFightAdvisor",
                     "autosaveEnabled", "settingTurnSummary",
-                    "settingOpenEuropeOnArrival", "settingHelpAll",
-                    "settingHelpProblems", "settingHelpOff", "settingVolume",
-                    "settingEffectsVolume", "settingAnimationSpeed",
-                    "settingMapScrollSpeed", "settingMapScrollSensitivity",
-                    "settingKeyboardShortcuts", "settingDeveloperMode");
+                    "settingOpenEuropeOnArrival", "settingHelpGuide",
+                    "settingHelpAll", "settingHelpProblems", "settingHelpOff",
+                    "settingVolume", "settingEffectsVolume",
+                    "settingAnimationSpeed", "settingMapScrollSpeed",
+                    "settingMapScrollSensitivity", "settingKeyboardShortcuts",
+                    "settingDeveloperMode");
 
     @Start
     private void start(final Stage stage) throws Exception {
@@ -53,17 +54,21 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         final SettingPage settings = WelcomePage.of(getContext()).openSetting();
         final FramedSettingsPage page = new FramedSettingsPage(getContext());
         page.resizeWindow(900, 700);
-        // Start with all tips and limit them to problems from the menu.
-        page.verifyContextualHelpLabels("Contextual help", "All tips",
+        // Switch from saved map tips to the guide, then limit tips to problems.
+        page.verifyContextualHelpLabels("Contextual help", "Guide", "Tips only",
                 "Problems only", "Off");
+        page.verifyAppearance();
         page.verifyContextualHelpMode(ContextualHelpMode.ALL);
+        page.click("settingHelpGuide");
+        page.verifyContextualHelpMode(ContextualHelpMode.GUIDE);
         page.click("settingHelpProblems");
         page.verifyContextualHelpMode(ContextualHelpMode.PROBLEMS_ONLY);
 
         // A language change keeps the selection. Turn tips off by keyboard.
         settings.setCzechLanguage();
-        page.verifyContextualHelpLabels("Kontextová nápověda", "Všechny rady",
-                "Jen při potížích", "Vypnuto");
+        page.verifyContextualHelpLabels("Kontextová nápověda", "Průvodce",
+                "Pouze rady", "Jen při potížích", "Vypnuto");
+        page.verifyAppearance();
         page.verifyContextualHelpMode(ContextualHelpMode.PROBLEMS_ONLY);
         page.press("settingHelpOff", KeyCode.SPACE);
         page.verifyContextualHelpMode(ContextualHelpMode.OFF);
@@ -77,10 +82,18 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
         page.hover("settingHelpOff");
         page.verifyHelpStatus(
                 "Hide contextual tips. Status bar help stays on.");
+
+        // Choose the guide and then tips only using the keyboard.
         page.hover("settingGrid");
+        page.press("settingHelpGuide", KeyCode.SPACE);
+        page.verifyFocused("settingHelpGuide");
+        page.verifyHelpStatus(
+                "Show the introduction, dialogs with Philon and map tips.");
+        page.verifyContextualHelpMode(ContextualHelpMode.GUIDE);
         page.press("settingHelpAll", KeyCode.SPACE);
         page.verifyFocused("settingHelpAll");
-        page.verifyHelpStatus("Show tips about useful actions and problems.");
+        page.verifyHelpStatus(
+                "Show map tips about useful actions and problems.");
         page.verifyContextualHelpMode(ContextualHelpMode.ALL);
         developer.backToGame();
     }

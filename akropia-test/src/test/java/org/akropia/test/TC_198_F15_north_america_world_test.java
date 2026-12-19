@@ -220,4 +220,74 @@ public class TC_198_F15_north_america_world_test extends AbstractAkropiaTest {
             setup = WelcomePage.of(getContext()).openFreePlaySetup();
         }
     }
+
+    @Test
+    @Tag("local")
+    void TC_04_guidance_follows_the_ship_passenger_and_first_colony()
+            throws Exception {
+        // Skip the story only. The captain still offers practical guidance.
+        final SettingPage settings = WelcomePage.of(getContext()).openSetting();
+        new org.akropia.page.FramedSettingsPage(getContext())
+                .click("settingHelpGuide");
+        final FreePlaySetupPage setup = settings.goBack().openFreePlaySetup();
+        setup.selectMap(NORTH_AMERICA_MAP);
+        setup.enterName(PLAYER_NAME);
+        final var guide = setup.startWithGuide();
+        guide.verifyPage(1, PLAYER_NAME, "The House of the Leontids", "Ariston",
+                "Continue");
+        guide.skip();
+        final String captain = "Philon of Paros, son of Damon";
+        guide.verifyConversation(captain, "Where do we sail?",
+                "Drag your ship");
+        guide.escape();
+        final GamePage game = GamePage.of(getContext());
+        final ExpeditionLoopPage trip = new ExpeditionLoopPage(getContext(),
+                EuropeanNation.DUTCH);
+        final List<Integer> people = trip.passengerIds();
+        trip.verifyShipAt(STARTS.get(EuropeanNation.DUTCH));
+        trip.verifyPlayedTurns(0);
+
+        // A visible coastline two tiles away still requires sailing.
+        trip.sailTo(game, Location.of(90, 30));
+        guide.verifyConversation(captain, "Land ahead!", "beside open land");
+        guide.accept();
+        trip.verifyTerrainExplored(SITE, true);
+        trip.sailTo(game, LANDING_SEA);
+        guide.verifyConversation(captain, "How do we land?",
+                "adjacent open land");
+        guide.captureDialog("guideDialog", "guide-landing-en.png");
+        guide.accept();
+        trip.verifyShipMovesLeft(2);
+        trip.verifyPassengerIds(people);
+
+        // Choosing a passenger consumes that settler's movement.
+        trip.disembark(game, SITE, people.getFirst(), 1);
+        guide.verifyConversation(captain, "Where should we look?", "grain");
+        guide.accept();
+        trip.disembarkSolePassenger(game, SITE, 2);
+        game.nextTurnAndCloseDialogs();
+        guide.verifyConversation(captain, "Where can we settle?",
+                "Found colony");
+        guide.accept();
+        trip.verifyPlayedTurns(1);
+        trip.selectColonistAt(game, SITE);
+        game.foundColony().cancel();
+        guide.verifyMapUnobstructed();
+
+        // The conversation waits until the colony screen has closed.
+        final ColonyNameDialog naming = game.foundColony();
+        naming.enterName(COLONY_NAME);
+        naming.save();
+        ColonyScreen.of(getContext(), COLONY_NAME).close();
+        guide.verifyConversation(captain, "What comes first?", COLONY_NAME);
+        guide.captureDialog("guideDialog", "guide-first-colony-en.png");
+        guide.accept();
+        trip.rememberLedger();
+        game.exitToMenu().verifyMainScreen();
+        new FreePlayAuditPage(getContext()).continueGame();
+        trip.verifyLedgerUnchanged();
+        guide.verifyMapUnobstructed();
+        new org.akropia.page.MapAdvicePage(getContext()).toggle();
+        guide.verifyMapUnobstructed();
+    }
 }

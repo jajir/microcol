@@ -1356,13 +1356,13 @@ postup trestance/sluhy, obranné vítězství a zachování hodnosti po odzbroje
 
 <a id="map-advice"></a>
 
-### UC-114/115/119 — Filónovy rady na mapě
+### UC-114/115/119 — Filónův prolog, rozhovory a rady na mapě
 
 1. TC100/12–13 sledují [radu k plavbě](ux.md#contextual-advice),
    rozbalení klávesnicí i myší, odkaz na pohyb, návrat, zavření, pokračování
    a novou hru. Ověřují český i anglický text v malém okně, nezměněný tah,
    pohyb, náklad a zásoby a dostupnou ruční nápovědu při potlačení rad.
-2. TC34/10–11 rozlišují zrušení jména, založení kolonie a otevření
+2. TC34/10–12 rozlišují zrušení jména, založení kolonie, odkaz z rozhovoru do nápovědy a otevření
    dostupného poznání bez nákupu. TC180/03 s plným skladem kontroluje režim
    potíží a zachování zprávy o skutečné ztrátě při vypnutých radách.
 3. TC34/10 a TC116/06 kontrolují hledání pokynů pro trasy před jejich
@@ -1371,7 +1371,17 @@ postup trestance/sluhy, obranné vítězství a zachování hodnosti po odzbroje
 4. TC84/17 ověřuje změny režimu v obou jazycích a přechod z menu do hry.
    Trvalou předvolbu kontroluje `SettingServicePersistingTest`.
    `MapAdviceTest` pokrývá průzkum, časově omezené rady, trasy a hranici ceny
-   prvního poznání. Přínos textu pro nové hráče vyžaduje hráčské pozorování.
+   prvního poznání.
+5. TC12/01 spustí výpravu z profilu bez uvedeného režimu a odehraje první tah.
+   TC100/14 prochází český úvod oběma směry, zmenší okno, vypluje a přejde
+   z rozhovoru k pohybu v nápovědě. Porovná stav před úvodem a po návratu.
+   TC122/07 přeskočí úvod generovaného světa přes Esc a ověří zachování zadání.
+6. TC198/04 přeskočí příběh tlačítkem, přiblíží se ke břehu, vybere cestujícího,
+   vylodí se a po obnovení pohybu zruší a znovu potvrdí založení kolonie.
+   Zkontroluje rozhovor po návratu na mapu, pokračování bez opakování a kartu.
+7. Dostupnost pozdějších rozhovorů včetně přeskočení dřívějších kroků
+   ověřuje `MapAdviceTest`. Pro každý z nich zatím není samostatný
+   průchod v UI. Porozumění nových hráčů vyžaduje hráčské pozorování.
 
 ### UC-079, UC-086–110 a UC-114: Poznání
 

@@ -15,6 +15,7 @@ import org.akropia.gui.screen.colonizopedia.ScreenColonizopedia;
 import org.akropia.gui.screen.congress.ScreenCongress;
 import org.akropia.gui.screen.menu.ScreenMenu;
 import org.akropia.gui.screen.menu.ScreenFreePlay;
+import org.akropia.gui.screen.menu.ScreenPrologue;
 import org.akropia.gui.screen.setting.ScreenSetting;
 import org.akropia.gui.screen.statistics.ScreenStatistics;
 import org.akropia.gui.screen.turnreport.ScreenTurnReport;
@@ -46,7 +47,7 @@ public final class MainPanelView implements JavaFxComponent, UpdatableLanguage {
     public MainPanelView(final ScreenGame screenGame,
             final ScreenMenu screenMenu, final ScreenEurope screenEurope,
             final ScreenSetting screenSetting, final ScreenLoad screenLoad,
-            final ScreenFreePlay screenFreePlay,
+            final ScreenFreePlay screenFreePlay, final ScreenPrologue prologue,
             final ScreenColony screenColony,
             final ScreenStatistics screenStatistics,
             final ScreenTurnReport screenTurnReport,
@@ -60,6 +61,7 @@ public final class MainPanelView implements JavaFxComponent, UpdatableLanguage {
         screens.add(Preconditions.checkNotNull(screenGame));
         screens.add(Preconditions.checkNotNull(screenMenu));
         screens.add(Preconditions.checkNotNull(screenFreePlay));
+        screens.add(prologue);
 
         screens.add(Preconditions.checkNotNull(screenEurope));
         screens.add(Preconditions.checkNotNull(screenSetting));
