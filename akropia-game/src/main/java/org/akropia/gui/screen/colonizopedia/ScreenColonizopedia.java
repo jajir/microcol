@@ -251,7 +251,7 @@ public final class ScreenColonizopedia implements GameScreen {
     private void applyFilter() {
         final String query = search.getText();
         topics.setPredicate(topic -> topic.isVisible(visibility)
-                && topic.matches(i18n, query));
+                && topic.matches(i18n, query, visibility));
         final boolean found = !topics.isEmpty();
         noResults.setVisible(!found);
         noResults.setManaged(!found);
@@ -262,7 +262,7 @@ public final class ScreenColonizopedia implements GameScreen {
     }
 
     private void showBody(final ColonizopediaTopic topic) {
-        body.setText(topic == null ? "" : topic.getBody(i18n));
+        body.setText(topic == null ? "" : topic.getBody(i18n, visibility));
         topicTitle.setText(topic == null ? "" : topic.getTitle(i18n));
         topicTitle.setVisible(topic != null);
         topicTitle.setManaged(topic != null);

@@ -21,6 +21,7 @@
 	<entry key="topic_production_body">Terén určuje, co obdělané pole vyrobí. Stavební projekty používají kladiva a nástroje. Když je práce s kladivy hotová, ale chybějí nástroje, projekt čeká a hlášení tahu ho uvede. Změna současného projektu zachová už nashromážděná kladiva. Dokončení současného projektu lze zaplatit zlatem; cena se ukáže před potvrzením. Vylepšení kostela a katedrály mění skutečnou náboženskou produkci, nejen zobrazená čísla.</entry>
 
 	<entry key="topic_trade_title">Obchod, daně a bojkot</entry>
+	<entry key="topic_trade_routes">Obchodní trasy otevřete v levém horním rohu mapy. Zvolte novou trasu, určete zastávky a zboží k naložení a vyložení. Mezi koloniemi na souši může jezdit vůz. Pro námořní trasu potřebujete přístavy a loď. Samotné plánování nedá jednotkám žádný příkaz.</entry>
 	<entry key="topic_trade_body">V domovském přístavu kupujete a prodáváte zboží za tržní ceny. Velký prodej nebo nákup posune ceny daného národa a klidné zboží se pozvolna vrací k výchozím cenám. Cena lodí a dělostřelectva po každém vašem nákupu vzroste. Celnice každý tah automaticky vyváží vybrané zboží. Daňový požadavek mateřského města může zboží uvalit do bojkotu: nákup, prodej a dovoz nástrojů pro něj se odmítají, dokud nesplatíte dlužnou daň. Odmítnutý obchod ukáže důvod a nic nezmění.</entry>
 
 	<entry key="topic_diplomacy_title">Diplomacie</entry>

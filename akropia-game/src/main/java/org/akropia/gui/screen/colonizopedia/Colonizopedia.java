@@ -44,7 +44,7 @@ enum Colonizopedia implements MessageKeyResource {
 
     topic_production_title, topic_production_body,
 
-    topic_trade_title, topic_trade_body,
+    topic_trade_title, topic_trade_body, topic_trade_routes,
 
     topic_diplomacy_title, topic_diplomacy_body,
 

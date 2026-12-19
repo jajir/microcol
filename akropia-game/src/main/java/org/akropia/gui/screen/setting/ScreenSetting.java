@@ -45,6 +45,7 @@ public class ScreenSetting extends AbstractScreenMenu implements GameScreen {
         page.setToolbar(toolbar);
         this.menuHolderPanel = Preconditions.checkNotNull(menuHolderPanel);
         this.settingButtons = Preconditions.checkNotNull(settingButtons);
+        settingButtons.bindStatusHints(page);
         settingButtons.onOpenShortcuts(() -> {
             menuHolderPanel.beforeHide();
             root.getChildren().setAll(shortcuts.getContent());

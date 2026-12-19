@@ -4,7 +4,9 @@ import org.akropia.gui.util.ActionButtons;
 import org.akropia.gui.shortcut.ShortcutText;
 import org.akropia.gui.image.ButtonIcon;
 import org.akropia.gui.screen.menu.GameMenu;
+import org.akropia.gui.preferences.ContextualHelpMode;
 import org.akropia.gui.preferences.GamePreferences;
+import org.akropia.gui.util.InGamePage;
 import org.akropia.gui.util.JavaFxComponent;
 import org.akropia.gui.util.UpdatableLanguage;
 import org.akropia.i18n.I18n;
@@ -17,6 +19,10 @@ import com.google.inject.Singleton;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
@@ -45,6 +51,14 @@ public class SettingButtonsView implements JavaFxComponent, UpdatableLanguage {
     private final CheckBox autosaveCheckBox;
     private final CheckBox turnSummaryCheckBox;
     private final CheckBox openEuropeCheckBox;
+    private final Label helpCaption = new Label();
+    private final ToggleGroup helpModes = new ToggleGroup();
+    private final RadioButton helpAll = helpChoice("settingHelpAll",
+            ContextualHelpMode.ALL);
+    private final RadioButton helpProblems = helpChoice("settingHelpProblems",
+            ContextualHelpMode.PROBLEMS_ONLY);
+    private final RadioButton helpOff = helpChoice("settingHelpOff",
+            ContextualHelpMode.OFF);
     private final CheckBox developerCheckBox;
     private final Button shortcutsButton;
 
@@ -90,6 +104,21 @@ public class SettingButtonsView implements JavaFxComponent, UpdatableLanguage {
         openEuropeCheckBox.setOnAction(event -> gamePreferences
                 .setOpenEuropeOnArrival(openEuropeCheckBox.isSelected()));
 
+        helpCaption.setId("settingContextualHelpCaption");
+        final HBox helpRow = new HBox(helpCaption, helpAll, helpProblems,
+                helpOff);
+        SettingRow.align(helpRow, helpCaption);
+        final ContextualHelpMode mode = gamePreferences.getContextualHelpMode();
+        helpModes.getToggles().stream().filter(t -> t.getUserData() == mode)
+                .findFirst().ifPresent(helpModes::selectToggle);
+        helpModes.selectedToggleProperty()
+                .addListener((property, before, after) -> {
+                    if (after != null) {
+                        gamePreferences.setContextualHelpMode(
+                                (ContextualHelpMode) after.getUserData());
+                    }
+                });
+
         developerCheckBox = new CheckBox();
         developerCheckBox.setId("settingDeveloperMode");
         developerCheckBox.setSelected(developerMode.isEnabled());
@@ -117,6 +146,7 @@ public class SettingButtonsView implements JavaFxComponent, UpdatableLanguage {
         buttonsBox.getChildren().add(SettingRow.check(autosaveCheckBox));
         buttonsBox.getChildren().add(SettingRow.check(turnSummaryCheckBox));
         buttonsBox.getChildren().add(SettingRow.check(openEuropeCheckBox));
+        buttonsBox.getChildren().add(helpRow);
         buttonsBox.getChildren().add(settingVolumeView.getContent());
         buttonsBox.getChildren().add(settingAnimationSpeedView.getContent());
         buttonsBox.getChildren().add(settingMapScrollSpeedView.getContent());
@@ -131,6 +161,22 @@ public class SettingButtonsView implements JavaFxComponent, UpdatableLanguage {
         buttonsBox.getChildren().add(settingVersionView.getContent());
 
         updateLanguage(i18n);
+    }
+
+    private RadioButton helpChoice(final String id,
+            final ContextualHelpMode mode) {
+        final RadioButton choice = new RadioButton();
+        choice.setId(id);
+        choice.setUserData(mode);
+        choice.setToggleGroup(helpModes);
+        return choice;
+    }
+
+    void bindStatusHints(final InGamePage page) {
+        page.bindStatusHint(helpCaption);
+        page.bindStatusHint(helpAll);
+        page.bindStatusHint(helpProblems);
+        page.bindStatusHint(helpOff);
     }
 
     void onOpenShortcuts(final Runnable open) {
@@ -155,6 +201,16 @@ public class SettingButtonsView implements JavaFxComponent, UpdatableLanguage {
         turnSummaryCheckBox.setText(i18n.get(GameMenu.settingTurnSummary));
         openEuropeCheckBox
                 .setText(i18n.get(GameMenu.settingOpenEuropeOnArrival));
+        helpCaption.setText(i18n.get(GameMenu.settingContextualHelp));
+        helpCaption.setAccessibleText(
+                i18n.get(GameMenu.settingContextualHelpHint));
+        helpAll.setText(i18n.get(GameMenu.settingHelpAll));
+        helpAll.setAccessibleText(i18n.get(GameMenu.settingHelpAllHint));
+        helpProblems.setText(i18n.get(GameMenu.settingHelpProblems));
+        helpProblems
+                .setAccessibleText(i18n.get(GameMenu.settingHelpProblemsHint));
+        helpOff.setText(i18n.get(GameMenu.settingHelpOff));
+        helpOff.setAccessibleText(i18n.get(GameMenu.settingHelpOffHint));
         this.settingVolumeView.updateLanguage(i18n);
         this.settingAnimationSpeedView.updateLanguage(i18n);
         this.settingMapScrollSpeedView.updateLanguage(i18n);

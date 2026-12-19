@@ -281,6 +281,14 @@ public class GamePreferences {
         return settingService.load().isOpenEuropeOnArrival();
     }
 
+    public ContextualHelpMode getContextualHelpMode() {
+        return settingService.load().getContextualHelpMode();
+    }
+
+    public void setContextualHelpMode(final ContextualHelpMode mode) {
+        settingService.update(setting -> setting.setContextualHelpMode(mode));
+    }
+
     /**
      * Read the player's shortcut deviations of one platform. Entries that are
      * not text are skipped; reading never changes the stored setting.

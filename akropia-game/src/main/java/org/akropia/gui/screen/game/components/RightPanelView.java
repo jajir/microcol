@@ -84,7 +84,8 @@ public final class RightPanelView implements JavaFxComponent {
             final GameModelController gameModelController,
             final TilePainter tilePainter,
             final SelectedUnitManager selectedUnitManager,
-            final ImageProvider imageProvider, final EventBus eventBus) {
+            final ImageProvider imageProvider, final EventBus eventBus,
+            final AdviceCard advice) {
         this.eventBus = eventBus;
         this.imageProvider = Preconditions.checkNotNull(imageProvider);
         this.selectedUnitManager = selectedUnitManager;
@@ -148,7 +149,10 @@ public final class RightPanelView implements JavaFxComponent {
         final VBox summary = new VBox(8, heading, terrainDetails, tileFacts);
         summary.setId("terrainSummary");
         VBox.setMargin(tileFacts, new javafx.geometry.Insets(0, 0, 0, 55));
-        gridPane.add(summary, 0, 0, 2, 1);
+        // GridPane would keep a gap for an empty row when advice is hidden.
+        final VBox overview = new VBox(advice.content(), summary);
+        overview.spacingProperty().bind(gridPane.vgapProperty());
+        gridPane.add(overview, 0, 0, 2, 1);
 
         gridPane.add(unitsPanel.getNode(), 0, 1, 2, 1);
         tileName.setWrapText(true);

@@ -82,3 +82,33 @@
 
 /* The right panel's own padding is the minimap's top margin. */
 #minimapPanel { -fx-padding: 0 0 12 0; }
+
+#mapAdvice {
+    -fx-padding: 0 0 8 0;
+    -fx-border-color: transparent transparent #857658 transparent;
+    -fx-border-width: 0 0 1 0;
+}
+#mapAdvice .button {
+    -fx-border-image-source: null;
+    -fx-background-color: transparent;
+    -fx-padding: 3 1;
+    -fx-border-width: 1;
+    -fx-border-color: transparent;
+    -fx-alignment: center-left;
+    -fx-graphic-text-gap: 5;
+}
+#mapAdvice .button:focused, #mapAdvice .button:hover {
+    -fx-underline: true;
+}
+#mapAdvice .button:focused {
+    -fx-border-color: #000000;
+    -fx-border-style: dashed;
+    -fx-border-width: 1;
+    -fx-border-insets: 0;
+}
+#adviceFriend {
+    -fx-font-weight: bold;
+}
+#adviceMore {
+    -fx-underline: true;
+}

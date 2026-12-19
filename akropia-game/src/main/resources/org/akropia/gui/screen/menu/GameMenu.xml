@@ -20,6 +20,14 @@
 	<entry key="settingAutosave">Save games automatically</entry>
 	<entry key="settingTurnSummary">Show routine turn summary at turn start</entry>
 	<entry key="settingOpenEuropeOnArrival">Open Home port automatically when a ship arrives</entry>
+	<entry key="settingContextualHelp">Contextual help</entry>
+	<entry key="settingContextualHelpHint">Choose when to show contextual tips.</entry>
+	<entry key="settingHelpAll">All tips</entry>
+	<entry key="settingHelpProblems">Problems only</entry>
+	<entry key="settingHelpOff">Off</entry>
+	<entry key="settingHelpAllHint">Show tips about useful actions and problems.</entry>
+	<entry key="settingHelpProblemsHint">Show tips only when there is a problem.</entry>
+	<entry key="settingHelpOffHint">Hide contextual tips. Status bar help stays on.</entry>
 	<entry key="settingShowFightAdvisor">Use Fight Advisor</entry>
 	<entry key="settingVersion">Version: </entry>
 	

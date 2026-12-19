@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+import org.akropia.gui.screen.colony.PanelColonyName;
 import org.akropia.model.Colony;
 import org.akropia.model.Location;
 import org.akropia.model.Unit;
@@ -53,9 +54,23 @@ public final class ColonyNameDialog extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
-    public void confirmWithEnter() {
-        getRobot().clickOn(input()).push(KeyCode.ENTER);
+    public void confirmWithEnter() throws TimeoutException {
+        final TextField name = input();
+        final javafx.stage.Window dialog = name.getScene().getWindow();
+        getRobot().clickOn(name).push(KeyCode.ENTER);
+        // A visible colony and a closed naming dialog are the navigation
+        // boundary. Openbox may still consume the first click to activate
+        // the owner, so use the passive status bar before a command or drag.
+        WaitForAsyncUtils.waitFor(10, TimeUnit.SECONDS, () -> WaitForAsyncUtils
+                .asyncFx(() -> !dialog.isShowing()
+                        && getPrimaryStage().getScene().lookup(
+                                "#" + PanelColonyName.COLONY_NAME_ID) != null)
+                .get());
         WaitForAsyncUtils.waitForFxEvents();
+        if (!getPrimaryStage().isFocused()) {
+            getRobot().clickOn("#statusBar");
+            WaitForAsyncUtils.waitForFxEvents();
+        }
     }
 
     public void verifyDraft(final String expected) {

@@ -1931,9 +1931,53 @@ i při otevření odkazem. Odkrytí nepřeruší hru dialogem. Hráč si sám
 otevře téma a vrátí se přes Escape nebo tlačítko návratu. Plánování
 uvnitř dostupné funkce zůstává možné, včetně prohlížení budoucích poznání.
 
+Článek o obchodu nabídne i postup pro obchodní trasy, jakmile se objeví
+jejich plánovač. Dříve se tento odstavec neukáže ani při hledání.
+
 Odhalené přehledy zůstanou v dané partii dostupné i po ztrátě jednotky
 či kolonie. Načtení obnoví stav uložené partie. Nová výprava začíná
 s vlastními možnostmi a nepřebírá ani vybraný skrytý článek.
+
+<a id="contextual-advice"></a>
+
+### Filónovy rady na mapě
+
+Ve výpravě hráči radí Filón, dávný přítel jeho otce. První rozbalená rada
+k plavbě vysvětluje, proč výprava vyrazila. Král dal zavraždit hráčova otce
+a vyslal jeho potomka z bohaté rodiny zakládat kolonie pro královskou
+pokladnu. Jde o příběh vyprávěný v radách. Volba mateřského města,
+počáteční jmění, cíle hry i pravidla vztahů s panovníkem zůstávají stejné.
+
+1. Pod minimapou se ve vlastním tahu objeví nejvýše jedna sbalená otázka.
+   Sdílí posouvání s údaji o poli a jednotkách. Při plánování tras patří
+   panel plánovači. Rada sama nepřevezme zaměření, neposune mapu, neotevře
+   okno ani nepřehraje zvuk.
+2. Kliknutí nebo mezerník na zaměřené otázce rozbalí či sbalí text.
+   Filón vysvětlí situaci a nabídne další krok. Odkaz vede přímo do
+   [dostupné kapitoly](#progressive-disclosure). Má-li hráč na první
+   poznání, může rovnou otevřít jeho výběr. Nákup vyžaduje samostatné
+   potvrzení. Po návratu z článku nebo přehledu zůstane stejná rada otevřená.
+3. Křížek daný druh rady pro tuto partii zavře. Při další změně situace
+   se znovu vybírá podle současného stavu. Není třeba odklikávat starší
+   rady. [Uložení](save-load-navigation.md) zachová odmítnutí, nová hra
+   začíná s vlastním seznamem. Samotné rozbalení se neukládá.
+4. V Nastavení se volí **Všechny rady** (výchozí), **Jen při potížích**
+   nebo **Vypnuto**. Volba platí ihned pro všechny partie a zachová se po
+   restartu. Ruční nápověda, stavový řádek a běžná hlášení hry zůstávají.
+
+| Situace | Co Filón vysvětlí |
+| --- | --- |
+| Hrozí hlad nebo obyvatelé spotřebují víc obilí, než vyrobí | Kde přidělit pracovníka nebo doplnit zásoby. Přednost má hrozící hlad. |
+| Přehled kolonií předpovídá ztrátu zboží kvůli kapacitě | Ze které kolonie odvézt přebytek. |
+| Osadníci jsou na lodi, spatřili zemi nebo už vystoupili | Postupně plavbu, vylodění a založení první kolonie. |
+| Založení první kolonie a první následující vlastní tah | Jak zkontrolovat jídlo a jak rozdělit práci. |
+| Dokončení první budovy | Jak prověřit pracovní místa a další stavbu. |
+| První sovy a možnost získat první poznání | Jak funguje agora a kde si vybrat poznání. |
+| Dvě vlastní kolonie bez trasy nebo setkání s jinou výpravou | Kde plánovat trasy nebo prohlédnout vztahy. |
+
+První dvě situace mají přednost a jsou jediné v režimu **Jen při potížích**.
+Rady pro začátek kolonie a dokončenou budovu jsou časově omezené tahem.
+Když se situace změní, nová rada se objeví sbalená.
 
 ### Poznání a nápověda
 

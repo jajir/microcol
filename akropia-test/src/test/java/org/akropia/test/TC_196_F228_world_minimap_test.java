@@ -8,6 +8,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.akropia.model.Location;
 import org.akropia.page.FogPage;
 import org.akropia.page.MainScreenLayoutPage;
+import org.akropia.page.MapAdvicePage;
 import org.akropia.page.SettingPage;
 import org.akropia.page.WelcomePage;
 import org.akropia.page.WorldMinimapPage;
@@ -264,6 +265,12 @@ public class TC_196_F228_world_minimap_test extends AbstractAkropiaTest {
         final WorldMinimapPage map = new WorldMinimapPage(getContext());
         window.resize(1800, 1000);
         map.verifyFloatingPanel(false);
+        map.verifyPanelSpacing();
+
+        // Dismissing advice must also remove the gap reserved for its row.
+        final var advice = new MapAdvicePage(getContext());
+        advice.dismiss();
+        advice.verifyHidden();
         map.verifyPanelSpacing();
         map.centerSelection();
         map.verifySelectionCenteredOutsidePanel();

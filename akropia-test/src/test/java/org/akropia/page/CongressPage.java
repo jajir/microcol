@@ -53,7 +53,7 @@ public final class CongressPage extends AbstractScreen {
         WaitForAsyncUtils.waitForFxEvents();
     }
 
-    private void rememberWindow() {
+    public void rememberWindow() {
         getRobot().interact(() -> {
             final javafx.stage.Stage stage = getContext().getPrimaryStage();
             windowWidth = stage.getWidth();

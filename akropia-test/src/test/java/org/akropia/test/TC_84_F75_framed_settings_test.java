@@ -6,6 +6,7 @@ import java.util.Map;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.akropia.gui.preferences.ContextualHelpMode;
 import org.akropia.gui.screen.setting.ScreenKeyboardShortcuts;
 import org.akropia.gui.shortcut.ShortcutAction;
 import org.akropia.page.FramedSettingsPage;
@@ -33,7 +34,8 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
     private static final java.util.List<String> SETTINGS_ORDER = java.util.List
             .of("rbCzech", "rbEnglish", "settingGrid", "settingFightAdvisor",
                     "autosaveEnabled", "settingTurnSummary",
-                    "settingOpenEuropeOnArrival", "settingVolume",
+                    "settingOpenEuropeOnArrival", "settingHelpAll",
+                    "settingHelpProblems", "settingHelpOff", "settingVolume",
                     "settingEffectsVolume", "settingAnimationSpeed",
                     "settingMapScrollSpeed", "settingMapScrollSensitivity",
                     "settingKeyboardShortcuts", "settingDeveloperMode");
@@ -42,6 +44,45 @@ public class TC_84_F75_framed_settings_test extends AbstractAkropiaTest {
     private void start(final Stage stage) throws Exception {
         initialize(stage, getClass(),
                 new File("src/test/scenarios/F15-free-play-audit.akropia"));
+    }
+
+    @Test
+    @Tag("local")
+    void TC_17_contextual_help_modes_persist_across_languages_and_hosts()
+            throws Exception {
+        final SettingPage settings = WelcomePage.of(getContext()).openSetting();
+        final FramedSettingsPage page = new FramedSettingsPage(getContext());
+        page.resizeWindow(900, 700);
+        // Start with all tips and limit them to problems from the menu.
+        page.verifyContextualHelpLabels("Contextual help", "All tips",
+                "Problems only", "Off");
+        page.verifyContextualHelpMode(ContextualHelpMode.ALL);
+        page.click("settingHelpProblems");
+        page.verifyContextualHelpMode(ContextualHelpMode.PROBLEMS_ONLY);
+
+        // A language change keeps the selection. Turn tips off by keyboard.
+        settings.setCzechLanguage();
+        page.verifyContextualHelpLabels("Kontextová nápověda", "Všechny rady",
+                "Jen při potížích", "Vypnuto");
+        page.verifyContextualHelpMode(ContextualHelpMode.PROBLEMS_ONLY);
+        page.press("settingHelpOff", KeyCode.SPACE);
+        page.verifyContextualHelpMode(ContextualHelpMode.OFF);
+        settings.setEnglishLanguage();
+
+        // The same preference applies in game. Status help stays available.
+        settings.goBack().loadGame().waitWhileMoving();
+        final DeveloperModePage developer = new DeveloperModePage(getContext());
+        developer.openGameSettings();
+        page.verifyContextualHelpMode(ContextualHelpMode.OFF);
+        page.hover("settingHelpOff");
+        page.verifyHelpStatus(
+                "Hide contextual tips. Status bar help stays on.");
+        page.hover("settingGrid");
+        page.press("settingHelpAll", KeyCode.SPACE);
+        page.verifyFocused("settingHelpAll");
+        page.verifyHelpStatus("Show tips about useful actions and problems.");
+        page.verifyContextualHelpMode(ContextualHelpMode.ALL);
+        developer.backToGame();
     }
 
     @Test

@@ -535,7 +535,17 @@ public final class WorldMinimapPage extends AbstractScreen {
             final Bounds list = units.localToScene(units.getLayoutBounds());
             final double topGap = mini.getMinY() + 4 - panel.getMinY();
             assertEquals(16, topGap, 1);
-            assertEquals(topGap, tile.getMinY() - (mini.getMaxY() - 4), 1);
+            final Node advice = node("mapAdvice");
+            final double belowMinimap = mini.getMaxY() - 4;
+            if (advice.isVisible()) {
+                final Bounds card = advice
+                        .localToScene(advice.getLayoutBounds());
+                assertEquals(topGap, card.getMinY() - belowMinimap, 1);
+                assertEquals(topGap, tile.getMinY() - card.getMaxY(), 1);
+            } else {
+                assertFalse(advice.isManaged());
+                assertEquals(topGap, tile.getMinY() - belowMinimap, 1);
+            }
             assertEquals(topGap, list.getMinY() - summary.getMaxY(), 1);
         });
     }

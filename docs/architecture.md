@@ -94,6 +94,16 @@ funkcí v metadatech partie `GameModelPo.revealedFeatures`. Uložení zachová
 jejich stabilní názvy. Změna samotné prezentace nezpůsobí výzvu k uložení
 a nedává oprávnění k žádné herní akci.
 
+[AdviceCard](../akropia-game/src/main/java/org/akropia/gui/screen/game/components/AdviceCard.java)
+odebírá ze stejného GUI `EventBus` události pohybu, vylodění, založení kolonie,
+dokončení projektu a hranice tahu. Na vlákně JavaFX ověřuje totožnost partie
+a při návratu na mapu načte režim z `GamePreferences`.
+[MapAdvice](../akropia-game/src/main/java/org/akropia/gui/screen/game/components/MapAdvice.java)
+vybere jednu [radu](ux.md#contextual-advice) podle dostupnosti článku,
+vlastních jednotek, nabídky poznání a předpovědi `ColonyAdvisorReport`.
+Klíče `advice.*` v těchže metadatech označují milníky a ukončené rady.
+Třídy pro mapu, články ani model nepotřebují vlastní sadu podmínek pro rady.
+
 ### Identita kolonií a textové vstupy
 
 Implementace R-0014 odděluje `Player.getDisplayName()` od neměnného

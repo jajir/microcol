@@ -15,8 +15,12 @@ test coverage, follow the rule IDs in [use cases](use-cases.md).
 
 The founding city finances the expedition, trades with the new settlement
 and expects tribute and loyalty. The settlement can seek independence as a
-polis. These are narrative roles. The following profiles preserve the
-mechanics of the reference factions.
+polis. [Philon’s optional map advice](ux.md#contextual-advice) adds a family
+story to this expedition. A fictional king had the protagonist’s father
+killed and sent the heir of a wealthy household to found colonies for his
+profit. Philon was the father’s close friend. The story grants no extra
+starting wealth and adds no victory condition. The following profiles
+preserve the mechanics of the reference factions.
 
 | City-state | Reference profile | Effect | Expedition |
 | --- | --- | --- | --- |

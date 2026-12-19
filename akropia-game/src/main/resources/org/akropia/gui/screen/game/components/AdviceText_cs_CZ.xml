@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <entry key="friend">Filón, přítel tvého otce</entry>
+    <entry key="expand">Přečti si Filónovu radu. Dalším stisknutím ji sbalíš.</entry>
+    <entry key="collapse">Sbalit radu a nechat ji na mapě.</entry>
+    <entry key="dismiss">Tuto radu už v této partii nenabízet.</entry>
+    <entry key="more">Více v nápovědě</entry>
+    <entry key="read">Otevřít kapitolu „%s“. Zpět se vrátíš na mapu.</entry>
+    <entry key="knowledge">Poznání</entry>
+    <entry key="choose">Prohlédnout si dostupná poznání. Výběr nic nestojí až do potvrzení.</entry>
+    <entry key="sailing">Kam vyplout?</entry>
+    <entry key="sailingBody">S tvým otcem jsme se učili plout podle hvězd. Král ho dal zavraždit a tebe poslal zakládat kolonie, aby z bohatství tvého rodu plnil svou pokladnu.&#10;&#10;Přetáhni loď do neznámých vod a hledej pobřeží.</entry>
+    <entry key="landing">Jak se vylodit?</entry>
+    <entry key="landingBody">Země na obzoru! Připluj ke břehu a přetáhni loď na sousední pevninu. Máš-li na výběr, označ cestující, kteří mají vystoupit.</entry>
+    <entry key="founding">Kde se usadit?</entry>
+    <entry key="foundingBody">Tvůj otec vždy hledal úrodnou půdu u moře. Vyber osadníka na volné pevnině dál od cizích sídel a zvol založení kolonie. Jméno můžeš před potvrzením změnit.</entry>
+    <entry key="colony">Co potřebuje kolonie?</entry>
+    <entry key="colonyBody">Král bude chtít zlato, ale naši lidé potřebují jídlo. Otevři kolonii „%s“ a zkontroluj, zda úroda stačí všem. Když nestačí, pošli někoho na pole.</entry>
+    <entry key="work">Komu svěřit práci?</entry>
+    <entry key="workBody">V kolonii vyber pracovníka a přiděl mu pole nebo místo v budově. Než ukončíš tah, podívej se, jak se změnil výhled výroby.</entry>
+    <entry key="owls">K čemu jsou sovy?</entry>
+    <entry key="owlsBody">Na agoře se lidé dělí o své nápady. Sovy ze všech kolonií se sčítají. V Poznání si můžeš prohlédnout, co za ně získáš.</entry>
+    <entry key="discovery">Co se můžeme naučit?</entry>
+    <entry key="discoveryBody">Už máš dost sov na první poznání. Prohlédni si účinky dostupných možností. Sovy utratíš až potvrzením volby.</entry>
+    <entry key="building">Budova stojí. Co dál?</entry>
+    <entry key="buildingBody">Stavba je hotová. Podívej se v kolonii, zda nová budova potřebuje pracovníka, a zkontroluj, co se bude stavět dál.</entry>
+    <entry key="routes">Jak propojit kolonie?</entry>
+    <entry key="routesBody">Co jedné kolonii přebývá, druhé může chybět. Na mapě otevři Obchodní trasy a vyber zastávky pro vůz nebo loď.</entry>
+    <entry key="contact">Kdo jsou sousedé?</entry>
+    <entry key="contactBody">Potkali jsme další výpravu. V přehledu vztahů si zjisti, s kým jednáš, než se rozhodneš pro další krok.</entry>
+    <entry key="food">Ubývá jídla?</entry>
+    <entry key="foodBody">V kolonii „%s“ lidé snědí víc, než sklidí. Přiděl pracovníka na pole s obilím nebo přivez jídlo, než zásoby dojdou.</entry>
+    <entry key="overflow">Kam se zbožím?</entry>
+    <entry key="overflowBody">Ve skladu kolonie „%s“ hrozí ztráta zboží. Před koncem tahu odvez přebytek nebo přesuň pracovníka k jiné výrobě.</entry>
+</properties>

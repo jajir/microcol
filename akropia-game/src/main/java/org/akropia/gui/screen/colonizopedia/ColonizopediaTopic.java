@@ -64,7 +64,7 @@ public enum ColonizopediaTopic {
         this.requiredFeature = requiredFeature;
     }
 
-    boolean isVisible(final GameFeatureVisibility visibility) {
+    public boolean isVisible(final GameFeatureVisibility visibility) {
         return requiredFeature == null || visibility.isVisible(requiredFeature);
     }
 
@@ -72,22 +72,28 @@ public enum ColonizopediaTopic {
         return i18n.get(title);
     }
 
-    public String getBody(final I18n i18n) {
-        return i18n.get(body);
+    String getBody(final I18n i18n, final GameFeatureVisibility visibility) {
+        final String text = i18n.get(body);
+        if (this == TRADE && visibility.isVisible(Feature.TRADE_ROUTES)) {
+            return text + "\n\n" + i18n.get(Colonizopedia.topic_trade_routes);
+        }
+        return text;
     }
 
     /**
      * Search the localized title and body. Letter case and accents are ignored;
      * a blank query matches every topic.
      *
-     * @param i18n  localization used for the current language
-     * @param query text typed by the player
+     * @param i18n       localization used for the current language
+     * @param visibility the same feature policy as for the displayed article
+     * @param query      text typed by the player
      * @return true when the topic should stay in the list
      */
-    public boolean matches(final I18n i18n, final String query) {
+    boolean matches(final I18n i18n, final String query,
+            final GameFeatureVisibility visibility) {
         final String needle = fold(query);
         return needle.isEmpty() || fold(getTitle(i18n)).contains(needle)
-                || fold(getBody(i18n)).contains(needle)
+                || fold(getBody(i18n, visibility)).contains(needle)
                 || referenceMatches(i18n, needle);
     }
 

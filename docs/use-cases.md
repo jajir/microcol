@@ -1354,6 +1354,25 @@ postup trestance/sluhy, obranné vítězství a zachování hodnosti po odzbroje
    Samostatný průchod hráče každým možným pořadím těchto přechodů zůstává
    mimo pokrytí.
 
+<a id="map-advice"></a>
+
+### UC-114/115/119 — Filónovy rady na mapě
+
+1. TC100/12–13 sledují [radu k plavbě](ux.md#contextual-advice),
+   rozbalení klávesnicí i myší, odkaz na pohyb, návrat, zavření, pokračování
+   a novou hru. Ověřují český i anglický text v malém okně, nezměněný tah,
+   pohyb, náklad a zásoby a dostupnou ruční nápovědu při potlačení rad.
+2. TC34/10–11 rozlišují zrušení jména, založení kolonie a otevření
+   dostupného poznání bez nákupu. TC180/03 s plným skladem kontroluje režim
+   potíží a zachování zprávy o skutečné ztrátě při vypnutých radách.
+3. TC34/10 a TC116/06 kontrolují hledání pokynů pro trasy před jejich
+   zpřístupněním a po něm. TC196/07 porovná rozestupy mezi minimapou,
+   radou, terénem a jednotkami včetně mezery po zavření rady.
+4. TC84/17 ověřuje změny režimu v obou jazycích a přechod z menu do hry.
+   Trvalou předvolbu kontroluje `SettingServicePersistingTest`.
+   `MapAdviceTest` pokrývá průzkum, časově omezené rady, trasy a hranici ceny
+   prvního poznání. Přínos textu pro nové hráče vyžaduje hráčské pozorování.
+
 ### UC-079, UC-086–110 a UC-114: Poznání
 
 Aktuální [pravidla poznání](knowledge.md) nahrazují hráčské pojmy Kongres a otcové

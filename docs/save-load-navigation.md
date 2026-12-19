@@ -477,8 +477,10 @@ Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uv�
 [Zdroj PlantUML](diagrams/save-load/leave.puml)
 
 Uložená pozice zachová [odkryté funkce a témata](ux.md#progressive-disclosure)
-dané partie. Samotná změna viditelnosti ovládacích prvků nezpůsobí výzvu
-k uložení a otevřením pozice se původní soubor nepřepisuje.
+dané partie i ukončené [Filónovy rady](ux.md#contextual-advice). Změna
+viditelnosti nebo zavření rady samo o sobě nevyvolá výzvu k uložení.
+Otevření pozice původní soubor nepřepisuje. Při návratu ke staršímu uložení
+platí stav rad v něm, režim rad se vždy bere z aktuálního Nastavení.
 
 1. Načtení jiné pozice, restart mise, návrat do hlavní nabídky, ukončení i
    zavření okna sdílejí jedno pravidlo: je-li současný herní stav bezpečně

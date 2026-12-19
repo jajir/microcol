@@ -2,7 +2,9 @@ package org.akropia.page;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.akropia.gui.preferences.ContextualHelpMode;
 import org.akropia.gui.preferences.GamePreferences;
+import org.akropia.gui.screen.game.components.StatusBarView;
 import org.akropia.gui.util.FramedCheckBoxSkin;
 import org.akropia.gui.util.FramedRadioButtonSkin;
 import org.akropia.gui.util.RulerSliderSkin;
@@ -180,7 +182,7 @@ public final class FramedSettingsPage extends AbstractScreen {
             for (final String id : new String[] { "settingGrid",
                     "settingFightAdvisor", "autosaveEnabled",
                     "settingTurnSummary", "settingOpenEuropeOnArrival",
-                    "settingVolume", "settingEffectsVolume",
+                    "settingHelpAll", "settingVolume", "settingEffectsVolume",
                     "settingAnimationSpeed", "settingMapScrollSpeed",
                     "settingMapScrollSensitivity", "settingKeyboardShortcuts",
                     "settingDeveloperMode" }) {
@@ -265,6 +267,7 @@ public final class FramedSettingsPage extends AbstractScreen {
                     "The visible Settings content must remain below the heading");
             for (final String id : new String[] { "settingDeveloperMode",
                     "settingGrid", "settingFightAdvisor", "settingTurnSummary",
+                    "settingHelpAll", "settingHelpProblems", "settingHelpOff",
                     "settingOpenEuropeOnArrival", "autosaveEnabled", "rbCzech",
                     "rbEnglish", "settingVolume", "settingEffectsVolume",
                     "settingAnimationSpeed" }) {
@@ -355,6 +358,32 @@ public final class FramedSettingsPage extends AbstractScreen {
         assertEquals(enabled, ((CheckBox) control("settingOpenEuropeOnArrival"))
                 .isSelected());
         assertEquals(enabled, prefs.isOpenEuropeOnArrival());
+    }
+
+    public void verifyContextualHelpMode(final ContextualHelpMode expected) {
+        assertEquals(expected == ContextualHelpMode.ALL,
+                ((RadioButton) control("settingHelpAll")).isSelected());
+        assertEquals(expected == ContextualHelpMode.PROBLEMS_ONLY,
+                ((RadioButton) control("settingHelpProblems")).isSelected());
+        assertEquals(expected == ContextualHelpMode.OFF,
+                ((RadioButton) control("settingHelpOff")).isSelected());
+        assertEquals(expected,
+                getContext().getClassFromGuice(GamePreferences.class)
+                        .getContextualHelpMode());
+    }
+
+    public void verifyContextualHelpLabels(final String caption,
+            final String all, final String problems, final String off) {
+        assertEquals(caption,
+                getLabeledById("settingContextualHelpCaption").getText());
+        assertEquals(all, getLabeledById("settingHelpAll").getText());
+        assertEquals(problems, getLabeledById("settingHelpProblems").getText());
+        assertEquals(off, getLabeledById("settingHelpOff").getText());
+    }
+
+    public void verifyHelpStatus(final String expected) {
+        assertEquals(expected,
+                getLabeledById(StatusBarView.STATUS_BAR_LABEL_ID).getText());
     }
 
     /** Make the real Settings window small to check its readable layout. */

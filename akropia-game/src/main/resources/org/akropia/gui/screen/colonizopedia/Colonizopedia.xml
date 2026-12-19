@@ -21,6 +21,7 @@
 	<entry key="topic_production_body">Terrain decides what a worked field produces. Construction projects use hammers and tools. When a project's hammer work is complete but tools are missing, the project waits, and the turn report lists it. Changing the current project keeps the hammers already collected. You can also pay gold to finish the current project; the price is shown before you confirm. Church and cathedral upgrades change the real religious output, not only the numbers shown.</entry>
 
 	<entry key="topic_trade_title">Trade, taxes and boycotts</entry>
+	<entry key="topic_trade_routes">Open Trade routes in the upper left of the map. Create a route, choose stops and set goods to load and unload. A wagon can serve colonies connected by land. Sea routes need ports and a ship. Planning alone issues no orders.</entry>
 	<entry key="topic_trade_body">In Home port you buy and sell goods at market prices. Heavy sales or purchases move a nation's prices, and quiet goods slowly return toward their starting prices. Ships and artillery become more expensive after each of your purchases. A custom house exports its selected goods automatically each turn. A Tribute demand from the mother city can put a commodity under boycott: buying, selling and importing tools for it are refused until the back tax is paid. A refused trade shows its reason and changes nothing.</entry>
 
 	<entry key="topic_diplomacy_title">Diplomacy</entry>

@@ -6,6 +6,7 @@ import org.akropia.gui.screen.GameScreen;
 import org.akropia.gui.buttonpanel.Buttons;
 import org.akropia.gui.util.GameScreenHeader;
 import org.akropia.gui.util.ListenerRegistrations;
+import org.akropia.gui.screen.game.components.AdviceCard;
 import org.akropia.gui.screen.game.components.ButtonsGamePanel;
 import org.akropia.gui.screen.game.components.RightPanel;
 import org.akropia.gui.screen.game.components.WorldMinimap;
@@ -69,6 +70,7 @@ public class ScreenGame implements GameScreen {
 
     private final RightPanel rightPanel;
     private final ButtonsGamePanel buttonGamePanel;
+    private final AdviceCard advice;
 
     private final StackPane mainPanel;
 
@@ -88,10 +90,11 @@ public class ScreenGame implements GameScreen {
             final GamePanelComponent gamePanelComponents, final I18n i18n,
             final TradeRoutePlanning tradeRoutePlanning,
             final TradeRoutePlanningPanel tradeRoutePlanningPanel,
-            final WorldMinimap minimap,
+            final WorldMinimap minimap, final AdviceCard advice,
             final @Named("game") VisibleAreaService visibleArea) {
         this.statusBar = Preconditions.checkNotNull(statusBar);
         this.rightPanel = Preconditions.checkNotNull(rightPanel);
+        this.advice = advice;
         this.buttonGamePanel = Preconditions.checkNotNull(buttonGamePanel);
         this.gamePanelComponents = Preconditions
                 .checkNotNull(gamePanelComponents);
@@ -215,6 +218,7 @@ public class ScreenGame implements GameScreen {
             javafx.application.Platform.runLater(this::updateWindowMinimum);
             if (!tradeRoutePlanning.isActive()) {
                 rightPanel.refresh();
+                advice.onMapShown();
             }
         }
     }
@@ -271,6 +275,7 @@ public class ScreenGame implements GameScreen {
                 .getFocusOwner(); node != null; node = node.getParent()) {
             if (node == header || "worldMinimap".equals(node.getId())
                     || "terrainToggle".equals(node.getId())
+                    || "mapAdvice".equals(node.getId())
                     || node == tradeRoutePlanningPanel.getToggle()) {
                 return true;
             }
@@ -377,6 +382,7 @@ public class ScreenGame implements GameScreen {
     @Override
     public void beforeShow() {
         gamePanelComponents.beforeShow();
+        advice.onMapShown();
         javafx.application.Platform.runLater(this::updateWindowMinimum);
     }
 

@@ -14,6 +14,9 @@ import org.akropia.page.ColonyScreen;
 import org.akropia.page.ConstructionPage;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.GamePage;
+import org.akropia.page.MapAdvicePage;
+import org.akropia.page.DeveloperModePage;
+import org.akropia.page.FramedSettingsPage;
 import org.akropia.page.RoyalBattlePage;
 import org.akropia.page.ScreenTurnReport;
 import org.akropia.page.WelcomePage;
@@ -131,6 +134,23 @@ public class TC_180_F204_project_and_overflow_notices_test
         OverflowFixture.prepare(getContext(), FIXTURE, "overflow-f204.akropia",
                 COLONY_NAME, GoodsType.GRAPES, 100);
         GamePage game = WelcomePage.of(getContext()).loadGame();
+
+        // Problems-only keeps the forecast. Turning advice off never disables
+        // the actual notice.
+        final var settings = new DeveloperModePage(getContext());
+        final var choices = new FramedSettingsPage(getContext());
+        final var advice = new MapAdvicePage(getContext());
+        settings.openGameSettings();
+        choices.click("settingHelpProblems");
+        settings.backToGame();
+        advice.verifyCard("Out of storage?", false);
+        advice.toggle();
+        advice.verifyText("Philon, your father’s friend", COLONY_NAME,
+                "warehouse");
+        settings.openGameSettings();
+        choices.click("settingHelpOff");
+        settings.backToGame();
+        advice.verifyHidden();
         ColonyScreen colony = game.openColonyAt(COLONY, COLONY_NAME);
         colony.verifyWarehouseGoods(Goods.of(GoodsType.GRAPES, 100));
         colony.verifyNetProductionAtLeast(GoodsType.GRAPES, 2);

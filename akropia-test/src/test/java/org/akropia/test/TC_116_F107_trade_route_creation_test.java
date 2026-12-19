@@ -11,6 +11,7 @@ import org.akropia.model.Location;
 import org.akropia.model.TradeRouteKind;
 import org.akropia.model.TradeRouteStop;
 import org.akropia.page.ColonyScreen;
+import org.akropia.page.ColonizopediaPage;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.GamePage;
 import org.akropia.page.GameToolbarPage;
@@ -383,6 +384,13 @@ public class TC_116_F107_trade_route_creation_test extends AbstractAkropiaTest {
         final TradeRouteDialog route = new TradeRouteDialog(getContext());
 
         final GameToolbarPage toolbar = new GameToolbarPage(getContext());
+
+        // The advice destination also explains the newly available planner.
+        final var help = ColonizopediaPage.of(getContext());
+        help.openWithHKey();
+        help.typeSearch("obchodní trasy");
+        help.verifySelectedTopic("Obchod, daně a bojkot", "zastávky");
+        help.closeWithEscape();
 
         // Czech texts on the switch, the bar button and the empty list.
         planner.verifyToggleText("Obchodní trasy");

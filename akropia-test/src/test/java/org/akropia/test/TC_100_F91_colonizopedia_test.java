@@ -8,6 +8,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.akropia.page.ColonizopediaPage;
 import org.akropia.page.MainScreenLayoutPage;
+import org.akropia.page.DeveloperModePage;
+import org.akropia.page.FramedSettingsPage;
+import org.akropia.page.FreePlayAuditPage;
+import org.akropia.page.MapAdvicePage;
 import org.akropia.page.SettingPage;
 import org.akropia.page.WelcomePage;
 import org.testfx.framework.junit5.ApplicationExtension;
@@ -657,5 +661,79 @@ public class TC_100_F91_colonizopedia_test extends AbstractAkropiaTest {
         help.verifyDialogClosed();
         help.verifyGameStateUnchanged(before);
         help.verifyNextTurnEnabled();
+    }
+
+    @Test
+    @Tag("local")
+    void TC_12_map_advice_preserves_orders_links_to_help_and_remembers_dismissal()
+            throws Exception {
+        // A new voyage begins with a single question, even in a small window.
+        final var game = WelcomePage.of(getContext()).startFreeGame();
+        final var advice = new MapAdvicePage(getContext());
+        final var help = ColonizopediaPage.of(getContext());
+        final var before = help.snapshotGameState();
+        new MainScreenLayoutPage(getContext()).resize(900, 700);
+        advice.verifyCard("Where do we sail?", false);
+        advice.captureDialog("mapAdvice", "advice-collapsed.png");
+
+        // Space on the question must not skip the ship or use its movement.
+        advice.toggleByKeyboard();
+        advice.verifyCard("Where do we sail?", true);
+        advice.verifyText("Philon, your father’s friend", "The king",
+                "Drag your ship");
+        advice.toggle();
+        advice.verifyCard("Where do we sail?", false);
+        advice.toggle();
+        advice.follow();
+        help.verifySelectedTopic(MOVEMENT, MOVEMENT_PART);
+        help.closeWithEscape();
+        advice.verifyCard("Where do we sail?", true);
+        help.verifyGameStateUnchanged(before);
+
+        // Closing the card survives the save, but not a fresh playthrough.
+        advice.dismiss();
+        advice.verifyHidden();
+        help.verifyGameStateUnchanged(before);
+        game.nextTurnAndCloseDialogs();
+        game.exitToMenu().verifyMainScreen();
+        new FreePlayAuditPage(getContext()).continueGame();
+        advice.verifyHidden();
+        game.exitToMenu().startFreeGame();
+        advice.verifyCard("Where do we sail?", false);
+    }
+
+    @Test
+    @Tag("local")
+    void TC_13_czech_advice_respects_preferences_and_keeps_manual_help()
+            throws Exception {
+        // Read the family story only after opening the question.
+        final var settings = WelcomePage.of(getContext()).openSetting();
+        settings.setCzechLanguage();
+        settings.goBack().startFreeGame();
+        final var advice = new MapAdvicePage(getContext());
+        final var menu = new DeveloperModePage(getContext());
+        final var options = new FramedSettingsPage(getContext());
+        final var help = ColonizopediaPage.of(getContext());
+        final var before = help.snapshotGameState();
+        new MainScreenLayoutPage(getContext()).resize(900, 700);
+        advice.verifyCard("Kam vyplout?", false);
+        advice.toggle();
+        advice.verifyText("Filón, přítel tvého otce", "Král ho dal zavraždit",
+                "bohatství tvého rodu", "Přetáhni loď");
+        advice.captureDialog("mapAdvice", "advice-czech.png");
+
+        // An ordinary introduction is not a problem. Manual help still works.
+        menu.openGameSettings();
+        options.click("settingHelpProblems");
+        menu.backToGame();
+        advice.verifyHidden();
+        help.openWithHKey();
+        help.verifyDialogOpen();
+        help.closeWithEscape();
+        menu.openGameSettings();
+        options.click("settingHelpAll");
+        menu.backToGame();
+        advice.verifyCard("Kam vyplout?", false);
+        help.verifyGameStateUnchanged(before);
     }
 }

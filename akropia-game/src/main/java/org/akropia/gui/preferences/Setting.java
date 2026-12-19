@@ -47,6 +47,8 @@ public class Setting {
 
     private Boolean openEuropeOnArrival;
 
+    private ContextualHelpMode contextualHelpMode;
+
     private String version;
 
     private String gameInProgressSaveFile;
@@ -80,6 +82,7 @@ public class Setting {
         out.autosaveEnabled = autosaveEnabled;
         out.turnSummaryEnabled = turnSummaryEnabled;
         out.openEuropeOnArrival = openEuropeOnArrival;
+        out.contextualHelpMode = contextualHelpMode;
         out.version = version;
         out.gameInProgressSaveFile = gameInProgressSaveFile;
         out.keyboardShortcuts = keyboardShortcuts == null ? null
@@ -93,7 +96,8 @@ public class Setting {
                 volume, effectsVolume, animationSpeed, mapScrollSpeed,
                 mapScrollSensitivity, showGrid, developerMode, showFightAdvisor,
                 version, gameInProgressSaveFile, autosaveEnabled,
-                turnSummaryEnabled, openEuropeOnArrival, keyboardShortcuts);
+                turnSummaryEnabled, openEuropeOnArrival, contextualHelpMode,
+                keyboardShortcuts);
     }
 
     @Override
@@ -122,6 +126,7 @@ public class Setting {
                         other.turnSummaryEnabled)
                 && Objects.equal(this.openEuropeOnArrival,
                         other.openEuropeOnArrival)
+                && this.contextualHelpMode == other.contextualHelpMode
                 && Objects.equal(this.version, other.version)
                 && Objects.equal(this.gameInProgressSaveFile,
                         other.gameInProgressSaveFile)
@@ -142,6 +147,7 @@ public class Setting {
                 .add("autosaveEnabled", autosaveEnabled)
                 .add("turnSummaryEnabled", turnSummaryEnabled)
                 .add("openEuropeOnArrival", openEuropeOnArrival)
+                .add("contextualHelpMode", contextualHelpMode)
                 .add("version", version)
                 .add("gameInProgressSaveFile", gameInProgressSaveFile)
                 .add("keyboardShortcuts", keyboardShortcuts).toString();
@@ -274,6 +280,15 @@ public class Setting {
 
     public void setOpenEuropeOnArrival(final boolean enabled) {
         openEuropeOnArrival = enabled;
+    }
+
+    public ContextualHelpMode getContextualHelpMode() {
+        return contextualHelpMode == null ? ContextualHelpMode.ALL
+                : contextualHelpMode;
+    }
+
+    public void setContextualHelpMode(final ContextualHelpMode mode) {
+        contextualHelpMode = java.util.Objects.requireNonNull(mode);
     }
 
     public String getGameInProgressSaveFile() {

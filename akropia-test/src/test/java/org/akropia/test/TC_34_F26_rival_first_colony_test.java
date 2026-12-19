@@ -35,6 +35,7 @@ import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.FreePlaySetupPage;
 import org.akropia.page.GamePage;
 import org.akropia.page.RivalColonyPage;
+import org.akropia.page.MapAdvicePage;
 import org.akropia.page.WelcomePage;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
@@ -459,16 +460,22 @@ public class TC_34_F26_rival_first_colony_test extends AbstractAkropiaTest {
                 "Trade, taxes and boycotts", "Statistics and score", "Terrain",
                 "Terrain bonuses", "Units");
         help.verifyKnowledgeTopicVisible(false);
+        help.typeSearch("trade routes");
+        help.verifyTopicTitles();
         help.typeSearch("antikythera");
         help.verifyTopicTitles();
         help.verifyKnowledgeTopicVisible(false);
         help.closeWithEscape();
+
+        final var advice = new MapAdvicePage(getContext());
+        advice.verifyCard("Where can we settle?", false);
 
         // Canceling the name leaves the feature hidden.
         game.selectTile(Location.of(1, 15));
         game.getRightPanelUnit(0).selectUnit();
         game.foundColony().cancel();
         knowledge.verifyKnowledgeOnMap(false);
+        advice.verifyCard("Where can we settle?", false);
 
         // Found the first colony and use the newly available shortcut and link.
         final var name = game.foundColony();
@@ -476,6 +483,11 @@ public class TC_34_F26_rival_first_colony_test extends AbstractAkropiaTest {
         name.confirmWithEnter();
         ColonyScreen.of(getContext(), "Edge harbour").close();
         knowledge.verifyKnowledgeOnMap(true);
+        advice.verifyCard("What comes first?", false);
+        advice.toggle();
+        advice.verifyText("Philon, your father’s friend", "Edge harbour",
+                "harvest");
+        advice.toggle();
         reports.open("statistics");
         reports.verifyTabVisible("religionTab", true);
         reports.verifyTabVisible("coloniesTab", false);
@@ -505,5 +517,36 @@ public class TC_34_F26_rival_first_colony_test extends AbstractAkropiaTest {
         help.openFromButton();
         help.verifyKnowledgeTopicVisible(false);
         help.closeWithEscape();
+    }
+
+    @Test
+    @Tag("local")
+    void TC_11_advice_opens_first_affordable_discovery_without_spending()
+            throws Exception {
+        // Use the ordinary one-colony position with enough owls for a first
+        // purchase.
+        final var files = new GameModelPoDao();
+        final var position = files.loadScenarioFromFile(
+                new File("src/test/scenarios/F19-europe-equipment.akropia"));
+        position.getModel().getGameManager().getPlayers().getFirst()
+                .getCongress().setOwls(150);
+        loadTarget = new File(System.getProperty("user.home"),
+                "first-discovery.akropia");
+        files.saveScenarioToFile(loadTarget.getPath(), position);
+        WelcomePage.of(getContext()).loadGame();
+        final var advice = new MapAdvicePage(getContext());
+        final var knowledge = new CongressPage(getContext());
+        knowledge.rememberWorld();
+        knowledge.rememberWindow();
+        advice.verifyCard("What can we learn?", false);
+
+        // Only the explicit purchase control could spend the owls.
+        advice.toggle();
+        advice.follow();
+        knowledge.verifyFillsGameWindow("Back to game");
+        knowledge.verifyWorldUnchanged();
+        knowledge.closeWithEscape();
+        advice.verifyCard("What can we learn?", true);
+        knowledge.verifyWorldUnchanged();
     }
 }

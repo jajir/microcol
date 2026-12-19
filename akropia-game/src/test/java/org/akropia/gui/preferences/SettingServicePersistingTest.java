@@ -28,6 +28,28 @@ public class SettingServicePersistingTest {
     private SettingService settingService;
 
     @Test
+    void contextualHelpDefaultsToAllAndPersistsAcrossRestarts() {
+        when(persistingTool.getRootSaveDirectory())
+                .thenReturn(temporaryDirectory);
+        final GamePreferences preferences = new GamePreferences(settingService);
+        preferences.setMapScrollSpeed(7);
+        assertEquals(ContextualHelpMode.ALL,
+                preferences.getContextualHelpMode());
+        for (final ContextualHelpMode mode : ContextualHelpMode.values()) {
+            preferences.setContextualHelpMode(mode);
+            final SettingService reloaded = new SettingService(new SettingDao(),
+                    persistingTool);
+            assertEquals(mode,
+                    new GamePreferences(reloaded).getContextualHelpMode());
+            assertEquals(mode, reloaded.load().copy().getContextualHelpMode());
+            assertThrows(NullPointerException.class,
+                    () -> preferences.setContextualHelpMode(null));
+            assertEquals(mode, preferences.getContextualHelpMode());
+        }
+        assertEquals(7, preferences.getMapScrollSpeed());
+    }
+
+    @Test
     void scrollSensitivityPersistsAndRejectsInvalidValues() {
         when(persistingTool.getRootSaveDirectory())
                 .thenReturn(temporaryDirectory);
