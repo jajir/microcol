@@ -144,21 +144,20 @@ public class TC_188_F221_game_toolbar_test extends AbstractAkropiaTest {
                 null);
 
         toolbar.verifySeason(Season.summer, 0xff71864b);
-        toolbar.hover("coloniesMenu");
-        toolbar.verifyExplanation("Vyberte kolonii, kterou chcete otevřít. (I)",
-                null);
+        toolbar.verifyBeforeFirstColony();
         layout.saveEvidence("toolbar-one-row-czech.png");
 
-        // Empty navigation explains itself and Escape leaves the game
-        // untouched.
+        // A hidden menu cannot be opened by its keyboard shortcut.
         toolbar.openColoniesWithKeyboard();
-        toolbar.verifyColonies(true, true, "Zatím nemáte žádnou kolonii");
-        toolbar.dismissColonies(false);
-        toolbar.verifyColonies(false, true, "Zatím nemáte žádnou kolonii");
+        toolbar.verifyBeforeFirstColony();
+        toolbar.toggleRoutePlannerWithKeyboard();
+        new org.akropia.page.TradeRoutePlanningPage(getContext())
+                .verifyPlannerShown(false);
         toolbar.verifySeason(Season.summer, 0xff71864b);
         layout.resize(1800, 700);
-        // The shared 1440px content cap keeps the longer Czech actions iconic.
-        toolbar.verifyControls(true, true);
+        // With two actions still hidden, the Czech labels now fit.
+        toolbar.verifyControls(true, false);
+        layout.saveEvidence("toolbar-expedition-wide-czech.png");
         layout.resize(900, 700);
         toolbar.verifyControls(true, true);
     }

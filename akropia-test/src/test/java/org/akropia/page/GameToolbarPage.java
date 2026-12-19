@@ -180,6 +180,11 @@ public final class GameToolbarPage extends AbstractScreen {
         assertEquals(turn, getModel().getCalendar().getNumberOfPlayedTurns());
     }
 
+    public void toggleRoutePlannerWithKeyboard() {
+        getRobot().push(KeyCode.SHIFT, KeyCode.T);
+        WaitForAsyncUtils.waitForFxEvents();
+    }
+
     public void openColoniesWithKeyboard() {
         getRobot().moveTo("#labelEra");
         getRobot().push(KeyCode.I);
@@ -235,8 +240,8 @@ public final class GameToolbarPage extends AbstractScreen {
                 assertTrue(control.getStyleClass()
                         .contains("game-toolbar-control"));
             }
-            final double rowY = getLabeledById("coloniesMenu")
-                    .getBoundsInParent().getCenterY();
+            final double rowY = getLabeledById("center").getBoundsInParent()
+                    .getCenterY();
             for (final Node node : bar.getChildren()) {
                 if (!node.isManaged()) {
                     continue;
@@ -333,6 +338,21 @@ public final class GameToolbarPage extends AbstractScreen {
             assertFalse(focused.isUnderline(),
                     "Focused buttons have no underline");
         }
+    }
+
+    public void verifyBeforeFirstColony() {
+        getRobot().interact(() -> {
+            for (final String id : List.of("coloniesMenu", "congress",
+                    "tradeRoutePlanningToggle")) {
+                final Node control = getNodeFinder().lookup("#" + id).query();
+                assertFalse(control.isVisible(), id);
+                assertFalse(control.isManaged(), id);
+            }
+            assertFalse(
+                    ((MenuButton) getLabeledById("coloniesMenu")).isShowing());
+            assertTrue(getLabeledById("help").isVisible());
+            assertTrue(getLabeledById("europe").isVisible());
+        });
     }
 
     public void verifyColonies(final boolean showing, final boolean empty,

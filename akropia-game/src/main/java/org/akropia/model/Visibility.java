@@ -44,6 +44,11 @@ public final class Visibility {
         visible.addAll(Preconditions.checkNotNull(locations));
     }
 
+    boolean includesLand(final WorldMap map) {
+        return visible.stream()
+                .anyMatch(at -> map.getTerrainTypeAt(at).isLand());
+    }
+
     void store(final VisibilityPo visibilityPo, final int maxX,
             final int maxY) {
         visibilityPo.setVisibility(visible, maxX, maxY);

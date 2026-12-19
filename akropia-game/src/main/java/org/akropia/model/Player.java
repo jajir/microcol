@@ -319,6 +319,11 @@ public abstract class Player {
         return visibility.isVisible(location);
     }
 
+    /** Includes land remembered outside current sight. */
+    public boolean hasDiscoveredLand() {
+        return visibility.includesLand(model.getMap());
+    }
+
     /**
      * Present sight: the effective sight of every own unit on the map and the
      * owned colony tile with its eight neighbors, even when all residents are

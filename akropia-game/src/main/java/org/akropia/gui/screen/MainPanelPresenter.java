@@ -82,6 +82,7 @@ public final class MainPanelPresenter {
     private final ScreenEditor screenEditor;
     private final PersistingService persistingService;
     private final GameModelController gameModelController;
+    private final GameFeatureVisibility visibility;
 
     private final KeyboardShortcuts shortcuts;
 
@@ -105,11 +106,13 @@ public final class MainPanelPresenter {
             final ScreenColonizopedia screenHelp,
             final DialogTradeRouteCargo tradeRouteCargo,
             final ScreenCongress screenCongress,
+            final GameFeatureVisibility visibility,
             final PersistingService persistingService,
             final GameModelController gameModelController,
             final KeyboardShortcuts shortcuts,
             final com.google.common.eventbus.EventBus eventBus,
             final org.akropia.gui.preferences.DeveloperMode developerMode) {
+        this.visibility = visibility;
         this.developerMode = Preconditions.checkNotNull(developerMode);
         this.shortcuts = Preconditions.checkNotNull(shortcuts);
         this.eventBus = Preconditions.checkNotNull(eventBus);
@@ -221,6 +224,10 @@ public final class MainPanelPresenter {
 
     @Subscribe
     private void onShowScreen(final ShowScreenEvent event) {
+        visibility.refresh();
+        if (!visibility.canShow(event.getScreen())) {
+            return;
+        }
         if (event.getScreen() == Screen.MARKET_BUY
                 || event.getScreen() == Screen.MARKET_SELL) {
             // Let the drag/drop gesture finish before entering a modal event

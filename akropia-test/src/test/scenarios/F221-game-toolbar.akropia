@@ -1,4 +1,5 @@
 {
+  "revealedFeatures": ["DIPLOMACY", "MILITARY"],
   "model": {
     "combatRandomState": 0,
     "difficulty": "CONQUISTADOR",

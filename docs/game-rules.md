@@ -843,6 +843,10 @@ Z03 covers TURN-001/002 and the [expedition calendar](#calendar-and-starting-exp
 
 ### Support, production and Congress
 
+[Progressive disclosure](ux.md#progressive-disclosure) applies to game controls,
+shortcuts and their help topics. Knowledge becomes accessible when the human
+player founds the first colony. Losing that colony leaves the tree accessible.
+
 **Current player-facing rule, 2026-11-17:** [Knowledge and Agora](knowledge.md)
 replace Congress, founders and Town Hall. Human confirmation purchases an
 available discovery immediately when enough national owls have accumulated.

@@ -9,6 +9,9 @@ Tabulky rozlišují příkazy mapy, její nabídky a přechody do města či př
 Výchozí zkratky, kontexty a pevné klávesy uvádí
 [přehled klávesových zkratek](keyboard-shortcuts.md). Srovnání s jinými hrami
 slouží jako podklad pro [dosud otevřené volby ovládání](requirements/R-0410.md).
+Dostupnost voleb, klávesových zkratek a kapitol nápovědy se řídí
+[postupným odkrýváním hry](ux.md#progressive-disclosure).
+
 ## Současné vstupy
 
 | Vstup | Co dnes dělá | Podstatná podmínka nebo kolize |

@@ -153,6 +153,16 @@ public final class InGameLayoutPage extends AbstractScreen {
         });
     }
 
+    public void verifyTabVisible(final String id, final boolean visible) {
+        getRobot().interact(() -> {
+            final var tab = getNodeFinder().lookup("#" + id)
+                    .queryAs(javafx.scene.control.ToggleButton.class);
+            assertEquals(visible, tab.isVisible(), id);
+            assertEquals(visible, tab.isManaged(), id);
+            assertEquals(!visible, tab.isDisabled(), id);
+        });
+    }
+
     public void verifySelectedTab(final String id) {
         assertTrue(getNodeFinder().lookup("#" + id)
                 .queryAs(javafx.scene.control.ToggleButton.class).isSelected(),

@@ -346,6 +346,8 @@ public final class GameModelPoDao {
         final JsonElement out = gson.toJsonTree(
                 Preconditions.checkNotNull(gameModelPo), GameModelPo.class);
         out.getAsJsonObject().remove("saveName");
+        // Discovering an interface element alone is not unsaved gameplay.
+        out.getAsJsonObject().remove("revealedFeatures");
         final JsonElement model = out.getAsJsonObject().get("model");
         if (model != null && model.isJsonObject()) {
             model.getAsJsonObject().remove("focusedField");

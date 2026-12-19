@@ -1336,6 +1336,24 @@ postup trestance/sluhy, obranné vítězství a zachování hodnosti po odzbroje
 2. Produkční bonusy a Tory postih vlastní R-0101. Celý UC-078 ani druhá dávka
    zatím nejsou uzavřené; česká hráčská cesta TC75 není ověřena.
 
+### UC-079, UC-114 a UC-115 — dostupnost funkcí během výpravy
+
+1. [TC34/10](../akropia-test/src/test/java/org/akropia/test/TC_34_F26_rival_first_colony_test.java)
+   ověřuje mapu bez Poznání, neúčinnou klávesu K, dostupné záložky,
+   seznam témat před založením i po něm, hledání skrytého článku,
+   zrušení pojmenování a úspěšné založení.
+   Po založení funguje K i odkaz na článek. Pokračování zachová nabídku
+   a nová výprava v témže okně odstraní i poslední vybraný skrytý článek.
+2. TC24/05 a TC188/02 pokrývají klávesu I a skrytou nabídku před založením.
+   TC188/02 kontroluje také neúčinnou zkratku Shift+T, ikony v úzkém okně
+   a názvy na široké české liště. TC100 ověřuje úplný seznam a hledání v rozehrané
+   partii. TC168 kontroluje již odkrytý hospodářský přehled i s jedinou
+   zbývající kolonií. TC192 zachovává přístup ke známým přehledům klávesnicí.
+3. [Podmínky odkrývání](ux.md#progressive-disclosure) včetně přístavu,
+   osobního kontaktu, výzbroje a podpory pokrývá `GameFeatureVisibilityTest`.
+   Samostatný průchod hráče každým možným pořadím těchto přechodů zůstává
+   mimo pokrytí.
+
 ### UC-079, UC-086–110 a UC-114: Poznání
 
 Aktuální [pravidla poznání](knowledge.md) nahrazují hráčské pojmy Kongres a otcové
@@ -1456,7 +1474,7 @@ implemented; capture only, with no new implementation or verification claimed.
 
 ### UC-114/115/119: toolbar 07B
 
-Zachovává globální herní akce a navigaci kolonií. TC188 ověřuje trvalé EN/CZ názvy a ikony, nápovědu při najetí a klávesnicovém fokusu, zalomení v úzkém okně, prázdnou nabídku, zrušení i klávesnicové otevření kolonie a změnu sezónního akcentu přes skutečný konec tahu a Continue. TC38 ověřuje původní návrat Escape, TC81 deklaraci nezávislosti a TC164 rozdíl mezi odchodem a ukončením.
+Zachovává globální herní akce a navigaci kolonií. TC188 ověřuje trvalé EN/CZ názvy a ikony, nápovědu při najetí a klávesnicovém fokusu, zalomení v úzkém okně, skrytou nabídku před první kolonií, zrušení i klávesnicové otevření kolonie a změnu sezónního akcentu přes skutečný konec tahu a Continue. TC38 ověřuje původní návrat Escape, TC81 deklaraci nezávislosti a TC164 rozdíl mezi odchodem a ukončením.
 
 Navazuje vodorovným uspořádáním názvů napravo od ikon a zřetelně ručními rámečky. TC188 navíc kontroluje skutečnou polohu ikony a textu a kompaktní výšku tlačítek; zachovává všechny původní herní kontroly. TC38/01, TC81/04 a TC164/01 ověřují dotčené cesty.
 

@@ -28,6 +28,15 @@ public final class CongressPage extends AbstractScreen {
         return getModel().getCurrentPlayer();
     }
 
+    public void verifyKnowledgeOnMap(final boolean visible) {
+        getRobot().interact(() -> {
+            assertFalse(isCssIdVisible("congressPage"));
+            final var button = getButtonById("congress");
+            assertEquals(visible, button.isVisible());
+            assertEquals(visible, button.isManaged());
+        });
+    }
+
     public void open() {
         rememberWindow();
         clickOnButtonWithId("congress");

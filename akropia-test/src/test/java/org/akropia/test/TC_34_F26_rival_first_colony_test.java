@@ -28,6 +28,9 @@ import org.akropia.model.game.po.GameModelPoDao;
 import org.akropia.model.store.PlaceMapPo;
 import org.akropia.model.store.UnitPo;
 import org.mockito.Mockito;
+import org.akropia.page.ColonizopediaPage;
+import org.akropia.page.ColonyScreen;
+import org.akropia.page.CongressPage;
 import org.akropia.page.FreePlayAuditPage;
 import org.akropia.page.FreePlaySetupPage;
 import org.akropia.page.GamePage;
@@ -425,4 +428,82 @@ public class TC_34_F26_rival_first_colony_test extends AbstractAkropiaTest {
         rival.verifyHumanExpeditionUnchanged(humanFleet, 2108);
     }
 
+    @Test
+    @Tag("local")
+    void TC_10_knowledge_and_its_help_follow_the_first_own_colony()
+            throws Exception {
+        // The expedition has not settled yet. K must leave the map open.
+        final GamePage game = WelcomePage.of(getContext()).loadGame();
+        final CongressPage knowledge = new CongressPage(getContext());
+        knowledge.verifyKnowledgeOnMap(false);
+        knowledge.openWithShortcut();
+        knowledge.verifyKnowledgeOnMap(false);
+
+        // Only reports the expedition can use are keyboard destinations.
+        final var reports = new org.akropia.page.InGameLayoutPage(getContext());
+        reports.open("statistics");
+        reports.verifyTabVisible("coloniesTab", false);
+        reports.verifyTabVisible("religionTab", false);
+        reports.verifyTabVisible("relationsTab", false);
+        reports.verifyTabVisible("militaryTab", false);
+        reports.open("goldTab");
+        reports.selectNextReportWithKeyboard();
+        reports.verifySelectedTab("wealthTab");
+        reports.closeWithEscape();
+
+        // Neither the index nor a search for a unique artifact exposes it.
+        final ColonizopediaPage help = ColonizopediaPage.of(getContext());
+        help.openWithHKey();
+        help.verifyTopicTitles("City states and local peoples", "Movement",
+                "Cargo and passengers", "Colonies and work",
+                "Trade, taxes and boycotts", "Statistics and score", "Terrain",
+                "Terrain bonuses", "Units");
+        help.verifyKnowledgeTopicVisible(false);
+        help.typeSearch("antikythera");
+        help.verifyTopicTitles();
+        help.verifyKnowledgeTopicVisible(false);
+        help.closeWithEscape();
+
+        // Canceling the name leaves the feature hidden.
+        game.selectTile(Location.of(1, 15));
+        game.getRightPanelUnit(0).selectUnit();
+        game.foundColony().cancel();
+        knowledge.verifyKnowledgeOnMap(false);
+
+        // Found the first colony and use the newly available shortcut and link.
+        final var name = game.foundColony();
+        name.enterName("Edge harbour");
+        name.confirmWithEnter();
+        ColonyScreen.of(getContext(), "Edge harbour").close();
+        knowledge.verifyKnowledgeOnMap(true);
+        reports.open("statistics");
+        reports.verifyTabVisible("religionTab", true);
+        reports.verifyTabVisible("coloniesTab", false);
+        reports.closeWithEscape();
+        knowledge.openWithShortcut();
+        knowledge.verifyFillsGameWindow("Back to game");
+        knowledge.openKnowledgeHelp();
+        help.verifySelectedTopic("Knowledge and historical references", "owls");
+        help.typeSearch("antikythera");
+        help.verifyTopicTitles("Knowledge and historical references");
+        help.typeSearch("");
+        help.verifyTopicTitles("City states and local peoples", "Movement",
+                "Cargo and passengers", "Colonies and work",
+                "Production and construction", "Trade, taxes and boycotts",
+                "Statistics and score", "Terrain", "Terrain bonuses", "Units",
+                "Buildings", "Knowledge and historical references");
+        help.verifyKnowledgeTopicVisible(true);
+        help.closeWithEscape();
+
+        // Continue restores access. A fresh expedition must drop the old
+        // article.
+        game.exitToMenu().verifyMainScreen();
+        new FreePlayAuditPage(getContext()).continueGame();
+        knowledge.verifyKnowledgeOnMap(true);
+        game.exitToMenu().startFreeGame();
+        knowledge.verifyKnowledgeOnMap(false);
+        help.openFromButton();
+        help.verifyKnowledgeTopicVisible(false);
+        help.closeWithEscape();
+    }
 }

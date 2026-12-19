@@ -11,6 +11,18 @@ public final class GameModel {
     private String playthroughId = java.util.UUID.randomUUID().toString();
     private final Model model;
 
+    // Presentation metadata belongs to this playthrough, never to a user
+    // profile.
+    private final java.util.Set<String> revealedFeatures = new java.util.concurrent.ConcurrentSkipListSet<>();
+
+    public boolean hasRevealedFeature(final String name) {
+        return revealedFeatures.contains(name);
+    }
+
+    public void revealFeature(final String name) {
+        revealedFeatures.add(Preconditions.checkNotNull(name));
+    }
+
     GameModel(final Model model) {
         this.model = Preconditions.checkNotNull(model);
     }
@@ -32,6 +44,7 @@ public final class GameModel {
         final GameModelPo out = new GameModelPo();
         out.setModel(model.save());
         out.setPlaythroughId(playthroughId);
+        out.getRevealedFeatures().addAll(revealedFeatures);
         return out;
     }
 

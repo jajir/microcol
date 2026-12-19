@@ -89,6 +89,10 @@ když je na zaměřené scéně zobrazené a povolené (`ShortcutButtons`).
 
 ## 4. Inventura a výchozí hodnoty
 
+Nastavení dovoluje přiřadit klávesu i před objevením příslušné funkce.
+Ve hře ji lze použít až podle [pravidel odkrývání](ux.md#progressive-disclosure).
+Přemapování nezpřístupní skryté příkazy.
+
 Windows a Linux mají stejné hodnoty; macOS používá Command (`Meta`) tam, kde
 ostatní `Ctrl`. Zkratky dříve rozptýlené v GUI zůstaly zachovány; nové akce
 jsou označeny.

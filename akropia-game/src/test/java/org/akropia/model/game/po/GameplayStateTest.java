@@ -68,6 +68,20 @@ class GameplayStateTest {
     }
 
     @Test
+    void revealedReportsBelongToOneSaveAndDoNotCountAsGameplay() {
+        final GameModel game = game();
+        final JsonElement before = games.gameplayState(game);
+        game.revealFeature("COLONY_OVERVIEW");
+        game.revealFeature("COLONY_OVERVIEW");
+        assertEquals(before, games.gameplayState(game));
+        final File saved = file("reports.akropia");
+        games.saveGame(saved, game, SavedGames.Kind.MANUAL, null, null);
+        assertTrue(games.loadFromFile(saved, new EventBus())
+                .hasRevealedFeature("COLONY_OVERVIEW"));
+        assertFalse(game().hasRevealedFeature("COLONY_OVERVIEW"));
+    }
+
+    @Test
     void loadedGameHasTheStateItsFileHolds() {
         final GameModel game = game();
         final File saved = file("saved.akropia");

@@ -98,6 +98,9 @@ public final class ColoniesMenu implements JavaFxComponent {
     }
 
     public void show() {
+        if (!button.isVisible()) {
+            return;
+        }
         button.requestFocus();
         button.show();
     }

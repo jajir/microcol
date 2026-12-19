@@ -3,6 +3,8 @@ package org.akropia.gui.screen.colonizopedia;
 import java.text.Normalizer;
 import java.util.Arrays;
 import org.akropia.gui.LocalizationHelper;
+import org.akropia.gui.screen.GameFeatureVisibility;
+import org.akropia.gui.screen.GameFeatureVisibility.Feature;
 import org.akropia.gui.screen.colony.ConstructionTypeName;
 import org.akropia.model.ConstructionType;
 import org.akropia.model.TerrainType;
@@ -24,15 +26,16 @@ public enum ColonizopediaTopic {
             Colonizopedia.topic_movement_body),
     CARGO(Colonizopedia.topic_cargo_title, Colonizopedia.topic_cargo_body),
     COLONIES(Colonizopedia.topic_colonies_title,
-            Colonizopedia.topic_colonies_body),
+            Colonizopedia.topic_colonies_body, Feature.FOUNDING),
     PRODUCTION(Colonizopedia.topic_production_title,
-            Colonizopedia.topic_production_body),
+            Colonizopedia.topic_production_body, Feature.COLONIES),
     TRADE(Colonizopedia.topic_trade_title, Colonizopedia.topic_trade_body),
     DIPLOMACY(Colonizopedia.topic_diplomacy_title,
-            Colonizopedia.topic_diplomacy_body),
-    COMBAT(Colonizopedia.topic_combat_title, Colonizopedia.topic_combat_body),
+            Colonizopedia.topic_diplomacy_body, Feature.DIPLOMACY),
+    COMBAT(Colonizopedia.topic_combat_title, Colonizopedia.topic_combat_body,
+            Feature.MILITARY),
     INDEPENDENCE(Colonizopedia.topic_independence_title,
-            Colonizopedia.topic_independence_body),
+            Colonizopedia.topic_independence_body, Feature.INDEPENDENCE),
     SCORING(Colonizopedia.topic_scoring_title,
             Colonizopedia.topic_scoring_body),
     TERRAIN(Colonizopedia.topic_terrain_title,
@@ -41,17 +44,28 @@ public enum ColonizopediaTopic {
             Colonizopedia.topic_resources_body),
     UNITS(Colonizopedia.topic_units_title, Colonizopedia.topic_units_body),
     BUILDINGS(Colonizopedia.topic_buildings_title,
-            Colonizopedia.topic_buildings_body),
+            Colonizopedia.topic_buildings_body, Feature.COLONIES),
     KNOWLEDGE(Colonizopedia.topic_knowledge_title,
-            Colonizopedia.topic_knowledge_body);
+            Colonizopedia.topic_knowledge_body, Feature.KNOWLEDGE);
 
     private final Colonizopedia title;
 
     private final Colonizopedia body;
+    private final Feature requiredFeature;
 
     ColonizopediaTopic(final Colonizopedia title, final Colonizopedia body) {
+        this(title, body, null);
+    }
+
+    ColonizopediaTopic(final Colonizopedia title, final Colonizopedia body,
+            final Feature requiredFeature) {
         this.title = title;
         this.body = body;
+        this.requiredFeature = requiredFeature;
+    }
+
+    boolean isVisible(final GameFeatureVisibility visibility) {
+        return requiredFeature == null || visibility.isVisible(requiredFeature);
     }
 
     public String getTitle(final I18n i18n) {

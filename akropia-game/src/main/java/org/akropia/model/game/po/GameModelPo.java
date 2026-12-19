@@ -3,6 +3,12 @@ package org.akropia.model.game.po;
 import org.akropia.model.store.ModelPo;
 
 public class GameModelPo {
+    private java.util.List<String> revealedFeatures = new java.util.ArrayList<>();
+
+    public java.util.List<String> getRevealedFeatures() {
+        return revealedFeatures;
+    }
+
     private String playthroughId;
     private String saveName;
 

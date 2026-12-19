@@ -1,5 +1,7 @@
 package org.akropia.gui.screen.statistics;
 
+import org.akropia.gui.screen.GameFeatureVisibility;
+import org.akropia.gui.screen.GameFeatureVisibility.Feature;
 import org.akropia.gui.util.ActionButtons;
 import org.akropia.gui.image.ButtonIcon;
 import java.util.List;
@@ -126,6 +128,7 @@ final class StatisticsPanel implements GameScreen {
             final LaborNavigator laborNavigator,
             final ColonyAdvisorNavigator colonyAdvisorNavigator,
             final FleetNavigator fleetNavigator,
+            final GameFeatureVisibility visibility,
             final org.akropia.gui.LocalizationHelper unitLabels) {
         this.unitLabels = unitLabels;
         this.gameModelController = Preconditions
@@ -202,6 +205,11 @@ final class StatisticsPanel implements GameScreen {
         tb4.setId("scoreTab");
         tb4.setToggleGroup(toggleGroup);
         tb4.setUserData(KEY_SCORE);
+
+        visibility.bind(tb2, Feature.MILITARY);
+        visibility.bind(relationsButton, Feature.DIPLOMACY);
+        visibility.bind(religionButton, Feature.COLONIES);
+        visibility.bind(coloniesButton, Feature.COLONY_OVERVIEW);
 
         labelIndexTitle.getStyleClass().add("indexTitle");
 

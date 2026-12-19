@@ -1733,8 +1733,8 @@ studii.
    Odmítnutí zastaralé nabídky nadále vysvětlí potřebu znovu otevřít Kongres.
 3. Národní podpora, sovy a členové jsou nahoře. Královské síly mají součty
    a rozbalitelné podrobnosti; Jonesova odměna a intervence zachovávají
-   dosavadní zprávy. Před první kolonií a po získání všech zakladatelů
-   zůstává příslušné vysvětlení místo nabídky.
+   dosavadní zprávy. Dnešní [Poznání](knowledge.md) se otevře až po
+   založení první vlastní kolonie.
 4. Jde o zvolený návrh a jeho implementaci, nikoli výsledek hráčské studie.
 
 ### Režim vývojáře
@@ -1778,7 +1778,7 @@ studii.
 ### Kongres
 
 1. Z mapy otevřít Kongres, prohlédnout národní sovy, cíl, kandidáty podle
-   kategorií a členy. Před první kolonií okno vysvětlí podmínku.
+   kategorií a členy. Tento starší návrh nahrazuje [postupné odkrývání hry](#progressive-disclosure).
 2. Označení kandidáta ještě nic nemění; volbu provede samostatné tlačítko.
    Zavření či Escape bez potvrzení ponechá nabídku i svět beze změny.
 3. Po potvrzení zobrazit zvolený cíl; po příchodu členství a zprávu v přehledu
@@ -1905,10 +1905,40 @@ Stav hráčské přejímky vede R-0111.
 1. R-0442: obsah celoobrazovkového Nastavení a Klávesových zkratek používá stejné světlé pozadí jako záhlaví a zápatí.
 2. Ruční přepínač vývojářského režimu ukazuje pouze lokalizovaný název; aktuální klávesová vazba patří do editoru Klávesové zkratky. Změna nemění přepínání ani ukládání předvoleb.
 
+<a id="progressive-disclosure"></a>
+### Postupné odkrývání hry
+
+Hráč nejprve hledá vhodné místo pro osadu. Na mapě má od začátku pohyb,
+vyloďování, náklad, domovský přístav a ruční obchod, cíle, nápovědu,
+základní statistiky a postup do dalšího tahu. Výprava se řídí vlastními
+objevy. Založení města soupeřem její nabídku nerozšíří.
+
+| Co hráč objevil nebo udělal | Co přibude |
+| --- | --- |
+| Na prozkoumané mapě se objeví pevnina | Kapitola o zakládání kolonií ještě před prvním pokusem. |
+| Spravuje první vlastní kolonii | Nabídka Kolonie (I), přehled náboženství a kapitoly o výrobě a budovách. |
+| Založí první vlastní kolonii | [Poznání](knowledge.md), jeho zkratka K i článek s přehledem objevů. Zrušení pojmenování nestačí. |
+| Spravuje alespoň dvě kolonie současně | Ve statistikách se objeví společný hospodářský přehled kolonií. |
+| Má pobřežní přístav, dvě kolonie nebo existující trasu | Plánovač pravidelné dopravy, příkazy v kolonii a přiřazení přepravce. Domovský přístav může tvořit druhou zastávku. Model ověří průchodnost konkrétní trasy. |
+| Naváže kontakt s jiným řeckým národem | Zahraniční vztahy ve statistikách a kapitola Diplomacie. Podrobnosti o jednotlivých soupeřích dál vyžadují příslušnou znalost. |
+| Pozná první místní sídlo | Přehled známých sídel přes N. |
+| Má jednotku schopnou útoku | Graf vojenské síly a kapitola o boji. |
+| Národní podpora dosáhne prvního celého procenta nebo už byla vyhlášena nezávislost | Kapitola o nezávislosti. Samotné vyhlášení zůstává podmíněno splněním všech pravidel. |
+
+Skrytá volba nezabírá místo ani nereaguje na klávesovou zkratku. Stejná
+podmínka platí pro odpovídající kapitolu v seznamu, ve výsledcích hledání
+i při otevření odkazem. Odkrytí nepřeruší hru dialogem. Hráč si sám
+otevře téma a vrátí se přes Escape nebo tlačítko návratu. Plánování
+uvnitř dostupné funkce zůstává možné, včetně prohlížení budoucích poznání.
+
+Odhalené přehledy zůstanou v dané partii dostupné i po ztrátě jednotky
+či kolonie. Načtení obnoví stav uložené partie. Nová výprava začíná
+s vlastními možnostmi a nepřebírá ani vybraný skrytý článek.
+
 ### Poznání a nápověda
 
-Hráč vyrábí sovy v agoře a chce za ně získat bonus. **Poznání** najde v liště,
-menu nebo přes K. Od prvního města vede svislý kmen ke třem dvojicím větví.
+Hráč vyrábí sovy v agoře a chce za ně získat bonus. **Poznání** najde po založení
+první kolonie na liště nebo přes K. Od prvního města vede svislý kmen ke třem dvojicím větví.
 Při najetí nebo zaměření uzlu ukáže stavový řádek jeho účinek. Kliknutí
 zobrazí vpravo detail a odkazy na předchůdce i následníky. Hráč si tak
 může naplánovat cestu i k zatím zamčenému cíli. Zámek značí chybějící
@@ -2272,7 +2302,11 @@ bez obrysu řádku podle rozhodnutí z 15. prosince 2026.
 ### Horní lišta 07B
 
 1. Používá ikonku a trvalý lokalizovaný název u každé globální akce. Najetí nebo klávesnicové zaměření zobrazí vysvětlení dole. Po I/Escape je fokus na výběru kolonií; Tab postupuje mezi prvky lišty, Shift+Tab se vrací a mezerník aktivuje zaměřené tlačítko bez vyčerpání pohybu jednotky. Fokus je navíc označen přerušovaným rámečkem; barva sama nenese stav akce. Playpen Sans Regular 14 se nemění.
-2. Kolonie jsou přímá navigační nabídka s vlastním symbolem, rámečkem a oddělenou šipkou. Klávesa O ji otevře, kurzorové klávesy vyberou položku, Enter otevře kolonii; Escape nebo kliknutí mimo nabídku ji zruší. Prázdný seznam vysvětlí, že zatím není dostupná kolonie. Položky se při otevření znovu načtou a při výběru ověří vlastník i platnost.
+2. Po získání první kolonie se objeví nabídka Kolonie s vlastním symbolem,
+   rámečkem a oddělenou šipkou. Klávesa I ji otevře, šipky vyberou položku
+   a Enter otevře kolonii. Escape nebo kliknutí mimo nabídku ji zavře.
+   Po ztrátě poslední kolonie vysvětlí prázdný seznam. Položky se při otevření
+   znovu načtou a při výběru se ověří vlastník i platnost.
 3. Další tah, odchod do menu, ukončení se skóre a podmíněná nezávislost zachovávají dosavadní pravidla a potvrzení. Lišta se v užším okně zalomí nad mapou a nezkracuje názvy. Zimní modrá a ostatní zelená slouží atmosféře; neomezují objevitelnost akcí.
 4. Automatizovaná přejímka a technická vizuální kontrola jsou v [evidenci](https://github.com/jajir/microcol/blob/a9ef0afa65acf455b4c7ca4f2bd36260bc3bba10/docs/functional-tests.md?plain=1#L18183). Nejde o uživatelskou studii.
 

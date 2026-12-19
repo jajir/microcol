@@ -739,6 +739,20 @@ public final class ColonizopediaPage extends AbstractScreen {
                 "Unexpected topic titles");
     }
 
+    public void verifyKnowledgeTopicVisible(final boolean visible) {
+        getRobot().interact(() -> {
+            final var list = getTopicList();
+            assertEquals(visible,
+                    list.getItems().contains(ColonizopediaTopic.KNOWLEDGE));
+            if (!visible) {
+                assertFalse(list.getSelectionModel()
+                        .getSelectedItem() == ColonizopediaTopic.KNOWLEDGE);
+                assertTrue(getNodeFinder().lookup("#knowledgeIntroduction")
+                        .queryAll().isEmpty());
+            }
+        });
+    }
+
     public void verifySelectedTopic(final String expectedTitle,
             final String expectedBodyPart) throws Exception {
         final String selectedTitle = WaitForAsyncUtils.asyncFx(() -> {

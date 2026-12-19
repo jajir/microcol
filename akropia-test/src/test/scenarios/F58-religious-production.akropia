@@ -1,4 +1,5 @@
 {
+  "revealedFeatures": ["COLONY_OVERVIEW"],
   "model": {
     "combatRandomState": 0,
     "difficulty": "DISCOVERER",

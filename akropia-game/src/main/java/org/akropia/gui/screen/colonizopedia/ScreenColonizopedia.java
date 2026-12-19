@@ -3,6 +3,7 @@ package org.akropia.gui.screen.colonizopedia;
 import org.akropia.gui.Loc;
 import org.akropia.gui.image.ButtonIcon;
 import org.akropia.gui.image.ImageProvider;
+import org.akropia.gui.screen.GameFeatureVisibility;
 import org.akropia.gui.screen.GameScreen;
 import org.akropia.gui.screen.Screen;
 import org.akropia.gui.screen.ShowScreenEvent;
@@ -48,6 +49,7 @@ public final class ScreenColonizopedia implements GameScreen {
 
     private final I18n i18n;
     private final InGamePage page;
+    private final GameFeatureVisibility visibility;
 
     private final ButtonBarOk buttonBar;
 
@@ -75,9 +77,11 @@ public final class ScreenColonizopedia implements GameScreen {
     @Inject
     public ScreenColonizopedia(final I18n i18n, final EventBus eventBus,
             final ImageProvider images, final InGamePage page,
+            final GameFeatureVisibility visibility,
             final javafx.application.HostServices hostServices) {
         this.i18n = i18n;
         this.page = page;
+        this.visibility = visibility;
         tables = new ColonizopediaTables(i18n, images, hostServices);
         buttonBar = new ButtonBarOk(i18n);
         buttonBar.getButtonOk().setGraphic(ButtonIcon.BACK.createView());
@@ -206,7 +210,7 @@ public final class ScreenColonizopedia implements GameScreen {
     @Override
     public void beforeShow() {
         page.beforeShow();
-        search.clear();
+        resetSearch();
     }
 
     @Override
@@ -229,17 +233,30 @@ public final class ScreenColonizopedia implements GameScreen {
     }
 
     public void selectTopic(final ColonizopediaTopic topic) {
-        search.clear();
-        topicList.getSelectionModel().select(topic);
+        resetSearch();
+        if (topics.contains(topic)) {
+            topicList.getSelectionModel().select(topic);
+        }
+    }
+
+    private void resetSearch() {
+        // The same help page survives a change of game, even with no query.
+        if (search.getText().isEmpty()) {
+            applyFilter();
+        } else {
+            search.clear();
+        }
     }
 
     private void applyFilter() {
         final String query = search.getText();
-        topics.setPredicate(topic -> topic.matches(i18n, query));
+        topics.setPredicate(topic -> topic.isVisible(visibility)
+                && topic.matches(i18n, query));
         final boolean found = !topics.isEmpty();
         noResults.setVisible(!found);
         noResults.setManaged(!found);
-        if (found && topicList.getSelectionModel().isEmpty()) {
+        if (found && !topics
+                .contains(topicList.getSelectionModel().getSelectedItem())) {
             topicList.getSelectionModel().selectFirst();
         }
     }

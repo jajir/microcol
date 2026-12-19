@@ -77,6 +77,23 @@ V následujících tabulkách jsou názvy relativní k `org.akropia` v
 
 ## Uživatelské rozhraní a podpůrné služby
 
+### Viditelnost funkcí při postupu hrou
+
+[GameFeatureVisibility](../akropia-game/src/main/java/org/akropia/gui/screen/GameFeatureVisibility.java)
+je sdílený posluchač stávajícího GUI `EventBus`. Na začátku partie,
+po založení či dobytí kolonie, po pohybu, na začátku vlastního tahu
+a před navigací obnovuje na vlákně JavaFX [viditelnost funkcí](ux.md#progressive-disclosure).
+Prvky se jednou navážou na příslušnou vlastnost. Otevření obrazovky,
+příkazy a `ColonizopediaTopic` čtou stejný stav. Pro další kapitolu
+se určí příslušná funkce přímo u tématu. Herní pravidla dál ověřuje model.
+
+`Player.hasDiscoveredLand()` používá skutečně prozkoumaný terén.
+První založení vychází z `Player.hasFoundedFirstColony()`. U podmínek,
+které mohou pominout, uchovává `GameModel` identifikátory již zobrazených
+funkcí v metadatech partie `GameModelPo.revealedFeatures`. Uložení zachová
+jejich stabilní názvy. Změna samotné prezentace nezpůsobí výzvu k uložení
+a nedává oprávnění k žádné herní akci.
+
 ### Identita kolonií a textové vstupy
 
 Implementace R-0014 odděluje `Player.getDisplayName()` od neměnného

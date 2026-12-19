@@ -232,6 +232,7 @@ public final class GameModelDao {
         model.addListener(new GameEvents(eventBus));
         final GameModel game = new GameModel(model);
         game.restorePlaythroughId(gameModelPo.getPlaythroughId());
+        gameModelPo.getRevealedFeatures().forEach(game::revealFeature);
         return game;
     }
 

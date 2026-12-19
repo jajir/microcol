@@ -183,12 +183,26 @@ class ColonyIdentityTest {
         final Model model = load(data);
         final Unit founder = model.getUnitById(0);
         founder.placeToLocation(Location.of(19, 11));
+        final Player owner = founder.getOwner();
+        assertFalse(owner.hasFoundedFirstColony());
         assertThrows(IllegalArgumentException.class,
-                () -> model.buildColony(founder.getOwner(), founder, " "));
+                () -> model.buildColony(owner, founder, " "));
+        assertFalse(owner.hasFoundedFirstColony());
         assertEquals(0, model.save().getNextColonyId());
-        assertEquals(0, model.buildColony(founder.getOwner(), founder, "First")
-                .getId());
+        final Colony first = model.buildColony(owner, founder, "First");
+        assertEquals(0, first.getId());
+        assertTrue(owner.hasFoundedFirstColony());
         assertEquals(1, model.save().getNextColonyId());
+
+        // Losing the only settlement must not reset discovery on reload.
+        founder.placeToLocation(first.getLocation());
+        if (model.getColonyById(0).isPresent()) {
+            model.destroyColony(first);
+        }
+        final Model restored = load(model.save());
+        assertTrue(restored.getColonyById(0).isEmpty());
+        assertTrue(restored.getPlayerByName(owner.getName())
+                .hasFoundedFirstColony());
 
         final ModelPo exhaustedData = fixture().getModel();
         exhaustedData.setNextColonyId(Integer.MAX_VALUE);

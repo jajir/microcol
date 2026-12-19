@@ -33,7 +33,9 @@ tvrzení, že daná památka skutečně způsobovala herní efekt.
 1. Agora je základní budova kolonie produkující sovy. Vyrobené sovy se sčítají
    do národního účtu od založení první kolonie. Místní podpora nezávislosti
    a její dosavadní vztah k sovám se nemění.
-2. Obrazovku **Poznání** otevře hráč z lišty, menu nebo klávesou **K**.
+2. Po založení první vlastní kolonie se na liště objeví **Poznání**.
+   Zároveň začne fungovat klávesa **K** a zpřístupní se kapitola nápovědy
+   podle [pravidel odkrývání hry](ux.md#progressive-disclosure).
    Založení prvního města automaticky otevře šest větví. Tento společný
    začátek je zdarma a nepočítá se do 25 poznání. I po ztrátě města zůstává
    otevřený. Celý strom je vidět předem.

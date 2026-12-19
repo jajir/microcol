@@ -19,6 +19,8 @@ import org.akropia.gui.event.ClearForestEvent;
 import org.akropia.gui.event.PlowFieldEvent;
 import org.akropia.gui.event.StartMoveEvent;
 import org.akropia.gui.image.ImageProvider;
+import org.akropia.gui.screen.GameFeatureVisibility;
+import org.akropia.gui.screen.GameFeatureVisibility.Feature;
 import org.akropia.gui.screen.Screen;
 import org.akropia.gui.screen.ShowScreenEvent;
 import org.akropia.gui.screen.game.components.StatusBarMessageEvent.Source;
@@ -212,6 +214,7 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
     private final Map<ShortcutAction, List<Button>> shortcutButtons = new EnumMap<>(
             ShortcutAction.class);
     private final TradeRoutePlanningPanel tradeRoutePlanningPanel;
+    private final GameFeatureVisibility visibility;
     private final org.akropia.gui.util.ViewUtil routeView;
     private final org.akropia.gui.event.model.GameModelController routeGame;
 
@@ -223,6 +226,7 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
             final TradeRoutePlanning tradeRoutePlanning,
             final org.akropia.gui.util.ViewUtil routeView,
             final org.akropia.gui.event.model.GameModelController routeGame,
+            final GameFeatureVisibility visibility,
             final KeyboardShortcuts shortcuts,
             final org.akropia.gui.LocalizationHelper unitLabels) {
 
@@ -237,6 +241,11 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
         this.routeGame = routeGame;
 
         buttonCongress.setId("congress");
+        this.visibility = visibility;
+        visibility.bind(buttonCongress, Feature.KNOWLEDGE);
+        visibility.bind(coloniesMenu.getContent(), Feature.COLONIES);
+        visibility.bind(tradeRoutePlanningPanel.getToggle(),
+                Feature.TRADE_ROUTES);
         buttonCongress.setText(i18n.get(CongressText.title));
         buttonCongress.setOnAction(
                 event -> eventBus.post(new ShowScreenEvent(Screen.CONGRESS)));
@@ -600,7 +609,8 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
         route.managedProperty().bind(route.visibleProperty());
         card.getChildren().add(route);
         final org.akropia.model.Model model = routeGame.getModel();
-        if (model.isTradeRouteCarrier(carrier)) {
+        if (visibility.isVisible(Feature.TRADE_ROUTES)
+                && model.isTradeRouteCarrier(carrier)) {
             final Label assignment = new Label(
                     org.akropia.gui.screen.colony.DialogCarrierTradeRoute
                             .describe(currentI18n, model, carrier));
@@ -748,7 +758,8 @@ public class ButtonsGamePanel extends AbstractButtonsPanel
                     ButtonIcon.COLONIES, selected::returnToWorkingColony,
                     !selected.canReturnToWorkingColony());
         }
-        if (model.isTradeRouteCarrier(selected)) {
+        if (visibility.isVisible(Feature.TRADE_ROUTES)
+                && model.isTradeRouteCarrier(selected)) {
             addMapJob(routeActionText(model, selected),
                     "changeCarrierRouteContext", ButtonIcon.TRADE,
                     () -> showCarrierRoute(model, selected),

@@ -476,6 +476,10 @@ Načítání z jiných obrazovek zachovává dosavadní pravidla. Přejímku uv�
 
 [Zdroj PlantUML](diagrams/save-load/leave.puml)
 
+Uložená pozice zachová [odkryté funkce a témata](ux.md#progressive-disclosure)
+dané partie. Samotná změna viditelnosti ovládacích prvků nezpůsobí výzvu
+k uložení a otevřením pozice se původní soubor nepřepisuje.
+
 1. Načtení jiné pozice, restart mise, návrat do hlavní nabídky, ukončení i
    zavření okna sdílejí jedno pravidlo: je-li současný herní stav bezpečně
    uložen, přechod proběhne bez výzvy; jinak nabídne **Uložit a pokračovat /

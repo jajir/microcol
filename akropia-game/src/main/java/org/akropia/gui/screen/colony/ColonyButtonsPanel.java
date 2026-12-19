@@ -4,6 +4,8 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import org.akropia.gui.screen.GameFeatureVisibility;
+import org.akropia.gui.screen.GameFeatureVisibility.Feature;
 import org.akropia.gui.shortcut.KeyboardShortcuts;
 import org.akropia.gui.shortcut.ShortcutAction;
 import org.akropia.gui.shortcut.ShortcutButtons;
@@ -55,6 +57,7 @@ public class ColonyButtonsPanel extends AbstractButtonsPanel {
             final DialogEducation school, final DialogTradeRoute routes,
             final DialogTradeRouteCargo routeCargo,
             final org.akropia.gui.dialog.TreasureDialog treasureDialog,
+            final GameFeatureVisibility visibility,
             final KeyboardShortcuts shortcuts) {
         super(imageProvider, eventBus, Source.COLONY, i18n);
 
@@ -69,6 +72,8 @@ public class ColonyButtonsPanel extends AbstractButtonsPanel {
         exports.setId("customHouseOpen");
         exports.setOnAction(event -> customHouse.showFor(colony));
         exports.setDisable(true);
+        visibility.bind(tradeRoute, Feature.TRADE_ROUTES);
+        visibility.bind(tradeRouteCargo, Feature.TRADE_ROUTES);
         tradeRoute.setId("tradeRouteOpen");
         tradeRoute.setOnAction(event -> routes.showFor(colony));
         tradeRoute.setDisable(true);
@@ -124,11 +129,13 @@ public class ColonyButtonsPanel extends AbstractButtonsPanel {
                             event.consume();
                         } else if (shortcuts.matches(
                                 ShortcutAction.COLONY_TRADE_ROUTE, event)
+                                && tradeRoute.isVisible()
                                 && !tradeRoute.isDisabled()) {
                             tradeRoute.fire();
                             event.consume();
                         } else if (shortcuts.matches(
                                 ShortcutAction.COLONY_ROUTE_CARGO, event)
+                                && tradeRouteCargo.isVisible()
                                 && !tradeRouteCargo.isDisabled()) {
                             tradeRouteCargo.fire();
                             event.consume();
